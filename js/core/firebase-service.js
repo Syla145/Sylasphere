@@ -30,6 +30,7 @@
   function appName(role) {
     if (role === 'moderator') return 'jhquiz-online-moderator';
     if (role === 'spectator') return 'jhquiz-online-spectator';
+    if (role === 'player-tab') return 'jhquiz-online-player-tab'; // v38: zweiter Tab im selben Browser = eigener Gast
     return 'jhquiz-online-player';
   }
 
@@ -41,9 +42,13 @@
     catch (_) { app = modules.app.initializeApp(FIREBASE_CONFIG, name); }
 
     const auth = modules.auth.getAuth(app);
-    const persistence = role === 'moderator'
+    // v38: Spieler behalten ihre Gast-Kennung im Browser (localStorage), damit Neuladen, ein neu geöffneter Link
+    // oder ein vom Handy verworfener Tab wieder dieselbe Person ist. Weitere Tabs im selben Browser: nur im Speicher.
+    const persistence = role === 'moderator' || role === 'player'
       ? modules.auth.browserLocalPersistence
-      : modules.auth.browserSessionPersistence;
+      : role === 'player-tab' && modules.auth.inMemoryPersistence
+        ? modules.auth.inMemoryPersistence
+        : modules.auth.browserSessionPersistence;
     await modules.auth.setPersistence(auth, persistence);
     auth.languageCode = 'de';
     // Gespeicherte Anmeldung (z. B. Moderator-Konto) erst wiederherstellen lassen,

@@ -192,12 +192,13 @@
     static async connect(code, role = 'player', options = {}) {
       const normalizedCode = roomCode(code);
       if (normalizedCode.length !== 6) throw new Error('Bitte einen gültigen 6-stelligen Raumcode eingeben.');
-      let context = role === 'player' && options.account?.auth?.currentUser && !options.account.auth.currentUser.isAnonymous ? options.account : await Firebase.ready(role);
+      const guestRole = role === 'player' && options.separateTab ? 'player-tab' : role; // v38: zweiter Tab → eigener Gast
+      let context = role === 'player' && options.account?.auth?.currentUser && !options.account.auth.currentUser.isAnonymous ? options.account : await Firebase.ready(guestRole);
       let dbm = context.modules.database;
       let metaSnap = await dbm.get(dbm.ref(context.db, `rooms/${normalizedCode}/meta`));
       if (!metaSnap.exists()) throw new Error('Online-Sitzung nicht gefunden.');
       if (context === options.account && metaSnap.val()?.ownerUid === context.auth.currentUser.uid) {
-        context = await Firebase.ready(role);
+        context = await Firebase.ready(guestRole);
         dbm = context.modules.database;
         metaSnap = await dbm.get(dbm.ref(context.db, `rooms/${normalizedCode}/meta`));
       }
@@ -434,10 +435,12 @@
         this.playerDisconnect = dbm.onDisconnect(profileRef);
         await this.playerDisconnect.update({ active: false, updatedAt: dbm.serverTimestamp() });
       } catch (_) { this.playerDisconnect = null; }
+      // v38: Wiederbeitritt – Name/Avatar vom Moderator (Umbenennen) und „bereit“/Feldwahl bleiben erhalten
+      if (extra.rejoin && existing?.name) finalName = String(existing.name);
       try {
-        await dbm.set(profileRef, {
+        await dbm[existing ? 'update' : 'set'](profileRef, {
           name: finalName,
-          avatar: String(avatar || existing?.avatar || '🦊'),
+          avatar: String((extra.rejoin && existing?.avatar) || avatar || existing?.avatar || '🦊'),
           joinedAt: Number(existing?.joinedAt) || now,
           active: true,
           updatedAt: now,

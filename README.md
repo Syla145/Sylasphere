@@ -202,7 +202,7 @@ Alle Spielmodi mit Erklärung und spielbarer Demo stehen auf **`spielmodi.html`*
 | ↕ | Sortierquiz | Elemente per Drag & Drop in die richtige Reihenfolge bringen |
 | ⇄ | Zuordnen | Paare bilden, zum Beispiel Land ↔ Hauptstadt |
 | ✍ | Lückentext | Wort eintippen, der Moderator bestätigt (Rechtschreibung ist egal) |
-| ✎ | Fight List | Möglichst viele passende Begriffe sammeln. Das System zählt die Treffer, auch mit kleinen Tippfehlern, und du kannst die Zahl pro Spieler anpassen |
+| ✎ | Fight List | Möglichst viele passende Begriffe sammeln. Jeder Treffer bringt die „Punkte je Treffer“ (optional mit Höchstpunkten). Das System zählt die Treffer, auch mit kleinen Tippfehlern, und du kannst die Zahl pro Spieler anpassen |
 | ⌖ | Hotspot | Auf einem Bild die gesuchte Stelle treffen |
 | ▥ | Publikums-Duell | Die häufigste Umfrage-Antwort finden |
 | ◎ | Dilemma | Punkte für die Antwort der Mehrheit – nur ab 2 Stimmen; wählen alle unterschiedlich, gibt es „Keine Mehrheit“ und 0 Punkte |

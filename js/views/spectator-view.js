@@ -115,7 +115,7 @@
     delete shownEl.dataset.lobbyReady;
     if (!state.questionStartedAt) {
       shownEl.dataset.renderKey = '';
-      els['spectator-question'].innerHTML = `<div class="round-intro presenter"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h1>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h1><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${current.question.points} Punkte</p></div>`;
+      els['spectator-question'].innerHTML = `<div class="round-intro presenter"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h1>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h1><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}</p></div>`;
       els['spectator-stats'].innerHTML = ''; return;
     }
     const result = state.questionResults?.[current.question.id] || null;

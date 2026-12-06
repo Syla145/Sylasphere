@@ -1,5 +1,16 @@
 # Sylasphere – Changelog
 
+## v38 – Korrekturen nach dem Spieleabend
+- **Fight List zählt jeden Treffer:** Punkte = Treffer × „Punkte je Treffer“. Bisher war das Feld „Punkte“ der Frage heimlich eine Obergrenze – wer z. B. 100 Punkte je Treffer eingestellt hatte, bekam schon ab dem ersten Treffer die vollen 100, egal wie viele Begriffe. Im Editor gibt es bei Fight List jetzt „Punkte je Treffer“, „Max. Eingaben“ und optional „Höchstpunkte (0 = ohne Grenze)“ mit einem Rechenbeispiel. Überall steht „25 P je Treffer“ statt „125 Punkte“. Gespeicherte Quizze laufen weiter (ohne Obergrenze).
+- **Bild-Enthüllung: Schärfe einstellbar.** Beim Verpixeln legst du fest, wie viele Blöcke Stufe 1 und die letzte Stufe haben (Standard 6 → 64; mehr Blöcke = leichter). Die Stufen-Vorschau im Editor zeigt es sofort.
+- **Neuladen = dieselbe Person:**
+  - Angemeldete Spieler traten nach dem Neuladen als Gast bei („Quirin 2“), weil das automatische Wiederbeitreten vor der Anmeldung lief. Es wartet jetzt (höchstens 4 s) auf die gespeicherte Anmeldung.
+  - Gäste behalten ihre Kennung jetzt im Browser statt nur im Tab. So ist man auch nach einem neu geöffneten Link oder wenn das Handy den Tab verworfen hat wieder dieselbe Person – kein „Dommy 2“ mehr.
+  - Ein zweiter Tab im selben Browser wird ein eigener Gast (statt den ersten abzumelden); ein automatischer Wiederbeitritt in einem zweiten Tab passiert nicht mehr.
+  - Beim Wiederbeitritt bleiben Name (auch nach Umbenennen durch den Moderator), Avatar, „Bereit“ und die Feldwahl im Brett erhalten.
+- Keine Änderung an den Firebase-Regeln.
+- Neuer Test: `tests/v38-fixes.js`.
+
 ## v37 – Neue Spielmodi: Hinweis-Kaskade + Bild-Enthüllung
 - **🕵️ Hinweis-Kaskade („Wer/Was bin ich?“):** 3–5 Hinweise von schwer nach leicht (Text, optional Bild). Beamer zeigt alle bisher aufgedeckten Hinweise untereinander (neuester hervorgehoben), das Handy dasselbe kompakt. Editor: Hinweise als Liste, Reihenfolge per Ziehen (⠿) oder ↑/↓, Lösung + gültige Varianten, Punkte je Hinweis.
 - **🖼️ Bild-Enthüllung:** ein Bild (auch Upload) in 4–5 Stufen – **verpixelt** (wird schärfer), **Zoom** (starker Ausschnitt → ganzes Bild; Startpunkt im Editor per Tippen aufs Bild) oder **Kacheln** (6×4-Raster, pro Stufe verschwinden zufällig Kacheln, feste Reihenfolge je Frage, im Editor neu mischbar). Editor zeigt eine Vorschau aller Stufen. Beamer: Bild so groß wie möglich, Stufen daneben.

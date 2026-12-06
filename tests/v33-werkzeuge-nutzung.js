@@ -121,7 +121,7 @@ async function onlineTests(){
  ok(html.includes('id="btn-pause"')&&html.includes('id="btn-undo"')&&mv.includes("event.key.toLowerCase() === 'p'")&&mv.includes('undoStack'),'Moderator: Pause (P) und Rückgängig');
  ok(mv.includes('data-rename')&&mv.includes('data-remove')&&mv.includes('confirm(`${player.name} aus dem Raum entfernen?')&&mv.includes('mod-dot'),'Moderator: umbenennen, entfernen mit Rückfrage, Online-Punkt');
  ok(mv.includes('es fehlt:')&&pv.includes('✋ Bereit'),'Bereit-Check');
- ok(pv.includes("sessionStorage.getItem(REJOIN_KEY)")&&pv.includes('tryRejoin()')&&pv.includes('Der Moderator hat dich aus dem Raum entfernt.'),'Wiederverbinden pro Tab, entfernte nicht automatisch');
+ ok(pv.includes("store.getItem(REJOIN_KEY)")&&pv.includes("then(tryRejoin)")&&pv.includes('Der Moderator hat dich aus dem Raum entfernt.'),'Wiederverbinden pro Tab, entfernte nicht automatisch');
  ok(sv.includes('Kurze Pause')&&css.includes('.beamer-pause{'),'Beamer: Kurze Pause + Rangliste');
  ok(css.includes('.admin-list>*,.admin-storage .notice{min-width:0;overflow-wrap:anywhere}'),'admin.html: Upload-Warnung bricht am Handy um');
  const av=code('js/views/admin-view.js');ok(av.includes('googleAccessToken')&&!/localStorage\.setItem|sessionStorage\.setItem/.test(av)&&code('js/core/account.js').includes('reauthenticateWithPopup'),'Token nur im Speicher, über die Google-Anmeldung');

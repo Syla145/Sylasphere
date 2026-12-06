@@ -15,7 +15,7 @@ ok(m.items.find(i=>i.term==='Linkoln').kind==='fuzzy'&&m.items.find(i=>i.term===
 ok(Q.countMatches(q,['Bus']).count===0,'short words need exact match');
 ok(Q.scoreAnswer(q,['Obama','Biden'],1).points===40,'without review: suggestion used');
 ok(Q.scoreAnswer(q,['Obama'],1,{verdicts:{p:4}},'p').points===80,'moderator count overrides');
-ok(Q.scoreAnswer(q,['Obama'],1,{verdicts:{p:9}},'p').points===100,'points field is the cap');
+ok(Q.scoreAnswer(q,['Obama'],1,{verdicts:{p:9}},'p').points===180&&Q.scoreAnswer(Object.assign({},q,{maxPoints:100}),['Obama'],1,{verdicts:{p:9}},'p').points===100,'v38: Punkte = Treffer × je Treffer, Obergrenze nur mit maxPoints');
 ok(Q.scoreAnswer(Object.assign({},q,{points:0}),['Obama'],1,{verdicts:{p:9}},'p').points===180,'points 0 = no cap');
 // lokale Engine: Moderator-Zählung kommt an
 const e=S.create({quiz:{title:'t',rounds:[{questions:[q]}]}});const a=e.joinPlayer('A','🦊');e.startGame();e.startQuestion();e.submitAnswer(a,['Obama','Linkoln']);e.lockQuestion();e.resolveQuestion({verdicts:{[a]:3}});

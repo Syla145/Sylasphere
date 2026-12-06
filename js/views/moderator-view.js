@@ -769,7 +769,7 @@
     if (!current.question) { els['question-area'].innerHTML = '<div class="empty-state">Keine Frage verfügbar.</div>'; return; }
     if (renderShowPanel(current)) return; // v34: Brett / Einsatz-Finale
     if (!state.questionStartedAt) {
-      els['question-area'].innerHTML = `<div class="round-intro moderator-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${current.question.points} Punkte${current.question.type === 'buzzer' ? ' · ohne Zeitlimit' : ` · ${current.question.timer || 0}s`}</p></div>`;
+      els['question-area'].innerHTML = `<div class="round-intro moderator-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}${current.question.type === 'buzzer' ? ' · ohne Zeitlimit' : ` · ${current.question.timer || 0}s`}</p></div>`;
       els['answer-status'].innerHTML = `${modeNoticeHTML(current)}<div class="notice">Die Frage wird den Spielern erst beim Öffnen angezeigt.</div>${moderatorSolution(current.question, null, true)}`; return;
     }
 
@@ -1000,7 +1000,7 @@
     const entries = Object.entries(answers || {});
     if (!entries.length) return '<div class="notice review-empty">Noch keine Antworten zum Prüfen.</div>';
     const per = Number(question.pointsPerAnswer) || 0;
-    const cap = Number(question.points) || 0;
+    const cap = Number(question.maxPoints) || 0; // v38: Fight List – Obergrenze nur, wenn gesetzt
     const rows = entries.map(([pid, a]) => {
       const { count, suggestion, changed } = countFor(question, pid, a.answer);
       const chips = suggestion.items.map(item => {

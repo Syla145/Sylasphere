@@ -225,6 +225,8 @@
   /** Teile, die der Moderator getrennt prüft (z. B. Titel/Interpret) – sonst eine einzige Prüfung */
   function reviewParts(question) { return typeDef(question?.type)?.reviewParts?.(question) || null; }
   function hasTimer(question) { return !typeDef(question?.type)?.noTimer; }
+  /** v38: Punkte-Anzeige einer Frage (z. B. Fight List: „25 P je Treffer“) */
+  function pointsLabel(question) { return typeDef(question?.type)?.pointsLabel?.(question) || `${question?.points ?? 0} Punkte`; }
   function isBuzzer(question) { return typeDef(question?.type)?.interaction === 'buzzer'; }
 
   // ---------------- v34: Show-Formate (Themen-Brett, Einsatz-Finale)
@@ -249,7 +251,7 @@
     clone, numberOr, categoryKey, cleanCategory, slug,
     normalizeQuiz, extractCategories, allQuestions, categoryHue, topic, scoreAnswer, correctAnswerText, answerLabel, normalizeTerm,
     isChoiceType, optionById, correctOption, surveyWinnerIds, computeConsensusResult,
-    typeDef, resolveResult, stagesOf, locksOnSubmit, revealsMedia, reviewParts, needsReview, autoCheck, publishesAnswers, reviewMode, countMatches, gameOf, scoresAllPlayers, answerEntries, solutionLabel, moderatorSolution, publicQuestion, aggregateStats, statsHTML, hasTimer, isBuzzer
+    typeDef, resolveResult, stagesOf, locksOnSubmit, revealsMedia, reviewParts, needsReview, autoCheck, publishesAnswers, reviewMode, countMatches, gameOf, scoresAllPlayers, answerEntries, solutionLabel, moderatorSolution, publicQuestion, aggregateStats, statsHTML, hasTimer, isBuzzer, pointsLabel
   };
   // Live aus der Registry, damit neu registrierte Typen sofort überall auftauchen
   Object.defineProperties(api, {

@@ -1008,7 +1008,7 @@
 
     const points = input('number', q.points, 'input'); points.min = '0';
     points.addEventListener('input', e => { q.points = nonNegative(e.target.value, 0); queueSave(); });
-    fields.append(spanField('Punkte', points, ''));
+    if (Quiz.typeDef(q.type)?.pointsField !== false) fields.append(spanField('Punkte', points, '')); // v38: Fight List hat „Punkte je Treffer“
     const timer = input('number', q.timer, 'input'); timer.min = '0';
     timer.addEventListener('input', e => { q.timer = nonNegative(e.target.value, 0); queueSave(); });
     // Typen ohne gemeinsamen Timer (Buzzer, Zeitduell) blenden das Feld aus

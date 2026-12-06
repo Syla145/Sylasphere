@@ -26,14 +26,16 @@
     els['join-btn'].addEventListener('click', join);
     els['room-code'].addEventListener('input', () => els['room-code'].value = els['room-code'].value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6));
     // v21: Angemeldete Spieler – Name aus dem Konto vorausfüllen; v28: mit Konto XP sammeln
-    window.SylasphereAccount?.init().then(state => {
+    const accountReady = window.SylasphereAccount?.init();
+    accountReady?.then(state => {
       const user = state?.user;
       if (user && !user.isAnonymous && !els['player-name'].value.trim()) els['player-name'].value = String(user.name || '').slice(0, 28);
       window.SylasphereAccount.onChange(renderJoinAccount);
       renderJoinAccount();
     }).catch(() => {});
     [els['room-code'], els['player-name']].forEach(input => input.addEventListener('keydown', e => { if (e.key === 'Enter') join(); }));
-    tryRejoin();
+    // v38: Erst die gespeicherte Anmeldung abwarten (höchstens 4 s) – sonst tritt ein angemeldeter Spieler nach dem Neuladen als Gast bei („Name 2“)
+    Promise.race([Promise.resolve(accountReady).catch(() => null), new Promise(r => setTimeout(r, 4000))]).then(tryRejoin);
     els['submit-answer'].addEventListener('click', submit);
   }
 
@@ -163,9 +165,16 @@
   const REJOIN_KEY = 'sylasphere:rejoin';
   const REJOIN_MAX_AGE = 12 * 60 * 60 * 1000;
   const rejoinStore = {
-    // pro Tab (sessionStorage): Neuladen/kurz weg klappt, weitere Tabs im selben Browser (lokaler Test) treten nicht als dieselbe Person bei
-    get() { try { return JSON.parse(sessionStorage.getItem(REJOIN_KEY) || 'null'); } catch (_) { return null; } },
-    set(value) { try { if (value) sessionStorage.setItem(REJOIN_KEY, JSON.stringify(value)); else sessionStorage.removeItem(REJOIN_KEY); } catch (_) {} }
+    // Lokaler Modus: pro Tab (sessionStorage) – weitere Tabs im selben Browser (lokaler Test) treten nicht als dieselbe Person bei.
+    // v38 Online: zusätzlich im Browser (localStorage), damit auch ein neu geöffneter Link oder ein vom Handy verworfener Tab zurückfindet.
+    get() {
+      const read = store => { try { return JSON.parse(store.getItem(REJOIN_KEY) || 'null'); } catch (_) { return null; } };
+      return read(sessionStorage) || read(localStorage);
+    },
+    set(value) {
+      try { if (value) sessionStorage.setItem(REJOIN_KEY, JSON.stringify(value)); else sessionStorage.removeItem(REJOIN_KEY); } catch (_) {}
+      try { if (value?.mode === 'online') localStorage.setItem(REJOIN_KEY, JSON.stringify(value)); else localStorage.removeItem(REJOIN_KEY); } catch (_) {}
+    }
   };
   let autoJoin = false;
   function tryRejoin() {
@@ -199,18 +208,25 @@
         identity = new PlayerIdentity(`ONLINE${code}`);
         // v28: Mit Konto beitreten (XP). Spielt das Konto schon in einem anderen Tab, geht es hier als Gast weiter.
         let account = useAccount() ? window.SylasphereAccount.context() : null;
-        if (account && await identity.inUseElsewhere(accountUser().uid)) { account = null; App.toast('Dein Konto spielt schon in einem anderen Tab – hier trittst du als Gast bei.', 'info'); }
-        if (!account) {
-          const stored = identity.storedPlayerId();
-          const reusable = await identity.reusablePlayerId();
-          const context = await Firebase.ready('player');
-          if (stored && !reusable && context.auth.currentUser?.uid === stored) await Firebase.rotateAnonymous('player');
+        if (account && await identity.inUseElsewhere(accountUser().uid)) {
+          if (autoJoin) throw new Error('other-tab');
+          account = null; App.toast('Dein Konto spielt schon in einem anderen Tab – hier trittst du als Gast bei.', 'info');
         }
-        engine = await Online.connect(code, 'player', { account });
+        // v38: Gast-Kennung bleibt im Browser erhalten (Neuladen = dieselbe Person). Spielt sie gerade in einem
+        // anderen offenen Tab, bekommt dieser Tab einen eigenen Gast (nur im Speicher) – statt den anderen abzumelden.
+        let separateTab = false;
+        if (!account) {
+          const context = await Firebase.ready('player');
+          if (await identity.inUseElsewhere(context.auth.currentUser?.uid)) {
+            if (autoJoin) throw new Error('other-tab');
+            separateTab = true;
+          }
+        }
+        engine = await Online.connect(code, 'player', { account, separateTab });
         if (account && !engine.isAccount) App.toast('Das ist dein eigener Raum – du spielst als Gast (ohne XP).', 'info');
         await engine.waitForState();
         if (autoJoin && (engine.load()?.removedIds || []).includes(engine.userId)) throw new Error('removed');
-        playerId = await engine.joinPlayer(name, chooseAvatar(avatar, engine.load()?.players, engine.userId), { xp: accountXp });
+        playerId = await engine.joinPlayer(name, chooseAvatar(avatar, engine.load()?.players, engine.userId), { xp: accountXp, rejoin: autoJoin });
         identity.activate(playerId);
         transport = 'online';
         startProgress(code);
@@ -235,8 +251,8 @@
       window.SylasphereReactions?.attachBar(document.getElementById('reaction-bar'), emoji => Promise.resolve(engine.sendReaction?.(playerId, emoji)));
     } catch(error) {
       if (autoJoin) { // stilles Wiederverbinden hat nicht geklappt (Raum weg, entfernt …) → normales Formular
-        rejoinStore.set(null);
-        els['join-error'].textContent = error?.message === 'removed' ? 'Der Moderator hat dich aus dem Raum entfernt.' : 'Die letzte Runde ist vorbei – gib einen Raumcode ein.';
+        if (error?.message !== 'other-tab') rejoinStore.set(null);
+        els['join-error'].textContent = error?.message === 'removed' ? 'Der Moderator hat dich aus dem Raum entfernt.' : error?.message === 'other-tab' ? 'Du bist in einem anderen Tab schon im Raum.' : 'Die letzte Runde ist vorbei – gib einen Raumcode ein.';
         identity?.destroy(); identity = null; try { await engine?.destroy?.(); } catch (_) {} engine = null;
         return;
       }
@@ -460,7 +476,7 @@
       // v24: Zwischenstand immer live aus der aktuellen Rangliste (gespeicherte Runden-Stände konnten veraltet sein)
       const leader = state.players.slice().sort((a, b) => (b.score || 0) - (a.score || 0))[0];
       const previous = leader && leader.score > 0 ? { standings: [{ name: leader.name, score: leader.score }] } : null;
-      els['game-question'].innerHTML = `<div class="round-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${current.question.points} Punkte</p>${previous?.standings?.[0] ? `<div class="round-leader">Zwischenstand: <strong>${App.escapeHTML(previous.standings[0].name)}</strong> führt mit ${App.formatPoints(previous.standings[0].score)}</div>` : ''}</div>`;
+      els['game-question'].innerHTML = `<div class="round-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}</p>${previous?.standings?.[0] ? `<div class="round-leader">Zwischenstand: <strong>${App.escapeHTML(previous.standings[0].name)}</strong> führt mit ${App.formatPoints(previous.standings[0].score)}</div>` : ''}</div>`;
       els['submit-answer'].hidden = true; els['answer-feedback'].innerHTML = ''; return;
     }
 

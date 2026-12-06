@@ -43,8 +43,12 @@
     normalize(q) {
       const answers = q.correctAnswers || q.answers || q.solutions || [];
       q.correctAnswers = Array.isArray(answers) ? answers.map(String) : [];
-      q.pointsPerAnswer = Kit.numberOr(q.pointsPerAnswer, q.correctAnswers.length ? q.points / q.correctAnswers.length : q.points);
+      q.pointsPerAnswer = Math.max(0, Kit.numberOr(q.pointsPerAnswer, q.correctAnswers.length ? q.points / q.correctAnswers.length : q.points));
       q.maxEntries = Math.max(1, Math.round(Kit.numberOr(q.maxEntries, q.correctAnswers.length || 5)));
+      // v38: Punkte = Treffer × „Punkte je Treffer“. Eine Obergrenze gibt es nur, wenn sie ausdrücklich gesetzt ist
+      // (früher war das Feld „Punkte“ heimlich die Obergrenze – dann bekam z. B. jeder ab dem 1. Treffer schon alles).
+      q.maxPoints = Math.max(0, Math.round(Kit.numberOr(q.maxPoints, 0)));
+      q.points = q.maxPoints > 0 ? q.maxPoints : Math.round(q.pointsPerAnswer * q.maxEntries); // nur Anzeige/Statistik: höchstmögliche Punkte
     },
 
     validate(q, report) {
@@ -57,14 +61,16 @@
     countMatches,
     resolve: (q, answers, options) => ({ kind: 'review', verdicts: Object.assign({}, options?.verdicts || {}) }),
 
-    // Punkte = Treffer × Punkte je Treffer, höchstens „Punkte“ der Frage (Obergrenze)
-    score(q, answer, { base, result, playerId }) {
+    // v38: Punkte = Treffer × Punkte je Treffer, höchstens „Höchstpunkte“ (0 = ohne Grenze)
+    score(q, answer, { result, playerId }) {
       const reviewed = result?.verdicts?.[playerId];
       const matches = Number.isFinite(Number(reviewed)) && reviewed !== null && reviewed !== '' ? Math.max(0, Math.round(Number(reviewed))) : countMatches(q, answer).count;
-      const perHit = Kit.numberOr(q.pointsPerAnswer, base);
-      const points = base > 0 ? Math.min(base, Math.round(matches * perHit)) : Math.round(matches * perHit);
-      return { points, detail: `${matches} Treffer` };
+      const raw = Math.round(matches * Math.max(0, Kit.numberOr(q.pointsPerAnswer, 0)));
+      const cap = Math.max(0, Number(q.maxPoints) || 0);
+      return { points: cap > 0 ? Math.min(cap, raw) : raw, detail: `${matches} Treffer × ${q.pointsPerAnswer} P` };
     },
+    pointsField: false, // v38: statt „Punkte“ gibt es „Punkte je Treffer“ (+ optional Höchstpunkte)
+    pointsLabel: q => `${q.pointsPerAnswer} P je Treffer${Number(q.maxPoints) > 0 ? ` · max. ${q.maxPoints}` : ''}`,
 
     solutionText(q) { return (q.correctAnswers || []).join(', '); },
     answerLabel(q, answer) { return Array.isArray(answer) ? answer.join(' · ') : String(answer ?? ''); },
@@ -106,17 +112,18 @@
       const grid = ui.div('dynamic-grid');
       const max = ui.input('number', q.maxEntries || 5, 'input'); max.min = '1'; max.addEventListener('input', e => { q.maxEntries = Math.max(1, Math.round(Number(e.target.value) || 1)); ui.queueSave(); });
       const ppa = ui.input('number', q.pointsPerAnswer || 0, 'input'); ppa.min = '0'; ppa.addEventListener('input', e => { q.pointsPerAnswer = ui.nonNegative(e.target.value, 0); ui.queueSave(); });
-      grid.append(ui.labelField('Max. Eingaben der Spieler', max), ui.labelField('Punkte je Treffer', ppa));
+      const cap = ui.input('number', q.maxPoints || 0, 'input'); cap.min = '0'; cap.addEventListener('input', e => { q.maxPoints = Math.round(ui.nonNegative(e.target.value, 0)); ui.queueSave(); });
+      grid.append(ui.labelField('Punkte je Treffer', ppa), ui.labelField('Max. Eingaben der Spieler', max), ui.labelField('Höchstpunkte (0 = ohne Grenze)', cap));
       box.append(grid);
       const help = ui.div('editor-help');
       const updateHelp = () => {
-        const per = Number(q.pointsPerAnswer) || 0; const cap = Number(q.points) || 0;
-        help.textContent = cap > 0 && per > 0
-          ? `Jeder Treffer bringt ${per} Punkte. „Punkte“ oben (${cap}) ist die Obergrenze – ab ${Math.ceil(cap / per)} Treffern gibt es keine weiteren Punkte. Soll jeder Treffer zählen, „Punkte“ oben auf 0 setzen. Beim Auflösen schlägt das System die Trefferzahl vor (auch mit kleinen Tippfehlern), du kannst sie pro Spieler anpassen.`
-          : 'Jeder Treffer bringt die „Punkte je Treffer“ – ohne Obergrenze. Beim Auflösen schlägt das System die Trefferzahl vor, du kannst sie pro Spieler anpassen.';
+        const per = Number(q.pointsPerAnswer) || 0; const top = Number(q.maxPoints) || 0;
+        const most = Math.round(per * (Number(q.maxEntries) || 1));
+        q.points = top > 0 ? top : most;
+        help.textContent = `Jeder Treffer bringt ${per} Punkte – wer ${Math.min(3, Number(q.maxEntries) || 1)} richtige Begriffe nennt, bekommt ${per * Math.min(3, Number(q.maxEntries) || 1)} Punkte.${top > 0 ? ` Höchstens ${top} Punkte (ab ${Math.ceil(top / Math.max(1, per))} Treffern).` : ` Höchstens ${most} Punkte (${q.maxEntries} Eingaben × ${per}).`} Beim Auflösen schlägt das System die Trefferzahl vor (auch mit kleinen Tippfehlern), du kannst sie pro Spieler anpassen.`;
       };
       updateHelp();
-      ppa.addEventListener('input', updateHelp);
+      [ppa, max, cap].forEach(f => f.addEventListener('input', updateHelp));
       box.append(help);
     },
 
