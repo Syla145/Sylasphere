@@ -402,6 +402,10 @@
       actions.append(folderSelect, addFolder);
     }
     box.append(actions);
+    // v42: Liste importieren (CSV) – Spalte A Antwort, Spalte C Bildlink (Spalte B wird ignoriert)
+    box.append(Kit.Table.importer(ui, { title: 'Bilder als Liste importieren', valueLabel: 'Wert (egal)', template: 'Name;Wert;Bild\nHund;;./assets/duell/hund.svg\nKatze;;https://…/katze.jpg\n',
+      hint: 'Format: eine Zeile pro Bild – Spalte A Antwort, Spalte B leer lassen, Spalte C Bildlink. Trennzeichen ; , oder Tab, Kopfzeile darf drin sein.',
+      onRows: rows => { q.items = q.items.filter(i => i.image || i.answer).concat(rows.filter(r => r.image).map(r => ({ image: r.image, answer: r.name }))); renderItems(); ui.queueSave(); } }));
     box.append(div('editor-help', 'Tipp: Lege die Bilder in einen eigenen Ordner, z. B. assets/duell-tiere/, und übernimm ihn mit einem Klick. Die Lösung wird aus dem Dateinamen vorgeschlagen (hund.webp → Hund). Achtung: Dateinamen sind für neugierige Spieler technisch sichtbar – bei ernsten Wettkämpfen neutral benennen und die Lösung von Hand eintragen.'));
   }
   function answerFromFile(name) {

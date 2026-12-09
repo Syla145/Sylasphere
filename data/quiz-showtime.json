@@ -984,6 +984,272 @@
             "targetY": 77.7
           }
         ]
+      },
+      {
+        "id": "show_round_nennen",
+        "title": "Nennen & Raten",
+        "pointsMultiplier": 1,
+        "questions": [
+          {
+            "id": "show_nm_flaeche",
+            "type": "near-miss",
+            "category": "Geografie",
+            "points": 100,
+            "text": "Welches Land ist es? Nenne das Land, das dem Rang am nächsten kommt!",
+            "mode": "turns",
+            "targets": [
+              {
+                "text": "Ich bin das 6. größte Land der Welt (Fläche)",
+                "value": 6
+              },
+              {
+                "text": "Ich bin das 12. größte Land der Welt",
+                "value": 12
+              },
+              {
+                "text": "Ich bin das 18. größte Land der Welt",
+                "value": 18
+              }
+            ],
+            "list": [
+              {
+                "name": "Russland",
+                "value": 1,
+                "image": ""
+              },
+              {
+                "name": "Kanada",
+                "value": 2,
+                "image": ""
+              },
+              {
+                "name": "China",
+                "value": 3,
+                "image": ""
+              },
+              {
+                "name": "USA",
+                "value": 4,
+                "image": ""
+              },
+              {
+                "name": "Brasilien",
+                "value": 5,
+                "image": ""
+              },
+              {
+                "name": "Australien",
+                "value": 6,
+                "image": ""
+              },
+              {
+                "name": "Indien",
+                "value": 7,
+                "image": ""
+              },
+              {
+                "name": "Argentinien",
+                "value": 8,
+                "image": ""
+              },
+              {
+                "name": "Kasachstan",
+                "value": 9,
+                "image": ""
+              },
+              {
+                "name": "Algerien",
+                "value": 10,
+                "image": ""
+              },
+              {
+                "name": "DR Kongo",
+                "value": 11,
+                "image": ""
+              },
+              {
+                "name": "Saudi-Arabien",
+                "value": 12,
+                "image": ""
+              },
+              {
+                "name": "Mexiko",
+                "value": 13,
+                "image": ""
+              },
+              {
+                "name": "Indonesien",
+                "value": 14,
+                "image": ""
+              },
+              {
+                "name": "Sudan",
+                "value": 15,
+                "image": ""
+              },
+              {
+                "name": "Libyen",
+                "value": 16,
+                "image": ""
+              },
+              {
+                "name": "Iran",
+                "value": 17,
+                "image": ""
+              },
+              {
+                "name": "Mongolei",
+                "value": 18,
+                "image": ""
+              },
+              {
+                "name": "Peru",
+                "value": 19,
+                "image": ""
+              },
+              {
+                "name": "Tschad",
+                "value": 20,
+                "image": ""
+              }
+            ],
+            "placeholder": "Land nennen …"
+          },
+          {
+            "id": "show_ts_einwohner",
+            "type": "target-sum",
+            "category": "Geografie",
+            "points": 100,
+            "text": "Nenne europäische Länder, die zusammen möglichst genau so viele Einwohner haben!",
+            "target": 100,
+            "unit": "Mio. Einwohner",
+            "picks": 3,
+            "list": [
+              {
+                "name": "Deutschland",
+                "value": 84,
+                "image": "./assets/flaggen/deutschland.svg"
+              },
+              {
+                "name": "Frankreich",
+                "value": 68,
+                "image": "./assets/flaggen/frankreich.svg"
+              },
+              {
+                "name": "Italien",
+                "value": 59,
+                "image": "./assets/flaggen/italien.svg"
+              },
+              {
+                "name": "Spanien",
+                "value": 48,
+                "image": ""
+              },
+              {
+                "name": "Polen",
+                "value": 37,
+                "image": "./assets/flaggen/polen.svg"
+              },
+              {
+                "name": "Niederlande",
+                "value": 18,
+                "image": "./assets/flaggen/niederlande.svg"
+              },
+              {
+                "name": "Belgien",
+                "value": 12,
+                "image": "./assets/flaggen/belgien.svg"
+              },
+              {
+                "name": "Tschechien",
+                "value": 10.9,
+                "image": ""
+              },
+              {
+                "name": "Schweden",
+                "value": 10.5,
+                "image": ""
+              },
+              {
+                "name": "Portugal",
+                "value": 10.4,
+                "image": ""
+              },
+              {
+                "name": "Griechenland",
+                "value": 10.4,
+                "image": ""
+              },
+              {
+                "name": "Ungarn",
+                "value": 9.6,
+                "image": ""
+              },
+              {
+                "name": "Österreich",
+                "value": 9.1,
+                "image": "./assets/flaggen/oesterreich.svg"
+              },
+              {
+                "name": "Schweiz",
+                "value": 8.9,
+                "image": "./assets/flaggen/schweiz.svg"
+              },
+              {
+                "name": "Dänemark",
+                "value": 5.9,
+                "image": ""
+              },
+              {
+                "name": "Irland",
+                "value": 5.3,
+                "image": "./assets/flaggen/irland.svg"
+              }
+            ],
+            "placeholder": "Land nennen …"
+          },
+          {
+            "id": "show_lq_prost",
+            "type": "letter-quiz",
+            "category": "Reisen",
+            "points": 50,
+            "text": "Wofür steht jeder Buchstabe?",
+            "theme": "Bayern",
+            "word": "PROST",
+            "maxRounds": 0,
+            "letters": [
+              {
+                "letter": "P",
+                "solution": "Passau",
+                "aliases": []
+              },
+              {
+                "letter": "R",
+                "solution": "Regensburg",
+                "aliases": []
+              },
+              {
+                "letter": "O",
+                "solution": "Oberbayern",
+                "aliases": [
+                  "Oberpfalz"
+                ]
+              },
+              {
+                "letter": "S",
+                "solution": "Starnberger See",
+                "aliases": [
+                  "Starnberg"
+                ]
+              },
+              {
+                "letter": "T",
+                "solution": "Traunstein",
+                "aliases": []
+              }
+            ]
+          }
+        ]
       }
     ]
   }

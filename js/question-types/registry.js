@@ -37,6 +37,9 @@
     'buzzer',
     'time-duel',
     'ranking',
+    'near-miss',
+    'target-sum',
+    'letter-quiz',
     'grid'
   ];
 

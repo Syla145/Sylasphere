@@ -210,10 +210,13 @@ Alle Spielmodi mit Erklärung und spielbarer Demo stehen auf **`spielmodi.html`*
 | ◎ | Dilemma | Punkte für die Antwort der Mehrheit – nur ab 2 Stimmen; wählen alle unterschiedlich, gibt es „Keine Mehrheit“ und 0 Punkte |
 | ⚡ | Buzzer | Wer zuerst buzzert, darf antworten, der Moderator entscheidet |
 | 📶 | Einordnen | Reihum Karten (zum Beispiel Länder) auf einer Leiste von niedrig nach hoch einordnen. Falsch kostet ein Leben, am Ende entscheidet ein Stechen. Punkte pro Karte plus Platzierung |
+| 🎯 | Knapp daneben | Reihum (oder alle gleichzeitig) Namen nennen, die einem Zielwert möglichst nahe kommen (z. B. „Land mit Rang 12 bei der Fläche“). Jeder Name nur einmal. Werte aus einer hochgeladenen Liste oder vom Moderator eingetragen. Plätze: 100 / 70 / 50 / 30 %, Rest 10 % |
+| ➕ | Zielsumme | Jeder nennt N Namen, deren Werte zusammen möglichst nah an eine Zielsumme kommen (drüber ist erlaubt). Keine Doppelten, Plätze wie bei „Knapp daneben“ |
+| 🔤 | ScrabbleLight | Ein Wort (z. B. PROST), zu jedem Buchstaben ein Begriff zum Thema. Reihum Buchstabe wählen und Begriff nennen, das System schlägt ✓/≈/✗ vor, der Moderator entscheidet. Punkte je gelöstem Buchstaben |
 | ▦ | 3×3-Grid | Neun Felder, jedes muss zu seiner Zeile und Spalte passen. Alle tippen gleichzeitig, das System prüft pro Feld vor, du drehst Fehler per Tipp um. Punkte pro Feld plus Bonus fürs volle Grid |
 | ⏱ | Zeitduell | Bilder-Duell mit Schachuhr: reihum raten, Passen kostet Zeit, wer auf 0 fällt, scheidet aus. Punkte nach Platzierung. Mündlich oder getippt |
 
-Das Beispiel-Quiz **„Sylasphere: Showtime“** enthält alle 21 Spielmodi. (Higher / Lower ist seit v24 aus der Auswahl entfernt; alte Quizze mit solchen Fragen laufen weiter.)
+Das Beispiel-Quiz **„Sylasphere: Showtime“** enthält alle 24 Spielmodi. (Higher / Lower ist seit v24 aus der Auswahl entfernt; alte Quizze mit solchen Fragen laufen weiter.)
 
 **Antworten zählen automatisch:** Spieler müssen nichts abschicken. Was beim Ende der Zeit (oder wenn du die Antworten schließt) eingetippt oder ausgewählt ist, zählt. Nur bei der Song-Enthüllung („Abschicken“), der Hinweis-Kaskade und der Bild-Enthüllung („Einloggen“) gibt man die Antwort bewusst ab, weil dort die frühe Antwort mehr Punkte bringt. **„Zeitduell – Demo“** enthält zwei fertige Zeitduelle. Wie man einen neuen Spielmodus ergänzt, steht in `js/question-types/README.md`.
 
@@ -254,6 +257,17 @@ Hinweis: Wie beim Zeitduell führt das Moderator-Gerät den Spielstand und sollt
 4. **Ende:** Wenn nur noch einer übrig ist oder die Bilder ausgehen, tippst du auf **✨ Frage auflösen**. Die Punkte werden nach Platzierung vergeben.
 
 Hinweis: Das Moderator-Gerät führt die Uhr. Es sollte während des Duells geöffnet bleiben und nicht in den Standby gehen.
+
+### Listen hochladen (seit v42)
+Bei **Knapp daneben**, **Zielsumme**, **Einordnen** und **Zeitduell** kannst du im Editor eine Liste hochladen oder einfügen – z. B. direkt aus Excel kopiert oder als CSV gespeichert:
+
+| Spalte A | Spalte B | Spalte C |
+|---|---|---|
+| Name | Wert/Rang (Zahl, `1.234,5` geht) | Bildlink (optional) |
+
+- Trennzeichen `;`, `,` oder Tabulator; Anführungszeichen erlaubt (`"Musk, Elon";1`).
+- Eine Kopfzeile (Name / Begriff …) wird übersprungen. „⬇ Vorlage“ lädt eine Beispieldatei.
+- Knapp daneben / Zielsumme: genannte Namen werden (auch mit Tippfehlern) in der Liste gesucht und der Wert automatisch eingetragen; fehlt ein Name, trägt der Moderator den Wert ein.
 
 ### Themen-Brett (seit v34)
 

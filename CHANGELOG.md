@@ -1,5 +1,13 @@
 # Sylasphere – Changelog
 
+## v42 – Neue Spielmodi: Knapp daneben, Zielsumme, ScrabbleLight + Listen-Upload
+- **🎯 Knapp daneben:** Du gibst Zielwerte vor (z. B. „Rang 6 / 12 / 18 bei der Landesfläche“). Die Spieler nennen reihum (oder alle gleichzeitig) einen Namen, der möglichst nah dran ist. Jeder Name nur einmal – wer einen schon genannten nennt, bekommt einen Hinweis und darf nochmal. Werte kommen aus der hochgeladenen Liste (auch bei Tippfehlern) oder du trägst sie im Moderator-Panel ein. Namen, die nicht in der Liste stehen, kosten nichts. Wertung nach Gesamtabstand: Platz 1–4 bekommen 100 / 70 / 50 / 30 % der Punkte, alle anderen 10 %.
+- **➕ Zielsumme:** Jeder nennt N Namen (einstellbar 1–10), deren Werte zusammen möglichst nah an der Zielsumme liegen (z. B. 100 Mio. Einwohner). Drüber ist kein Aus – es zählt nur der Abstand. Keine Doppelten, Plätze wie oben.
+- **🔤 ScrabbleLight:** Ein Wort (z. B. PROST) und ein Thema (Bayern); zu jedem Buchstaben legst du einen Begriff fest (plus erlaubte Varianten). Reihum wählt der Spieler einen Buchstaben und nennt einen Begriff, das System schlägt ✓ / ≈ / ✗ vor, du entscheidest. Ende, wenn alle Buchstaben gelöst sind oder das Rundenlimit erreicht ist – dann werden alle Begriffe aufgedeckt. Punkte je gelöstem Buchstaben.
+- **Listen hochladen:** Bei Knapp daneben, Zielsumme, Einordnen und Zeitduell: CSV-Datei oder aus Excel einfügen, Spalten Name ; Wert/Rang ; Bildlink (Trennzeichen `;`, `,` oder Tab, Kopfzeile optional, „⬇ Vorlage“ zum Herunterladen).
+- Demo: neue Runde „Nennen & Raten“ im Showtime-Quiz. Alle drei Modi mit Erklärung, Neu-Karte, spielbarer Demo und Editor-Vorschau.
+- Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v42-nennspiele.js`.
+
 ## v41 – Neue Spielmodi: Wavelength + Punktlandung
 - **🎚️ Wavelength:** Du legst zwei Pole (z. B. „kalt ↔ heiß“), einen Begriff („Kaffee“) und geheim die Zielposition fest. Alle drehen gleichzeitig den Zeiger auf dem Halbkreis (ziehen oder Regler). Punkte nach Zone: 4 (Mitte) / 3 / 2 / 0 – umgerechnet auf die Fragenpunkte (100 / 75 / 50 / 0). Zonenbreite im Editor einstellbar (Standard ±2 / ±6 / ±10 von 100). Am Beamer ist die Skala bis zur Auflösung verdeckt; dann erscheinen die farbigen Zonen und alle Zeiger mit Avatar. Online steht die Zielposition nicht in der Spieler-Frage.
 - **◎ Punktlandung:** Wie Hotspot, aber jeder setzt einen Kreis (Mitte antippen, Größe mit dem Regler – auch übers ganze Bild). Nur wer den **kleinsten Kreis, der den Zielpunkt enthält**, hat, bekommt die Punkte (gleich große Kreise: alle). Bei der Auflösung zeigt der Beamer Zielpunkt, alle Kreise (Sieger grün mit 🏆) und Namen, die sich nicht überdecken.

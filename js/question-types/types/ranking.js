@@ -707,6 +707,8 @@
     });
     paste.append(summary, area, take);
     box.append(paste);
+    // v42: Liste als Datei (CSV) – Spalte A Name, Spalte B Wert, Spalte C Bildlink
+    box.append(Kit.Table.importer(ui, { title: 'Karten als Datei importieren', valueLabel: 'Wert', onRows: rows => { const ok = rows.filter(r => r.value != null); q.items = q.items.filter(i => String(i.name || '').trim() || Number.isFinite(Number(i.value))).concat(ok.map(r => ({ name: r.name, value: r.value, image: r.image }))); renderItems(); ui.queueSave(); } }));
   }
   /** „Name; Wert; Bild“ oder Tabulator (Excel). Deutsches Komma als Dezimaltrenner, Tausenderpunkte erlaubt. */
   function parseList(text) {

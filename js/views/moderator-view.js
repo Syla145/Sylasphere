@@ -133,7 +133,15 @@
     // Zeitduell: Starten, Richtig, Passen, Pause, Beenden
     els['answer-status']?.addEventListener('click', event => {
       const btn = event.target.closest('[data-duel]');
-      if (btn && !btn.disabled) duelAction(btn.dataset.duel);
+      if (!btn || btn.disabled) return;
+      // v42: Knopf mit Eingabefeld (z. B. Wert eintragen) → „aktion=wert“
+      const field = btn.dataset.duelInput ? els['answer-status'].querySelector(btn.dataset.duelInput) : null;
+      duelAction(field ? `${btn.dataset.duel}=${field.value}` : btn.dataset.duel);
+    });
+    els['answer-status']?.addEventListener('input', event => { if (event.target.id) event.target.dataset.dirty = '1'; });
+    els['answer-status']?.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || !event.target.matches?.('.picks-edit input')) return;
+      event.preventDefault(); event.target.parentElement.querySelector('[data-duel]')?.click();
     });
     // Song-Steuerung: Stufe abspielen, nächste Stufe, Ton auf diesem Gerät, Auflösung erneut
     els['answer-status']?.addEventListener('click', event => {
@@ -885,12 +893,18 @@
     const record = state.answers[q.id]?.[game.active];
     const answer = record?.answer;
     // Einordnen: Zug des aktiven Spielers (Karte + Stelle) prüft das Spiel-Modul
+    // v42: Spiele können mehrere Spieler gleichzeitig zulassen (inputFrom), z. B. „Knapp daneben – alle gleichzeitig“
     if (Game.host) {
-      if (!answer || typeof answer !== 'object') return;
-      const key = `${game.active}|${answer.turn}|${answer.item}|${answer.slot}`;
-      if (duel.processed.has(key)) return;
-      duel.processed.add(key);
-      applyDuel(Game.input(game, q, game.active, answer, Date.now()));
+      const from = Game.inputFrom ? Game.inputFrom(game, q) : [game.active];
+      for (const pid of from) {
+        const a = state.answers[q.id]?.[pid]?.answer;
+        if (!a || typeof a !== 'object') continue;
+        const key = `${pid}|${a.turn}|${a.round ?? ''}|${a.item ?? ''}|${a.slot ?? ''}|${a.index ?? ''}|${a.text ?? ''}`;
+        if (duel.processed.has(key)) continue;
+        duel.processed.add(key);
+        applyDuel(Game.input(game, q, pid, a, Date.now()));
+        return; // ein Zug pro Durchlauf – der nächste kommt mit dem neuen Stand
+      }
       return;
     }
     if (!answer || typeof answer !== 'object' || Number(answer.pos) !== Number(game.pos)) return;
@@ -920,7 +934,12 @@
       const html = resolved ? hostedResult(q, result, name) : Game.panel(q, game, { esc, name, count: state.players.filter(p => p.active !== false).length });
       if (panelCache.html === html && panelCache.node && panelCache.node === els['answer-status'].firstElementChild) return;
       const open = [...els['answer-status'].querySelectorAll('details')].map(d => d.open); // aufgeklappte Bereiche behalten
+      // v42: getippte Werte in Eingabefeldern (noch nicht bestätigt) und den Fokus behalten
+      const typed = Object.fromEntries([...els['answer-status'].querySelectorAll('input[id]')].filter(i => i.dataset.dirty).map(i => [i.id, i.value]));
+      const focusId = document.activeElement?.closest?.('#answer-status') ? document.activeElement.id : '';
       els['answer-status'].innerHTML = html;
+      Object.entries(typed).forEach(([id, v]) => { const i = document.getElementById(id); if (i) { i.value = v; i.dataset.dirty = '1'; } });
+      if (focusId) document.getElementById(focusId)?.focus();
       panelCache.html = html; panelCache.node = els['answer-status'].firstElementChild;
       els['answer-status'].querySelectorAll('details').forEach((d, k) => { if (open[k]) d.open = true; });
       return;
@@ -952,7 +971,7 @@
   // Ergebnis eines Spiels mit eigenem Panel (Einordnen) nach der Auflösung
   function hostedResult(q, result, name) {
     const esc = App.escapeHTML;
-    const rows = (result?.players || []).map(p => { const pts = Math.round(state.answers[q.id]?.[p.playerId]?.awardedPoints || 0); return `<div><span>${p.rank}. ${esc(p.name || name(p.playerId))}${p.winner ? ' 🏆' : ''}</span><span>✓ ${p.correct}${p.out ? ' · raus' : ''}</span><strong class="${pts > 0 ? 'score-positive' : ''}">+${pts} P</strong></div>`; }).join('');
+    const rows = (result?.players || []).map(p => { const pts = Math.round(state.answers[q.id]?.[p.playerId]?.awardedPoints || 0); return `<div><span>${p.rank}. ${esc(p.name || name(p.playerId))}${p.winner ? ' 🏆' : ''}</span><span>${p.info != null ? esc(p.info) : `✓ ${p.correct}${p.out ? ' · raus' : ''}`}</span><strong class="${pts > 0 ? 'score-positive' : ''}">+${pts} P</strong></div>`; }).join('');
     return `<div class="reveal-box"><span>Ergebnis</span><strong>${esc(Quiz.correctAnswerText(q, result) || '–')}</strong></div><div class="answer-review">${rows}</div>`;
   }
 

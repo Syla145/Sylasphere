@@ -78,7 +78,7 @@ const bad={id:'b',type:'ranking',text:'x',category:'x',points:10,items:[{name:'A
 const rep={errors:[],warns:[],error(f,m){this.errors.push(m)},warn(f,m){this.warns.push(m)}};def.validate(bad,rep);ok(rep.errors.length>=3,'validator: too few cards, missing name/value');
 // Einbindung
 const mv=code('js/views/moderator-view.js'),pv=code('js/views/player-view.js');
-ok(mv.includes('Game.host')&&mv.includes('Game.input(game, q, game.active, answer')&&mv.includes('Game.panel'),'moderator hosts the game');
+ok(mv.includes('Game.host')&&mv.includes('Game.input(game, q, pid, a')&&mv.includes('Game.panel'),'moderator hosts the game');
 ok(pv.includes('onInput')&&pv.includes('playerStatus'),'player sends moves');
 ok(code('js/core/online-session-engine.js').includes('turnStartedAt'),'online time sync for turn timer');
 // Demo + Flaggen

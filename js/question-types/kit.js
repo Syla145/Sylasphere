@@ -502,8 +502,266 @@
     return { defaultPercents, normalize, validate, solutions, textOf, stageOf, check, isRight, score, judge, answerLabel, mark, rail, markRail, resultCard, loginArea, list, editorCommon };
   })();
 
+  // ---------- v42: Listen importieren (CSV/Excel) – Spalte A Name, B Wert/Rang, C Bildlink ----------
+  const Table = (() => {
+    /** Zahl aus „1.234,5“, „1,234.5“, „66,7“, „120 Mio“ … */
+    function number(raw) {
+      let t = String(raw ?? '').replace(/[^\d,.\-]/g, '');
+      if (!t) return null;
+      if (/,\d{1,2}$/.test(t) || (t.includes(',') && !t.includes('.'))) t = t.replace(/\./g, '').replace(',', '.');
+      else t = t.replace(/,/g, '');
+      const n = Number(t);
+      return Number.isFinite(n) ? n : null;
+    }
+    function splitLine(line, sep) {
+      const out = []; let cur = ''; let quoted = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { if (quoted && line[i + 1] === '"') { cur += '"'; i++; } else quoted = !quoted; }
+        else if (ch === sep && !quoted) { out.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur);
+      return out.map(c => c.trim());
+    }
+    /** Text (CSV mit ; , oder Tab, Kopfzeile optional) → [{ name, value, image }] */
+    function parse(text) {
+      const lines = String(text || '').replace(/^﻿/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return [];
+      const first = lines[0];
+      const sep = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ',';
+      const rows = lines.map(l => splitLine(l, sep));
+      if (rows.length && /name|begriff|antwort|spieler/i.test(rows[0][0] || '') && number(rows[0][1]) == null) rows.shift(); // Kopfzeile
+      return rows.filter(r => r[0]).map(r => ({ name: r[0].slice(0, 120), value: number(r[1]), image: String(r[2] || '').trim() }));
+    }
+    const TEMPLATE = 'Name;Wert;Bild\nElon Musk;1;https://…/musk.jpg\nJeff Bezos;2;\nBernard Arnault;3;\n';
+    /** Editor-Baustein: Datei hochladen (.csv/.txt/.tsv) oder Text einfügen; Vorlage herunterladen */
+    function importer(ui, { title = 'Liste importieren', hint = '', onRows, template = TEMPLATE, valueLabel = 'Wert' } = {}) {
+      const box = ui.div('table-import');
+      const head = ui.div('table-import-head');
+      head.append(ui.div('field-label', title));
+      const file = document.createElement('input'); file.type = 'file'; file.accept = '.csv,.txt,.tsv,text/csv,text/plain'; file.hidden = true;
+      const pick = ui.button('📄 Datei hochladen (CSV)', 'btn btn--small', () => file.click());
+      const dl = ui.button('⬇ Vorlage', 'btn btn--small btn--ghost', () => {
+        const blob = new Blob(['﻿' + template], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sylasphere-liste.csv'; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      });
+      head.append(pick, dl, file);
+      const area = document.createElement('textarea'); area.className = 'input textarea'; area.rows = 3;
+      area.placeholder = `Oder einfügen (z. B. aus Excel kopiert):\nName;${valueLabel};Bildlink`;
+      const take = ui.button('Übernehmen', 'btn btn--small', () => use(area.value));
+      const use = text => {
+        const rows = parse(text);
+        if (!rows.length) { App().toast(`Keine Zeile erkannt. Format: Name; ${valueLabel}; Bildlink (optional)`, 'error'); return; }
+        onRows?.(rows); area.value = '';
+        App().toast(`${rows.length} Zeilen übernommen.`, 'success');
+      };
+      file.addEventListener('change', async () => { const f = file.files?.[0]; if (f) use(await f.text()); file.value = ''; });
+      box.append(head, ui.div('editor-help', hint || `Format: eine Zeile pro Eintrag – Spalte A Name, Spalte B ${valueLabel}, Spalte C Bildlink (optional). In Excel „Speichern unter → CSV (Trennzeichen-getrennt)“. Trennzeichen ; , oder Tab, Kopfzeile darf drin sein.`), area, take);
+      return box;
+    }
+    return { parse, number, importer, TEMPLATE };
+  })();
+  /** v42: Platz-Prozente (100 / 70 / 50 / 30, Rest 10) */
+  const PLACE_PERCENTS = [100, 70, 50, 30];
+  const placePercent = rank => (PLACE_PERCENTS[rank - 1] ?? 10);
+
+  // ---------- v42: Nenn-Spiele (Knapp daneben, Zielsumme) – Spiellogik ohne DOM ----------
+  /*
+   * Spieler nennen reihum (oder alle gleichzeitig) Namen. Steht der Name in der hinterlegten Liste, kommt der Wert
+   * automatisch, sonst trägt der Moderator ihn ein. Jeder Name nur einmal pro Spiel. Das Moderator-Gerät führt den Stand.
+   * cfg(q) liefert: { rounds, mode: 'turns'|'all', distance(picksOfPlayer, q) → Zahl (kleiner = besser) }
+   */
+  function Picks(cfg) {
+    const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+    const list = v => (Array.isArray(v) ? v : []);
+    function normalize(game) {
+      if (!game || typeof game !== 'object') return null;
+      const g = JSON.parse(JSON.stringify(game));
+      g.order = list(g.order).map(String); g.waiting = list(g.waiting).map(String); g.used = list(g.used).map(String);
+      g.picks = g.picks && typeof g.picks === 'object' ? g.picks : {};
+      g.order.forEach(id => { g.picks[id] = list(g.picks[id]).map(p => Object.assign({}, p, { value: p?.value == null || !Number.isFinite(Number(p.value)) ? null : Number(p.value) })); });
+      g.round = num(g.round, 0); g.turn = num(g.turn, 1); g.seq = num(g.seq, 1);
+      g.note = g.note || null;
+      return g;
+    }
+    const bump = g => { g.seq = (g.seq || 0) + 1; return g; };
+    const rotated = (order, k) => order.slice(k % order.length).concat(order.slice(0, k % order.length));
+    function beginRound(g, q) {
+      const c = cfg(q);
+      if (g.round >= c.rounds) { g.phase = missing(g) ? 'check' : 'done'; g.active = ''; g.waiting = []; return g; }
+      g.waiting = rotated(g.order, g.round);
+      g.active = c.mode === 'all' ? '' : g.waiting[0];
+      g.phase = 'play';
+      return g;
+    }
+    const missing = g => g.order.some(id => (g.picks[id] || []).some(p => p.value == null));
+    function start(q, ids, now = Date.now(), rand = Math.random) {
+      const order = ids.map(String);
+      for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      const g = { kind: 'picks', questionId: String(q.id || ''), order, picks: Object.fromEntries(order.map(id => [id, []])), used: [], round: 0, turn: 1, note: null, startedAt: now, seq: 1 };
+      return order.length ? beginRound(g, q) : Object.assign(g, { phase: 'done', active: '', waiting: [] });
+    }
+    /** Liste: exakter/ungefährer Treffer → { index, name, value, image } */
+    function lookup(q, text) {
+      const names = list(q.list).map(e => e.name);
+      if (!names.length) return null;
+      const m = matchTerm(text, names);
+      if (m.kind === 'none') return null;
+      const e = q.list[m.index];
+      return { index: m.index, name: e.name, value: e.value == null ? null : Number(e.value), image: e.image || '' };
+    }
+    function input(inputGame, q, playerId, answer, now = Date.now()) {
+      const g = normalize(inputGame);
+      const id = String(playerId);
+      if (!g || g.phase !== 'play' || !answer || typeof answer !== 'object') return inputGame;
+      const c = cfg(q);
+      if (c.mode === 'all' ? (!g.waiting.includes(id) || num(answer.round, -1) !== g.round) : (g.active !== id || num(answer.turn, -1) !== g.turn)) return inputGame;
+      const text = String(answer.text || '').trim().slice(0, 80);
+      if (!text) return inputGame;
+      const hit = lookup(q, text);
+      const key = hit ? `L${hit.index}` : normalizeTerm(cleanTerm(text));
+      if (g.used.includes(key)) { g.note = { by: id, text, reason: 'used', at: now }; g.turn += 1; return bump(g); }
+      g.used.push(key);
+      g.picks[id].push({ round: g.round, text: hit ? hit.name : text, said: text, value: hit ? hit.value : null, image: hit ? hit.image : '', auto: Boolean(hit && hit.value != null) });
+      g.note = { by: id, text: hit ? hit.name : text, reason: 'ok', at: now };
+      g.waiting = g.waiting.filter(x => x !== id);
+      g.turn += 1;
+      if (!g.waiting.length) { g.round += 1; beginRound(g, q); }
+      else if (c.mode !== 'all') g.active = g.waiting[0];
+      return bump(g);
+    }
+    /** Moderator: skip | stop | val:<spieler>:<nr>=<wert> */
+    function act(inputGame, q, action, now = Date.now()) {
+      const g = normalize(inputGame);
+      if (!g) return inputGame;
+      const val = /^val:([^:]+):(\d+)=(.*)$/.exec(String(action));
+      if (val) {
+        const p = g.picks[val[1]]?.[Number(val[2])];
+        if (!p) return inputGame;
+        const n = Table.number(val[3]);
+        p.value = n; p.auto = false;
+        if (g.phase === 'check' && !missing(g)) g.phase = 'done';
+        return bump(g);
+      }
+      if (action === 'skip' && g.phase === 'play') {
+        const who = cfg(q).mode === 'all' ? g.waiting.slice() : [g.active];
+        who.forEach(id => g.picks[id].push({ round: g.round, text: '– (übersprungen)', said: '', value: null, image: '', auto: false, skipped: true }));
+        g.waiting = g.waiting.filter(x => !who.includes(x));
+        g.turn += 1; g.note = null;
+        if (!g.waiting.length) { g.round += 1; beginRound(g, q); } else g.active = g.waiting[0];
+        return bump(g);
+      }
+      if (action === 'stop' && g.phase !== 'done') { g.phase = missing(g) ? 'check' : 'done'; g.active = ''; g.waiting = []; return bump(g); }
+      if (action === 'finish' && g.phase === 'check') { g.phase = 'done'; return bump(g); }
+      return inputGame;
+    }
+    const tick = inputGame => inputGame;
+    const isOver = game => Boolean(game && game.phase === 'done');
+    function placements(inputGame, q) {
+      const g = normalize(inputGame);
+      if (!g) return [];
+      const dist = id => { const d = cfg(q).distance(g.picks[id] || [], q); return Number.isFinite(d) ? d : Infinity; };
+      const rows = g.order.map(id => ({ playerId: id, distance: dist(id) }));
+      return rows.map(r => Object.assign(r, { rank: 1 + rows.filter(o => o.distance < r.distance).length }))
+        .map(r => Object.assign(r, { tied: rows.some(o => o !== r && o.distance === r.distance), winner: r.rank === 1 }))
+        .sort((a, b) => a.rank - b.rank);
+    }
+    const pointsFor = (q, place, base) => (place && Number.isFinite(place.distance) ? Math.round(base * placePercent(place.rank) / 100) : 0);
+    /** Wer darf gerade nennen? (alle gleichzeitig → alle Wartenden) */
+    const inputFrom = (game, q) => (cfg(q).mode === 'all' ? (game?.waiting || []) : [game?.active].filter(Boolean));
+    /** Demo (spielmodi.html / Editor-Vorschau): Bot nennt einen Namen aus der Liste oder einen Platzhalter */
+    function demoMove(game, q, botId, now = Date.now()) {
+      const g = normalize(game);
+      const free = list(q.list).find((e, i) => !g.used.includes(`L${i}`));
+      return input(game, q, botId, { turn: g.turn, round: g.round, text: free ? free.name : `Bot-Tipp ${g.turn}` }, now);
+    }
+    /** Demo: fehlende Werte zufällig eintragen (der „Moderator“ ist in der Demo das System) */
+    function demoAssist(game, q) {
+      const g = normalize(game);
+      let changed = false;
+      g.order.forEach(id => (g.picks[id] || []).forEach(p => { if (p.value == null) { p.value = Math.round(1 + Math.random() * 50); changed = true; } }));
+      if (!changed) return game;
+      if (g.phase === 'check') g.phase = 'done';
+      return bump(g);
+    }
+    return { start, input, act, tick, isOver, placements, pointsFor, normalize, lookup, missing, inputFrom, demoMove, demoAssist, host: true };
+  }
+  /** v42: Zahl schön (Tausenderpunkte, Komma) */
+  const fmtNumber = v => (v == null || !Number.isFinite(Number(v)) ? '?' : Number(v).toLocaleString('de-DE', { maximumFractionDigits: 2 }));
+
+  // ---------- v42: Anzeige der Nenn-Spiele (Tabelle, Eingabe, Moderator-Panel) ----------
+  const PicksUI = (() => {
+    const esc = v => escapeHTML(v);
+    const nameOf = (players, id) => playerOf(players, id);
+    /** Tabelle: Zeilen = Runden (Ziele) bzw. Nennungen, Spalten = Spieler; Fußzeile = Ergebnis */
+    function table(q, game, players, { rowLabel, footer, cellExtra }) {
+      if (!game) return '';
+      const ids = game.order || [];
+      const rows = Math.max(...ids.map(id => (game.picks[id] || []).length), game.phase === 'play' ? game.round + 1 : 0, 0);
+      const head = `<tr><th></th>${ids.map(id => { const p = nameOf(players, id); return `<th class="${game.active === id ? 'is-active' : ''}"><span class="picks-avatar">${esc(p.avatar)}</span><span class="picks-name">${esc(p.name)}</span></th>`; }).join('')}</tr>`;
+      let body = '';
+      for (let r = 0; r < rows; r++) {
+        body += `<tr class="${game.phase === 'play' && r === game.round ? 'is-current' : ''}"><th>${rowLabel(r)}</th>${ids.map(id => {
+          const pick = (game.picks[id] || []).find(x => x.round === r) || (q.kind === 'sum' ? (game.picks[id] || [])[r] : null);
+          if (!pick) return `<td class="is-empty">${game.phase === 'play' && r === game.round && (game.active === id || (game.waiting || []).includes(id)) ? '…' : ''}</td>`;
+          const img = pick.image ? `<img src="${esc(App().sanitizeURL(pick.image))}" alt="" loading="lazy">` : '';
+          return `<td>${img}<strong>${esc(pick.text)}</strong><small>${pick.value == null ? '⏳ Wert folgt' : esc(fmtNumber(pick.value))}${cellExtra ? cellExtra(pick, r) : ''}</small></td>`;
+        }).join('')}</tr>`;
+      }
+      const foot = footer ? `<tr class="picks-total"><th>${footer.label}</th>${ids.map(id => `<td>${footer.cell(id)}</td>`).join('')}</tr>` : '';
+      return `<div class="picks-table-wrap"><table class="picks-table">${head}${body}${foot}</table></div>`;
+    }
+    function status(game, players) {
+      if (!game) return '<div class="notice picks-status">Gleich geht’s los – der Moderator startet das Spiel.</div>';
+      if (game.phase === 'play' && game.active) return `<div class="notice picks-status is-turn">👉 <strong>${esc(nameOf(players, game.active).name)}</strong> ist dran</div>`;
+      if (game.phase === 'play') return `<div class="notice picks-status is-turn">✍️ Alle nennen gleichzeitig – noch ${game.waiting.length}</div>`;
+      if (game.phase === 'check') return '<div class="notice picks-status">⏳ Der Moderator trägt die letzten Werte ein …</div>';
+      return '<div class="notice notice--success picks-status">🏁 Fertig – gleich kommt die Auflösung.</div>';
+    }
+    function canInput(q, game, me, mode) {
+      if (!game || game.phase !== 'play' || !me) return false;
+      return mode === 'all' ? (game.waiting || []).includes(me) : game.active === me;
+    }
+    /** Handy: Eingabe „Nennen“ (nur wer dran ist) + Hinweis bei doppeltem Namen */
+    function inputBox(container, q, game, ctx, mode, placeholder) {
+      const me = String(ctx.playerId || '');
+      const box = el('div', 'picks-input');
+      if (game?.note?.by === me && game.note.reason === 'used') box.append(el('div', 'notice notice--warning', `„${game.note.text}“ wurde schon genannt – nimm einen anderen.`));
+      if (!canInput(q, game, me, mode) || ctx.reveal || !ctx.onInput) { container.append(box); return; }
+      const row = el('div', 'picks-input-row');
+      const input = document.createElement('input'); input.className = 'input'; input.type = 'text'; input.maxLength = 80; input.autocomplete = 'off'; input.placeholder = placeholder; input.setAttribute('aria-label', placeholder);
+      const send = el('button', 'btn btn--primary', 'Nennen'); send.type = 'button';
+      const go = () => { const t = input.value.trim(); if (!t) return; send.disabled = true; ctx.onInput({ turn: game.turn, round: game.round, text: t, at: Date.now() }); };
+      send.addEventListener('click', go);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+      row.append(input, send);
+      box.append(el('div', 'picks-your-turn', mode === 'all' ? '✍️ Deine Nennung' : '👉 Du bist dran!'), row);
+      container.append(box);
+      setTimeout(() => input.focus({ preventScroll: true }), 30);
+    }
+    /** Moderator-Panel: Start, Werte eintragen/korrigieren, Überspringen, Beenden */
+    function panel(q, game, h, { rowLabel, count }) {
+      const e = h.esc;
+      if (!game) return `<div class="duel-control"><div class="duel-control-info"><strong>${h.count} Spieler · ${count}</strong><span>Reihenfolge wird ausgelost. Steht ein Name in deiner Liste, kommt der Wert automatisch – sonst trägst du ihn hier ein.</span></div><button type="button" class="btn btn--primary duel-big" data-duel="start" ${h.count ? '' : 'disabled'}>🎲 Spiel starten</button></div>`;
+      const rows = [];
+      (game.order || []).forEach(id => (game.picks[id] || []).forEach((p, k) => {
+        rows.push(`<div class="picks-edit${p.value == null ? ' is-missing' : ''}"><span><strong>${e(h.name(id))}</strong> · ${e(rowLabel(p.round))}: ${e(p.text)}${p.said && p.said !== p.text ? ` <small>(„${e(p.said)}“)</small>` : ''}${p.auto ? ' <small>📋 aus Liste</small>' : ''}</span><input class="input" id="pv-${e(id)}-${k}" inputmode="decimal" value="${p.value == null ? '' : e(String(p.value))}" placeholder="Wert"><button type="button" class="btn btn--small" data-duel="val:${e(id)}:${k}" data-duel-input="#pv-${e(id)}-${k}">✓</button></div>`);
+      }));
+      const missing = (game.order || []).some(id => (game.picks[id] || []).some(p => p.value == null));
+      const top = game.phase === 'play'
+        ? `<div class="notice">${game.active ? `👉 <strong>${e(h.name(game.active))}</strong> ist dran` : `✍️ Alle nennen gleichzeitig – noch ${game.waiting.length}`}</div>`
+        : game.phase === 'check' ? `<div class="notice notice--warning"><strong>Noch Werte offen.</strong> Trag sie unten ein – dann geht es weiter.</div>`
+          : '<div class="notice notice--success"><strong>🏁 Spiel fertig.</strong> Tippe auf „✓ Auflösen“ (Leertaste). Werte kannst du bis dahin noch ändern.</div>';
+      const buttons = `<div class="duel-secondary">${game.phase === 'play' ? '<button type="button" class="btn btn--small" data-duel="skip">⏭ Überspringen</button>' : ''}${game.phase !== 'done' ? '<button type="button" class="btn btn--ghost btn--small" data-duel="stop">🏁 Spiel beenden</button>' : ''}${game.phase === 'check' && !missing ? '<button type="button" class="btn btn--small" data-duel="finish">✓ Fertig</button>' : ''}</div>`;
+      return `<div class="duel-control picks-panel">${top}${rows.length ? `<div class="picks-edits">${rows.join('')}</div>` : ''}${buttons}</div>`;
+    }
+    return { table, status, inputBox, panel, canInput };
+  })();
+
   window.SylasphereTypeKit = {
-    modeText, Stages,
+    modeText, Stages, Table, PLACE_PERCENTS, placePercent, Picks, fmtNumber, PicksUI,
     playerOf, pinHTML,
     clone, numberOr, clamp, normalizeTerm, escapeHTML, cleanTerm, matchTerm, editDistance,
     nextOptionId, MEDIA_FORMATS, mediaExt, mediaKindOf, mediaAdvice, validateMedia, mediaField,

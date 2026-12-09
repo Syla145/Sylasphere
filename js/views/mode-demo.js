@@ -180,14 +180,14 @@
       readOnly: false, playerId: ME.id, role: 'player', game, players: PLAYERS.slice(0, 2),
       onGuess: text => { if (game.active === ME.id) apply(Game.guess(game, q, ME.id, text, Date.now())); },
       onPass: () => { if (game.active === ME.id) apply(Game.pass(game, q, Date.now())); },
-      onInput: answer => { if (game.active === ME.id) apply(Game.input(game, q, ME.id, answer, Date.now())); }
+      onInput: answer => { if (Game.inputFrom ? Game.inputFrom(game, q).includes(ME.id) : game.active === ME.id) apply(Game.input(game, q, ME.id, answer, Date.now())); }
     });
-    const apply = next => { if (next && next !== game) { game = next; draw(); status(); } };
+    const apply = next => { if (next && next !== game) { game = Game.demoAssist ? Game.demoAssist(next, q) : next; draw(); status(); } };
     const over = () => (Game.isOver ? Game.isOver(game) : game.phase === 'done');
     const status = () => {
       if (over()) {
         clearInterval(loop);
-        const place = Game.placements(game).find(p => String(p.playerId) === ME.id);
+        const place = Game.placements(game, q).find(p => String(p.playerId) === ME.id);
         const points = Game.pointsFor ? Game.pointsFor(q, place, Number(q.points) || 0) : Math.round(q.points * (Game.parsePlaces(q.placePoints)[(place?.rank || 9) - 1] || 0) / 100);
         setBar(resultHTML(Math.round(Number(points) || 0), place ? `Platz ${place.rank} von 2` : '', ''));
         return;
@@ -200,11 +200,13 @@
       const now = Date.now();
       const ticked = Game.tick(game, q, now);
       if (ticked !== game) { game = ticked; draw(); status(); return; }
-      if (game.active !== BOTS[0].id || game.phase !== 'play') { botAt = 0; return; }
+      const botTurn = Game.inputFrom ? Game.inputFrom(game, q).includes(BOTS[0].id) : game.active === BOTS[0].id;
+      if (!botTurn || game.phase !== 'play') { botAt = 0; return; }
       if (!botAt) botAt = now + 2500;
       if (now < botAt) return;
       botAt = 0;
-      if (Game.correct) apply(Game.correct(game, q, now));
+      if (Game.demoMove) apply(Game.demoMove(game, q, BOTS[0].id, now)); // v42: Spiele mit eigener Bot-Logik
+      else if (Game.correct) apply(Game.correct(game, q, now));
       else if (Game.input) {
         const item = (game.pool || [])[0];
         const slot = Math.floor(Math.random() * ((game.line || []).length + 1));
