@@ -1,5 +1,10 @@
 # Sylasphere – Changelog
 
+## v40 – Startseite ohne Scrollen
+- **Am Desktop passt die Startseite jetzt auf einen Bildschirm** (geprüft bei 1920×950, 1536×730, 1440×780, 1366×650 und 1280×620, angemeldet und als Gast): Überschrift links, Begrüßung, Raumcode, Profil, Kacheln und Spielmodi rechts. Die Überschrift richtet sich nach der Fensterhöhe; auf Laptop-Höhen zeigen die Kacheln nur Symbol und Titel, bei sehr niedrigen Fenstern entfallen Abzeichen und Untertitel.
+- Handy unverändert.
+- Neuer Test: `tests/v40-startseite.js`.
+
 ## v39 – Bild-Enthüllung und Editor-Vorschau
 - **Verpixelung je Stufe in Prozent:** Bei „Verpixelt“ hat jede Stufe ein eigenes Feld (100 % = nur grobe Farbflächen, 0 % = scharf). Standard etwas leichter als bisher: 85 / 70 / 55 / 40 / 25 % (bei 4 Stufen 85 / 65 / 45 / 25 %). Die Stufen-Vorschau zeigt „x % verpixelt“. Einstellungen aus v38 (Blöcke Start/Ende) werden übernommen.
 - **Zoom im Editor korrigiert:** Die Fläche zum Festlegen des Startausschnitts ist jetzt genau so groß wie das Bild – der Rahmen liegt auf dem Bild statt daneben (vor allem bei Hochformat-Bildern), und Stufe 1 der Vorschau zeigt genau diesen Ausschnitt.
