@@ -1,5 +1,10 @@
 # Sylasphere – Changelog
 
+## v43 – Knapp daneben & Zielsumme: Werte erst bei der Auflösung
+- Während des Spiels sehen Handys und Beamer nur die genannten Namen (mit Bild), aber **keine Werte, Abstände oder Summen** (🔒). Alles erscheint erst bei „✓ Auflösen“ – sonst könnte man gezielt nachsteuern.
+- Der Moderator sieht die Werte weiterhin im Panel und in seiner Ansicht (zum Prüfen und Eintragen).
+- Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v43-werte-verdeckt.js`.
+
 ## v42 – Neue Spielmodi: Knapp daneben, Zielsumme, ScrabbleLight + Listen-Upload
 - **🎯 Knapp daneben:** Du gibst Zielwerte vor (z. B. „Rang 6 / 12 / 18 bei der Landesfläche“). Die Spieler nennen reihum (oder alle gleichzeitig) einen Namen, der möglichst nah dran ist. Jeder Name nur einmal – wer einen schon genannten nennt, bekommt einen Hinweis und darf nochmal. Werte kommen aus der hochgeladenen Liste (auch bei Tippfehlern) oder du trägst sie im Moderator-Panel ein. Namen, die nicht in der Liste stehen, kosten nichts. Wertung nach Gesamtabstand: Platz 1–4 bekommen 100 / 70 / 50 / 30 % der Punkte, alle anderen 10 %.
 - **➕ Zielsumme:** Jeder nennt N Namen (einstellbar 1–10), deren Werte zusammen möglichst nah an der Zielsumme liegen (z. B. 100 Mio. Einwohner). Drüber ist kein Aus – es zählt nur der Abstand. Keine Doppelten, Plätze wie oben.

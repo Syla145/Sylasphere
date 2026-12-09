@@ -26,10 +26,11 @@
       card.append(Kit.el('span', 'eyebrow', `Ziel ${game.round + 1} von ${q.targets.length}`), Kit.el('strong', '', current.text || `Ziel: ${Kit.fmtNumber(current.value)}`));
       wrap.append(card);
     }
-    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players); wrap.append(status.firstElementChild);
+    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players, ctx.reveal); wrap.append(status.firstElementChild);
     if (ctx.role === 'player' || ctx.onInput) Kit.PicksUI.inputBox(wrap, q, game, ctx, mode(q), q.placeholder || 'Name eingeben …');
     const t = Kit.el('div');
     t.innerHTML = Kit.PicksUI.table(q, game, ctx.players, {
+      hidden: Kit.PicksUI.valuesHidden(ctx),
       rowLabel: rowLabel(q),
       cellExtra: (pick, r) => (pick.value != null && q.targets?.[r] ? ` · <b>±${Kit.escapeHTML(Kit.fmtNumber(Math.abs(pick.value - q.targets[r].value)))}</b>` : ''),
       footer: { label: 'Abstand gesamt', cell: id => { const d = distanceOf(game.picks[id] || [], q); return Number.isFinite(d) ? `<strong>${Kit.escapeHTML(Kit.fmtNumber(d))}</strong>` : '…'; } }
@@ -49,7 +50,7 @@
       steps: [
         'Es gibt mehrere Ziele, z. B. „Ich bin der 18. reichste Mensch der Welt“.',
         'Reihum nennt jeder einen Namen – jeder Name nur einmal. Abstand = wie weit sein Wert (z. B. Rang 7) vom Ziel (18) weg ist: 11.',
-        'Die Abstände aller Ziele werden zusammengezählt.'
+        'Die Abstände aller Ziele werden zusammengezählt. Die Werte und Abstände siehst du erst bei der Auflösung.'
       ],
       scoring: 'Kleinster Gesamtabstand gewinnt: 1. Platz 100 %, dann 70 / 50 / 30 % der Punkte, alle weiteren 10 %.',
       moderator: 'Vorbereiten: Ziele mit Zahl eintragen (z. B. Rang 18) und optional eine Liste hochladen (Name; Rang; Bildlink) – dann kommen die Werte automatisch. Ohne Liste trägst du jeden Wert im Panel ein. Reihum oder alle gleichzeitig ist einstellbar.'

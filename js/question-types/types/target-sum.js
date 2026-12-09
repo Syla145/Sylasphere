@@ -21,10 +21,11 @@
     const card = Kit.el('div', 'picks-target');
     card.append(Kit.el('span', 'eyebrow', 'Zielsumme'), Kit.el('strong', '', `${Kit.fmtNumber(q.target)}${unit(q)}`));
     wrap.append(card);
-    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players); wrap.append(status.firstElementChild);
+    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players, ctx.reveal); wrap.append(status.firstElementChild);
     if (ctx.role === 'player' || ctx.onInput) Kit.PicksUI.inputBox(wrap, q, game, ctx, 'turns', q.placeholder || 'Name eingeben …');
     const t = Kit.el('div');
     t.innerHTML = Kit.PicksUI.table(q, game, ctx.players, {
+      hidden: Kit.PicksUI.valuesHidden(ctx),
       rowLabel,
       footer: { label: 'Summe', cell: id => { const picks = game.picks[id] || []; const s = sumOf(picks); return s == null || !picks.length ? '…' : `<strong>${Kit.escapeHTML(Kit.fmtNumber(s))}${Kit.escapeHTML(unit(q))}</strong>${picks.length >= q.picks ? `<small>±${Kit.escapeHTML(Kit.fmtNumber(Math.abs(s - q.target)))}</small>` : ''}`; } }
     });
@@ -43,7 +44,7 @@
       steps: [
         'Es gibt eine Zielsumme, z. B. 120 Mio. € Marktwert.',
         'Reihum nennt jeder einen Namen – jeder Name nur einmal. Jeder baut seine eigene Summe aus mehreren Nennungen.',
-        'Am Ende zählt, wie weit deine Summe vom Ziel weg ist – drüber und drunter zählen gleich.'
+        'Am Ende zählt, wie weit deine Summe vom Ziel weg ist – drüber und drunter zählen gleich. Werte und Summen siehst du erst bei der Auflösung.'
       ],
       scoring: 'Am nächsten dran gewinnt: 1. Platz 100 %, dann 70 / 50 / 30 % der Punkte, alle weiteren 10 %.',
       moderator: 'Vorbereiten: Zielsumme, Einheit und Anzahl Nennungen festlegen, optional eine Liste hochladen (Name; Wert; Bildlink) – dann kommen die Werte automatisch. Sonst schlägst du nach und trägst sie im Panel ein.'

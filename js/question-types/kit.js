@@ -696,8 +696,9 @@
     const esc = v => escapeHTML(v);
     const nameOf = (players, id) => playerOf(players, id);
     /** Tabelle: Zeilen = Runden (Ziele) bzw. Nennungen, Spalten = Spieler; Fußzeile = Ergebnis */
-    function table(q, game, players, { rowLabel, footer, cellExtra }) {
+    function table(q, game, players, { rowLabel, footer, cellExtra, hidden }) {
       if (!game) return '';
+      // hidden (v43): Werte/Abstände erst bei der Auflösung zeigen – sonst wäre es zu leicht
       const ids = game.order || [];
       const rows = Math.max(...ids.map(id => (game.picks[id] || []).length), game.phase === 'play' ? game.round + 1 : 0, 0);
       const head = `<tr><th></th>${ids.map(id => { const p = nameOf(players, id); return `<th class="${game.active === id ? 'is-active' : ''}"><span class="picks-avatar">${esc(p.avatar)}</span><span class="picks-name">${esc(p.name)}</span></th>`; }).join('')}</tr>`;
@@ -707,18 +708,21 @@
           const pick = (game.picks[id] || []).find(x => x.round === r) || (q.kind === 'sum' ? (game.picks[id] || [])[r] : null);
           if (!pick) return `<td class="is-empty">${game.phase === 'play' && r === game.round && (game.active === id || (game.waiting || []).includes(id)) ? '…' : ''}</td>`;
           const img = pick.image ? `<img src="${esc(App().sanitizeURL(pick.image))}" alt="" loading="lazy">` : '';
+          if (hidden) return `<td>${img}<strong>${esc(pick.text)}</strong><small class="picks-hidden">🔒</small></td>`;
           return `<td>${img}<strong>${esc(pick.text)}</strong><small>${pick.value == null ? '⏳ Wert folgt' : esc(fmtNumber(pick.value))}${cellExtra ? cellExtra(pick, r) : ''}</small></td>`;
         }).join('')}</tr>`;
       }
-      const foot = footer ? `<tr class="picks-total"><th>${footer.label}</th>${ids.map(id => `<td>${footer.cell(id)}</td>`).join('')}</tr>` : '';
+      const foot = footer ? `<tr class="picks-total"><th>${footer.label}</th>${ids.map(id => `<td>${hidden ? '<span class="picks-hidden">🔒 bei der Auflösung</span>' : footer.cell(id)}</td>`).join('')}</tr>` : '';
       return `<div class="picks-table-wrap"><table class="picks-table">${head}${body}${foot}</table></div>`;
     }
-    function status(game, players) {
+    /** Werte sieht nur der Moderator – Spieler und Beamer erst bei der Auflösung */
+    const valuesHidden = ctx => !ctx.reveal && ctx.role !== 'moderator';
+    function status(game, players, reveal) {
       if (!game) return '<div class="notice picks-status">Gleich geht’s los – der Moderator startet das Spiel.</div>';
       if (game.phase === 'play' && game.active) return `<div class="notice picks-status is-turn">👉 <strong>${esc(nameOf(players, game.active).name)}</strong> ist dran</div>`;
       if (game.phase === 'play') return `<div class="notice picks-status is-turn">✍️ Alle nennen gleichzeitig – noch ${game.waiting.length}</div>`;
       if (game.phase === 'check') return '<div class="notice picks-status">⏳ Der Moderator trägt die letzten Werte ein …</div>';
-      return '<div class="notice notice--success picks-status">🏁 Fertig – gleich kommt die Auflösung.</div>';
+      return `<div class="notice notice--success picks-status">🏁 ${reveal ? 'Auflösung – so sieht’s aus:' : 'Fertig – gleich kommt die Auflösung.'}</div>`;
     }
     function canInput(q, game, me, mode) {
       if (!game || game.phase !== 'play' || !me) return false;
@@ -757,7 +761,7 @@
       const buttons = `<div class="duel-secondary">${game.phase === 'play' ? '<button type="button" class="btn btn--small" data-duel="skip">⏭ Überspringen</button>' : ''}${game.phase !== 'done' ? '<button type="button" class="btn btn--ghost btn--small" data-duel="stop">🏁 Spiel beenden</button>' : ''}${game.phase === 'check' && !missing ? '<button type="button" class="btn btn--small" data-duel="finish">✓ Fertig</button>' : ''}</div>`;
       return `<div class="duel-control picks-panel">${top}${rows.length ? `<div class="picks-edits">${rows.join('')}</div>` : ''}${buttons}</div>`;
     }
-    return { table, status, inputBox, panel, canInput };
+    return { table, status, inputBox, panel, canInput, valuesHidden };
   })();
 
   window.SylasphereTypeKit = {

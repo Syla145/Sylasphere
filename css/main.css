@@ -1916,6 +1916,7 @@ html[data-motion="reduced"] .beamer-mode-card,html[data-motion="reduced"] .mode-
 .picks-table tr.is-current td{outline:1px solid rgba(var(--accent-rgb),.35)}
 .picks-total td{background:rgba(var(--accent-rgb),.12)}
 .picks-total td small{display:block}
+.picks-hidden{opacity:.7;font-size:.85em}
 .picks-panel .picks-edits{display:grid;gap:6px;max-height:340px;overflow:auto}
 .picks-edit{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:6px;align-items:center;font-size:.88rem}
 .picks-edit.is-missing{color:var(--warning-text)}
