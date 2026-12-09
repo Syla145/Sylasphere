@@ -1,5 +1,12 @@
 # Sylasphere – Changelog
 
+## v39 – Bild-Enthüllung und Editor-Vorschau
+- **Verpixelung je Stufe in Prozent:** Bei „Verpixelt“ hat jede Stufe ein eigenes Feld (100 % = nur grobe Farbflächen, 0 % = scharf). Standard etwas leichter als bisher: 85 / 70 / 55 / 40 / 25 % (bei 4 Stufen 85 / 65 / 45 / 25 %). Die Stufen-Vorschau zeigt „x % verpixelt“. Einstellungen aus v38 (Blöcke Start/Ende) werden übernommen.
+- **Zoom im Editor korrigiert:** Die Fläche zum Festlegen des Startausschnitts ist jetzt genau so groß wie das Bild – der Rahmen liegt auf dem Bild statt daneben (vor allem bei Hochformat-Bildern), und Stufe 1 der Vorschau zeigt genau diesen Ausschnitt.
+- **Editor-Vorschau für alle Spielmodi neu:** „👁 Vorschau“ zeigt die eigene Frage jetzt als **spielbare Demo** (wie auf `spielmodi.html`): links das Handy zum Ausprobieren mit Auflösen und Punkten, Stufen weiterschalten, Buzzer, Zeitduell und Einordnen gegen einen Bot – rechts der Beamer. Bisher standen Buzzer, Zeitduell und Einordnen nur im Wartezustand („Gleich geht's los …“). Alle 19 Spielmodi im Browser geprüft (Desktop und Handy), ohne Fehler.
+- Keine Änderung an den Firebase-Regeln.
+- Neuer Test: `tests/v39-vorschau-pixel.js`.
+
 ## v38 – Korrekturen nach dem Spieleabend
 - **Fight List zählt jeden Treffer:** Punkte = Treffer × „Punkte je Treffer“. Bisher war das Feld „Punkte“ der Frage heimlich eine Obergrenze – wer z. B. 100 Punkte je Treffer eingestellt hatte, bekam schon ab dem ersten Treffer die vollen 100, egal wie viele Begriffe. Im Editor gibt es bei Fight List jetzt „Punkte je Treffer“, „Max. Eingaben“ und optional „Höchstpunkte (0 = ohne Grenze)“ mit einem Rechenbeispiel. Überall steht „25 P je Treffer“ statt „125 Punkte“. Gespeicherte Quizze laufen weiter (ohne Obergrenze).
 - **Bild-Enthüllung: Schärfe einstellbar.** Beim Verpixeln legst du fest, wie viele Blöcke Stufe 1 und die letzte Stufe haben (Standard 6 → 64; mehr Blöcke = leichter). Die Stufen-Vorschau im Editor zeigt es sofort.

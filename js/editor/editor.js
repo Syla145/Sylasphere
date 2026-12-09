@@ -1150,8 +1150,23 @@
   }
 
   // ---------------------------------------------------------------- Vorschau (Spieleransicht)
-  function openPreview(q){els['preview-backdrop'].hidden=false;Renderers.renderPlayer(q,els['preview-content'],{readOnly:false,reveal:false,onAnswer:()=>{}});}
-  function closePreview(){els['preview-backdrop'].hidden=true;els['preview-content'].replaceChildren();}
+  // v39: Vorschau = spielbare Demo der eigenen Frage (Handy, mit Auflösen, Stufen, Bots bei Spielen) + Beamer
+  function openPreview(q) {
+    els['preview-backdrop'].hidden = false;
+    const host = els['preview-content'];
+    let nq = q;
+    try { nq = Quiz.normalizeQuiz({ quiz: { title: 'Vorschau', rounds: [{ questions: [JSON.parse(JSON.stringify(q))] }] } }).quiz.rounds[0].questions[0]; } catch (_) { /* Rohdaten zeigen */ }
+    const Demo = window.SylasphereModeDemo;
+    if (!Demo) { Renderers.renderPlayer(nq, host, { readOnly: false, reveal: false, onAnswer: () => {} }); return; }
+    host.innerHTML = '<div class="ed-preview-grid"><div class="ed-preview-col"><span class="eyebrow">📱 Handy – zum Ausprobieren</span><div data-preview-phone></div></div><div class="ed-preview-col"><span class="eyebrow">📽️ Beamer</span><div data-preview-beamer></div></div></div>';
+    Demo.mountDemo(nq.type, host.querySelector('[data-preview-phone]'), { question: nq });
+    Demo.renderBeamer(nq, host.querySelector('[data-preview-beamer]'));
+  }
+  function closePreview() {
+    els['preview-backdrop'].hidden = true;
+    els['preview-content'].querySelector('[data-preview-phone]')?._stopDemo?.();
+    els['preview-content'].replaceChildren();
+  }
 
   function div(className,text){const d=document.createElement('div');if(className)d.className=className;if(text!=null)d.textContent=text;return d;}
   function input(type,value,className){const i=document.createElement('input');i.type=type;i.className=className||'input';i.value=value??'';return i;}

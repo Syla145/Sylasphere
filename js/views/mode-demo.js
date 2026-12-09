@@ -100,20 +100,21 @@
   }
 
   // ---------------------------------------------------------------- Spielbare Demo
-  function mountDemo(id, host) {
+  // v39: opts.question = eigene Frage (Editor-Vorschau) statt Beispiel aus den Demo-Quizzen
+  function mountDemo(id, host, opts = {}) {
     host.innerHTML = '<div class="mode-demo"><div class="mode-demo-phone"></div><div class="mode-demo-bar"></div></div>';
     const phone = host.querySelector('.mode-demo-phone');
     const bar = host.querySelector('.mode-demo-bar');
     let timer = null;
     const stop = () => { clearInterval(timer); timer = null; window.SylasphereMedia?.stop?.(); };
     host._stopDemo = stop;
-    const restart = () => { stop(); mountDemo(id, host); };
+    const restart = () => { stop(); mountDemo(id, host, opts); };
     const setBar = html => { bar.innerHTML = html; bar.querySelector('[data-again]')?.addEventListener('click', restart); };
     const resultHTML = (points, detail, solution) => `<div class="notice ${points > 0 ? 'notice--success' : 'notice--warning'} mode-demo-result"><strong>${points > 0 ? `+${points} Punkte` : points < 0 ? `${points} Punkte` : '0 Punkte'}</strong>${detail ? `<span>${esc(detail)}</span>` : ''}${solution ? `<span>Lösung: ${esc(solution)}</span>` : ''}</div><button type="button" class="btn btn--small" data-again>↺ Nochmal</button>`;
-    examples().then(ex => {
+    (opts.question ? Promise.resolve(null) : examples()).then(ex => {
       if (id === 'board') return boardDemo(ex.board.round, phone, setBar);
       if (id === 'final') return finalDemo(ex.final, phone, setBar, resultHTML);
-      const q = demoQuestion(ex[id]);
+      const q = demoQuestion(opts.question || ex[id]);
       if (Q().gameOf(q)) return gameDemo(q, phone, setBar, resultHTML, fn => { timer = fn; });
       if (q.type === 'buzzer') return buzzerDemo(q, phone, setBar, resultHTML);
       return answerDemo(q, phone, setBar, resultHTML);
@@ -272,5 +273,21 @@
     });
   }
 
-  window.SylasphereModeDemo = { examples, renderPreview, mountDemo, fit };
+  /** v39: nur den Beamer einer (eigenen) Frage zeigen – verkleinert, wie bei „Mehr erfahren“ */
+  function renderBeamer(question, host) {
+    host.innerHTML = `<div class="mode-screens is-single"><figure class="mode-screen mode-screen--beamer"><div class="mode-screen-inner"><div class="beamer mode-mini-beamer"><div class="beamer-grid"><section class="panel presenter-main"><div class="presenter"></div></section></div></div></div><figcaption>📽️ Beamer</figcaption></figure></div>`;
+    const root = host.firstElementChild;
+    try {
+      const q = demoQuestion(question);
+      const Game = Q().gameOf(q);
+      const game = Game ? Game.start(q, [ME.id, BOTS[0].id], Date.now(), () => 0.9) : null; // wie die Handy-Demo (gleiche Reihenfolge)
+      R().renderPresent(q, root.querySelector('.presenter'), { players: PLAYERS, answers: {}, game, role: 'spectator', stage: 0 });
+    } catch (error) {
+      root.querySelector('.presenter').innerHTML = `<div class="empty-state">Beamer-Vorschau nicht verfügbar (${esc(error.message)})</div>`;
+    }
+    requestAnimationFrame(() => fit(root));
+    setTimeout(() => fit(root), 500);
+  }
+
+  window.SylasphereModeDemo = { examples, renderPreview, mountDemo, renderBeamer, fit };
 })();

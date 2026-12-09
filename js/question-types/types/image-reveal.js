@@ -20,12 +20,18 @@
   const count = q => (q.percents || []).length || 5;
 
   // ---------- Stufen-Geometrie (ohne DOM, auch in Node getestet) ----------
-  /** Blöcke über die Breite beim Verpixeln: Start → Ende (v38 einstellbar, Standard 6 → 64; mehr Blöcke = schärfer = leichter) */
-  const PIXEL_DEFAULT = { start: 6, end: 64 };
-  const pixelBlocks = (i, n, start = PIXEL_DEFAULT.start, end = PIXEL_DEFAULT.end) => {
-    const a = clamp(Math.round(Number(start) || PIXEL_DEFAULT.start), 2, 200), b = Math.max(a, clamp(Math.round(Number(end) || PIXEL_DEFAULT.end), 2, 400));
-    return Math.round(a * Math.pow(b / a, n > 1 ? i / (n - 1) : 1));
-  };
+  /*
+   * v39: Verpixelung je Stufe in Prozent (im Editor pro Stufe einstellbar).
+   * 100 % = nur grobe Farbflächen (3 Blöcke über die Breite), 0 % = scharf (256 Blöcke).
+   * Dazwischen logarithmisch, damit 10 % mehr oder weniger überall ähnlich stark wirken.
+   */
+  const PIX_MIN = 3, PIX_MAX = 256;
+  const blocksForPercent = p => Math.round(PIX_MIN * Math.pow(PIX_MAX / PIX_MIN, (100 - clamp(Number(p) || 0, 0, 100)) / 100));
+  const percentForBlocks = b => Math.round(100 - 100 * Math.log(clamp(Number(b) || PIX_MIN, PIX_MIN, PIX_MAX) / PIX_MIN) / Math.log(PIX_MAX / PIX_MIN));
+  /** Standard je Stufe (etwas leichter als v37: 85 % ≈ 6 Blöcke … 25 % ≈ 82 Blöcke) */
+  const defaultPixelPercents = n => (n === 4 ? [85, 65, 45, 25] : Array.from({ length: n }, (_, i) => 85 - 15 * i)).slice(0, n);
+  /** Blöcke über die Breite bei Stufe i */
+  const pixelBlocks = (i, q) => blocksForPercent((q?.pixelPercents || [])[i] ?? defaultPixelPercents(count(q || {}))[i]);
   /** Zoom-Faktor: zoomMax → 1 (letzte Stufe = ganzes Bild) */
   const zoomFactor = (q, i, n) => Math.pow(Math.max(1, Number(q.zoomMax) || 6), n > 1 ? 1 - i / (n - 1) : 0);
   /** Sichtbarer Ausschnitt (Anteile 0..1) um den Startpunkt, im Bild gehalten */
@@ -59,7 +65,7 @@
     const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
     const scale = Math.min(1, OUT_MAX / W); const ow = W * scale, oh = H * scale;
     if (q.mode === 'pixel') {
-      const bw = pixelBlocks(i, n, q.pixelStart, q.pixelEnd), bh = Math.max(1, Math.round(bw * H / W));
+      const bw = pixelBlocks(i, q), bh = Math.max(1, Math.round(bw * H / W));
       const c = canvas(bw, bh); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       return { img: c.toDataURL('image/png'), w: ow, h: oh, pixel: 1 };
     }
@@ -86,7 +92,7 @@
   }
   const drawn = new Map();
   function drawCached(q, i) {
-    const key = JSON.stringify([q.image, q.mode, count(q), i, q.zoomX, q.zoomY, q.zoomMax, q.seed || q.id, q.pixelStart, q.pixelEnd]);
+    const key = JSON.stringify([q.image, q.mode, count(q), i, q.zoomX, q.zoomY, q.zoomMax, q.seed || q.id, q.pixelPercents]);
     if (!drawn.has(key)) { drawn.set(key, drawStage(q, i)); drawn.get(key).catch(() => drawn.delete(key)); }
     return drawn.get(key);
   }
@@ -146,7 +152,7 @@
 
     defaults: () => ({
       text: 'Was ist auf dem Bild?', image: './assets/demo-landmark.svg', imageAlt: '', mode: 'pixel',
-      zoomX: 0.5, zoomY: 0.5, zoomMax: 6, seed: '', pixelStart: 6, pixelEnd: 64, solution: 'Eiffelturm', aliases: ['Eifelturm'], percents: [100, 80, 60, 40, 20], autoAdvance: 0, timer: 0
+      zoomX: 0.5, zoomY: 0.5, zoomMax: 6, seed: '', pixelPercents: defaultPixelPercents(5), solution: 'Eiffelturm', aliases: ['Eifelturm'], percents: [100, 80, 60, 40, 20], autoAdvance: 0, timer: 0
     }),
 
     normalize(q) {
@@ -156,12 +162,19 @@
       q.zoomX = clamp(Kit.numberOr(q.zoomX, 0.5), 0, 1); q.zoomY = clamp(Kit.numberOr(q.zoomY, 0.5), 0, 1);
       q.zoomMax = clamp(Kit.numberOr(q.zoomMax, 6), 2, 12);
       q.seed = String(q.seed ?? '').slice(0, 40);
-      q.pixelStart = clamp(Math.round(Kit.numberOr(q.pixelStart, PIXEL_DEFAULT.start)), 2, 200); // v38: Schärfe der Pixel-Stufen einstellbar
-      q.pixelEnd = Math.max(q.pixelStart, clamp(Math.round(Kit.numberOr(q.pixelEnd, PIXEL_DEFAULT.end)), 2, 400));
       const n = clamp(Math.round(Kit.numberOr(q.stageCount, Array.isArray(q.percents) && q.percents.length ? q.percents.length : 5)), 4, 5);
       if (Array.isArray(q.percents)) q.percents = q.percents.slice(0, n);
       delete q.stageCount;
       S.normalize(q, n);
+      // v39: Verpixelung je Stufe (%). Aus v38 (Blöcke Start/Ende) übernehmen, sonst Standard.
+      let pix = Array.isArray(q.pixelPercents) ? q.pixelPercents : null;
+      if (!pix && (q.pixelStart != null || q.pixelEnd != null)) {
+        const a = clamp(Kit.numberOr(q.pixelStart, 6), PIX_MIN, PIX_MAX), b = Math.max(a, clamp(Kit.numberOr(q.pixelEnd, 64), PIX_MIN, PIX_MAX));
+        pix = Array.from({ length: n }, (_, i) => percentForBlocks(a * Math.pow(b / a, n > 1 ? i / (n - 1) : 1)));
+      }
+      const defaults = defaultPixelPercents(n);
+      q.pixelPercents = defaults.map((d, i) => clamp(Math.round(Kit.numberOr(pix?.[i], d)), 0, 100));
+      delete q.pixelStart; delete q.pixelEnd;
     },
     validate(q, report) {
       if (!q.image) report.error('image', 'Bild-Enthüllung benötigt ein Bild.');
@@ -229,7 +242,7 @@
       });
       const n = document.createElement('select'); n.className = 'select';
       [4, 5].forEach(v => { const o = document.createElement('option'); o.value = String(v); o.textContent = `${v} Stufen`; o.selected = count(q) === v; n.append(o); });
-      n.addEventListener('change', e => { const v = Number(e.target.value); q.percents = S.defaultPercents(v); ui.structuralChange(); });
+      n.addEventListener('change', e => { const v = Number(e.target.value); q.percents = S.defaultPercents(v); q.pixelPercents = defaultPixelPercents(v); ui.structuralChange(); });
       const g = div('dynamic-grid'); g.append(labelField('Enthüllungsart', seg), labelField('Anzahl Stufen', n));
       box.append(g);
 
@@ -247,16 +260,17 @@
         box.append(labelField('Startausschnitt: aufs Bild tippen (Rahmen = Stufe 1)', pick), labelField('Wie stark am Anfang gezoomt?', zm));
       }
       if (q.mode === 'pixel') {
-        // v38: Schärfe einstellbar – Blöcke über die Bildbreite bei der ersten und der letzten Stufe
-        const startF = input('range', q.pixelStart, 'range'); startF.min = '3'; startF.max = '60'; startF.step = '1';
-        const endF = input('range', q.pixelEnd, 'range'); endF.min = '12'; endF.max = '200'; endF.step = '2';
-        const startOut = div('field-hint'), endOut = div('field-hint');
-        const sync = () => { startOut.textContent = `${q.pixelStart} Blöcke${q.pixelStart >= 16 ? ' – eher leicht' : q.pixelStart <= 5 ? ' – sehr schwer' : ''}`; endOut.textContent = `${q.pixelEnd} Blöcke${q.pixelEnd >= 120 ? ' – fast scharf' : ''}`; };
-        startF.addEventListener('input', e => { q.pixelStart = Number(e.target.value) || 6; if (q.pixelEnd < q.pixelStart) { q.pixelEnd = q.pixelStart; endF.value = String(q.pixelEnd); } sync(); ui.queueSave(); clearTimeout(refresh); refresh = setTimeout(renderThumbs, 300); });
-        endF.addEventListener('input', e => { q.pixelEnd = Math.max(q.pixelStart, Number(e.target.value) || 64); sync(); ui.queueSave(); clearTimeout(refresh); refresh = setTimeout(renderThumbs, 300); });
-        const wrap1 = div('song-volume'); wrap1.append(startF, startOut); const wrap2 = div('song-volume'); wrap2.append(endF, endOut); sync();
-        const gp = div('dynamic-grid'); gp.append(labelField('Schärfe bei Stufe 1 (mehr Blöcke = leichter)', wrap1), labelField('Schärfe bei der letzten Stufe', wrap2));
-        box.append(gp);
+        // v39: Verpixelung je Stufe in Prozent – 100 % = nur grobe Farbflächen, 0 % = scharf
+        const pixBox = div('stage-percent-editor');
+        pixBox.append(div('field-label', 'Verpixelung je Stufe (100 % = nur Farbflächen, 0 % = scharf)'));
+        const row = div('stage-percent-row');
+        q.pixelPercents.forEach((pct, i) => {
+          const f = input('number', pct, 'input'); f.min = '0'; f.max = '100'; f.step = '5'; f.setAttribute('aria-label', `Verpixelung Stufe ${i + 1} in Prozent`);
+          f.addEventListener('input', e => { q.pixelPercents[i] = clamp(Math.round(Number(e.target.value) || 0), 0, 100); ui.queueSave(); clearTimeout(refresh); refresh = setTimeout(renderThumbs, 300); });
+          row.append(labelField(`Stufe ${i + 1}`, f));
+        });
+        pixBox.append(row, div('field-hint', 'Tipp: Ist es zu schwer, die Prozente senken (z. B. 70 / 55 / 40 / 25 / 10).'));
+        box.append(pixBox);
       }
       if (q.mode === 'tiles') box.append(button('🎲 Kacheln neu mischen', 'btn btn--small', () => { q.seed = Math.random().toString(36).slice(2, 8); ui.queueSave(); renderThumbs(); }));
 
@@ -265,7 +279,7 @@
         thumbs.replaceChildren();
         if (!q.image) return;
         for (let i = 0; i < count(q); i++) {
-          const cell = div('reveal-thumb'); cell.append(div('reveal-thumb-no', `${i + 1} · ${q.percents[i]} %`));
+          const cell = div('reveal-thumb'); cell.append(div('reveal-thumb-no', `Stufe ${i + 1} · ${q.percents[i]} % Punkte${q.mode === 'pixel' ? ` · ${q.pixelPercents[i]} % verpixelt` : ''}`));
           thumbs.append(cell);
           drawCached(q, i).then(r => { const img = document.createElement('img'); img.src = r.img; img.alt = `Stufe ${i + 1}`; if (r.pixel) img.classList.add('is-pixel'); cell.prepend(img); })
             .catch(() => { if (!i) thumbs.replaceChildren(div('notice notice--warning', 'Dieses Bild darf der Browser nicht zeichnen (CORS). Es funktioniert trotzdem, ist aber nicht spicksicher – besser hochladen.')); });
@@ -277,5 +291,5 @@
   });
 
   // Für Tests (Node): Geometrie ohne DOM
-  window.SylasphereImageReveal = { PIXEL_DEFAULT, pixelBlocks, zoomFactor, zoomRect, openTiles, COLS, ROWS };
+  window.SylasphereImageReveal = { blocksForPercent, percentForBlocks, defaultPixelPercents, pixelBlocks, zoomFactor, zoomRect, openTiles, COLS, ROWS };
 })();

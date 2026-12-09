@@ -83,11 +83,11 @@ ok(Q.typeDef('fight-list').pointsField===false&&code('js/editor/editor.js').incl
 const show=V.validate(JSON.parse(code('data/quiz-showtime.json')));const demo=Q.allQuestions(show.normalized).map(x=>x.question).find(q=>q.type==='fight-list');
 ok(sc(demo,7)===Math.round(7*demo.pointsPerAnswer)&&sc(demo,2)===2*demo.pointsPerAnswer,'Demo-Quiz: Fight List zählt jeden Treffer');
 // ---------- Bild-Enthüllung: Pixel-Schärfe einstellbar
-ok(Geo.pixelBlocks(0,5)===6&&Geo.pixelBlocks(4,5)===64,'Standard 6 → 64 Blöcke (wie v37)');
-ok(Geo.pixelBlocks(0,5,20,120)===20&&Geo.pixelBlocks(4,5,20,120)===120&&Geo.pixelBlocks(2,5,20,120)>Geo.pixelBlocks(1,5,20,120),'eigene Schärfe: 20 → 120 Blöcke');
-ok(Geo.pixelBlocks(4,5,40,10)===40,'Ende nie unschärfer als Start');
+ok(Geo.blocksForPercent(100)===3&&Geo.blocksForPercent(0)===256&&Geo.blocksForPercent(50)>Geo.blocksForPercent(60),'v39: Verpixelung in % (100 % = 3 Blöcke, 0 % = scharf)');
+ok(Geo.pixelBlocks(0,{pixelPercents:[70,55,40,25,10],percents:[1,1,1,1,1]})===Geo.blocksForPercent(70),'v39: Verpixelung je Stufe einstellbar');
+
 const ir=Q.normalizeQuiz({quiz:{title:'t',rounds:[{questions:[{id:'i',type:'image-reveal',text:'x',category:'x',image:'./a.png',solution:'x',pixelStart:999,pixelEnd:1}]}]}}).quiz.rounds[0].questions[0];
-ok(ir.pixelStart===200&&ir.pixelEnd===200,'Werte werden begrenzt');
+ok(ir.pixelPercents.length===5&&ir.pixelPercents.every(p=>p>=0&&p<=100)&&ir.pixelStart===undefined,'v38-Werte (Blöcke) werden in Prozent je Stufe übernommen');
 // ---------- Wiederbeitritt
 const pv=code('js/views/player-view.js'), fb=code('js/core/firebase-service.js');
 ok(/role === 'moderator' \|\| role === 'player'\s*\?\s*modules\.auth\.browserLocalPersistence/.test(fb),'Spieler-Gastkennung bleibt im Browser (localStorage)');

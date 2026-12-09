@@ -95,7 +95,7 @@ ok(!('image' in pubImg)&&!('zoomX' in pubImg)&&!('solution' in pubImg)&&pubImg.m
 const pubNorm=Q.clone(pubClue);Q.typeDef('clue-cascade').normalize(pubNorm);ok(Q.stagesOf(pubNorm).length===4,'Spielergerät kennt trotzdem die Stufen-Anzahl');
 const sr=Q.typeDef('clue-cascade').stageReveal(clue,1);ok(sr.qid===clue.id&&sr.stage===1&&sr.clues.length===2&&sr.clues[1].text===clue.clues[1].text,'stageReveal: nur die bis jetzt aufgedeckten Hinweise');
 // ---------- Bild-Geometrie
-ok(Geo.pixelBlocks(0,5)===6&&Geo.pixelBlocks(4,5)===64&&Geo.pixelBlocks(2,5)>Geo.pixelBlocks(1,5),'Verpixelt: 6 → 64 Blöcke, wird schärfer');
+{const d={percents:[1,1,1,1,1]};const b=[0,1,2,3,4].map(i=>Geo.pixelBlocks(i,d));ok(b[0]>=4&&b[0]<=8&&b[4]>=50&&b.every((x,i)=>!i||x>b[i-1]),'Verpixelt: Standard grob → fein, wird schärfer '+b);}
 const z0=Geo.zoomRect(zoom,0,5),z4=Geo.zoomRect(zoom,4,5);ok(Math.abs(z0.w-1/zoom.zoomMax)<1e-9&&z4.w===1&&z4.x===0&&z0.x>=0&&z0.y>=0&&z0.x+z0.w<=1,'Zoom: starker Ausschnitt um den Startpunkt → ganzes Bild');
 const t=[0,1,2,3,4].map(i=>Geo.openTiles(flag,i,5));ok(t[0].size===4&&t[4].size===20&&[...t[1]].every(k=>t[2].has(k))&&JSON.stringify([...Geo.openTiles(flag,2,5)])===JSON.stringify([...t[2]]),'Kacheln: pro Stufe mehr offen, feste Reihenfolge');
 // ---------- Validierung
