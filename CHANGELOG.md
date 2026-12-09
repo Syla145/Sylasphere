@@ -1,5 +1,14 @@
 # Sylasphere – Changelog
 
+## v44 – Admin: XP anpassen
+- Neuer Bereich **„⭐ XP anpassen“** auf `admin.html` (nur für Admins): Konten suchen (Name aus dem Profil), aktuelle XP und Stufe sehen, XP **setzen** oder **± Betrag** ändern, optional mit Grund.
+- Vorschau zeigt neuen Stand, neue Stufe und welche Emotes dazukommen oder wieder gesperrt werden. Speichern mit Rückfrage. XP gehen nie unter 0.
+- Geschrieben wird nur `total`; Tageszähler und letzter Raum bleiben erhalten, damit das nächste Spiel ganz normal XP vergibt. Gibt es noch keinen XP-Eintrag, wird er neu angelegt („manuell“).
+- Steht der Spieler in der Bestenliste, wird sein Eintrag mit angepasst (neue Einträge legt nur der Spieler selbst per Opt-in an).
+- Jede Änderung landet im **Protokoll** (`adminLog`: wer, für wen, alt → neu, Grund), die letzten 15 stehen direkt darunter.
+- **Firebase-Regeln geändert** (Realtime Database): Admins dürfen bestehende Bestenlisten-Einträge aktualisieren, neuer Bereich `adminLog` (nur Admins, Einträge nicht änder- oder löschbar). Siehe FIREBASE_SETUP.md → v44.
+- Neuer Test: `tests/v44-xp-admin.js` (prüft auch die echten Regeln).
+
 ## v43 – Knapp daneben & Zielsumme: Werte erst bei der Auflösung
 - Während des Spiels sehen Handys und Beamer nur die genannten Namen (mit Bild), aber **keine Werte, Abstände oder Summen** (🔒). Alles erscheint erst bei „✓ Auflösen“ – sonst könnte man gezielt nachsteuern.
 - Der Moderator sieht die Werte weiterhin im Panel und in seiner Ansicht (zum Prüfen und Eintragen).

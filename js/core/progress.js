@@ -137,6 +137,33 @@
     return { grant, node: { total: Math.round(num(prev?.total)) + grant, day: sameDay ? Number(prev.day) : Math.round(now), dayXp: before + grant, lastRoom: String(room || '') } };
   }
 
+
+  // ---------- v44: XP von Hand anpassen (admin.html, nur Admins) ----------
+  const ADMIN_XP_MAX = 10000000;
+  /**
+   * prev = bisheriger players/<uid>/xp-Knoten (oder null), mode 'set' | 'add', amount = Zahl (bei 'add' auch negativ).
+   * → { ok, error, from, to, delta, node, before, after, gained, lost }
+   * node behält day/dayXp/lastRoom (damit die Regeln fürs nächste Spiel weiter passen);
+   * fehlt der Knoten, wird er mit day 0, dayXp 0, lastRoom "manuell" angelegt.
+   */
+  function adminXpPlan(prev, mode, amount) {
+    const raw = String(amount ?? '').trim().replace(/\s/g, '').replace(',', '.');
+    const value = Number(raw);
+    const from = Math.max(0, Math.round(num(prev?.total)));
+    if (!raw || !Number.isFinite(value)) return { ok: false, error: 'Bitte eine Zahl eingeben.', from };
+    const wanted = Math.round(mode === 'add' ? from + value : value);
+    const to = Math.max(0, Math.min(ADMIN_XP_MAX, wanted));
+    const day = prev && Number.isFinite(Number(prev.day)) ? Number(prev.day) : 0;
+    const dayXp = prev && Number.isFinite(Number(prev.dayXp)) ? Math.max(0, Math.min(RULES.DAY_CAP, Math.round(Number(prev.dayXp)))) : 0;
+    const lastRoom = prev && typeof prev.lastRoom === 'string' && prev.lastRoom ? prev.lastRoom : 'manuell';
+    const before = levelInfo(from), after = levelInfo(to);
+    const had = new Set(unlockedEmotes(from)), has = new Set(unlockedEmotes(to));
+    return {
+      ok: true, error: '', from, to, delta: to - from, clamped: to !== wanted, node: { total: to, day, dayXp, lastRoom }, before, after,
+      gained: [...has].filter(e => !had.has(e)), lost: [...had].filter(e => !has.has(e))
+    };
+  }
+
   /** Moderator-Statistik: pro Frage { n: beantwortet, c: richtig, t: Text, type } */
   function questionStats(state, options = {}) {
     const scored = new Set(state?.scoredQuestionIds || []);
@@ -183,7 +210,7 @@
   }
 
   window.SylasphereProgress = {
-    RULES, EMOTES, xpForLevel, levelFor, levelInfo, unlockedEmotes, minXpFor, emoteTable, badge,
+    RULES, EMOTES, xpForLevel, levelFor, levelInfo, unlockedEmotes, minXpFor, emoteTable, badge, adminXpPlan, ADMIN_XP_MAX,
     topicKey, quizKey, gameResults, applyDayCap, questionStats, mergeQuestionStats, hardestQuestions, playerStats
   };
 })();

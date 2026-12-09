@@ -1956,3 +1956,23 @@ button.letter-tile:hover{background:rgba(var(--accent-rgb),.12)}
 .beamer .letter-tile span{font-size:1.2rem;max-width:180px}
 @media(max-width:560px){.letters-editor-row{grid-template-columns:40px minmax(0,1fr)}.letters-editor-row .input:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.letter-tile.is-pending{animation:none}}
+/* v44: XP anpassen (admin.html) */
+.admin-xp{margin-top:18px}
+.xp-admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.xp-admin-pick{display:grid;gap:10px}
+.xp-list{max-height:420px;overflow:auto}
+.xp-row{width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.xp-row:hover{border-color:rgba(var(--accent-rgb),.45)}
+.xp-row.is-selected{border-color:var(--accent-soft);background:rgba(var(--accent-rgb),.14)}
+.xp-row .admin-person{min-width:0}
+.xp-row .admin-person strong{overflow-wrap:anywhere}
+.xp-editor{display:grid;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(var(--overlay-rgb),.03)}
+.xp-editor-head{display:grid;gap:3px}
+.xp-editor-head strong{font-size:1.15rem;overflow-wrap:anywhere}
+.xp-editor-head span,.xp-editor-head small{color:var(--muted)}
+.xp-editor-head code{font-size:.72rem;overflow-wrap:anywhere}
+.xp-mode{display:flex;gap:8px;flex-wrap:wrap}
+.xp-emotes{font-size:1.25rem;letter-spacing:.12em}
+.xp-log-row>div{display:grid;gap:2px;flex:1;min-width:0}
+.xp-log-row span{color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+@media(max-width:760px){.xp-admin-grid{grid-template-columns:1fr}.xp-list{max-height:300px}.xp-mode .btn,.xp-editor [data-xp-save]{min-height:44px}}

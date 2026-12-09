@@ -9,6 +9,19 @@ Die Firebase-Webkonfiguration und die Realtime-Database-URL sind bereits im Proj
 3. Den kompletten Inhalt aus `firebase-database.rules.json` einfügen.
 4. **Publish / Veröffentlichen**.
 
+## Neu in v44: XP anpassen auf `admin.html`
+
+1. Firebase Console → **Realtime Database** → **Regeln**: den kompletten Inhalt von `firebase-database.rules.json` einfügen → **Veröffentlichen**.
+
+Geändert hat sich:
+
+| Pfad | Änderung |
+|---|---|
+| `leaderboard/<uid>` | Admins dürfen einen **bestehenden** Eintrag aktualisieren (die XP müssen weiter genau dem Stand in `players/<uid>/xp/total` entsprechen). Neue Einträge legt weiterhin nur der Spieler selbst an. |
+| `adminLog/<zeit>_<zufall>` | **Neu:** Protokoll der XP-Änderungen. Lesen und anlegen nur für Admins, bestehende Einträge kann niemand ändern oder löschen. |
+
+`players/<uid>/xp` durften Admins schon vorher schreiben. Storage- und Firestore-Regeln bleiben unverändert.
+
 ## Neu in v33: Nutzung & Kosten auf `admin.html`
 
 Auf `admin.html` gibt es den Bereich **„📊 Nutzung & Kosten“**. Er hat zwei Teile.

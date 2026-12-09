@@ -53,6 +53,7 @@
     dbm.onValue(dbm.ref(context.db, 'moderatorRequests'), snap => renderRequests(snap.val() || {}), error => showListError('request-list', error));
     dbm.onValue(dbm.ref(context.db, 'moderators'), snap => { renderModerators(snap.val() || {}); syncStorage(snap.val() || {}); }, error => showListError('moderator-list', error));
     startUpkeep(context);
+    startXp(context);
     startUsage(context);
   }
 
@@ -167,6 +168,106 @@
       ? `<div class="usage-summary is-over">💶 Über dem Freikontingent ≈ <strong>${esc(U.fmtMoney(data.costEur))}</strong> diesen Monat <small>(grobe Schätzung – die echte Rechnung steht in der Google Cloud Console)</small></div>`
       : `<div class="usage-summary is-ok">✓ Alles im Freikontingent – geschätzte Kosten <strong>${esc(U.fmtMoney(0))}</strong> <small>(grobe Schätzung – die echte Rechnung steht in der Google Cloud Console)</small></div>`;
     return summary + `<div class="usage-groups">${rows}</div>`;
+  }
+
+
+  // ================================================================ v44: XP anpassen
+  const Progress = () => window.SylasphereProgress;
+  const xpState = { accounts: [], selected: null, mode: 'add', amount: '', reason: '', busy: false };
+  function startXp(context) {
+    const Store = window.SylasphereProgressStore;
+    if (!Store || !$('admin-xp')) return;
+    const load = async () => {
+      $('xp-list').innerHTML = '<p class="microcopy">Lade …</p>';
+      try {
+        const uids = await keysOf(context, 'players');
+        xpState.accounts = await Store.adminAccounts(context, uids);
+        if (xpState.selected) xpState.selected = xpState.accounts.find(a => a.uid === xpState.selected.uid) || null;
+        renderXpList(); renderXpEditor(context);
+      } catch (error) { $('xp-list').innerHTML = `<div class="notice notice--error">${esc(Account.errorText(error))}</div>`; }
+      loadXpLog(context);
+    };
+    $('xp-search').addEventListener('input', renderXpList);
+    $('xp-refresh').addEventListener('click', load);
+    $('xp-list').addEventListener('click', event => {
+      const row = event.target.closest('[data-xp-uid]');
+      if (!row) return;
+      xpState.selected = xpState.accounts.find(a => a.uid === row.dataset.xpUid) || null;
+      xpState.amount = ''; xpState.reason = '';
+      renderXpList(); renderXpEditor(context);
+      $('xp-editor').querySelector('[data-xp-amount]')?.focus({ preventScroll: true });
+    });
+    load();
+  }
+  const accountName = a => a.name || `Ohne Namen (${a.uid.slice(0, 6)}…)`;
+  function renderXpList() {
+    const box = $('xp-list');
+    const q = String($('xp-search').value || '').trim().toLocaleLowerCase('de');
+    const all = xpState.accounts;
+    const hits = all.filter(a => !q || accountName(a).toLocaleLowerCase('de').includes(q) || a.uid.toLowerCase().startsWith(q));
+    if (!all.length) { box.innerHTML = '<p class="microcopy">Noch keine Konten mit Profil oder XP.</p>'; return; }
+    if (!hits.length) { box.innerHTML = '<p class="microcopy">Kein Treffer.</p>'; return; }
+    const shown = hits.slice(0, 40);
+    box.innerHTML = shown.map(a => { const info = Progress().levelInfo(a.xp); return `<button type="button" class="admin-row xp-row${xpState.selected?.uid === a.uid ? ' is-selected' : ''}" data-xp-uid="${esc(a.uid)}"><span class="account-avatar">${esc(accountName(a).charAt(0).toUpperCase())}</span><span class="admin-person"><strong>${esc(accountName(a))}</strong><span>Stufe ${info.level} · ${fmtXp(a.xp)} XP${a.board ? ' · 🏆 Bestenliste' : ''}</span></span></button>`; }).join('')
+      + (hits.length > shown.length ? `<p class="microcopy">… und ${hits.length - shown.length} weitere – Suche verfeinern.</p>` : '');
+  }
+  const fmtXp = n => Number(n || 0).toLocaleString('de-DE');
+  function renderXpEditor(context) {
+    const box = $('xp-editor');
+    const a = xpState.selected;
+    if (!a) { box.innerHTML = '<p class="microcopy">Links einen Spieler wählen.</p>'; return; }
+    const info = Progress().levelInfo(a.xp);
+    box.innerHTML = `<div class="xp-editor-head"><strong>${esc(accountName(a))}</strong><span>Aktuell: <b>${fmtXp(a.xp)} XP</b> · Stufe ${info.level}${a.hasXp ? '' : ' (noch kein XP-Eintrag)'}</span><small><code>${esc(a.uid)}</code></small></div>
+      <div class="xp-mode" role="radiogroup" aria-label="Art der Änderung"><button type="button" role="radio" data-xp-mode="add" aria-checked="${xpState.mode === 'add'}" class="btn btn--small ${xpState.mode === 'add' ? 'btn--primary' : 'btn--ghost'}">± Betrag</button><button type="button" role="radio" data-xp-mode="set" aria-checked="${xpState.mode === 'set'}" class="btn btn--small ${xpState.mode === 'set' ? 'btn--primary' : 'btn--ghost'}">Setzen auf</button></div>
+      <label class="field-group"><span class="field-label">${xpState.mode === 'add' ? 'Betrag (z. B. 50 oder -20)' : 'Neuer XP-Stand'}</span><input class="input" data-xp-amount inputmode="numeric" autocomplete="off" value="${esc(xpState.amount)}" placeholder="${xpState.mode === 'add' ? '+50' : String(a.xp)}"></label>
+      <label class="field-group"><span class="field-label">Grund (optional)</span><input class="input" data-xp-reason maxlength="200" autocomplete="off" value="${esc(xpState.reason)}" placeholder="z. B. Spieleabend offline am 6.12."></label>
+      <div class="xp-preview" data-xp-preview></div>
+      <button type="button" class="btn btn--primary" data-xp-save>Speichern</button>`;
+    const preview = () => {
+      const plan = Progress().adminXpPlan(a.hasXp ? { total: a.xp } : null, xpState.mode, xpState.amount);
+      const out = box.querySelector('[data-xp-preview]'), save = box.querySelector('[data-xp-save]');
+      save.disabled = !plan.ok || plan.delta === 0 || xpState.busy;
+      if (!String(xpState.amount).trim()) { out.innerHTML = '<p class="microcopy">Vorschau erscheint nach der Eingabe.</p>'; return plan; }
+      if (!plan.ok) { out.innerHTML = `<div class="notice notice--warning">${esc(plan.error)}</div>`; return plan; }
+      const sign = plan.delta > 0 ? '+' : '';
+      const lvl = plan.after.level === plan.before.level ? `bleibt Stufe ${plan.after.level}` : `Stufe ${plan.before.level} → <b>${plan.after.level}</b>`;
+      out.innerHTML = `<div class="notice ${plan.delta < 0 ? 'notice--warning' : 'notice--success'}"><strong>${fmtXp(plan.from)} → ${fmtXp(plan.to)} XP</strong> (${sign}${fmtXp(plan.delta)}) · ${lvl}
+        ${plan.gained.length ? `<br>Neu freigeschaltet: <span class="xp-emotes">${plan.gained.join(' ')}</span>` : ''}${plan.lost.length ? `<br>Wieder gesperrt: <span class="xp-emotes">${plan.lost.join(' ')}</span>` : ''}
+        ${plan.clamped ? `<br><small>Begrenzt auf ${plan.to ? 'höchstens ' + fmtXp(plan.to) : '0'} XP.</small>` : ''}<br><small>Freigeschaltete Emotes danach: ${Progress().unlockedEmotes(plan.to).join(' ') || 'nur die Grundausstattung'}</small></div>`;
+      return plan;
+    };
+    preview();
+    box.querySelectorAll('[data-xp-mode]').forEach(btn => btn.addEventListener('click', () => { xpState.mode = btn.dataset.xpMode; renderXpEditor(context); box.querySelector('[data-xp-amount]')?.focus({ preventScroll: true }); }));
+    const amount = box.querySelector('[data-xp-amount]');
+    amount.addEventListener('input', () => { xpState.amount = amount.value; preview(); });
+    amount.addEventListener('keydown', e => { if (e.key === 'Enter') box.querySelector('[data-xp-save]').click(); });
+    box.querySelector('[data-xp-reason]').addEventListener('input', e => { xpState.reason = e.target.value; });
+    box.querySelector('[data-xp-save]').addEventListener('click', async event => {
+      const plan = preview();
+      if (!plan.ok || !plan.delta) return;
+      if (!confirm(`XP von ${accountName(a)} ändern?\n\n${fmtXp(plan.from)} → ${fmtXp(plan.to)} XP (Stufe ${plan.before.level} → ${plan.after.level})${xpState.reason.trim() ? `\nGrund: ${xpState.reason.trim()}` : ''}`)) return;
+      const button = event.currentTarget;
+      xpState.busy = true; button.disabled = true; button.textContent = 'Speichere …';
+      try {
+        const result = await window.SylasphereProgressStore.adminSetXp(context, { uid: a.uid, name: a.name, mode: xpState.mode, amount: xpState.amount, reason: xpState.reason });
+        Object.assign(a, { xp: result.plan.to, hasXp: true });
+        xpState.amount = ''; xpState.reason = '';
+        App.toast(`✓ ${accountName(a)}: jetzt ${fmtXp(result.plan.to)} XP (Stufe ${result.plan.after.level})${result.leaderboard ? ' – Bestenliste aktualisiert' : ''}.`, 'success');
+      } catch (error) {
+        const denied = /permission/i.test(String(error?.code || error?.message));
+        App.toast(denied ? 'Firebase lehnt ab – sind die Regeln für v44 veröffentlicht? (FIREBASE_SETUP.md → v44)' : (error.code === 'sylasphere/xp-invalid' ? error.message : Account.errorText(error)), 'error');
+      } finally { xpState.busy = false; renderXpList(); renderXpEditor(context); loadXpLog(context); }
+    });
+  }
+  async function loadXpLog(context) {
+    const box = $('xp-log');
+    try {
+      const entries = await window.SylasphereProgressStore.adminLogList(context, 15);
+      if (!entries.length) { box.innerHTML = '<p class="microcopy">Noch keine Änderungen.</p>'; return; }
+      box.innerHTML = entries.map(e => { const d = Number(e.to) - Number(e.from); return `<div class="admin-row xp-log-row"><div><strong>${esc(e.name || String(e.uid || '').slice(0, 8))}: ${fmtXp(e.from)} → ${fmtXp(e.to)} XP <small>(${d > 0 ? '+' : ''}${fmtXp(d)})</small></strong><span>${esc(when(e.at))} · von ${esc(e.byName || String(e.by || '').slice(0, 8))}${e.reason ? ` · „${esc(e.reason)}“` : ''}</span></div></div>`; }).join('');
+    } catch (error) {
+      box.innerHTML = /permission/i.test(String(error?.code || error?.message)) ? '<div class="notice notice--warning">Protokoll nicht lesbar – sind die Firebase-Regeln für v44 veröffentlicht? (FIREBASE_SETUP.md → v44)</div>' : `<div class="notice notice--error">${esc(Account.errorText(error))}</div>`;
+    }
   }
 
   // v28: Alte Räume löschen, Emote-Liste für die Firebase-Regeln abgleichen

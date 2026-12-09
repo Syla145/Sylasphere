@@ -108,7 +108,8 @@ const V=ctx.window.SchmobinValidator;
  ok(host.load().players.find(p=>p.id===p1.userId).score===100,'online: falsch → −Einsatz');
  await host.restoreScores(pre,{unresolve:fq.id});await tick(20);ok(host.load().players.find(p=>p.id===p1.userId).score===300,'online: Rückgängig im Finale');
  await host.goTo(3,0);await tick(20);ok(host.load().status==='finished','online: Ende nach der letzten Runde');
- const rulesChanged=require('child_process').execSync('git diff --name-only HEAD -- firebase-database.rules.json storage.rules firestore.rules',{cwd:root}).toString().trim();
+ let v34='';try{v34=require('child_process').execSync('git rev-list -n1 --grep="^v34:" HEAD',{cwd:root}).toString().trim()}catch(e){} // v44: spätere Versionen dürfen Regeln ändern – geprüft wird der v34-Commit
+ const rulesChanged=v34?require('child_process').execSync(`git diff --name-only ${v34}^ ${v34} -- firebase-database.rules.json storage.rules firestore.rules`,{cwd:root}).toString().trim():'';
  ok(rulesChanged==='','keine Firebase-Regeländerung nötig');
  console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);
 })().catch(e=>{console.error(e);process.exit(1)});

@@ -188,8 +188,46 @@
     return true;
   }
 
+
+  // ---------- v44: XP anpassen (nur Admins, admin.html) ----------
+  /** Konten mit Profil oder XP: [{ uid, name, xp, board }] – uids z. B. aus einer shallow-Abfrage von players */
+  async function adminAccounts(context, uids) {
+    const rows = await Promise.all(uids.map(async uid => {
+      const [profile, xp] = await Promise.all([read(context, `players/${uid}/profile`), read(context, `players/${uid}/xp`)]);
+      return { uid, name: String(profile?.name || '').trim(), board: Boolean(profile?.board), xp: Math.max(0, Math.round(Number(xp?.total) || 0)), hasXp: Boolean(xp) };
+    }));
+    return rows.sort((a, b) => (a.name || '~').localeCompare(b.name || '~', 'de') || b.xp - a.xp);
+  }
+  /**
+   * XP eines Kontos setzen: players/<uid>/xp (total neu, Rest beibehalten), dann leaderboard/<uid>
+   * (nur falls vorhanden – die Regel vergleicht mit dem neuen total, deshalb nacheinander), zuletzt adminLog/<zeit>.
+   * mode 'set' | 'add'. → { plan, leaderboard, logKey }
+   */
+  async function adminSetXp(context, { uid, name, mode, amount, reason }) {
+    const dbm = dbOf(context);
+    const me = context.auth.currentUser;
+    const prev = (await dbm.get(refOf(context, `players/${uid}/xp`))).val(); // Fehler hier nicht schlucken – sonst ginge day/dayXp verloren
+    const plan = Progress().adminXpPlan(prev, mode, amount);
+    if (!plan.ok) throw Object.assign(new Error(plan.error), { code: 'sylasphere/xp-invalid' });
+    await dbm.set(refOf(context, `players/${uid}/xp`), plan.node);
+    let board = false;
+    const entry = (await dbm.get(refOf(context, `leaderboard/${uid}`))).val();
+    if (entry) { await dbm.update(refOf(context, `leaderboard/${uid}`), { xp: plan.to }); board = true; }
+    const at = Date.now();
+    const logKey = `${at}_${Math.random().toString(36).slice(2, 7)}`;
+    const log = clean({ at, by: me.uid, byName: String(me.displayName || me.email || '').slice(0, 60) || undefined, uid, name: String(name || '').slice(0, 60) || undefined, from: plan.from, to: plan.to, reason: String(reason || '').trim().slice(0, 200) || undefined });
+    await dbm.set(refOf(context, `adminLog/${logKey}`), log);
+    return { plan, leaderboard: board, logKey };
+  }
+  /** Letzte Einträge aus adminLog (neueste zuerst) */
+  async function adminLogList(context, limit = 15) {
+    const dbm = dbOf(context);
+    const snap = await dbm.get(dbm.query(refOf(context, 'adminLog'), dbm.limitToLast(limit)));
+    return Object.entries(snap.val() || {}).map(([key, e]) => Object.assign({ key }, e)).sort((a, b) => (b.at || 0) - (a.at || 0));
+  }
+
   window.SylasphereProgressStore = {
     saveGame, readXp, watchPlayer, loadProfile, saveProfile, syncLeaderboard, leaderboard, loadModStats,
-    rememberRoom, cleanupAllRooms, syncEmotes, ROOM_MAX_AGE_OWN, ROOM_MAX_AGE_ALL
+    rememberRoom, cleanupAllRooms, syncEmotes, adminAccounts, adminSetXp, adminLogList, ROOM_MAX_AGE_OWN, ROOM_MAX_AGE_ALL
   };
 })();

@@ -91,8 +91,15 @@
         "xp"
       ],
       "$uid": {
-        ".write": "auth != null && auth.uid === $uid && auth.provider !== 'anonymous'",
+        ".write": "auth != null && ((auth.uid === $uid && auth.provider !== 'anonymous') || (root.child('admins').child(auth.uid).val() === true && data.exists() && newData.exists()))",
         ".validate": "newData.hasChildren(['name','xp']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 28 && newData.child('xp').isNumber() && newData.child('xp').val() === root.child('players').child($uid).child('xp').child('total').val()"
+      }
+    },
+    "adminLog": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$id": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true && !data.exists()",
+        ".validate": "$id.matches(/^[0-9]{13}_[a-z0-9]{1,8}$/) && newData.hasChildren(['at','by','uid','from','to']) && newData.child('at').isNumber() && newData.child('at').val() <= now + 60000 && newData.child('by').val() === auth.uid && newData.child('uid').isString() && newData.child('uid').val().length > 0 && newData.child('uid').val().length <= 128 && newData.child('from').isNumber() && newData.child('to').isNumber() && newData.child('to').val() >= 0 && (!newData.child('reason').exists() || (newData.child('reason').isString() && newData.child('reason').val().length <= 200)) && (!newData.child('name').exists() || (newData.child('name').isString() && newData.child('name').val().length <= 60)) && (!newData.child('byName').exists() || (newData.child('byName').isString() && newData.child('byName').val().length <= 60))"
       }
     },
     "modStats": {
