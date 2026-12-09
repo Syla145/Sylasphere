@@ -204,6 +204,8 @@ Alle Spielmodi mit Erklärung und spielbarer Demo stehen auf **`spielmodi.html`*
 | ✍ | Lückentext | Wort eintippen, der Moderator bestätigt (Rechtschreibung ist egal) |
 | ✎ | Fight List | Möglichst viele passende Begriffe sammeln. Jeder Treffer bringt die „Punkte je Treffer“ (optional mit Höchstpunkten). Das System zählt die Treffer, auch mit kleinen Tippfehlern, und du kannst die Zahl pro Spieler anpassen |
 | ⌖ | Hotspot | Auf einem Bild die gesuchte Stelle treffen |
+| ◎ | Punktlandung | Wie Hotspot, aber jeder zieht einen Kreis um die vermutete Stelle (Größe frei, auch übers ganze Bild). Nur der kleinste Kreis, der den Zielpunkt enthält, bekommt die Punkte |
+| 🎚️ | Wavelength | Zwei Pole (z. B. kalt ↔ heiß), ein Begriff und eine geheime Zielposition: Alle drehen den Zeiger, Zonen 4 / 3 / 2 / 0 (Breite einstellbar). Zeiger am Beamer erst bei der Auflösung |
 | ▥ | Publikums-Duell | Die häufigste Umfrage-Antwort finden |
 | ◎ | Dilemma | Punkte für die Antwort der Mehrheit – nur ab 2 Stimmen; wählen alle unterschiedlich, gibt es „Keine Mehrheit“ und 0 Punkte |
 | ⚡ | Buzzer | Wer zuerst buzzert, darf antworten, der Moderator entscheidet |
@@ -211,7 +213,7 @@ Alle Spielmodi mit Erklärung und spielbarer Demo stehen auf **`spielmodi.html`*
 | ▦ | 3×3-Grid | Neun Felder, jedes muss zu seiner Zeile und Spalte passen. Alle tippen gleichzeitig, das System prüft pro Feld vor, du drehst Fehler per Tipp um. Punkte pro Feld plus Bonus fürs volle Grid |
 | ⏱ | Zeitduell | Bilder-Duell mit Schachuhr: reihum raten, Passen kostet Zeit, wer auf 0 fällt, scheidet aus. Punkte nach Platzierung. Mündlich oder getippt |
 
-Das Beispiel-Quiz **„Sylasphere: Showtime“** enthält alle 19 Spielmodi. (Higher / Lower ist seit v24 aus der Auswahl entfernt; alte Quizze mit solchen Fragen laufen weiter.)
+Das Beispiel-Quiz **„Sylasphere: Showtime“** enthält alle 21 Spielmodi. (Higher / Lower ist seit v24 aus der Auswahl entfernt; alte Quizze mit solchen Fragen laufen weiter.)
 
 **Antworten zählen automatisch:** Spieler müssen nichts abschicken. Was beim Ende der Zeit (oder wenn du die Antworten schließt) eingetippt oder ausgewählt ist, zählt. Nur bei der Song-Enthüllung („Abschicken“), der Hinweis-Kaskade und der Bild-Enthüllung („Einloggen“) gibt man die Antwort bewusst ab, weil dort die frühe Antwort mehr Punkte bringt. **„Zeitduell – Demo“** enthält zwei fertige Zeitduelle. Wie man einen neuen Spielmodus ergänzt, steht in `js/question-types/README.md`.
 
@@ -257,7 +259,7 @@ Hinweis: Das Moderator-Gerät führt die Uhr. Es sollte während des Duells geö
 
 Eine Runde kann statt „Normale Runde“ das Format **▦ Themen-Brett** haben (Editor → Runde → Format).
 - **Aufbau:** Standard 5 Themen × 3 Fragen mit 100 / 300 / 500 Punkten. Anzahl der Themen, Fragen pro Thema und die Punkte je Zeile sind einstellbar. Im Editor siehst du das Raster: Frage antippen = bearbeiten, am Griff ⠿ in ein anderes Feld ziehen (tauscht die Fragen). Am Handy geht das über „Frage … in Feld … verschieben“.
-- **Erlaubte Spielmodi:** Multiple Choice, Schätzfrage, Song-Enthüllung, Hinweis-Kaskade und Bild-Enthüllung – jeweils **richtig oder falsch, keine Teilpunkte**. Schätzfrage: richtig, wenn der Tipp innerhalb der Toleranz liegt (ohne Toleranz nur exakt).
+- **Erlaubte Spielmodi:** Multiple Choice, Schätzfrage, Lückentext, Song-Enthüllung, Hinweis-Kaskade und Bild-Enthüllung – jeweils **richtig oder falsch, keine Teilpunkte**. Schätzfrage: richtig, wenn der Tipp innerhalb der Toleranz liegt (ohne Toleranz nur exakt).
 - **Ablauf:** Reihum in der Lobby-Reihenfolge. Wer dran ist, wählt am Handy ein Feld und antwortet allein: richtig = Feldwert, falsch = 0. Der Beamer zeigt das große Brett, wer dran ist und wer als Nächstes kommt; gespielte Felder werden grau mit Avatar.
 - **Mitraten** (im Editor abschaltbar, Standard an): Die anderen sehen die Frage und raten ohne Punkte mit. Bei der Auflösung steht „Hätten es auch gewusst: …“.
 - **Nur volle Runden:** Reicht der Rest nicht mehr für eine volle Runde (jeder einmal), spielen alle die übrigen Felder gemeinsam mit normaler Wertung. Das nächste Brett beginnt bei dem, der als Nächstes dran gewesen wäre.
@@ -266,7 +268,7 @@ Eine Runde kann statt „Normale Runde“ das Format **▦ Themen-Brett** haben 
 
 ### Einsatz-Finale (seit v34)
 
-Im Editor (Quiz-Einstellungen) **„💰 Letzte Frage als Einsatz-Finale“** anhaken. Die letzte Frage des Quiz (Multiple Choice, Schätzfrage, Song-Enthüllung, Hinweis-Kaskade oder Bild-Enthüllung, nicht in einem Brett) wird dann so gespielt:
+Im Editor (Quiz-Einstellungen) **„💰 Letzte Frage als Einsatz-Finale“** anhaken. Die letzte Frage des Quiz (Multiple Choice, Schätzfrage, Lückentext, Song-Enthüllung, Hinweis-Kaskade oder Bild-Enthüllung, nicht in einem Brett) wird dann so gespielt:
 1. **💰 Einsätze einsammeln:** Alle sehen nur das Thema und setzen geheim 0 bis alle eigenen Punkte (wer 0 oder weniger hat, bis 100).
 2. Dann läuft die Frage normal. **Richtig = +Einsatz, falsch = −Einsatz.**
 3. **Auflösung Spieler für Spieler** vom Letzten zum Ersten: Antwort → Einsatz → neue Punkte, jeweils per Leertaste. Die Rangliste bleibt bis zum Ende verborgen.

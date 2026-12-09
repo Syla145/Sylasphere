@@ -925,6 +925,65 @@
             "autoAdvance": 0
           }
         ]
+      },
+      {
+        "id": "show_round_gespuer",
+        "title": "Gespür & Punktlandung",
+        "pointsMultiplier": 1,
+        "questions": [
+          {
+            "id": "show_wl_kaffee",
+            "type": "wavelength",
+            "category": "Essen & Trinken",
+            "points": 100,
+            "text": "Wo liegt der Begriff auf der Skala?",
+            "leftLabel": "kalt",
+            "rightLabel": "heiß",
+            "clue": "Kaffee",
+            "target": 80,
+            "zones": [
+              2,
+              6,
+              10
+            ]
+          },
+          {
+            "id": "show_wl_film",
+            "type": "wavelength",
+            "category": "Filme & Serien",
+            "points": 100,
+            "text": "Wo liegt der Film auf der Skala?",
+            "leftLabel": "Kinderfilm",
+            "rightLabel": "Horrorfilm",
+            "clue": "Harry Potter",
+            "target": 38,
+            "zones": [
+              3,
+              8,
+              13
+            ]
+          },
+          {
+            "id": "show_pp_rom",
+            "type": "pinpoint",
+            "category": "Geografie",
+            "points": 100,
+            "text": "Wo liegt Rom?",
+            "image": "./assets/Weltkarte.jpg",
+            "targetX": 51.2,
+            "targetY": 47.2
+          },
+          {
+            "id": "show_pp_sydney",
+            "type": "pinpoint",
+            "category": "Geografie",
+            "points": 100,
+            "text": "Wo liegt Sydney?",
+            "image": "./assets/Weltkarte.jpg",
+            "targetX": 89.1,
+            "targetY": 77.7
+          }
+        ]
       }
     ]
   }

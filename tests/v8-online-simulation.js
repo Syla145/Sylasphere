@@ -66,12 +66,16 @@ const Online=ctx.window.JHQuizOnlineSession; const quiz=JSON.parse(fs.readFileSy
    if(q.type==='survey') return winningSurveyId(q);
    if(q.type==='consensus') return q.options[0]?.id;
    if(q.type==='hotspot') return {x:q.targetX,y:q.targetY};
+   if(q.type==='pinpoint') return {x:q.targetX,y:q.targetY,rad:3}; // v41
+   if(q.type==='wavelength') return {v:q.target};
+   if(q.type==='clue-cascade'||q.type==='image-reveal') return {text:q.solution};
+   if(q.type==='song-reveal') return {title:q.songTitle,artist:q.artist};
    if(q.type==='buzzer') return q.solution || null;
    return null;
  }
  // Complete the remaining showcase so every online question type, round transition
  // and the final state passes through the Firebase transport at least once.
- let safety=20;
+ let safety=80; // v41: Showtime wächst mit jedem Spielmodus
  while(host.load().status!=='finished' && safety-->0){
    const current=host.getCurrent(host.load()).question;
    ok(Boolean(current),'online showcase has current question');

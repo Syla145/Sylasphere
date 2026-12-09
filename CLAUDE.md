@@ -32,7 +32,7 @@ Alle Texte, Commits und Antworten auf **Deutsch**.
 - `tests/` – Node-Tests ohne Abhängigkeiten: `node tests/<datei>.js` (alle sollten „0 failed“ melden).
 
 ## Arbeitsweise
-- Versionen in Schritten (zuletzt **v40**). Pro Version: `APP_VERSION` in `js/core/app.js` hochzählen, Eintrag in `CHANGELOG.md`, README bei Bedarf, einen Test `tests/v<NN>-<thema>.js` ergänzen, alle Tests laufen lassen.
+- Versionen in Schritten (zuletzt **v41**). Pro Version: `APP_VERSION` in `js/core/app.js` hochzählen, Eintrag in `CHANGELOG.md`, README bei Bedarf, einen Test `tests/v<NN>-<thema>.js` ergänzen, alle Tests laufen lassen.
 - Einfach, robust, gut erweiterbar; Darstellung, Daten und Spiellogik getrennt halten. Muss auf Handy **und** Desktop gut bedienbar sein.
 - UI im Browser prüfen (Playwright/Chromium ist in der Cloud-Umgebung vorhanden): lokalen Server starten (`python3 -m http.server`), Handy-Breite 390 px und Desktop ansehen. Namen dürfen nie von Avataren/Emojis verdeckt werden.
 - **Designs dürfen den Originalnamen ihres Vorbilds tragen** (z. B. „Mario Kart“), weil die Seite nur im privaten Kreis genutzt wird.
@@ -40,7 +40,7 @@ Alle Texte, Commits und Antworten auf **Deutsch**.
   Weiterhin verboten (das Repo ist öffentlich): Logos, Figuren, Original-Grafiken, Original-Schriften und Original-Sounds der Vorbilder.
   Erlaubt: Farbwelt, Formen, Muster, Animationen und selbst erzeugte Sounds im Stil davon.
 - Schriften nur frei lizenziert (z. B. OFL) und lokal in `assets/fonts/` (mit Lizenzdatei), keine externen Ressourcen (kein Google-Fonts-Link, kein CDN).
-- Spielmodi weiterhin mit eigenen Namen (keine geschützten Namen).
+- Spielmodi weiterhin mit eigenen Namen (keine geschützten Namen). Ausnahme auf Josefs Wunsch: **„Wavelength“** (v41) – wie bei den Designs nur im privaten Kreis; wird die Seite öffentlich, umbenennen.
 - Kosten: kostenlos bzw. nahe null halten (Firebase-Freikontingente).
 - Einstellungen pro Gerät in localStorage mit Präfix `sylasphere:`; alles, was stört (Sound, Vibration, Reaktionen), muss in ⚙️ abschaltbar sein.
 - **Kein Pull Request mehr:** Fertige Versionen direkt auf `main` committen und pushen (Commit-Titel „vNN: …“) und Josef danach eine kurze Testanleitung (mit Screenshots) schicken.

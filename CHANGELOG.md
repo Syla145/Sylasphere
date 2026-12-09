@@ -1,5 +1,13 @@
 # Sylasphere – Changelog
 
+## v41 – Neue Spielmodi: Wavelength + Punktlandung
+- **🎚️ Wavelength:** Du legst zwei Pole (z. B. „kalt ↔ heiß“), einen Begriff („Kaffee“) und geheim die Zielposition fest. Alle drehen gleichzeitig den Zeiger auf dem Halbkreis (ziehen oder Regler). Punkte nach Zone: 4 (Mitte) / 3 / 2 / 0 – umgerechnet auf die Fragenpunkte (100 / 75 / 50 / 0). Zonenbreite im Editor einstellbar (Standard ±2 / ±6 / ±10 von 100). Am Beamer ist die Skala bis zur Auflösung verdeckt; dann erscheinen die farbigen Zonen und alle Zeiger mit Avatar. Online steht die Zielposition nicht in der Spieler-Frage.
+- **◎ Punktlandung:** Wie Hotspot, aber jeder setzt einen Kreis (Mitte antippen, Größe mit dem Regler – auch übers ganze Bild). Nur wer den **kleinsten Kreis, der den Zielpunkt enthält**, hat, bekommt die Punkte (gleich große Kreise: alle). Bei der Auflösung zeigt der Beamer Zielpunkt, alle Kreise (Sieger grün mit 🏆) und Namen, die sich nicht überdecken.
+- **Lückentext im Einsatz-Finale (und im Themen-Brett):** zählt als richtig, wenn du ihn in der Prüfliste mit ✓ bestätigst.
+- Demo: neue Runde „Gespür & Punktlandung“ im Showtime-Quiz (Kaffee, Harry Potter, Rom, Sydney). Beide Modi mit Erklärung, Neu-Karte, spielbarer Demo und Editor-Vorschau.
+- Ältere Tests zählen die Demo-Fragen jetzt aus den Daten statt mit festen Zahlen.
+- Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v41-neue-modi.js`.
+
 ## v40 – Startseite ohne Scrollen
 - **Am Desktop passt die Startseite jetzt auf einen Bildschirm** (geprüft bei 1920×950, 1536×730, 1440×780, 1366×650 und 1280×620, angemeldet und als Gast): Überschrift links, Begrüßung, Raumcode, Profil, Kacheln und Spielmodi rechts. Die Überschrift richtet sich nach der Fensterhöhe; auf Laptop-Höhen zeigen die Kacheln nur Symbol und Titel, bei sehr niedrigen Fenstern entfallen Abzeichen und Untertitel.
 - Handy unverändert.

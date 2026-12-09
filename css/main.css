@@ -1844,3 +1844,43 @@ html[data-motion="reduced"] .beamer-mode-card,html[data-motion="reduced"] .mode-
 .mode-screens.is-single{grid-template-columns:1fr}
 @media(max-width:900px){.ed-preview-grid{grid-template-columns:1fr}}
 .mode-screens.is-single figcaption{display:none}
+
+/* ---------- v41: Punktlandung ---------- */
+.pinpoint-circle{position:absolute;border-radius:50%;transform:translate(-50%,-50%);aspect-ratio:1/1;height:auto;pointer-events:none;border:3px solid rgba(var(--accent-rgb),.95);background:rgba(var(--accent-rgb),.14);box-shadow:0 0 0 2px rgba(var(--bg-rgb),.35)}
+.pinpoint-circle.is-mine{border-style:solid}
+.pinpoint-circle.is-hit{border-color:rgba(var(--warning-rgb),.95);background:rgba(var(--warning-rgb),.12)}
+.pinpoint-circle.is-miss{border-color:rgba(var(--danger-rgb),.8);background:rgba(var(--danger-rgb),.08);border-style:dashed}
+.pinpoint-circle.is-winner{border-color:var(--success);background:rgba(var(--success-rgb),.2);border-width:4px;box-shadow:0 0 0 3px rgba(var(--success-rgb),.3),0 0 30px rgba(var(--success-rgb),.35)}
+.pinpoint-controls{margin-top:4px}
+.pinpoint-size{width:100%;accent-color:var(--accent);min-height:44px}
+.pinpoint-stage .hotspot-marker--target{z-index:4}
+
+/* ---------- v41: Wavelength (Halbkreis wie im Brettspiel, Farben aus dem Design) ---------- */
+.wl-stage{display:grid;gap:14px;justify-items:center}
+.wl-clue{display:grid;justify-items:center;gap:2px;padding:10px 22px;border-radius:999px;border:2px solid rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12);text-align:center}
+.wl-clue strong{font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.1;overflow-wrap:anywhere}
+.wl-dial{width:min(100%,560px);display:grid;gap:6px}
+.wl-arc{position:relative}
+.wl-svg{display:block;width:100%;height:auto;touch-action:none;overflow:visible}
+.wl-face{fill:rgba(var(--overlay-rgb),.10);stroke:rgba(var(--overlay-rgb),.35);stroke-width:2}
+.wl-band{stroke:rgba(var(--bg-rgb),.6);stroke-width:.6}
+.wl-band--2{fill:var(--warning)}
+.wl-band--3{fill:var(--danger)}
+.wl-band--4{fill:var(--accent2,var(--accent))}
+.wl-band-label{font:800 9px/1 var(--font-ui,system-ui);fill:var(--bg-deep,#0a1020);text-anchor:middle;dominant-baseline:middle}
+.wl-cover{fill:rgba(var(--bg-rgb),.55);stroke:rgba(var(--overlay-rgb),.25);stroke-width:1;stroke-dasharray:3 3}
+.wl-cover-text{font:800 34px/1 var(--font-ui,system-ui);fill:rgba(var(--overlay-rgb),.35);text-anchor:middle;dominant-baseline:middle}
+.wl-needle{stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.wl-needle--player{stroke:rgba(var(--overlay-rgb),.55);stroke-width:2.2}
+.wl-needle--player.is-p4,.wl-needle--player.is-p3,.wl-needle--player.is-p2{stroke:var(--text)}
+.wl-hub{fill:var(--danger);stroke:rgba(var(--bg-rgb),.5);stroke-width:2}
+.wl-poles{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:clamp(.95rem,2.4vw,1.25rem)}
+.wl-pole--right{text-align:right}
+.wl-pin{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.wl-pin .present-pin i{width:30px;height:30px;font-size:1rem}
+.wl-pin.is-hit .present-pin i{border-color:var(--success)}
+.wl-range{width:min(100%,560px);justify-self:center;accent-color:var(--accent);min-height:44px}
+.wl-editor{max-width:420px}
+.beamer .wl-dial{width:min(100%,82vh)}
+.beamer .wl-clue strong{font-size:clamp(2rem,3.4vw,3.4rem)}
+.beamer .wl-poles{font-size:clamp(1.3rem,2vw,2rem)}

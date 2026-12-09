@@ -61,6 +61,12 @@
       return { points: verdict ? base : 0, detail: verdict ? 'Vom Moderator als richtig gewertet' : 'Als falsch gewertet' };
     },
 
+    // v41: Themen-Brett / Einsatz-Finale – richtig nur mit ✓ des Moderators (ohne Prüfung: exakter Treffer)
+    judge(q, answer, { result, playerId } = {}) {
+      if (!String(answer ?? '').trim()) return false;
+      return result?.verdicts && playerId in result.verdicts ? result.verdicts[playerId] === true : matches(q, answer);
+    },
+
     solutionText(q) {
       const list = accepted(q);
       return list.length > 1 ? `${list[0]} (auch: ${list.slice(1).join(', ')})` : (list[0] || '');
