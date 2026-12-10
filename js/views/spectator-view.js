@@ -146,13 +146,14 @@
       if (shown.dataset.renderKey !== `duel:${current.question.id}`) shown.replaceChildren();
       shown.dataset.renderKey = `duel:${current.question.id}`;
       Renderers.renderPlayer(current.question, shown, { readOnly: true, reveal: resolved, result, game: state.game || null, players: state.players, role: 'spectator' });
-      els['spectator-stats'].innerHTML = resolved && !window.SylasphereDesigns?.sceneFor(current.question.type, 'beamer') ? `<div class="reveal-box"><span>Ergebnis</span><strong>${App.escapeHTML(Quiz.correctAnswerText(current.question, result) || '–')}</strong></div>` : '';
+      els['spectator-stats'].innerHTML = resolved && !window.SylasphereDesigns?.sceneOwnsReveal?.(current.question.type) ? `<div class="reveal-box"><span>Ergebnis</span><strong>${App.escapeHTML(Quiz.correctAnswerText(current.question, result) || '–')}</strong></div>` : '';
       return;
     }
     const answers = state.answers[current.question.id] || {};
     // v45: große Auflösung (Balken in A/B/C/D-Farben, Avatare, „x % lagen richtig“) – nicht im Brett/Einsatz-Finale
     const isFinalQ = state.show?.kind === 'final' && state.show.qid === current.question.id;
-    const sceneOwns = Boolean(window.SylasphereDesigns?.sceneFor(current.question.type, 'beamer')); // v49: Design-Szene zeigt die Auflösung selbst (Casino)
+    if (resolved && isFinalQ && state.show.phase === 'reveal' && paintScreen(shown, 'final-reveal', { current })) { els['spectator-stats'].innerHTML = ''; return; } // v50: Finale-Auflösung im Design
+    const sceneOwns = Boolean(window.SylasphereDesigns?.sceneOwnsReveal?.(current.question.type)); // v49: Design-Szene zeigt die Auflösung selbst (Casino)
     if (resolved && !sceneOwns && window.SylasphereBigReveal?.supports(current.question) && !result?.board && !isFinalQ) {
       const counts = (state.online ? state.publicStats : (Object.keys(answers).length ? Quiz.aggregateStats(current.question, answers, result) : null))?.counts || null;
       const key = 'big:' + JSON.stringify([current.question.id, result?.entries || null, counts, state.players.map(p => [p.id, p.avatar])]);
@@ -227,6 +228,7 @@
     const UI = window.SylasphereShowUI, S = window.SylasphereShow;
     const round = state.quiz.quiz.rounds[state.currentRoundIndex];
     const info = beamerShow(current);
+    if (info.board && !info.running && paintScreen(shown, 'show-board', { round })) { els['spectator-stats'].innerHTML = ''; return true; } // v50: Brett im Design (Casino)
     if (info.board && !info.running) {
       const show = state.show;
       const key = JSON.stringify(['board', show.seq, show.phase, state.players.map(p => [p.id, p.name, p.avatar])]);
@@ -238,6 +240,7 @@
       els['spectator-stats'].innerHTML = '';
       return true;
     }
+    if (state.show?.kind === 'final' && state.show.qid === current.question.id && !state.questionStartedAt && paintScreen(shown, 'final-wager', { current })) { els['spectator-stats'].innerHTML = ''; return true; } // v50
     if (state.show?.kind === 'final' && state.show.qid === current.question.id && !state.questionStartedAt) {
       const wid = S.wagerId(current.question.id);
       const set = state.answers[wid] || {};

@@ -31,7 +31,8 @@
     if (!design || !type || !views) throw new Error('registerScene braucht Design, Spielmodus und Ansichten.');
     const clean = {};
     VIEWS.forEach(v => { if (typeof views[v] === 'function') clean[v] = views[v]; });
-    if (views.live) clean.live = true; // v49: Beamer-Szene zeigt eingehende Antworten live (neu zeichnen, sobald jemand antwortet)
+    if (views.live) clean.live = true;
+    if (views.reveal === false) clean.reveal = false; // v50: Szene gestaltet nur – Lösung/Antworten zeigt weiter der Beamer darunter // v49: Beamer-Szene zeigt eingehende Antworten live (neu zeichnen, sobald jemand antwortet)
     scenes.set(key(design, type), Object.assign(scenes.get(key(design, type)) || {}, clean));
     return clean;
   }
@@ -43,6 +44,8 @@
     return s && typeof s[view] === 'function' ? s[view] : null;
   }
   /** v49: Soll die Beamer-Szene bei neuen Antworten neu gezeichnet werden? */
+  /** v50: Zeigt die Beamer-Szene die Auflösung selbst (sonst Lösung/Antworten wie bisher darunter)? */
+  function sceneOwnsReveal(type, design = activeDesign()) { const sc = design && scenes.get(key(design, type)); return Boolean(sc && typeof sc.beamer === 'function' && sc.reveal !== false); }
   function sceneLive(type, design = activeDesign()) { return Boolean(design && scenes.get(key(design, type))?.live); }
   /**
    * Versucht eine Szene zu zeichnen. → true, wenn die Szene gezeichnet hat; sonst false (dann zeichnet der Aufrufer wie bisher).
@@ -80,7 +83,7 @@
    *   'phone-result'  – Handy-Ergebniskarte nach der Auflösung (ctx: { state, current, playerId, record, solution })
    * Ein Bildschirm liefert HTML (String) oder { html, key?, mount(el) } – null/false = bisherige Darstellung.
    */
-  const SCREENS = ['lobby', 'round-intro', 'player-bar', 'standings', 'ceremony', 'phone-result'];
+  const SCREENS = ['lobby', 'round-intro', 'player-bar', 'standings', 'ceremony', 'phone-result', 'show-board', 'final-wager', 'final-reveal']; // v50: Themen-Brett + Einsatz-Finale
   const screens = new Map();         // "<design>|<bildschirm>" → fn(ctx)
   function registerScreen(design, name, fn) {
     if (!design || !name || typeof fn !== 'function') throw new Error('registerScreen braucht Design, Bildschirm und Funktion.');
@@ -159,5 +162,5 @@
     return files.length;
   }
 
-  window.SylasphereDesigns = { registerScene, sceneFor, sceneLive, render, viewOf, registerScreen, hasScreen, screen, paint, hash, SCREENS, manifest, list, preload, normalizeManifest, VIEWS, _scenes: scenes, _screens: screens };
+  window.SylasphereDesigns = { registerScene, sceneFor, sceneLive, sceneOwnsReveal, render, viewOf, registerScreen, hasScreen, screen, paint, hash, SCREENS, manifest, list, preload, normalizeManifest, VIEWS, _scenes: scenes, _screens: screens };
 })();

@@ -157,7 +157,9 @@
     source.start(now, start, length);
     const entry = { source, url };
     current = entry;
-    source.onended = () => { if (current === entry) current = null; };
+    const signal = playing => { try { document.dispatchEvent(new CustomEvent('sylasphere:media', { detail: { playing, url, duration: length } })); } catch (_) {} }; // v50: z. B. Roulettekessel im Casino-Design
+    signal(true);
+    source.onended = () => { if (current === entry) current = null; signal(false); };
     return true;
   }
 

@@ -1,0 +1,288 @@
+/* =====================================================================
+   Casino-Nacht – Szenen Paket 3 (v50): Punktlandung, Hotspot, Higher/Lower, Sortieren, Einordnen, Zuordnen,
+   Bild-/Song-Enthüllung, Hinweis-Kaskade, Zielsumme, Knapp daneben, 3×3-Grid, Lückentext, ScrabbleLight,
+   Themen-Brett, Einsatz-Finale. Beamer-Bühne 1920×1080, Handy ab 360 px. Ruhige Variante am Ende.
+   ===================================================================== */
+
+/* ---------- Casino-Gewand um die bisherige Darstellung (Beamer) ---------- */
+html[data-theme="casino"] body.is-staged #spectator-question:has(>.czm-dress),html[data-theme="casino"] body.is-staged #spectator-question:has(>.question-shell>.czm-dress){flex:1;min-height:0;display:flex;flex-direction:column}
+html[data-theme="casino"] body.is-staged .czm-dress{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;color:#f4efe2}
+html[data-theme="casino"] body.is-staged .czm-dress.has-side{grid-template-columns:minmax(0,1fr) 400px;column-gap:56px}
+html[data-theme="casino"] body.is-staged .czm-dress>.question-meta{display:none}
+html[data-theme="casino"] body.is-staged .czm-dress>.question-title{grid-column:1/-1;margin:0;text-align:center;font-family:"Cinzel",serif;font-weight:600;font-size:50px;line-height:1.18;overflow-wrap:anywhere}
+html[data-theme="casino"] body.is-staged .czm-dress>*:not(.question-title):not(.czm-dress-side){grid-column:1;min-width:0}
+html[data-theme="casino"] body.is-staged .czm-dress>.czm-dress-side{grid-column:2;grid-row:2/span 4;align-self:center}
+html[data-theme="casino"] body.is-staged .czm-dress .present-note,html[data-theme="casino"] body.is-staged .czm-dress>.question-hint{justify-self:center;margin:0;padding:10px 22px;border-radius:999px;background:rgba(11,28,21,.88);border:1px solid #2c5a47;color:#b8c7bd;font-size:22px}
+.czm-dress-side .czm-best-row{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.czm-dress-side .czm-best-row b{display:block;font-size:30px;overflow-wrap:anywhere}
+.czm-dress-side .czm-best-row span{font-size:20px;color:#b8c7bd}
+.czm-muted{color:#b8c7bd;font-size:20px!important;margin-top:8px!important}
+.czm-match-p{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;margin:6px 0}
+.czm-match-p span{min-width:0;overflow-wrap:anywhere}
+.czm-match-p b{margin-left:auto;flex:none;font-weight:500;font-size:20px;color:#b8c7bd}
+
+/* Bilder im Goldrahmen (Punktlandung, Hotspot, Bild-Enthüllung) */
+html[data-theme="casino"] body.is-staged .czm-dress .hotspot-stage,html[data-theme="casino"] body.is-staged .czm-dress .reveal-figure{justify-self:center;max-height:520px;width:auto;max-width:100%;padding:12px;border-radius:24px;background:linear-gradient(135deg,#f2d488,#9c7a2c);box-shadow:0 24px 60px rgba(0,0,0,.5);box-sizing:border-box}
+html[data-theme="casino"] body.is-staged .czm-dress .hotspot-stage img,html[data-theme="casino"] body.is-staged .czm-dress .reveal-figure img{max-height:496px;border-radius:14px;display:block}
+html[data-theme="casino"] .czm-dress .hotspot-target,html[data-theme="casino"] .czm-dress .pinpoint-target{box-shadow:0 0 0 4px #f2d488,0 0 30px rgba(242,212,136,.7)}
+
+/* Stufen-Leiste als Casino-Tafel (Bild-/Song-Enthüllung, Hinweis-Kaskade) */
+html[data-theme="casino"] body.is-staged .czm-dress .stage-layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center}
+html[data-theme="casino"] body.is-staged .czm-dress .stage-side-title{font-family:"Cinzel",serif;font-size:20px;letter-spacing:.25em;color:#d9b45a;text-transform:uppercase;margin-bottom:10px}
+html[data-theme="casino"] .czm-dress .stage-rail{display:flex;flex-direction:column;gap:10px}
+html[data-theme="casino"] .czm-dress .stage-chip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 20px;border-radius:14px;background:rgba(20,90,66,.45);border:0;color:#e3dccb;font-size:22px}
+html[data-theme="casino"] .czm-dress .stage-chip b{font-weight:600}
+html[data-theme="casino"] .czm-dress .stage-chip small{font-family:"Teko",sans-serif;font-size:34px;line-height:1;color:#f2d488}
+html[data-theme="casino"] .czm-dress .stage-chip.is-past{background:transparent;color:#b8c7bd}
+html[data-theme="casino"] .czm-dress .stage-chip.is-current{background:#d9b45a;color:#1a1208;box-shadow:0 0 30px rgba(242,212,136,.3)}
+html[data-theme="casino"] .czm-dress .stage-chip.is-current small{color:#1a1208}
+html[data-theme="casino"] .czm-dress .stage-pins{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px}
+html[data-theme="casino"] .czm-dress .stage-pins .present-pin{font-size:18px}
+/* Bild-Enthüllung: Kacheln als Rubbellos (silbern, zum Freirubbeln) */
+html[data-theme="casino"] .czm-dress .reveal-tiles>*,html[data-theme="casino"] .czm-dress .tiles>*{background:linear-gradient(135deg,#d8d2c4,#a8a294 45%,#e6e1d6 55%,#9d978a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+/* Hinweis-Kaskade: aufgedeckte Hinweise als Karten, verdeckte rot schraffiert */
+html[data-theme="casino"] .czm-dress .clue-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+html[data-theme="casino"] .czm-dress .clue-item{display:flex;align-items:center;gap:18px;min-height:76px;padding:12px 26px;border-radius:14px;background:#f7f3ea;color:#141414;border:0;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:28px;font-weight:650}
+html[data-theme="casino"] .czm-dress .clue-item .clue-no{background:none;color:#9c7a2c;font-family:"Teko",sans-serif;font-size:44px;width:auto}
+html[data-theme="casino"] .czm-dress .clue-item.is-hidden{background:repeating-linear-gradient(-45deg,rgba(217,180,90,.18) 0 2px,transparent 2px 14px),#7a1426;box-shadow:inset 0 0 0 2px #d9b45a;color:#e3dccb;font-weight:500}
+html[data-theme="casino"] .czm-dress .clue-item.is-hidden .clue-text{font-size:0}
+html[data-theme="casino"] .czm-dress .clue-item.is-hidden .clue-text::after{content:"Hinweis noch verdeckt";font-size:24px}
+html[data-theme="casino"] .czm-dress .clue-item.is-hidden .clue-no{color:#d9b45a}
+/* Song-Enthüllung: Roulettekessel links */
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal{grid-template-columns:400px minmax(0,1fr);column-gap:48px}
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal>.czm-song-wheel{grid-column:1;grid-row:2/span 3;align-self:center}
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal>*:not(.question-title):not(.czm-song-wheel){grid-column:2}
+html[data-theme="casino"] .czm-song-wheel .czm-roulette{width:380px}
+
+/* Einordnen: Karten auf der Holzschiene */
+html[data-theme="casino"] .czm-dress .rank-line{padding:18px;border-radius:24px;background:#4a2416;box-shadow:inset 0 0 0 5px #9c7a2c,0 20px 40px rgba(0,0,0,.45)}
+html[data-theme="casino"] .czm-dress .rank-card{background:#f7f3ea;color:#141414;border:0;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+html[data-theme="casino"] .czm-dress .rank-card .rank-name{color:#141414;font-weight:700}
+html[data-theme="casino"] .czm-dress .rank-card .rank-value{font-family:"Teko",sans-serif;font-weight:500;font-size:1.6em;color:#7a1426}
+html[data-theme="casino"] .czm-dress .rank-banner{background:rgba(11,28,21,.9);border:1px solid #37e3ff;border-radius:16px;color:#f4efe2}
+html[data-theme="casino"] .czm-dress .rank-scale-title{font-family:"Cinzel",serif;color:#d9b45a}
+
+/* Zielsumme / Knapp daneben: Tabelle als Spieltisch, Nennungen als Karten */
+html[data-theme="casino"] .czm-dress .picks-target{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+html[data-theme="casino"] .czm-dress .picks-target .eyebrow{font-family:"Cinzel",serif;letter-spacing:.4em;color:#d9b45a}
+html[data-theme="casino"] .czm-dress .picks-target strong{font-family:"Teko",sans-serif;font-weight:500;font-size:72px;line-height:1;color:#f2d488;text-shadow:0 0 30px rgba(242,212,136,.35)}
+html[data-theme="casino"] .czm-dress--near-miss .picks-target strong{font-family:"Geist",sans-serif;font-weight:650;font-size:34px;color:#f4efe2;text-shadow:none}
+html[data-theme="casino"] .czm-dress .picks-status{justify-self:center;border-radius:999px;background:rgba(11,28,21,.9);border:1px solid #37e3ff;color:#f4efe2}
+html[data-theme="casino"] .czm-dress .picks-table-wrap{border-radius:20px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47;padding:12px}
+html[data-theme="casino"] .czm-dress .picks-table{border-collapse:separate;border-spacing:10px 8px}
+html[data-theme="casino"] .czm-dress .picks-table th{color:#f4efe2;font-weight:650;background:none;border:0}
+html[data-theme="casino"] .czm-dress .picks-table th.is-active{color:#37e3ff}
+html[data-theme="casino"] .czm-dress .picks-table td{background:#f7f3ea;color:#141414;border:0;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);font-weight:650}
+html[data-theme="casino"] .czm-dress .picks-table tr:nth-child(odd) td{transform:rotate(-1deg)}
+html[data-theme="casino"] .czm-dress .picks-table tr:nth-child(even) td{transform:rotate(1deg)}
+html[data-theme="casino"] .czm-dress .picks-table td.is-empty{background:transparent;box-shadow:inset 0 0 0 2px #2c5a47;color:#b8c7bd;transform:none}
+html[data-theme="casino"] .czm-dress .picks-table td b,html[data-theme="casino"] .czm-dress .picks-table td em{font-family:"Teko",sans-serif;font-style:normal;color:#7a1426}
+
+/* 3×3-Grid: Bingo-Schein */
+html[data-theme="casino"] .czm-dress .grid9-board{padding:26px;border-radius:28px;background:#4a2416;box-shadow:inset 0 0 0 6px #9c7a2c,0 24px 50px rgba(0,0,0,.5);gap:14px}
+html[data-theme="casino"] .grid9-head span{font-family:"Cinzel",serif;font-weight:700;color:#d9b45a;text-transform:uppercase;letter-spacing:.03em}
+html[data-theme="casino"] .grid9-cell{background:transparent;border:2px solid #9c7a2c;border-radius:14px;color:#b8c7bd}
+html[data-theme="casino"] .grid9-cell:not(:empty):has(.grid9-text:not(:empty)),html[data-theme="casino"] .grid9-cell.is-filled,html[data-theme="casino"] .grid9-cell.is-right{background:#f7f3ea;color:#141414;border-color:transparent;font-weight:700}
+html[data-theme="casino"] .grid9-cell.is-active{border-color:#37e3ff;box-shadow:0 0 0 3px rgba(55,227,255,.35);color:#37e3ff}
+html[data-theme="casino"] .grid9-cell.is-wrong{background:rgba(122,20,38,.85);color:#f7f3ea}
+
+/* Lückentext: Satz auf einer Karte, Lücke rot mit Goldrand */
+html[data-theme="casino"] body.is-staged .czm-dress--gap-text>.question-title{grid-column:1;justify-self:center;max-width:1300px;padding:48px 56px;border-radius:28px;background:#f7f3ea;color:#141414;box-shadow:0 24px 60px rgba(0,0,0,.5);line-height:1.5}
+html[data-theme="casino"] .question-type-gap-text .gap-blank{display:inline-block;min-width:5em;height:1.05em;vertical-align:middle;border-radius:10px;background:#7a1426;box-shadow:0 0 0 3px #d9b45a;color:transparent}
+
+/* ScrabbleLight: Buchstaben-Kacheln (aufgedeckt creme, offen rot) */
+html[data-theme="casino"] .czm-dress .letters-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+html[data-theme="casino"] .czm-dress .letter-tile{width:170px;min-height:190px;border-radius:18px;background:#7a1426;box-shadow:inset 0 0 0 3px #d9b45a,0 10px 24px rgba(0,0,0,.45);border:0;color:#f2d488;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
+html[data-theme="casino"] .czm-dress .letter-tile b{font-family:"Cinzel",serif;font-weight:700;font-size:110px;line-height:1}
+html[data-theme="casino"] .czm-dress .letter-tile.is-done,html[data-theme="casino"] .czm-dress .letter-tile.is-right,html[data-theme="casino"] .czm-dress .letter-tile.is-solved{background:#f7f3ea;color:#141414;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html[data-theme="casino"] .czm-dress .letter-tile.is-active,html[data-theme="casino"] .czm-dress .letter-tile.is-current{background:#f7f3ea;color:#141414;box-shadow:0 0 0 5px #37e3ff,0 0 40px rgba(55,227,255,.4)}
+html[data-theme="casino"] .czm-dress .letter-tile .letter-q,html[data-theme="casino"] .czm-dress .letter-tile span{font-size:22px;font-weight:600;color:inherit;overflow-wrap:anywhere;text-align:center}
+
+/* ---------- Eigene Szenen: Higher/Lower, Sortieren, Zuordnen ---------- */
+.czm-hl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:28px}
+.czm-hl-card{width:300px;min-height:360px;box-sizing:border-box;border-radius:22px;background:#f7f3ea;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 20px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);animation:cz-rise .5s both;animation-delay:calc(var(--i) * 120ms)}
+.czm-hl-n4 .czm-hl-card,.czm-hl-n5 .czm-hl-card{width:230px;min-height:300px}
+.czm-hl-label{font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.czm-hl-n4 .czm-hl-label,.czm-hl-n5 .czm-hl-label{font-size:26px}
+.czm-hl-value{font-family:"Teko",sans-serif;font-weight:500;font-size:110px;line-height:.9;color:#7a1426}
+.czm-hl-n4 .czm-hl-value,.czm-hl-n5 .czm-hl-value{font-size:84px}
+.czm-hl-card small{font-size:24px;color:#3b3b3b}
+.czm-hl-q{font-family:"Teko",sans-serif;font-size:120px;line-height:.9;color:#9c7a2c}
+.czm-hl-step{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:190px}
+.czm-hl-btn{padding:14px 26px;border-radius:999px;font-family:"Cinzel",serif;font-weight:700;font-size:26px;text-transform:uppercase;color:#f7f3ea;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.czm-hl-btn.is-up{background:#1b7a45}.czm-hl-btn.is-down{background:#a50d25}
+.czm-hl-btn.is-right{box-shadow:0 0 0 4px #f2d488,0 0 30px rgba(242,212,136,.6)}
+.czm-hl-btn.is-off{opacity:.4}
+.czm-hl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px;max-width:220px}
+.czm-hl-chips small{align-self:center;color:#b8c7bd;font-size:18px}
+.czm-sort-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:24px}
+.czm-sort-card{position:relative;width:270px;min-height:300px;box-sizing:border-box;border-radius:22px;background:#f7f3ea;color:#141414;display:flex;align-items:center;justify-content:center;padding:28px 18px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);animation:cz-rise .5s both;animation-delay:calc(var(--i) * 110ms)}
+.czm-sort-n6 .czm-sort-card,.czm-sort-n7 .czm-sort-card,.czm-sort-n8 .czm-sort-card{width:200px;min-height:240px}
+.czm-sort-card b{font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.czm-sort-no{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#d9b45a;color:#1a1208;display:grid;place-items:center;font-family:"Teko",sans-serif;font-size:40px;box-shadow:0 4px 0 #9c7a2c}
+.czm-sort.is-reveal .czm-sort-row{padding-top:30px}
+.czm-sort-hint{text-align:center;color:#b8c7bd;font-size:24px;margin:0}
+.czm-sort-res{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin:0;font-size:26px;color:#b8c7bd}
+.czm-sort-res b{color:#f2d488}
+.czm-match-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.czm-match-board{display:grid;grid-template-columns:400px 260px 400px;align-items:center}
+.czm-match-col{display:flex;flex-direction:column;gap:22px}
+.czm-match-l,.czm-match-r{height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 26px;border-radius:16px;font-size:30px;font-weight:700;overflow-wrap:anywhere;line-height:1.1;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.czm-match-l{background:#f7f3ea;color:#141414}
+.czm-match-r{background:#7a1426;color:#f7f3ea;box-shadow:inset 0 0 0 3px #d9b45a,0 8px 20px rgba(0,0,0,.35)}
+.czm-match-lines{width:260px;height:100%;overflow:visible}
+.czm-match-lines path{fill:none;stroke:#d9b45a;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:czm-draw 1s ease-out forwards}
+@keyframes czm-draw{to{stroke-dashoffset:0}}
+.czm-match-side{width:400px}
+
+/* ---------- Handy: Punktlandung, Sortieren/Einordnen/Zuordnen, Higher/Lower, Texteingabe, Grid ---------- */
+html[data-theme="casino"] .czm-phone-pin .hotspot-stage{border-radius:18px;box-shadow:0 0 0 3px #d9b45a}
+html[data-theme="casino"] .czm-phone-pin .pinpoint-circle.is-mine{border-color:#37e3ff;background:rgba(55,227,255,.18)}
+.czm-pin-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+html[data-theme="casino"] .sort-item{min-height:60px;background:#f7f3ea;color:#141414;border:0;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.35);font-weight:650}
+html[data-theme="casino"] .sort-item::before{background:none;color:#9c7a2c;font-family:"Teko",sans-serif;font-size:30px;font-weight:500}
+html[data-theme="casino"] .sort-item .icon-btn{width:44px;height:44px;border:0;background:transparent;color:#3b3b3b;font-size:22px}
+html[data-theme="casino"] .sort-item .sort-handle{color:#9c7a2c;font-size:22px}
+html[data-theme="casino"] .sort-item.is-dragging{box-shadow:0 0 0 3px #d9b45a,0 16px 30px rgba(0,0,0,.45);opacity:1}
+html[data-theme="casino"] .sort-item.is-correct{box-shadow:0 0 0 3px #5fe39a}
+html[data-theme="casino"] .sort-item.is-wrong{box-shadow:0 0 0 3px #ff7b7b}
+.czm-match-phone{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:start}
+.czm-match-lefts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.czm-match-lefts li{min-height:60px;box-sizing:border-box;display:flex;align-items:center;padding:6px 10px;border-radius:14px;background:#7a1426;color:#f7f3ea;font-weight:650;box-shadow:inset 0 0 0 2px #d9b45a;overflow-wrap:anywhere;font-size:.95rem}
+.czm-match-phone .sort-list{counter-reset:none}
+.czm-match-phone .sort-item::before{display:none}
+html[data-theme="casino"] .question-type-higher-lower .hl-card{background:#f7f3ea;color:#141414;border:0;text-align:center}
+html[data-theme="casino"] .question-type-higher-lower .hl-card span{font-family:"Teko",sans-serif;font-size:2.4rem;line-height:1;color:#7a1426}
+html[data-theme="casino"] .question-type-higher-lower .hl-compare .btn{min-height:56px;font-family:"Cinzel",serif;font-weight:700;font-size:1.05rem;border:0;color:#f7f3ea;border-radius:16px}
+html[data-theme="casino"] .question-type-higher-lower .hl-compare .btn:first-child{background:#1b7a45}
+html[data-theme="casino"] .question-type-higher-lower .hl-compare .btn:last-child{background:#a50d25}
+html[data-theme="casino"] .question-type-higher-lower .hl-compare .btn:first-child::before{content:"▲ "}
+html[data-theme="casino"] .question-type-higher-lower .hl-compare .btn:last-child::before{content:"▼ "}
+html[data-theme="casino"] .question-type-higher-lower .hl-compare .btn.is-selected{box-shadow:0 0 0 3px #f2d488,0 0 20px rgba(242,212,136,.5)}
+html[data-theme="casino"] .stage-login .input,html[data-theme="casino"] .gap-input,html[data-theme="casino"] .picks-input .input,html[data-theme="casino"] .grid9-input .input{min-height:56px;border-radius:14px;background:#0b1c15;border:2px solid #d9b45a;color:#f4efe2;font-size:1.1rem;font-weight:650}
+html[data-theme="casino"] .stage-login .btn--primary{min-height:56px}
+html[data-theme="casino"] .stage-rail:not(.is-vertical) .stage-chip{background:rgba(11,28,21,.88);border-color:#2c5a47}
+html[data-theme="casino"] .stage-rail:not(.is-vertical) .stage-chip.is-current{background:#d9b45a;color:#1a1208;border-color:#d9b45a}
+html[data-theme="casino"] .reveal-figure{border-radius:18px;box-shadow:0 0 0 3px #d9b45a}
+html[data-theme="casino"] .grid9-cell{min-height:56px}
+
+/* ---------- Themen-Brett (Ablauf-ThemenBrett) ---------- */
+.czm-board{display:flex;flex-direction:column;gap:20px}
+.czm-board-row{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.czm-board-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:18px}
+.czm-board-topic{min-height:96px;box-sizing:border-box;display:grid;place-items:center;padding:10px;border-radius:14px;background:#4a2416;box-shadow:inset 0 0 0 3px #9c7a2c;font-family:"Cinzel",serif;font-weight:700;font-size:26px;color:#d9b45a;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;line-height:1.1}
+.czm-board-cell{position:relative;min-height:120px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#1b7a55,#0d3a2b);box-shadow:inset 0 0 0 3px #9c7a2c,0 10px 22px rgba(0,0,0,.35);font-family:"Teko",sans-serif;font-weight:500;font-size:68px;color:#f2d488}
+.czm-board-cell.is-used{background:transparent;box-shadow:inset 0 0 0 2px rgba(44,90,71,.7);color:transparent;font-size:0}
+.czm-board-cell.is-used .czm-board-by{position:absolute;inset:auto 0 10px;display:flex;justify-content:center;align-items:center;gap:6px;font-family:"Geist",sans-serif;font-size:18px;color:#b8c7bd}
+.czm-board-cell.is-used.is-right .czm-board-by{color:#5fe39a}
+.czm-board-cell.is-picked{background:#f7f3ea;color:#7a1426;box-shadow:0 0 0 5px #37e3ff,0 0 40px rgba(55,227,255,.45);transform:scale(1.05)}
+.czm-board-cell .czm-board-double{position:absolute;top:6px;right:10px;font-size:22px}
+.czm-board-double-banner{justify-self:center;padding:10px 26px;border-radius:999px;background:#7a1426;box-shadow:inset 0 0 0 2px #d9b45a;font-family:"Cinzel",serif;font-size:26px;color:#f2d488;text-transform:uppercase;letter-spacing:.1em}
+.czm-board .czm-info b{color:#f2d488}
+
+/* ---------- Einsatz-Finale: Setzen (Ablauf-Finale) und Auflösung (Ablauf-FinaleAufloesung) ---------- */
+.czm-final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px 96px 40px;text-align:center}
+.czm-final-kicker{font-family:"Cinzel",serif;font-size:30px;letter-spacing:.4em;color:#37e3ff;text-shadow:0 0 10px rgba(55,227,255,.7);text-transform:uppercase}
+.czm-allin{display:flex;align-items:center;gap:56px}
+.czm-allin .cz-jeton{--s:200px;font-size:0}
+.czm-allin b{font-family:"Teko",sans-serif;font-weight:600;font-size:200px;line-height:.85;letter-spacing:.02em;color:#ffe3f2;text-shadow:0 0 6px rgba(255,79,176,.9),0 0 24px rgba(255,79,176,.6),0 0 64px rgba(255,79,176,.35);animation:cz-neon 6s ease-in-out infinite}
+.czm-final h1{margin:0;font-family:"Cinzel",serif;font-weight:700;font-size:72px;letter-spacing:.06em;text-transform:uppercase}
+.czm-final-rules{margin:0;font-size:28px;line-height:1.45;color:#b8c7bd}
+.czm-final-rules .is-plus{color:#5fe39a;font-weight:700}.czm-final-rules .is-minus{color:#ff7b7b;font-weight:700}
+.czm-final-players{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:20px;width:100%;margin-top:8px}
+.czm-final-p{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px;border-radius:18px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47}
+.czm-final-p strong{font-size:26px;overflow-wrap:anywhere;line-height:1.15}
+.czm-final-p b{font-family:"Teko",sans-serif;font-weight:500;font-size:36px;color:#f2d488}
+.czm-final-p em{font-style:normal;font-size:20px;color:#b8c7bd}
+.czm-final-p.is-set em{color:#5fe39a;font-weight:600}
+.czm-finrev{display:flex;flex-direction:column;gap:20px}
+.czm-finrev-sol{text-align:center}
+.czm-finrev-sol small{display:block;font-size:24px;color:#b8c7bd}
+.czm-finrev-sol b{font-family:"Cinzel",serif;font-weight:700;font-size:56px;line-height:1.15;overflow-wrap:anywhere}
+.czm-finrev-row{flex:1;min-height:0;display:grid;grid-template-columns:460px minmax(0,1fr) 460px;gap:40px;align-items:center}
+.czm-finrev-col{display:flex;flex-direction:column;gap:12px}
+.czm-finrev-col>small{font-family:"Cinzel",serif;font-size:22px;letter-spacing:.3em;color:#d9b45a;text-transform:uppercase}
+.czm-finrev-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(11,28,21,.9);font-size:24px;font-weight:650}
+.czm-finrev-item span{min-width:0;overflow-wrap:anywhere}
+.czm-finrev-item em{margin-left:auto;font-style:normal;font-size:22px}
+.czm-finrev-item em.is-up{color:#5fe39a}.czm-finrev-item em.is-down{color:#ff7b7b}
+.czm-finrev-item b{font-family:"Teko",sans-serif;font-weight:500;font-size:36px;color:#f2d488;min-width:70px;text-align:right}
+.czm-finrev-item.is-hidden{background:repeating-linear-gradient(-45deg,rgba(217,180,90,.18) 0 2px,transparent 2px 14px),#7a1426;box-shadow:inset 0 0 0 2px #d9b45a}
+.czm-finrev-item.is-hidden em{color:#e3dccb;font-size:20px}
+.czm-finrev-now{display:flex;flex-direction:column;align-items:center;gap:12px}
+.czm-finrev-now>small{font-family:"Cinzel",serif;font-size:24px;letter-spacing:.3em;color:#37e3ff;text-transform:uppercase}
+.czm-finrev-card{width:100%;max-width:560px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 28px;border-radius:24px;background:#f7f3ea;color:#141414;box-shadow:0 0 0 5px #d9b45a,0 24px 60px rgba(0,0,0,.5);animation:cz-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.czm-finrev-card strong{font-size:36px;overflow-wrap:anywhere;line-height:1.15}
+.czm-finrev-card .czm-finrev-ans{font-size:24px;color:#3b3b3b;overflow-wrap:anywhere}
+.czm-finrev-stake{display:flex;align-items:baseline;gap:16px;font-size:24px;color:#3b3b3b}
+.czm-finrev-stake b{font-family:"Teko",sans-serif;font-weight:500;font-size:96px;line-height:.9;color:#7a1426}
+.czm-finrev-verdict{padding:8px 22px;border-radius:999px;font-weight:700;font-size:24px;color:#f7f3ea}
+.czm-finrev-verdict.is-right{background:#1b7a45}.czm-finrev-verdict.is-wrong{background:#a50d25}
+.czm-finrev-score{font-family:"Teko",sans-serif;font-weight:500;font-size:64px;line-height:1;color:#f2d488}
+.czm-finrev-score em{font-family:"Geist",sans-serif;font-style:normal;font-size:24px;color:#5fe39a;margin-left:10px}
+.czm-finrev-note{font-size:20px;color:#b8c7bd;margin:4px 0 0}
+/* Handy: Einsatz mit 0 / ¼ / ½ / All-in */
+.stake-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0}
+.stake-quick .btn{min-height:48px;justify-content:center}
+html[data-theme="casino"] .show-stake{background:rgba(11,28,21,.9);border:2px solid #d9b45a;border-radius:20px}
+html[data-theme="casino"] .show-stake .estimate-value{font-family:"Teko",sans-serif;font-weight:500;font-size:84px;line-height:1;color:#f2d488}
+html[data-theme="casino"] .stake-quick .btn{background:rgba(11,28,21,.88);border:1px solid #5e8f79;color:#f4efe2;border-radius:14px}
+html[data-theme="casino"] .show-stake input[type=range]{accent-color:#d9b45a}
+
+/* ---------- Ruhige Variante ---------- */
+html[data-motion="reduced"] .czm-hl-card,html[data-motion="reduced"] .czm-sort-card,html[data-motion="reduced"] .czm-match-lines path,html[data-motion="reduced"] .czm-allin b,html[data-motion="reduced"] .czm-finrev-card{animation:none!important}
+html[data-motion="reduced"] .czm-match-lines path{stroke-dashoffset:0}
+html[data-motion="reduced"] .czm-board-cell.is-picked{transform:none}
+
+/* ---------- Nachbesserungen nach dem ersten Durchlauf ---------- */
+/* Lösung + Antworten unter den Szenen (Beamer): kompakt, zweispaltig, Casino-Farben */
+html[data-theme="casino"] body.is-staged #spectator-question:has(>.question-shell>.czm-dress)~#spectator-stats,html[data-theme="casino"] body.is-staged #spectator-question:has(>.czm-dress)~#spectator-stats{display:flex;flex-direction:column;gap:10px}
+html[data-theme="casino"] body.is-staged #spectator-stats .reveal-box{align-self:center;margin:0;padding:10px 28px;border-radius:999px;background:rgba(11,28,21,.92);border:2px solid #d9b45a;flex-direction:row;align-items:baseline;gap:16px;display:flex}
+html[data-theme="casino"] body.is-staged #spectator-stats .reveal-box span{font-family:"Cinzel",serif;color:#d9b45a;letter-spacing:.2em;font-size:18px}
+html[data-theme="casino"] body.is-staged #spectator-stats .reveal-box strong{font-size:30px;color:#f4efe2}
+html[data-theme="casino"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="casino"] body.is-staged #spectator-stats .all-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+html[data-theme="casino"] body.is-staged #spectator-stats .all-answers-title{grid-column:1/-1}
+html[data-theme="casino"] body.is-staged #spectator-stats .stage-result-row,html[data-theme="casino"] body.is-staged #spectator-stats .all-answers-row{padding:6px 12px;font-size:18px;border-radius:10px;background:rgba(11,28,21,.85)}
+html[data-theme="casino"] body.is-staged .czm-dress .stage-result{display:none}
+/* Song-Enthüllung: Stufen untereinander wie in der Vorlage */
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal .stage-rail{flex-direction:column;display:flex}
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal .stage-chip{width:auto;min-height:0;text-align:left}
+/* Zielsumme / Knapp daneben: Ziel kompakt in der Mitte */
+html[data-theme="casino"] body.is-staged .czm-dress .picks-target{justify-self:center;background:none;border:0;box-shadow:none;padding:0}
+/* Zuordnen am Handy: beide Spalten gleich hoch, nichts ragt heraus */
+.czm-match-phone>*{min-width:0}
+.czm-match-phone .sort-list{gap:9px}
+.czm-match-phone .sort-item{min-height:64px;box-sizing:border-box;gap:2px;padding:4px 4px 4px 8px}
+.czm-match-phone .sort-label{min-width:0;overflow-wrap:anywhere;font-size:.95rem}
+.czm-match-phone .sort-handle{display:none}
+.czm-match-lefts li{min-height:64px}
+.czm-match-phone .sort-controls{flex:none;display:flex}
+
+/* Brett + Finale: Abstand zum Bühnenrand wie Kopfzeile */
+.czm-board,.czm-finrev{padding-inline:96px;box-sizing:border-box}
+.czm-finrev-row{gap:40px}
+body:not(.is-staged) .czm-board,body:not(.is-staged) .czm-finrev{padding-inline:calc(3*var(--vw,1vw))}
+/* Antwortliste unter Szenen ohne eigene Auflösung: breit, mehrspaltig, niedrig */
+html[data-theme="casino"] body.is-staged #spectator-stats>*{width:100%;box-sizing:border-box}
+html[data-theme="casino"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="casino"] body.is-staged #spectator-stats .all-answers{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));width:100%}
+/* Punktlandung/Hotspot-Bild etwas niedriger (Timer-Kopf braucht Platz) */
+html[data-theme="casino"] body.is-staged .czm-dress .hotspot-stage,html[data-theme="casino"] body.is-staged .czm-dress .reveal-figure{max-height:480px}
+html[data-theme="casino"] body.is-staged .czm-dress .hotspot-stage img,html[data-theme="casino"] body.is-staged .czm-dress .reveal-figure img{max-height:456px}
+/* Eingeloggt-Leiste: Namen vollständig (nie abgeschnitten), Jeton + Name nebeneinander */
+html[data-theme="casino"] .czm-dress .stage-pins{justify-content:flex-start;gap:6px 14px}
+html[data-theme="casino"] .czm-dress .stage-pins .present-pin,html[data-theme="casino"] .czm-dress .song-stage-pins .present-pin{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+html[data-theme="casino"] .czm-dress .stage-pins .present-pin i,html[data-theme="casino"] .czm-dress .song-stage-pins .present-pin i{width:30px;height:30px;font-size:18px}
+html[data-theme="casino"] .czm-dress .stage-pins .present-pin small,html[data-theme="casino"] .czm-dress .song-stage-pins .present-pin small{max-width:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;font-size:16px;text-align:left;background:transparent;padding:0;color:inherit}
+/* Antwortliste: 5 Spalten bei vielen Spielern */
+html[data-theme="casino"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="casino"] body.is-staged #spectator-stats .all-answers{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html[data-theme="casino"] body.is-staged #spectator-stats .all-answers-row{font-size:16px;padding:4px 10px;gap:2px 8px}
+/* Song-Enthüllung: Auflösungskarte flacher */
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal .song-reveal-card{grid-template-columns:96px 1fr;padding:10px 14px}
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal .stage-pins{gap:2px 12px}
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal .stage-pins .present-pin i{width:24px;height:24px;font-size:14px}
+html[data-theme="casino"] body.is-staged .czm-dress--song-reveal .stage-pins .present-pin small{font-size:14px}
+/* Lückentext: Satzkarte etwas kompakter (viele Spieler = lange Antwortliste) */
+html[data-theme="casino"] body.is-staged .czm-dress--gap-text>.question-title{padding:32px 48px;line-height:1.35}
+/* Punktlandung/Hotspot nach der Auflösung etwas niedriger (Platz für die Spielerleiste mit 2 Zeilen) */
+html[data-theme="casino"] body.is-staged #spectator-live[data-phase="resolved"] .czm-dress .hotspot-stage{max-height:440px}
+html[data-theme="casino"] body.is-staged #spectator-live[data-phase="resolved"] .czm-dress .hotspot-stage img{max-height:416px}

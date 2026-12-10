@@ -76,11 +76,11 @@ ok(/\+100/.test(C.phoneResultHTML({state:stand,playerId:'b',record:{awardedPoint
 const sv=read('js/views/spectator-view.js');ok(["'lobby'","'ceremony'","'round-intro'","'standings'","'player-bar'"].every(n=>sv.includes(`paintScreen(`)&&sv.includes(n)),'Beamer nutzt alle Bildschirme');
 const pv=read('js/views/player-view.js');ok(pv.includes("screen('phone-result'")&&pv.includes('dataset.chip'),'Handy: Ergebnis-Karte + Jeton-Farbe');
 const mv=read('js/views/moderator-view.js');ok(/function syncCalmDesign/.test(mv)&&mv.includes('calmModerator')&&read('moderator.html').includes('id="session-design"'),'Moderator: ruhige Marke + Hinweis „♠ Design: Casino“');
-['zuschauer.html','spieler.html','moderator.html'].forEach(f=>ok(read(f).includes('designs/casino/scenes/casino.js?v=49'),`${f}: Szenen eingebunden`));
+['zuschauer.html','spieler.html','moderator.html'].forEach(f=>ok(/designs\/casino\/scenes\/casino\.js\?v=\d+/.test(read(f)),`${f}: Szenen eingebunden`));
 // ---------- 5. Ruhige Variante
 const sc=read('designs/casino/scenes/casino.css');const red=sc.slice(sc.indexOf('Ruhige Variante'));
 ['.cz-reel-strip','.cz-bulbs i','.cz-stack i','.cz-seven-strip','.cz-podium-block','.cz-seat.is-new .cz-jeton','.cz-neon-code','.cz-result','.cz-award'].forEach(s=>ok(red.includes(`html[data-motion="reduced"] ${s}`),`ruhige Variante: ${s}`));
 ok(/calm \|\| !m\.swaps/.test(read('designs/casino/scenes/casino.js')),'Platztausch (FLIP) nur bei voller Bewegung');
 // ---------- Version + Doku
-ok(/APP_VERSION = 'v(48|49)'/.test(read('js/core/app.js'))&&read('CHANGELOG.md').includes('## v48')&&/zuletzt \*\*v(48|49)\*\*/.test(read('CLAUDE.md')),'Version v48 + Doku');
+ok(/APP_VERSION = 'v(4[89]|[5-9]\d)'/.test(read('js/core/app.js'))&&read('CHANGELOG.md').includes('## v48')&&/zuletzt \*\*v(4[89]|[5-9]\d)\*\*/.test(read('CLAUDE.md')),'Version v48 + Doku');
 console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);

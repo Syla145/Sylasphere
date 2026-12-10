@@ -17,7 +17,7 @@ ok(D.sceneFor('estimate','phone','casino')&&D.sceneFor('wavelength','phone','cas
 ok(!D.sceneFor('multiple-choice','beamer','neon'),'andere Designs: bisherige Darstellung');
 ok(D.sceneLive('true-false','casino')&&D.sceneLive('fight-list','casino')&&!D.sceneLive('audio-quiz','casino'),'nur Wahr/Falsch + Fight List zeichnen bei neuen Antworten neu (Audio läuft weiter)');
 const man=JSON.parse(read('designs/casino/manifest.json'));ok(man.scenes.spielmodi==='scenes/modes.js'&&exists('designs/casino/scenes/modes.css'),'Manifest listet Spielmodus-Szenen');
-['zuschauer.html','spieler.html','moderator.html'].forEach(f=>ok(read(f).includes('designs/casino/scenes/modes.js?v=49'),`${f}: modes.js eingebunden`));
+['zuschauer.html','spieler.html','moderator.html'].forEach(f=>ok(/designs\/casino\/scenes\/modes\.js\?v=\d+/.test(read(f)),`${f}: modes.js eingebunden`));
 ok(/designs\/casino\/scenes\/modes\.css/.test(read('css/themes/index.css')),'modes.css importiert');
 // ---------- 2. Multiple Choice: Stimmen, Gewinner, Quote
 const players=['a','b','c','d','e'].map((id,i)=>({id,name:id.toUpperCase(),avatar:'🦊',joinedAt:i}));
@@ -68,5 +68,5 @@ ok(/reduced\(\)\) \{ losers\.forEach/.test(wjs)&&/if \(reduced\(\)\) \{ w = w1/.
 ok(/#game-panel\[data-type="buzzer"\] #submit-answer/.test(css)&&/min-height:48px/.test(css),'Handy: BUZZ-Knopf, Tippflächen ≥ 44 px');
 ok(!/https?:\/\//.test(css+wjs.replace(/https\?:\\\/\\\//g,'')),'keine externen Ressourcen');
 // ---------- Version + Doku
-ok(/APP_VERSION = 'v49'/.test(read('js/core/app.js'))&&read('CHANGELOG.md').includes('## v49')&&/zuletzt \*\*v49\*\*/.test(read('CLAUDE.md')),'Version v49 + Doku');
+ok(/APP_VERSION = 'v(49|[5-9]\d)'/.test(read('js/core/app.js'))&&read('CHANGELOG.md').includes('## v49')&&/zuletzt \*\*v(49|[5-9]\d)\*\*/.test(read('CLAUDE.md')),'Version v49 + Doku');
 console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);

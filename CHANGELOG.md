@@ -1,5 +1,19 @@
 # Sylasphere – Changelog
 
+## v50 – Design-Revolution, Phase C3: Casino-Szenen Paket 3
+- **Weitere Spielmodi im Casino-Design** (Vorlagen aus `design/vorlagen/casino/`):
+  - **Höher/Tiefer:** Kartenkette mit ▲ Höher / ▼ Tiefer und Jetons pro Tipp; bei der Auflösung die Werte auf den Karten.
+  - **Sortierquiz:** cremefarbene Karten, bei der Auflösung goldene Platz-Nummern und „x von y richtig sortiert“.
+  - **Zuordnen:** linke Begriffe creme, rechte rot, goldene Verbindungslinien; daneben „Richtig zugeordnet“ pro Spieler.
+  - **Punktlandung / Hotspot:** Bild im Goldrahmen, Infokarte (Kleinster Treffer, „x von y haben getroffen“ bzw. Trefferzone).
+  - **Bild-Enthüllung:** Rubbellos mit silbernen Feldern, Stufen-Leiste als Spielbrett. **Song-Enthüllung:** derselbe Roulettekessel wie beim Audio-Quiz, dreht nur, solange der Ausschnitt läuft. **Hinweis-Kaskade:** Hinweise als Karten, verdeckte rot schraffiert.
+  - **Zielsumme** (Blackjack-Tisch), **Knapp daneben**, **Einordnen**, **3×3-Grid**, **Lückentext**, **ScrabbleLight:** Tisch, Karten und Buchstaben-Steine im Casino-Stil.
+- **Themen-Brett:** Spieltisch mit Themen-Leisten und Feldern, Titel „Anna wählt: Erdkunde für 500“, „Am Zug“ mit Jeton, gewählte Felder mit Spieler und ✓/✗, 💎-Doppelfeld-Banner.
+- **Einsatz-Finale:** „All-in?“-Neonschild, „Setzt eure Chips“, wer schon gesetzt hat. Auflösung vom Letzten zum Ersten: links aufgedeckt, Mitte „Jetzt“ mit Einsatz, Richtig/Falsch und alter → neuer Punktzahl (inkl. „übernimmt Platz 1“), rechts noch verdeckt.
+- **Handy:** Punktlandung mit Kleiner / Größer / Neu, Zuordnen wie Sortieren (ziehen + ▲▼), Höher/Tiefer grün/rot, Texteingaben im Casino-Stil, **Einsatz mit Regler + Schnellknöpfen 0 / ¼ / ½ / All-in** (auch beim Doppelfeld).
+- Antwortlisten unter den Szenen sind jetzt mehrspaltig und flach, damit der Beamer nichts verkleinern muss. Alle Animationen stehen bei „Animationen reduzieren“ still.
+- Technik: `designs/casino/scenes/modes2.js` (+ `modes2.css`, `SylasphereCasinoModes2`); `registerScene(..., { reveal: false })` = Szene ohne eigene Auflösung (dann `SylasphereDesigns.sceneOwnsReveal`), neue Bildschirme `show-board`, `final-wager`, `final-reveal`; der Medienspieler meldet `sylasphere:media` (läuft/steht). Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v50-casino-spielmodi2.js`.
+
 ## v49 – Design-Revolution, Phase C2: Casino-Szenen Paket 2
 - **Spielmodi im Casino-Design** (Beamer, Vorlagen aus `design/vorlagen/casino/`):
   - **Multiple Choice:** Antworten als Spielkarten A♠ B♥ C♦ D♣. Bei der Auflösung hebt sich die richtige Karte gold, die falschen drehen sich um; über jeder Karte ein Chipstapel mit Anzahl und Avataren, oben „x % lagen richtig“.

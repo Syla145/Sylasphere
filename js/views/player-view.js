@@ -315,6 +315,18 @@
   function finalShow(current) {
     return state.status === 'playing' && Quiz.isFinalWager(state.quiz, state.currentRoundIndex, state.currentQuestionIndex) && state.show?.kind === 'final' && state.show.qid === current.question?.id ? state.show : null;
   }
+  /** v50: Schnellwahl für den Einsatz (0 / ¼ / ½ / All-in) unter dem Regler – gleiche Eingabe, nur schneller */
+  function stakeQuick(range) {
+    if (!range || range.parentElement?.querySelector('.stake-quick')) return;
+    const max = Number(range.max) || 0, step = Number(range.step) || 1;
+    const row = document.createElement('div'); row.className = 'stake-quick';
+    [['0', 0], ['¼', 0.25], ['½', 0.5], ['All-in', 1]].forEach(([label, k]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn--small'; b.textContent = label; b.setAttribute('aria-label', k === 1 ? 'Alles setzen' : `${label} der Punkte setzen`);
+      b.addEventListener('click', () => { range.value = String(k === 1 ? max : Math.floor(max * k / step) * step); range.dispatchEvent(new Event('input', { bubbles: true })); });
+      row.append(b);
+    });
+    (range.nextElementSibling?.classList.contains('range-labels') ? range.nextElementSibling : range).after(row);
+  }
   /** Brett-Bildschirm bzw. Einsatz-Eingabe; true = gezeichnet */
   function renderShow(current) {
     const host = els['game-question'];
@@ -352,6 +364,7 @@
       });
       const range = host.querySelector('[data-stake]');
       range?.addEventListener('input', () => { host.querySelector('[data-stake-out]').textContent = `${range.value} P`; });
+      if (range) stakeQuick(range); // v50
       host.querySelector('[data-stake-send]')?.addEventListener('click', async event => {
         event.currentTarget.disabled = true;
         try { await engine.setPick(playerId, { key: Show().pickKey(state.show), stake: Number(range.value) }); } catch (error) { App.toast(error.message, 'error'); }
@@ -373,6 +386,7 @@
         host.innerHTML = `<div class="show-player"><div class="panel panel-pad show-stake"><span class="eyebrow">💰 Einsatz-Finale · Thema: ${App.escapeHTML(q.category || '–')}</span><h2>Wie viel setzt du?</h2><div class="estimate-value" data-stake-out>${start} P</div><input type="range" min="0" max="${max}" step="10" value="${start}" data-stake><div class="range-labels"><span>0</span><span>${max} P${myScore() > 0 ? ' (alles)' : ''}</span></div><button type="button" class="btn btn--primary" data-wager-send>${mine != null ? 'Einsatz ändern' : 'Einsatz geheim abgeben'}</button>${mine != null ? `<div class="notice notice--success">✓ Abgegeben: ${mine} P – du kannst ihn noch ändern.</div>` : ''}<span class="microcopy">Richtig: +Einsatz · Falsch: −Einsatz. Niemand sieht deinen Einsatz vor der Auflösung.</span></div></div>`;
         const range = host.querySelector('[data-stake]');
         range.addEventListener('input', () => { host.querySelector('[data-stake-out]').textContent = `${range.value} P`; });
+        stakeQuick(range); // v50: 0 / ¼ / ½ / All-in
         host.querySelector('[data-wager-send]').addEventListener('click', async event => {
           event.currentTarget.disabled = true;
           try { await engine.submitWager(playerId, wid, Show().clampFinal(range.value, myScore())); } catch (error) { App.toast(error.message, 'error'); event.currentTarget.disabled = false; }

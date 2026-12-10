@@ -221,6 +221,10 @@
       land = { start: performance.now(), w0: w, dw, b0: b, target: spot.angle - 360 * Math.ceil(Math.max(0, spot.angle - b) / 360) };
       kick();
     };
+    if (!audio) { // v50: Song-Enthüllung – Ausschnitte laufen über SylasphereMedia (Web Audio), nicht über ein <audio>-Element
+      const onMedia = e => { if (!box.isConnected) { document.removeEventListener('sylasphere:media', onMedia); return; } if (e.detail?.playing) start(); else stop(); };
+      document.addEventListener('sylasphere:media', onMedia);
+    }
     if (audio) {
       audio.addEventListener('play', start);
       audio.addEventListener('pause', stop);
@@ -411,7 +415,7 @@
   }
 
   // ================================================================ Registrieren
-  const api = { SUITS, choiceModel, dilemmaModel, estimateModel, wavelengthModel, duelModel, fightModel, rouletteLanding, POCKETS, textSize, fmtClock };
+  const api = { SUITS, rouletteHTML, mountRoulette, jeton, choiceModel, dilemmaModel, estimateModel, wavelengthModel, duelModel, fightModel, rouletteLanding, POCKETS, textSize, fmtClock };
   window.SylasphereCasinoModes = api;
   const D = window.SylasphereDesigns;
   if (D?.registerScene) {

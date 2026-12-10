@@ -12,13 +12,15 @@
   "kulisse": "designs/casino/kulisse.css",
   "scenes": {
     "bildschirme": "scenes/casino.js",
-    "spielmodi": "scenes/modes.js"
+    "spielmodi": "scenes/modes.js",
+    "spielmodi2": "scenes/modes2.js"
   },
   "ready": true,
   "vorlage": "design/vorlagen/casino (Bilder, HTML, tokens-casino.json)",
-  "hinweis": "Phase C2 (v49): Szenen Paket 2 – Multiple Choice, Bilderquiz, Audio-Quiz, Dilemma, Wahr/Falsch, Publikums-Duell, Buzzer, Schätzfrage, Wavelength, Zeitduell, Fight List.",
+  "hinweis": "Phase C3 (v50): Szenen Paket 3 – alle Spielmodi, Themen-Brett und Einsatz-Finale im Casino-Design.",
   "styles": [
     "designs/casino/scenes/casino.css",
-    "designs/casino/scenes/modes.css"
+    "designs/casino/scenes/modes.css",
+    "designs/casino/scenes/modes2.css"
   ]
 }
