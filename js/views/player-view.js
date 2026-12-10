@@ -296,6 +296,7 @@
     if (els['game-mode']) { const offline = transport === 'online' && state.onlineConnected === false; els['game-mode'].hidden = !offline; els['game-mode'].textContent = offline ? '↻ Verbindung …' : ''; els['game-mode'].classList.toggle('is-offline', offline); } // v31: kein Lokal/Online-Hinweis mehr, nur bei Verbindungsproblemen
     els['player-identity'].innerHTML=`<span class="avatar">${App.escapeHTML(App.avatar(player.avatar))}</span><span>${App.escapeHTML(player.name)}</span>`;
     { const order = state.players.slice().sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0) || String(a.id).localeCompare(String(b.id))); els['player-topbar'].dataset.chip = String(Math.max(0, order.findIndex(p => p.id === playerId)) % 8); } // v48: feste Jeton-Farbe (Reihenfolge des Beitritts) für Designs wie Casino
+    els['game-panel'].dataset.type = state.status === 'playing' ? (current.question?.type || '') : ''; // v49: Spielmodus für Design-Regeln (z. B. Casino-Buzzer)
     renderLeaderboard(); renderStatus(current); augmentShow(current); renderModeHelp(current); renderTimer(current);
     if (state.paused && state.status === 'playing') App.setText(els['game-status'], 'Pause'); // v33
     window.SylasphereSfx?.observe(state, { current, playerId }); // v27: Soundeffekte + Vibration

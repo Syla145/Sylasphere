@@ -146,13 +146,14 @@
       if (shown.dataset.renderKey !== `duel:${current.question.id}`) shown.replaceChildren();
       shown.dataset.renderKey = `duel:${current.question.id}`;
       Renderers.renderPlayer(current.question, shown, { readOnly: true, reveal: resolved, result, game: state.game || null, players: state.players, role: 'spectator' });
-      els['spectator-stats'].innerHTML = resolved ? `<div class="reveal-box"><span>Ergebnis</span><strong>${App.escapeHTML(Quiz.correctAnswerText(current.question, result) || '–')}</strong></div>` : '';
+      els['spectator-stats'].innerHTML = resolved && !window.SylasphereDesigns?.sceneFor(current.question.type, 'beamer') ? `<div class="reveal-box"><span>Ergebnis</span><strong>${App.escapeHTML(Quiz.correctAnswerText(current.question, result) || '–')}</strong></div>` : '';
       return;
     }
     const answers = state.answers[current.question.id] || {};
     // v45: große Auflösung (Balken in A/B/C/D-Farben, Avatare, „x % lagen richtig“) – nicht im Brett/Einsatz-Finale
     const isFinalQ = state.show?.kind === 'final' && state.show.qid === current.question.id;
-    if (resolved && window.SylasphereBigReveal?.supports(current.question) && !result?.board && !isFinalQ) {
+    const sceneOwns = Boolean(window.SylasphereDesigns?.sceneFor(current.question.type, 'beamer')); // v49: Design-Szene zeigt die Auflösung selbst (Casino)
+    if (resolved && !sceneOwns && window.SylasphereBigReveal?.supports(current.question) && !result?.board && !isFinalQ) {
       const counts = (state.online ? state.publicStats : (Object.keys(answers).length ? Quiz.aggregateStats(current.question, answers, result) : null))?.counts || null;
       const key = 'big:' + JSON.stringify([current.question.id, result?.entries || null, counts, state.players.map(p => [p.id, p.avatar])]);
       if (shown.dataset.renderKey !== key) { shown.innerHTML = window.SylasphereBigReveal.beamerHTML(current.question, { result, counts, players: state.players }); shown.dataset.renderKey = key; }
@@ -161,12 +162,14 @@
       return;
     }
     // v32: Präsentations-Ansicht (ohne Eingabefelder); Song-Enthüllung zeichnet bei neuen Antworten neu (Avatare an den Stufen)
-    const live = Renderers.presentLive(current.question) ? Object.entries(answers).map(([id, r]) => `${id}:${r?.answer?.stage ?? r?.stage ?? ''}`).sort().join(',') : '';
+    const live = Renderers.presentLive(current.question) ? Object.entries(answers).map(([id, r]) => `${id}:${r?.answer?.stage ?? r?.stage ?? ''}`).sort().join(',') : sceneOwns && window.SylasphereDesigns.sceneLive(current.question.type) ? Object.keys(answers).sort().join(',') : '';
     const key = JSON.stringify([current.question.id, resolved, result ?? null, live, state.players.length]);
-    if (shown.dataset.renderKey === key && shown.querySelector('.question-shell')) Quiz.typeDef(current.question.type)?.update?.(current.question, shown, { readOnly: true, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers });
-    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers, role: 'spectator' }); shown.dataset.renderKey = key; }
+    if (shown.dataset.renderKey === key && sceneOwns && shown.dataset.scene) { /* v49: Szene unverändert – nicht neu zeichnen (Audio, Animationen laufen weiter) */ }
+    else if (shown.dataset.renderKey === key && shown.querySelector('.question-shell')) Quiz.typeDef(current.question.type)?.update?.(current.question, shown, { readOnly: true, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers });
+    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers, role: 'spectator', startedAt: state.questionStartedAt }); shown.dataset.renderKey = key; }
     let html = ''; // v31: „x von y haben geantwortet“ steht groß in der Kopfzeile
     if (pendingReveal) html += '<div class="notice notice--warning reveal-wait"><strong>Antworten geschlossen</strong><span>Die Auflösung folgt durch den Moderator.</span></div>';
+    if (resolved && sceneOwns && !result?.board && !isFinalQ) { els['spectator-stats'].innerHTML = html; return; } // v49: Szene zeigt Lösung, Stimmen und Tipps
     if (resolved) {
       const solution = Quiz.correctAnswerText(current.question, result) || '–';
       const label = Quiz.solutionLabel(current.question);

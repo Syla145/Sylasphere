@@ -14,9 +14,12 @@
     const values = Object.values(counts);
     const maxVotes = values.length ? Math.max(...values) : 0;
     // v32: Mehrheit erst ab 2 Stimmen – wählen alle unterschiedlich (auch 1:1), gibt es keine Punkte
-    const noMajority = maxVotes < MIN_VOTES;
-    const winningOptionIds = noMajority ? [] : Object.keys(counts).filter(id => counts[id] === maxVotes);
-    return { counts, maxVotes, totalVotes: values.reduce((sum, value) => sum + value, 0), winningOptionIds, noMajority };
+    // v49: Gleichstand an der Spitze (z. B. 3:3) = keine Mehrheit – niemand bekommt Punkte
+    const top = Object.keys(counts).filter(id => counts[id] === maxVotes);
+    const tie = maxVotes >= MIN_VOTES && top.length > 1;
+    const noMajority = maxVotes < MIN_VOTES || tie;
+    const winningOptionIds = noMajority ? [] : top;
+    return { counts, maxVotes, totalVotes: values.reduce((sum, value) => sum + value, 0), winningOptionIds, noMajority, tie };
   }
 
   window.SylasphereTypes.register({
@@ -32,7 +35,7 @@
         'Wähle die Antwort, von der du glaubst, dass die meisten anderen sie auch wählen.',
         'Bei der Auflösung siehst du, wie die Gruppe abgestimmt hat.'
       ],
-      scoring: 'Alle in der größten Gruppe bekommen volle Punkte (mindestens 2 Stimmen). Wählen alle etwas anderes, gibt es keine Punkte. Bei Gleichstand gewinnen alle größten Gruppen.',
+      scoring: 'Alle in der größten Gruppe bekommen volle Punkte (mindestens 2 Stimmen). Wählen alle etwas anderes oder gibt es einen Gleichstand an der Spitze, bekommt niemand Punkte.',
       moderator: 'Perfekt zum Auflockern und für Diskussionen – niemand braucht Vorwissen. Vorbereiten: eine Frage mit 2–4 Antworten, eine Lösung ist nicht nötig. Tipp: Funktioniert ab 3 Spielern, richtig gut ab 5.'
     },
     solutionLabel: 'Mehrheit',
@@ -51,7 +54,7 @@
 
     score(q, answer, { base, result }) {
       if (!result) return { points: 0, detail: '' };
-      if (result.noMajority || !(result.winningOptionIds || []).length) return { points: 0, detail: 'Keine Mehrheit – alle haben unterschiedlich gewählt' };
+      if (result.noMajority || !(result.winningOptionIds || []).length) return { points: 0, detail: result.tie ? 'Gleichstand – niemand bekommt Punkte' : 'Keine Mehrheit – alle haben unterschiedlich gewählt' };
       const won = result.winningOptionIds.includes(String(answer));
       const tie = result.winningOptionIds.length > 1 ? ' · Gleichstand' : '';
       return {

@@ -42,8 +42,8 @@
     const rate = total ? Math.round(correct / total * 100) : 0;
     const noMajority = question.type === 'consensus' && Boolean(result?.noMajority) && total > 0;
     const verb = question.type === 'consensus' ? 'waren in der Mehrheit' : question.type === 'survey' ? 'haben die Top-Antwort getroffen' : 'lagen richtig';
-    const headline = !total ? 'Keine Antworten' : noMajority ? 'Keine Mehrheit' : `${rate} %`;
-    const sub = !total ? 'Niemand hat geantwortet.' : noMajority ? 'Alle haben unterschiedlich gewählt – keine Punkte.' : `${verb} · ${correct} von ${total}`;
+    const headline = !total ? 'Keine Antworten' : noMajority ? (result?.tie ? 'Gleichstand' : 'Keine Mehrheit') : `${rate} %`;
+    const sub = !total ? 'Niemand hat geantwortet.' : noMajority ? (result?.tie ? 'Gleichstand an der Spitze – niemand bekommt Punkte.' : 'Alle haben unterschiedlich gewählt – keine Punkte.') : `${verb} · ${correct} von ${total}`;
     return { options, answered: total, correct, rate, headline, sub, winners, noMajority };
   }
 
@@ -72,7 +72,7 @@
     if (!m || !m.answered) return '';
     const entries = Array.isArray(data?.result?.entries) ? data.result.entries : [];
     const me = entries.find(e => e.playerId === playerId);
-    if (m.noMajority) return '<div class="notice big-reveal-phone">🤷 Keine Mehrheit – alle haben unterschiedlich gewählt.</div>';
+    if (m.noMajority) return data?.result?.tie ? '<div class="notice big-reveal-phone">🤝 Gleichstand an der Spitze – niemand bekommt Punkte.</div>' : '<div class="notice big-reveal-phone">🤷 Keine Mehrheit – alle haben unterschiedlich gewählt.</div>';
     const verb = question.type === 'consensus' ? 'waren in der Mehrheit' : question.type === 'survey' ? 'haben die Top-Antwort getroffen' : 'lagen richtig';
     const tail = !me ? '' : me.correct ? ' – du auch ✓' : ' – du leider nicht';
     return `<div class="notice ${me?.correct ? 'notice--success' : ''} big-reveal-phone"><b>${m.rate} % ${verb}</b>${tail}</div>`;

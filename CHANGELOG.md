@@ -1,5 +1,23 @@
 # Sylasphere – Changelog
 
+## v49 – Design-Revolution, Phase C2: Casino-Szenen Paket 2
+- **Spielmodi im Casino-Design** (Beamer, Vorlagen aus `design/vorlagen/casino/`):
+  - **Multiple Choice:** Antworten als Spielkarten A♠ B♥ C♦ D♣. Bei der Auflösung hebt sich die richtige Karte gold, die falschen drehen sich um; über jeder Karte ein Chipstapel mit Anzahl und Avataren, oben „x % lagen richtig“.
+  - **Bilderquiz:** Bild im Goldrahmen, Antworten als Querkarten.
+  - **Audio-Quiz:** Roulettekessel, der sich nur dreht, solange das Audio läuft; die Kugel rollt gegen die Drehrichtung und bleibt am Ende der Hörprobe in einem Fach liegen. Dazu Klangwelle und Zeit.
+  - **Dilemma:** Karten mit Stimmen-Stapeln, „Mehrheit gewinnt“. **Neu: Gleichstand an der Spitze = niemand bekommt Punkte** (bisher bekamen bei Gleichstand alle größten Gruppen Punkte).
+  - **Wahr oder falsch:** Rot/Schwarz-Wettfeld, „x Chips gesetzt“; bei der Auflösung liegen die Chips auf dem Feld.
+  - **Publikums-Duell:** Anzeigetafel mit verdeckten Feldern, bei der Auflösung klappen alle Antworten mit Prozent auf.
+  - **Buzzer:** großer roter BUZZ-Knopf, „Am schnellsten“ mit Jeton, Name und Zeit; gesperrte Spieler darunter.
+  - **Schätzfrage:** halbes Rad (rot/schwarz) mit Zeiger auf der Lösung, alle Tipps als Jetons, „Lösung 206“ und der knappste Tipp.
+  - **Wavelength:** halber Roulettekessel rot/schwarz ohne Zahlen und ohne Grün, bei der Auflösung goldene Zone, Zeiger und alle Jetons.
+  - **Zeitduell:** links „Am Zug“ mit laufender Uhr, Mitte das Bild, rechts „Als Nächstes“ mit Restzeit und „danach: …“ – für beliebig viele Spieler; nach der Auflösung Sieger und Platzierung.
+  - **Fight List:** wer schon abgegeben hat; bei der Auflösung „x von y Begriffen gefunden“ als Chips und Treffer pro Spieler.
+- **Handy:** Schätzen mit Regler und −10/−1/+1/+10, Wavelength mit Rot/Schwarz-Kessel und „◀ etwas links / etwas rechts ▶“, großer roter BUZZ-Knopf, Wahr/Falsch als rote und schwarze Karte. Alle Eingaben funktionieren wie bisher.
+- Alle Animationen (Karten-Flip, Kessel, Chips, Zeiger) stehen bei „Animationen reduzieren“ still.
+- Fehler behoben: Kamen zwei Phasen am Beamer sehr schnell hintereinander (z. B. Runden-Intro → erste Frage), konnte der Übergang den alten Stand wieder zeigen.
+- Technik: Szenen pro Spielmodus in `designs/casino/scenes/modes.js` (+ `modes.css`); Szenen können die Auflösung am Beamer selbst zeigen; `live` für Szenen, die bei neuen Antworten neu zeichnen. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v49-casino-spielmodi.js`.
+
 ## v48 – Design-Revolution, Phase C1: Casino-Szenen Paket 1
 - **Neues Design „Casino-Nacht“** (♠, Premium) in der Design-Auswahl: Spieltisch-Filz, Gold, Neon-Pink/Cyan, Schriften Cinzel/Teko/Geist. Umsetzung der Vorlagen aus `design/vorlagen/casino/` mit echten Spieldaten.
 - **Lobby (Beamer):** ovaler Spieltisch, Spieler als Jetons mit Avatar rund um den Tisch (feste Jeton-Farbe pro Spieler), Raumcode als pinkes Neonschild in der Mitte, QR-Code rechts, Zeile „Heute am Tisch: …“ mit den Spielmodi des Quiz (höchstens 5 + „+n weitere“). Neue Spieler fallen als Jeton auf den Tisch.

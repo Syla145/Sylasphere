@@ -75,8 +75,10 @@
    * Zustand mit Übergang zeichnen. Läuft gerade ein Übergang, wird der neue Zustand sofort gezeichnet (keine Warteschlange).
    * → true, wenn animiert wurde.
    */
+  let latest = null; // v49: jüngster Zustand – ein verspäteter View-Transition-Rückruf zeichnet nie einen veralteten Stand
   function run(update, { view = 'beamer' } = {}) {
     const duration = DURATION[view] || 280;
+    latest = update;
     if (!enabled() || running) { update(); if (running) tag(); return false; }
     document.documentElement.style.setProperty('--vt-dur', `${duration}ms`);
     // View Transition nur am Beamer (wird nicht bedient): während einer View Transition fängt eine Ebene Antippen ab.
@@ -84,7 +86,7 @@
     if (supportsVT() && view === 'beamer') {
       tag();
       try {
-        const vt = document.startViewTransition(() => { update(); tag(); });
+        const vt = document.startViewTransition(() => { (latest || update)(); tag(); });
         running = vt;
         watch(duration);
         const done = () => { clearTimeout(guard); if (running === vt) running = null; };

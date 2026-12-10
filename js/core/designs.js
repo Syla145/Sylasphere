@@ -31,6 +31,7 @@
     if (!design || !type || !views) throw new Error('registerScene braucht Design, Spielmodus und Ansichten.');
     const clean = {};
     VIEWS.forEach(v => { if (typeof views[v] === 'function') clean[v] = views[v]; });
+    if (views.live) clean.live = true; // v49: Beamer-Szene zeigt eingehende Antworten live (neu zeichnen, sobald jemand antwortet)
     scenes.set(key(design, type), Object.assign(scenes.get(key(design, type)) || {}, clean));
     return clean;
   }
@@ -41,6 +42,8 @@
     const s = scenes.get(key(design, type));
     return s && typeof s[view] === 'function' ? s[view] : null;
   }
+  /** v49: Soll die Beamer-Szene bei neuen Antworten neu gezeichnet werden? */
+  function sceneLive(type, design = activeDesign()) { return Boolean(design && scenes.get(key(design, type))?.live); }
   /**
    * Versucht eine Szene zu zeichnen. → true, wenn die Szene gezeichnet hat; sonst false (dann zeichnet der Aufrufer wie bisher).
    * Fehler in einer Szene führen nie zum Absturz: es greift die bisherige Darstellung.
@@ -156,5 +159,5 @@
     return files.length;
   }
 
-  window.SylasphereDesigns = { registerScene, sceneFor, render, viewOf, registerScreen, hasScreen, screen, paint, hash, SCREENS, manifest, list, preload, normalizeManifest, VIEWS, _scenes: scenes, _screens: screens };
+  window.SylasphereDesigns = { registerScene, sceneFor, sceneLive, render, viewOf, registerScreen, hasScreen, screen, paint, hash, SCREENS, manifest, list, preload, normalizeManifest, VIEWS, _scenes: scenes, _screens: screens };
 })();

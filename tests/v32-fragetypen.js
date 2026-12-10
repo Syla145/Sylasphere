@@ -114,7 +114,7 @@ ok(!code('js/question-types/types/ranking.js').includes('lastChance'),'„letzte
  ok(sc([a,b],a).points===0,'1:1 bei 2 Spielern → keine Punkte');
  ok(sc([a],a).points===0,'1 Spieler → nie Punkte');
  ok(sc([a,a,b],a).points===80&&sc([a,a,b],b).points===0,'2:1 → Mehrheit bekommt Punkte');
- ok(sc([a,a,b,b],a).points===80&&sc([a,a,b,b],b).points===80,'2:2 → beide Mehrheitsgruppen');
+ ok(sc([a,a,b,b],a).points===0&&sc([a,a,b,b],b).points===0&&/Gleichstand/.test(sc([a,a,b,b],a).detail),'v49: 2:2 → Gleichstand, niemand bekommt Punkte');
  ok(sc([a,a,b,b,c],c).points===0,'2:2:1 → Einzelstimme leer');}
 // ---------- Präsentation (Beamer/Moderator) ----------
 {const need=['estimate','hotspot','song-reveal','matching','fight-list','sort'];ok(need.every(t=>typeof T.get(t).present==='function'),'Präsentations-Render pro Typ in der Registry');

@@ -1,9 +1,10 @@
 /* v29: Themes mit eigener Datei. Neues Theme: Datei css/themes/<id>.css anlegen und hier eintragen
    (dazu Eintrag in THEMES in js/core/themes.js und optional js/themes/<id>.js). */
-@import url("kart.css?v=48");
-@import url("legends.css?v=48");
-@import url("geo.css?v=48");
-@import url("tactical.css?v=48");
-@import url("casino.css?v=48");
-@import url("../../designs/casino/tokens.css?v=48");
-@import url("../../designs/casino/scenes/casino.css?v=48");
+@import url("kart.css?v=49");
+@import url("legends.css?v=49");
+@import url("geo.css?v=49");
+@import url("tactical.css?v=49");
+@import url("casino.css?v=49");
+@import url("../../designs/casino/tokens.css?v=49");
+@import url("../../designs/casino/scenes/casino.css?v=49");
+@import url("../../designs/casino/scenes/modes.css?v=49");

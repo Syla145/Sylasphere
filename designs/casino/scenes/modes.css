@@ -1,0 +1,265 @@
+/* =====================================================================
+   Casino-Nacht – Szenen Paket 2 (v49): Spielmodi am Beamer (Bühne 1920×1080) und Handy.
+   Maße nach design/vorlagen/casino/html/ (FrageMC, AufloesungMC, Modus-*, Buzzer, Schaetzfrage, Handy-*).
+   Ruhige Variante: html[data-motion="reduced"] → keine Bewegung (Karten sofort umgedreht, Kessel steht).
+   ===================================================================== */
+
+/* ---------- Grundgerüst: Szene füllt die Mitte der Bühne ---------- */
+html[data-theme="casino"] body.is-staged #spectator-question:has(>.czm){flex:1;min-height:0;display:flex;flex-direction:column}
+.czm{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:20px;color:#f4efe2;font-family:"Geist",system-ui,sans-serif}
+.czm-head{display:flex;align-items:center;justify-content:center;gap:40px;text-align:center}
+.czm-head.has-right{justify-content:space-between;text-align:left}
+.czm-q{margin:0;font-family:"Cinzel",serif;font-weight:600;font-size:50px;line-height:1.18;letter-spacing:.01em;overflow-wrap:anywhere}
+.czm-percent{display:flex;align-items:baseline;gap:12px;flex:none}
+.czm-percent b{font-family:"Teko",sans-serif;font-weight:500;font-size:84px;line-height:70px;color:#f2d488}
+.czm-percent span{font-size:26px;color:#b8c7bd}
+.czm-eyebrow{font-family:"Cinzel",serif;font-size:22px;letter-spacing:.3em;color:#d9b45a;text-transform:uppercase}
+.czm-info{width:400px;flex:none;box-sizing:border-box;padding:22px 24px;border-radius:18px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47}
+.czm-info small{display:block;font-family:"Cinzel",serif;font-size:20px;letter-spacing:.25em;color:#d9b45a;text-transform:uppercase;margin-bottom:8px}
+.czm-info p{margin:0;font-size:24px;line-height:1.4}
+.czm-info.is-tie{box-shadow:inset 0 0 0 2px #ff7b7b}
+.czm-info .czm-clue{font-family:"Cinzel",serif;font-weight:700;font-size:40px;line-height:1.15;margin-bottom:10px;overflow-wrap:anywhere}
+.czm-t-l{font-size:30px}.czm-t-m{font-size:26px}.czm-t-s{font-size:22px}.czm-t-xs{font-size:18px}
+
+/* ---------- Spielkarten-Ecken: Buchstabe + Symbol (A♠ B♥ C♦ D♣) ---------- */
+.czm-corner{position:absolute;top:14px;left:18px;display:flex;flex-direction:column;align-items:center;font-family:"Teko",sans-serif;font-weight:600;font-size:40px;line-height:.9;color:#141414}
+.czm-corner i{font-style:normal;font-size:26px}
+.czm-corner.is-red{color:#c8102e}
+.czm-corner.is-flip{top:auto;left:auto;bottom:14px;right:18px;transform:rotate(180deg)}
+
+/* ---------- Multiple Choice (FrageMC / AufloesungMC) ---------- */
+.czm-cards{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;gap:40px;padding-bottom:8px}
+.czm-mc:not(.is-reveal) .czm-cards{align-items:center}
+.czm-cardwrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:260px}
+.czm-n5 .czm-cardwrap,.czm-n6 .czm-cardwrap{width:220px}
+.czm-card{width:100%;height:340px;perspective:1400px}
+.czm-n5 .czm-card,.czm-n6 .czm-card{height:300px}
+.czm-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.czm-card-face,.czm-card-back{position:absolute;inset:0;box-sizing:border-box;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25),0 12px 28px rgba(0,0,0,.45)}
+.czm-card-face{background:#f7f3ea;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 24px;text-align:center}
+.czm-card-suit{font-size:72px;line-height:1;color:#141414}
+.czm-card.is-red .czm-card-suit{color:#c8102e}
+.czm-card-text{font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+.czm-card-back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,rgba(217,180,90,.35) 0 2px,transparent 2px 16px),repeating-linear-gradient(-45deg,rgba(217,180,90,.35) 0 2px,transparent 2px 16px),#7a1426;border:8px solid #f7f3ea}
+.czm-cardwrap.is-flipped .czm-card-inner{transform:rotateY(180deg)}
+.czm-cardwrap.is-win .czm-card{transform:translateY(-14px);transition:transform .6s .3s cubic-bezier(.3,1.4,.5,1)}
+.czm-cardwrap.is-win .czm-card-face{box-shadow:0 0 0 4px #d9b45a,0 0 44px rgba(242,212,136,.45),0 18px 36px rgba(0,0,0,.5)}
+.czm-card-label{font-size:24px;font-weight:600;color:#b8c7bd;text-align:center;overflow-wrap:anywhere}
+.czm-cardtop{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:170px;justify-content:flex-end}
+.czm-stack{display:flex;flex-direction:column-reverse;align-items:center}
+.czm-stack i{display:block;width:100px;height:16px;margin-top:-6px;border-radius:50%;background:#3f6f5a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);animation:cz-chip .35s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--k) * 50ms + .2s)}
+.czm-stack.is-gold i{background:#d9b45a;box-shadow:inset 0 -4px 0 #9c7a2c}
+.czm-voters{display:flex;align-items:center;gap:6px;min-height:40px}
+.czm-voters b{font-family:"Teko",sans-serif;font-weight:500;font-size:52px;line-height:40px;color:#f2d488;margin-right:4px}
+.czm-voter{font-size:30px;line-height:1}
+.czm-voters small{font-size:20px;color:#b8c7bd}
+
+/* ---------- Bilderquiz / Audio-Quiz (Querkarten) ---------- */
+.czm-media-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.czm-media-left{flex:none;display:flex;flex-direction:column;align-items:center;gap:16px}
+.czm-frame{margin:0;width:760px;height:460px;box-sizing:border-box;padding:12px;border-radius:24px;background:linear-gradient(135deg,#f2d488,#9c7a2c);box-shadow:0 24px 60px rgba(0,0,0,.5);display:grid;place-items:center}
+.czm-frame img{width:100%;height:100%;object-fit:contain;border-radius:14px;background:#072319;display:block}
+.czm-noimg,.czm-noaudio{color:#1a1208;font-size:22px}
+.czm-media-right{flex:1;min-width:0;max-width:760px;display:flex;flex-direction:column;gap:20px}
+.czm-scards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.czm-scard{position:relative;min-height:124px;box-sizing:border-box;border-radius:16px;background:#f7f3ea;color:#141414;display:flex;align-items:center;gap:16px;padding:18px 20px 18px 74px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 12px 24px rgba(0,0,0,.4);transition:opacity .4s,transform .4s}
+.czm-scard .czm-corner{top:50%;left:22px;transform:translateY(-50%)}
+.czm-scard-text{font-size:30px;font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+.czm-scard-votes{margin-left:auto;flex:none;font-family:"Teko",sans-serif;font-size:34px;line-height:1;color:#141414}
+.czm-scard.is-win{box-shadow:0 0 0 4px #d9b45a,0 0 36px rgba(242,212,136,.45);transform:translateY(-4px)}
+.czm-scard.is-lose{opacity:.5}
+.czm-media--audio .czm-media-row{gap:64px}
+/* Roulettekessel */
+.czm-roulette{position:relative;width:380px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.czm-roulette svg{width:380px;height:380px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55))}
+.czm-rim{fill:#9c7a2c}.czm-rim-in{fill:#4a2416}
+.czm-roulette .is-red{fill:#c8102e}.czm-roulette .is-black{fill:#141414}.czm-roulette .is-green{fill:#1b7a45}
+.czm-cone{fill:#5a2e1a}.czm-spokes rect{fill:#d9b45a}.czm-hub{fill:#f2d488}
+.czm-ball{fill:#f7f3ea;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5));transition:cy .5s}
+.czm-audio{width:340px;height:40px}
+.czm-wave{display:flex;align-items:center;gap:8px;height:150px}
+.czm-wave i{flex:1;height:var(--h);border-radius:6px;background:#37e3ff;opacity:.35;box-shadow:0 0 10px rgba(55,227,255,.4)}
+.czm-media.is-playing .czm-wave i{opacity:1;animation:czm-wave .8s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -70ms)}
+@keyframes czm-wave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.czm-wave-time{display:flex;justify-content:space-between;font-family:"Teko",sans-serif;font-size:32px;color:#b8c7bd}
+
+/* ---------- Wahr oder falsch: Rot/Schwarz-Wettfeld ---------- */
+.czm-tf-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:48px}
+.czm-tf{position:relative;width:600px;height:420px;box-sizing:border-box;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-shadow:inset 0 0 0 4px rgba(247,243,234,.75),0 24px 50px rgba(0,0,0,.5);transition:opacity .4s,transform .5s,box-shadow .5s}
+.czm-tf--red{background:#a50d25}.czm-tf--black{background:#141414}
+.czm-tf-suit{position:absolute;top:18px;left:24px;font-size:40px;color:rgba(247,243,234,.7)}
+.czm-tf-word{font-family:"Cinzel",serif;font-weight:700;font-size:104px;line-height:1;color:#f7f3ea;letter-spacing:.04em;text-transform:uppercase}
+.czm-tf-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:480px}
+.czm-tf-chips i{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#d9b45a 52%,transparent 53%),repeating-conic-gradient(#f7f3ea 0 15deg,#9c7a2c 15deg 45deg);box-shadow:0 4px 0 rgba(0,0,0,.35);animation:cz-drop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k) * 70ms + .3s)}
+.czm-tf-count{font-size:26px;color:#e3dccb}
+.czm-tf.is-win{transform:scale(1.03);box-shadow:inset 0 0 0 4px #f2d488,0 0 60px rgba(242,212,136,.45),0 24px 50px rgba(0,0,0,.5)}
+.czm-tf.is-lose{opacity:.55}
+.czm-tf-mid{width:260px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.czm-tf-q{font-size:26px;color:#b8c7bd}.czm-tf-set{font-family:"Teko",sans-serif;font-size:40px;color:#f2d488}
+.czm-tf-mid .czm-percent{flex-direction:column;align-items:center;gap:0}
+
+/* ---------- Dilemma ---------- */
+.czm-dl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:48px}
+.czm-dl-cards{display:flex;align-items:flex-end;gap:32px}
+.czm-dl{display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .4s}
+.czm-dl-top{display:flex;flex-direction:column;align-items:center;gap:6px}
+.czm-dl-top b{font-family:"Teko",sans-serif;font-weight:500;font-size:52px;line-height:44px;color:#f2d488}
+.czm-dl-card{width:520px;min-height:280px;box-sizing:border-box;border-radius:20px;background:#f7f3ea;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:36px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.45)}
+.czm-n3 .czm-dl-card,.czm-n4 .czm-dl-card{width:340px}
+.czm-dl-card b{font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.czm-dl-card .czm-t-l{font-size:40px}.czm-dl-card .czm-t-m{font-size:34px}
+.czm-dl-suit{font-size:56px;line-height:1}
+.czm-dl-card.is-red .czm-dl-suit{color:#c8102e}
+.czm-or{align-self:center;font-family:"Cinzel",serif;font-size:36px;color:#d9b45a;text-transform:uppercase}
+.czm-dl.is-win .czm-dl-card{box-shadow:0 0 0 4px #d9b45a,0 0 44px rgba(242,212,136,.4)}
+.czm-dl.is-lose .czm-dl-card{background:#cfd1c6}
+.czm-dilemma.is-reveal .czm-dl:not(.is-win) .czm-dl-top b{color:#b8c7bd}
+
+/* ---------- Publikums-Duell: Anzeigetafel ---------- */
+.czm-sv-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:48px}
+.czm-sv-board{width:980px;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:28px;border-radius:28px;background:#4a2416;box-shadow:inset 0 0 0 6px #9c7a2c,0 24px 50px rgba(0,0,0,.5)}
+.czm-sv{display:flex;align-items:center;gap:18px;min-height:84px;box-sizing:border-box;padding:12px 24px;border-radius:14px;background:repeating-linear-gradient(-45deg,rgba(217,180,90,.18) 0 2px,transparent 2px 14px),#7a1426;box-shadow:inset 0 0 0 2px #d9b45a;color:#e3dccb;font-size:26px}
+.czm-sv-rank{font-family:"Teko",sans-serif;font-size:44px;line-height:1;color:#d9b45a;width:28px;flex:none}
+.czm-sv b{font-weight:500;overflow-wrap:anywhere;min-width:0}
+.czm-sv.is-open{background:#f7f3ea;color:#141414;box-shadow:none;animation:czm-flipin .5s both;animation-delay:calc(var(--i) * 160ms)}
+.czm-sv.is-open b{font-weight:700;font-size:30px}
+.czm-sv.is-open .czm-sv-rank{color:#9c7a2c}
+.czm-sv.is-top{box-shadow:0 0 0 4px #d9b45a}
+.czm-sv-val{margin-left:auto;flex:none;font-family:"Teko",sans-serif;font-size:48px;line-height:1;color:#7a1426}
+.czm-sv-picks{flex:none;font-size:24px}
+@keyframes czm-flipin{from{transform:rotateX(90deg);opacity:0}}
+
+/* ---------- Buzzer ---------- */
+.czm-bz-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:120px}
+.czm-bz-btn{width:340px;height:340px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#ff7b7b,#d6343f 55%,#a50d25);box-shadow:0 0 0 14px #d9b45a,0 14px 0 14px #4a2416,0 40px 70px rgba(0,0,0,.55)}
+.czm-bz-btn span{font-family:"Cinzel",serif;font-weight:700;font-size:64px;color:#f7f3ea;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.czm-buzzer.is-open .czm-bz-btn{animation:czm-pulse 1.4s ease-in-out infinite}
+@keyframes czm-pulse{50%{transform:scale(1.04);box-shadow:0 0 0 14px #f2d488,0 14px 0 14px #4a2416,0 0 80px rgba(255,123,123,.55)}}
+.czm-bz-side{width:620px;display:flex;flex-direction:column;gap:20px}
+.czm-bz-who{display:flex;align-items:center;gap:28px}
+.czm-bz-who b{display:block;font-family:"Cinzel",serif;font-weight:700;font-size:60px;line-height:1.1;overflow-wrap:anywhere}
+.czm-bz-who em{font-style:normal;font-family:"Teko",sans-serif;font-size:44px;color:#f2d488}
+.czm-bz-hint{margin:0;font-size:28px;color:#b8c7bd}
+.czm-bz-sol{padding:16px 20px;border-radius:16px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47}
+.czm-bz-sol small{display:block;font-size:18px;letter-spacing:.12em;color:#b8c7bd;text-transform:uppercase}
+.czm-bz-sol b{font-size:30px;overflow-wrap:anywhere}
+.czm-bz-out{display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-radius:16px;background:rgba(11,28,21,.88)}
+.czm-bz-out div{display:flex;align-items:center;gap:14px;font-size:24px}
+.czm-bz-out b{margin-left:auto;color:#ff7b7b;font-size:20px}
+.czm-bz-eyebrow{font-family:"Cinzel",serif;font-size:24px;letter-spacing:.3em;color:#d9b45a;text-transform:uppercase}
+
+/* ---------- Halbes Rad (Schätzfrage, Wavelength) ---------- */
+.czm-est-row,.czm-wl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:64px}
+.czm-half{position:relative;width:880px;aspect-ratio:1000/540;flex:none}
+.czm-half svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.czm-seg.is-red{fill:#c8102e}.czm-seg.is-black{fill:#141414}
+.czm-rimarc{fill:#9c7a2c}
+.czm-tick{stroke:#f2d488;stroke-width:4;opacity:.7}
+.czm-needle{stroke:#f2d488;stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(242,212,136,.6));transform-origin:500px 500px;animation:czm-needle 1.1s cubic-bezier(.3,1.3,.5,1) both}
+.czm-needle.is-cyan{stroke:#37e3ff;filter:drop-shadow(0 0 12px rgba(55,227,255,.8))}
+@keyframes czm-needle{from{transform:rotate(-80deg);opacity:0}}
+.czm-hubc{fill:#d9b45a;stroke:#9c7a2c;stroke-width:10}
+.czm-pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;animation:cz-drop .6s cubic-bezier(.3,1.5,.5,1) both;z-index:2}
+.czm-pin em{font-style:normal;font-weight:700;font-size:22px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+.czm-pin.is-hit .cz-jeton{box-shadow:0 0 0 4px #f2d488,0 0 20px rgba(242,212,136,.7)}
+.czm-half-min,.czm-half-max{position:absolute;bottom:-34px;font-size:26px;color:#b8c7bd}
+.czm-half-min{left:0}.czm-half-max{right:0}
+.czm-est-side{width:520px;display:flex;flex-direction:column;gap:12px}
+.czm-big{font-family:"Teko",sans-serif;font-weight:500;font-size:200px;line-height:.85;color:#f2d488;text-shadow:0 0 40px rgba(242,212,136,.35)}
+.czm-unit{font-size:32px;font-weight:600}
+.czm-range-text{margin:0;font-size:36px;line-height:1.3}.czm-range-text b{color:#f2d488}
+.czm-best{display:flex;align-items:center;gap:16px;margin-top:12px;padding:16px 20px;border-radius:18px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 2px #d9b45a}
+.czm-best b{display:block;font-size:28px;overflow-wrap:anywhere}.czm-best span{font-size:20px;color:#b8c7bd}
+.czm-wl-rim{fill:#d9b45a}.czm-wl-in{fill:#4a2416}
+.czm-band--4{fill:#f2d488}.czm-band--3{fill:rgba(242,212,136,.7)}.czm-band--2{fill:rgba(217,180,90,.45)}
+.czm-wl-poles{position:absolute;left:0;right:0;bottom:-46px;display:flex;justify-content:space-between;font-family:"Cinzel",serif;font-size:28px;text-transform:uppercase}
+.czm-wl-poles span{max-width:45%;overflow-wrap:anywhere}
+
+/* ---------- Zeitduell ---------- */
+html[data-theme="casino"] .duel.czm-duel{display:grid;grid-template-columns:360px minmax(0,1fr) 360px;grid-template-areas:"now stage next" "turn turn turn";gap:24px 40px;align-items:center}
+html[data-theme="casino"] .duel.czm-duel .duel-stage{grid-area:stage;border-radius:24px;padding:12px;background:linear-gradient(135deg,#f2d488,#9c7a2c);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html[data-theme="casino"] .duel.czm-duel .duel-image{border-radius:14px;overflow:hidden;background:#2a1f45}
+html[data-theme="casino"] .duel.czm-duel .duel-turn{grid-area:turn;text-align:center;font-size:24px;color:#b8c7bd}
+html[data-theme="casino"] body.is-staged .duel.czm-duel .duel-clocks{display:none}
+.czm-duel-now{grid-area:now}.czm-duel-next{grid-area:next}
+.czm-duel-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 20px;border-radius:24px;background:rgba(11,28,21,.9);box-shadow:inset 0 0 0 1px #2c5a47;text-align:center;min-height:360px;box-sizing:border-box;justify-content:center}
+.czm-duel-now{box-shadow:0 0 0 4px #37e3ff,0 0 40px rgba(55,227,255,.35)}
+.czm-duel-now .czm-eyebrow{color:#37e3ff}
+.czm-duel-name{font-size:34px;font-weight:700;overflow-wrap:anywhere}
+.czm-duel-clock{font-family:"Teko",sans-serif;font-weight:500;font-size:110px;line-height:.9;color:#37e3ff;font-variant-numeric:tabular-nums}
+.czm-duel-clock.is-wait{color:#cfd1c6;font-size:96px}
+.czm-duel-clock.is-critical{color:#ff7b7b}
+.czm-duel-sub{font-size:22px;color:#b8c7bd}.czm-duel-then{font-size:20px;color:#b8c7bd}
+
+/* ---------- Fight List ---------- */
+.czm-fl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:64px}
+.czm-fl-main{flex:1;min-width:0;max-width:1060px;display:flex;flex-direction:column;gap:20px}
+.czm-fl-count{display:flex;align-items:baseline;gap:18px}
+.czm-fl-count b{font-family:"Teko",sans-serif;font-weight:500;font-size:110px;line-height:.9;color:#f2d488}
+.czm-fl-count span{font-size:28px;color:#b8c7bd}
+.czm-fl-chips{display:flex;flex-wrap:wrap;gap:14px}
+.czm-fl-chip{padding:12px 24px;border-radius:999px;background:#f7f3ea;color:#141414;font-size:28px;font-weight:650;animation:cz-rise .4s both}
+.czm-fl-chip.is-miss{background:transparent;color:#b8c7bd;box-shadow:inset 0 0 0 2px #2c5a47;font-weight:500}
+.czm-fl-chip.is-ghost{background:transparent;color:#37e3ff;box-shadow:inset 0 0 0 3px #37e3ff}
+.czm-fl-side{width:440px;flex:none;box-sizing:border-box;padding:18px 22px;border-radius:20px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47;display:flex;flex-direction:column;gap:12px}
+.czm-fl-p{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600}
+.czm-fl-p span{min-width:0;overflow-wrap:anywhere}
+.czm-fl-p b{margin-left:auto;flex:none;font-size:20px;font-weight:500;color:#b8c7bd}
+.czm-fl-p.is-done b{color:#5fe39a}
+.czm-fl-n9 .czm-fl-p,.czm-fl-n10 .czm-fl-p,.czm-fl-n11 .czm-fl-p,.czm-fl-n12 .czm-fl-p,.czm-fl-n13 .czm-fl-p{font-size:20px}
+.czm-fl-n9,.czm-fl-n10,.czm-fl-n11,.czm-fl-n12,.czm-fl-n13{gap:6px}
+
+/* ---------- Handy: Schätzen (Feinknöpfe), Wavelength (Rot/Schwarz), Buzzer, Wahr/Falsch ---------- */
+html[data-theme="casino"] .czm-phone-est .estimate-block{padding:20px 16px;border-radius:18px;background:rgba(11,28,21,.88)}
+html[data-theme="casino"] .czm-phone-est .estimate-value{font-family:"Teko",sans-serif;font-weight:500;font-size:96px;line-height:1;color:#f2d488}
+html[data-theme="casino"] .czm-phone-est .estimate-range{accent-color:#d9b45a}
+.czm-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+.czm-nudge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.czm-step{min-height:48px;justify-content:center;border-radius:14px;background:rgba(11,28,21,.88);border:1px solid #5e8f79;color:#f4efe2;font-weight:700}
+.czm-wl-wedges .is-red{fill:#a50d25}.czm-wl-wedges .is-black{fill:#141414}
+html[data-theme="casino"] .czm-phone-wl .wl-face{fill:#d9b45a}
+html[data-theme="casino"] .czm-phone-wl .wl-needle{stroke:#37e3ff}
+html[data-theme="casino"] .czm-phone-wl .wl-hub{fill:#d9b45a}
+html[data-theme="casino"] .czm-phone-wl .wl-pole{font-family:"Cinzel",serif;text-transform:uppercase;font-size:.85rem}
+/* Buzzer am Handy: großer roter Knopf „BUZZ!“ */
+html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden]){display:grid;place-items:center;width:min(300px,78vw);height:min(300px,78vw);margin:12px auto;border-radius:50%;padding:0;border:0;font-size:0;background:radial-gradient(circle at 40% 35%,#ff7b7b,#d6343f 55%,#a50d25);box-shadow:0 0 0 10px #d9b45a,0 10px 0 10px #4a2416,0 26px 40px rgba(0,0,0,.5)}
+html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::after{content:"BUZZ!";font-family:"Cinzel",serif;font-weight:700;font-size:52px;color:#f7f3ea}
+html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:disabled{filter:grayscale(.8);opacity:.6}
+html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:active:not(:disabled){transform:translateY(6px);box-shadow:0 0 0 10px #d9b45a,0 4px 0 10px #4a2416}
+/* Wahr/Falsch am Handy: Rot und Schwarz */
+html[data-theme="casino"] .question-type-true-false .answer-grid>:nth-child(1){background:#a50d25;color:#f7f3ea}
+html[data-theme="casino"] .question-type-true-false .answer-grid>:nth-child(2){background:#141414;color:#f7f3ea}
+html[data-theme="casino"] .question-type-true-false .answer-grid>* .answer-index,html[data-theme="casino"] .question-type-true-false .answer-grid>* .answer-copy b{color:#f7f3ea!important}
+html[data-theme="casino"] .question-type-true-false .answer-grid>:nth-child(1) .answer-index::after{content:"♥"}
+html[data-theme="casino"] .question-type-true-false .answer-grid>:nth-child(2) .answer-index::after{content:"♠"}
+
+/* ---------- Ruhige Variante ---------- */
+html[data-motion="reduced"] .czm-card-inner,html[data-motion="reduced"] .czm-cardwrap.is-win .czm-card,html[data-motion="reduced"] .czm-scard,html[data-motion="reduced"] .czm-tf{transition:none!important}
+html[data-motion="reduced"] .czm-stack i,html[data-motion="reduced"] .czm-tf-chips i,html[data-motion="reduced"] .czm-sv.is-open,html[data-motion="reduced"] .czm-buzzer.is-open .czm-bz-btn,
+html[data-motion="reduced"] .czm-needle,html[data-motion="reduced"] .czm-pin,html[data-motion="reduced"] .czm-media.is-playing .czm-wave i,html[data-motion="reduced"] .czm-fl-chip,html[data-motion="reduced"] .czm-dot{animation:none!important}
+html[data-motion="reduced"] .czm-ball{transition:none}
+/* ---------- Nachbesserungen nach dem Durchspielen ---------- */
+.czm-dilemma.czm-n3 .czm-dl-row,.czm-dilemma.czm-n4 .czm-dl-row{flex-direction:column;gap:28px}
+.czm-dilemma.czm-n3 .czm-or,.czm-dilemma.czm-n4 .czm-or{display:none}
+.czm-dilemma.czm-n3 .czm-dl-cards,.czm-dilemma.czm-n4 .czm-dl-cards{gap:28px}
+.czm-dilemma.czm-n3 .czm-dl-card,.czm-dilemma.czm-n4 .czm-dl-card{width:340px;min-height:220px;padding:28px}
+.czm-dilemma.czm-n3 .czm-info,.czm-dilemma.czm-n4 .czm-info{width:auto;max-width:1000px;text-align:center}
+.czm-cardwrap.is-win .czm-cardtop{margin-bottom:16px}
+html[data-theme="casino"] body.is-staged .duel.czm-duel{flex:1}
+html[data-theme="casino"] body.is-staged .question-type-time-duel>.question-meta{display:none}
+html[data-theme="casino"] body.is-staged .question-type-time-duel>.question-title{font-family:"Cinzel",serif;text-align:center;font-size:48px}
+.czm-duel-places{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left}
+.czm-duel-places div{display:flex;align-items:center;gap:10px;font-size:22px}
+.czm-duel-places b{width:30px;font-family:"Teko",sans-serif;font-size:30px;color:#f2d488}
+.czm-duel-places span{min-width:0;overflow-wrap:anywhere}
+.czm-duel-places em{margin-left:auto;font-style:normal;font-family:"Teko",sans-serif;font-size:28px;color:#b8c7bd}
+.czm-duel-places .is-out{opacity:.55}
+.czm-duel.is-reveal .czm-duel-now{box-shadow:0 0 0 4px #d9b45a,0 0 40px rgba(242,212,136,.35)}
+.czm-duel.is-reveal .czm-duel-now .czm-eyebrow,.czm-duel.is-reveal .czm-duel-now .czm-duel-clock{color:#f2d488}
+html[data-theme="casino"] body.is-staged #spectator-question:has(>.czm)~#spectator-stats .reveal-wait{display:inline-flex;gap:12px;align-items:center;margin:0 auto;padding:10px 20px;border-radius:999px;background:rgba(11,28,21,.88);border:1px solid #9c7a2c;font-size:20px}
+html[data-theme="casino"] body.is-staged #spectator-question:has(>.czm)~#spectator-stats{display:flex;justify-content:center}
+html[data-theme="casino"] .czm-phone-est .estimate-value{font-size:64px}
+.czm-duel.is-reveal .duel-turn{display:none}
+html[data-theme="casino"] body.is-staged .beamer-top{flex:none}
+.czm-fl-n9,.czm-fl-n10,.czm-fl-n11,.czm-fl-n12,.czm-fl-n13{width:680px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.czm-fl-n9 .czm-fl-p b,.czm-fl-n10 .czm-fl-p b,.czm-fl-n11 .czm-fl-p b,.czm-fl-n12 .czm-fl-p b,.czm-fl-n13 .czm-fl-p b{font-size:17px}
