@@ -52,7 +52,7 @@ s=fresh();{const mc=M.flat(s).find(x=>x.question.type==='multiple-choice');const
  M.changeType(s,mc.ri,mc.qi,next);const now=s.quiz.rounds[mc.ri].questions[mc.qi];
  ok(now.type==='estimate'&&['id','category','text','points','timer'].every(k=>now[k]===old[k])&&!now.options,'Typwechsel behält Text, Thema, Punkte, Timer, ID');}
 // ---------- Prüfung → ⚠️ ----------
-s=fresh();s.quiz.rounds[1].questions[0].text='';s.quiz.rounds[2].theme='disco';
+s=fresh();s.quiz.rounds[1].questions[0].text='';s.quiz.rounds[2].pointsMultiplier=-1; // v47: Runden-Hinweis über den Multiplikator (Runden-Design entfällt)
 {const iss=M.issues(V.validate(s));ok(iss.questions.get('1:0')?.some(x=>x.kind==='error'&&/Fragetext/.test(x.message)),'⚠️ an der richtigen Frage');ok(iss.rounds.get(2)?.length===1,'⚠️ an der Runde');ok(!iss.questions.has('0:0'),'keine falschen Markierungen');}
 // ---------- Antwort-Kennungen automatisch ----------
 ok(M.nextOptionId([{id:'a'},{id:'c'}])==='b'&&Kit.nextOptionId([{id:'a'},{id:'b'},{id:'c'}])==='d','freie Kennung (auch nach Löschen, keine Doppelten)');

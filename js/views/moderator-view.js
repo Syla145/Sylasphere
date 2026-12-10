@@ -218,6 +218,7 @@
     engine = instance; transport = mode;
     const existing = mode === 'online' ? await engine.waitForState() : engine.load();
     if (!existing) { try { await engine.destroy?.(); } catch (_) {} engine = null; throw new Error('Sitzung nicht gefunden.'); }
+    window.SylasphereThemes?.setBrand(false); // v47: laufende Sitzung im Design des Quiz, Bibliothek in der Marke
     els['setup-panel'].hidden = true; els['library-panel'].hidden = true; els['session-panel'].hidden = false; document.body.classList.add('has-mod-bar');
     window.SylasphereJoin?.keepAwake(true); // Bildschirm des Moderator-Geräts bleibt an (Uhr beim Zeitduell!)
     engine.subscribe(render);
@@ -228,6 +229,7 @@
   let library = null;
   let activeKey = '';
   function showLibrary(on) {
+    window.SylasphereThemes?.setBrand(true);
     els['library-panel'].hidden = !on;
     els['setup-panel'].hidden = on;
     if (on) { library?.reload(); history.replaceState(null, '', location.pathname); }
@@ -304,7 +306,16 @@
     els['firebase-status'].dataset.state = kind;
   }
 
+  // v47: Übergänge (js/core/motion.js) – nur wenn sich die Phase ändert (neue Frage, Auflösung, Zwischenstand …)
+  let motionPhase = '';
   function render(next) {
+    const Motion = window.SylasphereMotion;
+    const key = Motion && engine ? Motion.phaseKey(next, engine.getCurrent(next)) : '';
+    const animate = Boolean(Motion && motionPhase && key && key !== motionPhase);
+    motionPhase = key;
+    if (animate) Motion.run(() => renderNow(next), { view: 'moderator' }); else { renderNow(next); Motion?.tag(); }
+  }
+  function renderNow(next) {
     state = next;
     window.SylasphereTopics?.use(state.quiz?.quiz?.categories); // eigene Themen des Quiz
     window.SylasphereThemes?.applyQuiz(state.quiz, state.currentRoundIndex); // Design des Quiz (v29: optional pro Runde)
@@ -690,7 +701,7 @@
     els['players-list'].innerHTML = players.map(p => {
       const open = p.id === expandedPlayer;
       return `
-      <div class="player-row${open ? ' is-open' : ''}" data-player="${App.escapeHTML(p.id)}" role="button" tabindex="0" aria-expanded="${open}" title="Antippen: Punkte ändern">
+      <div class="player-row${open ? ' is-open' : ''}" data-player="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" role="button" tabindex="0" aria-expanded="${open}" title="Antippen: Punkte ändern">
         <div class="player-rank"${lobby ? ' aria-hidden="true"' : ''}>${p.place}</div><div class="avatar mod-avatar">${App.escapeHTML(App.avatar(p.avatar))}<i class="mod-dot ${isOnline(p) ? 'is-on' : 'is-off'}" title="${isOnline(p) ? 'online' : 'nicht verbunden'}"></i></div>
         <div class="player-name"><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span>${App.formatPoints(p.score)}${isOnline(p) ? '' : ' · nicht verbunden'}</span>${playerStatus(p)}</div>
         ${open ? `<div class="score-controls score-controls--precise" aria-label="Punkte von ${App.escapeHTML(p.name)} anpassen">

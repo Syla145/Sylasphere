@@ -1,5 +1,16 @@
 # Sylasphere – Changelog
 
+## v47 – Design-Revolution, Phase B: Grundgerüst
+- **Marke „Sylasphere“** auf Start, Bibliothek (Moderator-Start), Editor, Profil, Admin, Spielmodi und Spielbericht: ruhiges Dunkel mit Iris-Violett nach `design/vorlagen/casino` (Tokens aus `tokens-sylasphere.json` in `css/brand.css`), Schrift Geist, neue Radien/Abstände, keine Show-Effekte. Neues **Sprechblasen-Logo „SY“** (SVG) auf allen Seiten. Startseite mit A·B·C·D-Kacheln und „Dein Quiz. / Deine Show.“ wie in der Vorlage. Auf diesen Seiten gilt nie ein Spiel-Design; der Moderator wechselt beim Start der Sitzung ins Design des Quiz.
+- **Design-Pakete:** Ein Ordner pro Design unter `designs/<id>/` mit `manifest.json` (id, name, stufe „frei“/„premium“, Schriften, Sounds, Tokens, Kulisse) und `scenes/`. Alle bisherigen Designs sind als Pakete ohne eigene Szenen registriert und sehen aus wie bisher.
+- **Szenen-System:** Pro Design und Spielmodus eine optionale Szene für Beamer, Moderator-Mitte und Handy (`js/core/designs.js`). Fehlt sie (heute überall), greift die bisherige Darstellung. Spielmodi liefern weiter Daten und Logik.
+- **Beamer-Bühne:** Der Beamer ist jetzt eine feste Bühne 1920×1080, die gleichmäßig auf jede Bildschirmgröße skaliert (1280×720, 1366×768, 4:3 …). Nichts bricht anders um, nie scrollen.
+- **Übergänge:** Wechsel zwischen Phasen (neue Frage, Auflösung, Zwischenstand) gleiten weich; Spieler-Zeilen, Punkte und Raumcode wandern an ihre neue Position (View Transitions am Beamer, FLIP am Handy/Moderator – Eingaben werden nie verzögert, Handy ≤ 300 ms). Aus bei „Animationen reduzieren“ (⚙️) bzw. Systemeinstellung und automatisch, wenn ein Gerät ruckelt.
+- **Design nur noch pro Quiz:** Das Runden-Design ist aus dem Editor entfernt; alte Quizze mit Runden-Design spielen einfach mit dem Quiz-Design.
+- **Casino-Paket** (`designs/casino/`): Tokens aus `tokens-casino.json`, Schriften Cinzel/Teko/Geist (lokal, OFL), Kulisse – noch ohne Szenen und noch nicht auswählbar (kommt in Phase C).
+- **Repo heißt jetzt „Sylasphere“** (https://syla145.github.io/Sylasphere/); Medienbibliothek und Doku angepasst. Neue Datei `CREDITS.md` (Schriften und Lizenzen).
+- Versions-Abzeichen weiterhin nur auf admin.html. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v47-grundgeruest.js`.
+
 ## v46 – Quiz-Bibliothek & Feinschliff
 - **📚 Quiz-Bibliothek** (Moderator-Start und Editor-Start): Karten statt Dropdown – Titelbild (neu in den Quiz-Einstellungen, sonst die Farben des Designs), Titel, Fragenanzahl, geschätzte Dauer (Timer + Puffer pro Frage), bis zu 4 Spielmodus-Symbole + „+n“, „zuletzt gespielt“ / „zuletzt bearbeitet“. Knöpfe: Starten, Bearbeiten, Duplizieren (Kopie landet in „Meine Quizze“) und bei eigenen Quizzen Löschen mit Rückfrage. Suche und Filter (Alle / Meine Quizze / Beispiele / 📄 Meine Spiele). JSON-Import unten in der Bibliothek.
 - **Editor-Start:** Die Bibliothek steht oben, „Neues Quiz“ ist die erste große Karte. Die große Überschrift ist weg. „Letzten Entwurf fortsetzen“ als Link unter der Bibliothek.

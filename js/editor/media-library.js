@@ -15,7 +15,7 @@
    * Die GitHub-API erlaubt ohne Anmeldung 60 Abrufe pro Stunde – die Liste
    * wird deshalb ein paar Minuten zwischengespeichert.
    */
-  const FALLBACK_REPO = { owner: 'Syla145', repo: 'quiz-chatgpt', branch: 'main' };
+  const FALLBACK_REPO = { owner: 'Syla145', repo: 'Sylasphere', branch: 'main' }; // v47: Repo heißt jetzt „Sylasphere“ (vorher quiz-chatgpt)
   const CACHE_KEY = 'sylasphere:media-list:v1';
   const CACHE_MS = 3 * 60 * 1000;
   const LIMITS = {

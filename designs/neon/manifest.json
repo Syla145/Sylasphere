@@ -1,0 +1,13 @@
+{
+  "id": "neon",
+  "name": "Neon Arena",
+  "stufe": "frei",
+  "fonts": [
+    "Geist"
+  ],
+  "sounds": "standard",
+  "tokens": "css/main.css (:root)",
+  "kulisse": "",
+  "scenes": {},
+  "hinweis": "Bestehendes Design (v29) – Aussehen weiter aus css/themes bzw. main.css, noch ohne eigene Szenen."
+}

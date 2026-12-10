@@ -1,0 +1,13 @@
+{
+  "id": "geo",
+  "name": "GeoGuessr",
+  "stufe": "frei",
+  "fonts": [
+    "Rubik"
+  ],
+  "sounds": "js/themes/geo.js",
+  "tokens": "css/themes/geo.css",
+  "kulisse": "css/themes/geo.css",
+  "scenes": {},
+  "hinweis": "Bestehendes Design (v29) – Aussehen weiter aus css/themes bzw. main.css, noch ohne eigene Szenen."
+}

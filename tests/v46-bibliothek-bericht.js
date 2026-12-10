@@ -95,7 +95,7 @@ sb.window.SylasphereAccount={canModerate:()=>true,state:()=>({user:{uid:MOD}}),c
  ok(css.includes('.version-tag:not(.is-visible){display:none}')&&read('admin.html').includes('version-tag is-visible')&&!read('spieler.html').includes('is-visible">v'),'Versions-Abzeichen nur auf admin.html');
  ok(mv.includes("qrBox.hidden = state.status === 'lobby'")&&sv.includes('modes.slice(0, 5)')&&mv.includes('all.slice(0, 5)'),'Lobby: ein QR-Code, max. 5 Spielmodi');
  ok(read('js/core/join-qr.js').includes("new URL('./', location.href)"),'kurze Beitritts-Adresse');
- ok(css.includes('.beamer .hotspot-stage{--hs-max:70vh}')&&css.includes('.beamer .present-pin small{font-size:clamp'),'Beamer: größere Karte, lesbare Namen');
+ ok(css.includes('.beamer .hotspot-stage{--hs-max:calc(70*var(--vh,1vh))}')&&css.includes('.beamer .present-pin small{font-size:clamp'),'Beamer: größere Karte, lesbare Namen');
  ok(mv.includes('await saveReport()')&&read('bericht.html').includes('report-view.js'),'Spielbericht nach dem Spiel + eigene Seite');
  console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);
 })().catch(err=>{console.error(err);process.exit(1)});

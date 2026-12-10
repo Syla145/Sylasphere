@@ -1,0 +1,13 @@
+{
+  "id": "casino",
+  "name": "Casino-Nacht",
+  "stufe": "premium",
+  "fonts": ["Cinzel", "Teko", "Geist"],
+  "sounds": "",
+  "tokens": "designs/casino/tokens.css",
+  "kulisse": "designs/casino/kulisse.css",
+  "scenes": {},
+  "ready": false,
+  "vorlage": "design/vorlagen/casino (Bilder, HTML, tokens-casino.json)",
+  "hinweis": "Phase B: Paket mit Tokens, Schriften und Kulisse – noch ohne Szenen, deshalb noch nicht in der Design-Auswahl."
+}

@@ -24,7 +24,7 @@ html[data-theme="tactical"]{
   --radius:3px;--radius-sm:2px;
 }
 html[data-theme="tactical"] h1,html[data-theme="tactical"] h2,html[data-theme="tactical"] .final-screen h1,html[data-theme="tactical"] .final-screen h2{font-weight:600;letter-spacing:.05em;line-height:.95}
-html[data-theme="tactical"] .final-screen h1,html[data-theme="tactical"] .final-screen h2{font-size:clamp(2.6rem,7vw,5rem)}
+html[data-theme="tactical"] .final-screen h1,html[data-theme="tactical"] .final-screen h2{font-size:clamp(2.6rem,calc(7*var(--vw,1vw)),5rem)}
 html[data-theme="tactical"] .question-title{font-weight:700;letter-spacing:-.005em;text-transform:none}
 /* rote Marke oben links + helle Ecke unten rechts, als Hintergrund (keine Positionierung nötig) */
 html[data-theme="tactical"] .panel{border:1px solid rgba(236,232,225,.14);background:
@@ -42,7 +42,7 @@ html[data-theme="tactical"] .timer-number{font-family:"Teko",sans-serif}
 html[data-theme="tactical"] .theme-layer--1{background:repeating-linear-gradient(135deg,rgba(236,232,225,.028) 0 2px,transparent 2px 22px)}
 html[data-theme="tactical"] .theme-layer--2{background:radial-gradient(circle,rgba(236,232,225,.10) 0 1px,transparent 1.5px) 0 0/28px 28px;-webkit-mask:linear-gradient(180deg,#000,transparent 70%);mask:linear-gradient(180deg,#000,transparent 70%)}
 html[data-theme="tactical"] .theme-layer--3{height:2px;inset:0 0 auto 0;background:linear-gradient(90deg,transparent,rgba(255,70,85,.55),transparent);animation:tactical-scan 7s linear infinite}
-@keyframes tactical-scan{0%{transform:translateY(-10vh)}100%{transform:translateY(110vh)}}
+@keyframes tactical-scan{0%{transform:translateY(-10vh)}100%{transform:translateY(calc(110*var(--vh,1vh)))}}
 html[data-theme="tactical"] .theme-deco--slash{right:-60px;bottom:36px;width:360px;height:26px;background:#ff4655;opacity:.28;transform:skewX(-35deg)}
 html[data-theme="tactical"] .theme-deco--slash2{left:-80px;bottom:16px;width:300px;height:10px;background:#ece8e1;opacity:.12;transform:skewX(-35deg)}
 html[data-theme="tactical"] .theme-deco--bracket{left:10px;bottom:10px;width:60px;height:60px;border-left:2px solid rgba(236,232,225,.35);border-bottom:2px solid rgba(236,232,225,.35)}
@@ -54,7 +54,7 @@ html[data-theme="tactical"] .theme-deco--bracket::after{content:"";position:fixe
 @keyframes tactical-wipe{0%{transform:translateX(-100%) skewX(-20deg)}28%,72%{transform:translateX(-18%) skewX(-20deg)}100%{transform:translateX(110%) skewX(-20deg)}}
 .tactical-text{position:relative;display:grid;gap:2px;justify-items:center;text-align:center;max-width:min(620px,100%);animation:tt-pop var(--tt-duration) ease both}
 .tactical-text small{color:#ff8a93;font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:.8rem;background:rgba(15,20,25,.9);padding:2px 10px}
-.tactical-text strong{font:600 clamp(3rem,13vw,6rem)/.9 "Teko",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ece8e1;overflow-wrap:anywhere}
+.tactical-text strong{font:600 clamp(3rem,calc(13*var(--vw,1vw)),6rem)/.9 "Teko",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ece8e1;overflow-wrap:anywhere}
 .tactical-text span{color:#ece8e1;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,70,85,.9);color:#0f1419;padding:2px 12px}
 
 /* ---------- Siegerehrung: MVP-Karte ---------- */

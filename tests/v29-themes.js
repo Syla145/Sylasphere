@@ -72,13 +72,13 @@ ok(code('js/core/settings.js').includes('data-motion-toggle')&&code('css/main.cs
 {const quiz=Q.normalizeQuiz({quiz:{title:'x',settings:{theme:'neon'},rounds:[{title:'A',questions:[]},{title:'B',theme:'geo',questions:[]}]}});
  ok(quiz.quiz.rounds[1].theme==='geo'&&!('theme' in quiz.quiz.rounds[0]),'normalize keeps round theme');
  Th.applyQuiz(quiz,0);ok(Th.current()==='neon','round without theme → quiz theme');
- Th.applyQuiz(quiz,1);ok(Th.current()==='geo'&&attrs['data-theme']==='geo','round theme applied');
+ Th.applyQuiz(quiz,1);ok(Th.current()==='neon','v47: Runden-Design wird ignoriert – Design nur pro Quiz');
  Th.applyQuiz(quiz);ok(Th.current()==='neon','no round index → quiz theme');
  ctx.window.JHQuizFirebase={};load('js/core/online-session-engine.js');
  const outline=ctx.window.JHQuizOnlineSession._helpers.makeOutline(quiz);ok(outline.rounds[1].theme==='geo'&&!('theme' in outline.rounds[0]),'online outline carries round theme');
  const w=V.validate({quiz:{title:'x',rounds:[{theme:'disco',questions:[{type:'true-false',text:'a',correctAnswer:'true',category:'x'}]}]}});
- ok(w.warnings.some(x=>x.path==='quiz.rounds[0].theme'),'validator warns about unknown round theme');}
-ok(code('js/editor/editor.js').includes('round-theme')&&code('js/editor/editor.js').includes('vorschau.html'),'editor: round theme + preview');
+ ok(!w.warnings.some(x=>x.path==='quiz.rounds[0].theme'),'v47: kein Hinweis mehr zum Runden-Design (wird ignoriert)');}
+ok(!code('js/editor/editor.js').includes('round-theme')&&code('js/editor/editor.js').includes('vorschau.html'),'v47: Editor ohne Runden-Design, Design-Vorschau bleibt');
 ['player-view','spectator-view','moderator-view'].forEach(v=>{const c=code(`js/views/${v}.js`);ok(c.includes('applyQuiz(state.quiz, state.currentRoundIndex)')&&c.includes('SylasphereThemes?.observe(state)')&&c.includes('SylasphereThemes.ceremony('),`${v}: round theme, transition, ceremony`);});
 // ---------- CSS: Variablen vollständig, Kontrast, keine externen Ressourcen ----------
 const main=code('css/main.css');

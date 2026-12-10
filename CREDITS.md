@@ -1,0 +1,19 @@
+# Sylasphere – Credits
+
+Alle Schriften liegen lokal in `assets/fonts/` (keine externen Ressourcen). Die Lizenztexte stehen jeweils daneben.
+
+| Schrift | Lizenz | Datei | Lizenztext | Verwendung |
+|---|---|---|---|---|
+| Geist | SIL Open Font License 1.1 | `geist-variable.woff2` | `LICENSE-geist.txt` | Marke Sylasphere (Oberfläche), Casino-Nacht (Fließtext) |
+| Cinzel | SIL Open Font License 1.1 | `cinzel-variable.woff2` | `LICENSE-cinzel.txt` | Casino-Nacht (Titel), League of Legends |
+| Teko | SIL Open Font License 1.1 | `teko-variable.woff2` | `LICENSE-teko.txt` | Casino-Nacht (Zahlen), Valorant |
+| Bricolage Grotesque | SIL Open Font License 1.1 | `bricolage-grotesque-variable.woff2` | `LICENSE-bricolage-grotesque.txt` | Startseite (älter) |
+| Bungee | SIL Open Font License 1.1 | `bungee-400.woff2` | `LICENSE-bungee.txt` | Retro-Show |
+| Luckiest Guy | Apache License 2.0 | `luckiest-guy-400.woff2` | `LICENSE-luckiest-guy.txt` | Mario Kart |
+| Nunito | SIL Open Font License 1.1 | `nunito-*.woff2` | `LICENSE-nunito.txt` | Mario Kart (Text) |
+| Patrick Hand | SIL Open Font License 1.1 | `patrick-hand-400.woff2` | `LICENSE-patrick-hand.txt` | Pub Quiz |
+| Rubik | SIL Open Font License 1.1 | `rubik-variable.woff2` | `LICENSE-rubik.txt` | GeoGuessr |
+
+## Marke und Vorlagen
+- Sprechblasen-Logo „SY“ und Wortmarke (`assets/brand/mark.svg`, `assets/brand/wordmark.svg`) sowie die Casino-Vorlagen in `design/vorlagen/casino/` stammen aus dem freigegebenen Sylasphere-Design-Canvas (Josef).
+- Keine fremden Logos, Figuren, Schriften oder Sounds. Designs „im Stil von“ nutzen nur Farbwelt, Formen und selbst erzeugte Sounds.

@@ -1,0 +1,72 @@
+/* =====================================================================
+   Casino-Nacht (v47) – Tokens aus design/vorlagen/casino/tokens-casino.json (automatisch übernommen).
+   Gilt nur unter html[data-theme="casino"] bzw. .casino-scope – noch ohne Szenen (Phase B: nur Paket).
+   ===================================================================== */
+@font-face{font-family:"Cinzel";src:url("../../assets/fonts/cinzel-variable.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Teko";src:url("../../assets/fonts/teko-variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Geist";src:url("../../assets/fonts/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+html[data-theme="casino"],.casino-scope{
+  --casino-felt:#0d3a2b;
+  --casino-felt-deep:#072319;
+  --casino-felt-light:#145a42;
+  --casino-panel:#0b1c15;
+  --casino-rail:#4a2416;
+  --casino-line:#2c5a47;
+  --casino-control-border:#5e8f79;
+  --casino-ink:#f4efe2;
+  --casino-ink-muted:#b8c7bd;
+  --casino-gold:#d9b45a;
+  --casino-gold-bright:#f2d488;
+  --casino-gold-deep:#9c7a2c;
+  --casino-on-gold:#1a1208;
+  --casino-card-face:#f7f3ea;
+  --casino-card-back:#7a1426;
+  --casino-suit-red:#c8102e;
+  --casino-suit-black:#141414;
+  --casino-neon-pink:#ff4fb0;
+  --casino-neon-cyan:#37e3ff;
+  --casino-chip-red:#c62f36;
+  --casino-chip-blue:#2463c7;
+  --casino-chip-green:#1b7a45;
+  --casino-chip-black:#1c1c1c;
+  --casino-chip-purple:#6d42b0;
+  --casino-success:#5fe39a;
+  --casino-danger:#ff7b7b;
+  --casino-space-1:4px;
+  --casino-space-2:8px;
+  --casino-space-3:12px;
+  --casino-space-4:16px;
+  --casino-space-5:24px;
+  --casino-space-6:32px;
+  --casino-space-7:48px;
+  --casino-space-8:64px;
+  --casino-space-9:96px;
+  --casino-radius-card:14px;
+  --casino-radius-panel:20px;
+  --casino-radius-table:120px;
+  --casino-radius-pill:999px;
+  --casino-shadow-card:0 2px 0 rgba(0,0,0,0.25), 0 12px 28px rgba(0,0,0,0.45);
+  --casino-shadow-lift:0 6px 0 rgba(0,0,0,0.2), 0 24px 48px rgba(0,0,0,0.55);
+  --casino-glow-gold:0 0 0 2px #d9b45a, 0 0 32px rgba(242,212,136,0.55);
+  --casino-glow-neon:0 0 6px rgba(255,79,176,0.9), 0 0 24px rgba(255,79,176,0.6), 0 0 64px rgba(255,79,176,0.35);
+  --casino-duration-fast:160ms;
+  --casino-duration-base:320ms;
+  --casino-duration-flip:600ms;
+  --casino-duration-reel:1400ms;
+  --casino-duration-scene:900ms;
+  --casino-ease-out:cubic-bezier(0.2, 0.8, 0.2, 1);
+  --casino-ease-deal:cubic-bezier(0.25, 1.2, 0.5, 1);
+  --casino-ease-reel:cubic-bezier(0.1, 0.7, 0.2, 1.05);
+  --casino-font-display:"Cinzel", Georgia, serif;
+  --casino-font-numbers:"Teko", "Geist", sans-serif;
+  --casino-font-sans:"Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --casino-casino-title-size:72px;--casino-casino-title-line:76px;--casino-casino-title-weight:700;--casino-casino-title-spacing:0.04em;
+  --casino-casino-question-size:56px;--casino-casino-question-line:66px;--casino-casino-question-weight:600;--casino-casino-question-spacing:0.01em;
+  --casino-casino-label-size:26px;--casino-casino-label-line:32px;--casino-casino-label-weight:600;--casino-casino-label-spacing:0.06em;
+  --casino-jackpot-size:160px;--casino-jackpot-line:140px;--casino-jackpot-weight:600;
+  --casino-score-size:48px;--casino-score-line:44px;--casino-score-weight:500;
+  --casino-code-size:120px;--casino-code-line:110px;--casino-code-weight:600;--casino-code-spacing:0.12em;
+  --casino-answer-size:36px;--casino-answer-line:42px;--casino-answer-weight:650;
+  --casino-body-size:17px;--casino-body-line:26px;--casino-body-weight:450;
+  --casino-small-size:13px;--casino-small-line:18px;--casino-small-weight:600;--casino-small-spacing:0.04em;
+}

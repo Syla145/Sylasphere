@@ -1,0 +1,14 @@
+{
+  "id": "kart",
+  "name": "Mario Kart",
+  "stufe": "frei",
+  "fonts": [
+    "Luckiest Guy",
+    "Nunito"
+  ],
+  "sounds": "js/themes/kart.js",
+  "tokens": "css/themes/kart.css",
+  "kulisse": "css/themes/kart.css",
+  "scenes": {},
+  "hinweis": "Bestehendes Design (v29) – Aussehen weiter aus css/themes bzw. main.css, noch ohne eigene Szenen."
+}

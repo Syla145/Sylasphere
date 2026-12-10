@@ -3,7 +3,7 @@
 Sylasphere ist eine Multiplayer-Quiz-Website im Stil einer Spielshow. Ein **Moderator** steuert das Quiz am PC, die **Spieler** machen mit ihrem Handy mit, und eine **Zuschaueransicht** kann auf Beamer oder TV laufen.
 
 - Reines HTML, CSS und JavaScript. Kein Build-Schritt, kein npm, kein eigener Server.
-- Läuft auf **GitHub Pages** (kostenlos).
+- Läuft auf **GitHub Pages** (kostenlos): **https://syla145.github.io/Sylasphere/** (Repository `Syla145/Sylasphere`, früher `quiz-chatgpt`).
 - Online-Spiel über **Firebase** (kostenloser Spark-Tarif): Realtime Database und Authentication.
 - Ein **lokaler Testmodus** läuft ohne Internet in mehreren Tabs desselben Browsers.
 
@@ -311,6 +311,9 @@ Oben rechts auf der Spieler-, Zuschauer- und Moderator-Seite:
 - **Große Auflösung** (seit v45) bei Multiple Choice, Wahr/falsch, Bilder-, Audio-Quiz, Dilemma und Publikums-Duell: „67 % lagen richtig“, große Balken in A/B/C/D-Farben mit Avataren, richtige Antwort hervorgehoben.
 
 ## Designs
+
+Seit v47 hat jedes Design ein **Paket** unter `designs/<id>/` (`manifest.json` + `scenes/`). Szenen (eigene Darstellung pro Spielmodus für Beamer, Moderator und Handy) kommen in den nächsten Schritten – bis dahin sehen alle Spielmodi aus wie bisher. Die Seiten außerhalb des Spiels (Start, Bibliothek, Editor, Profil …) zeigen immer die ruhige Marke Sylasphere. Der Beamer ist eine feste Bühne 1920×1080, die sich jeder Bildschirmgröße anpasst. Das Design gilt für das ganze Quiz (kein Runden-Design mehr).
+
 
 Es gibt acht Designs: **Neon Arena**, **Retro-Show**, **Clean Light** (gut für Beamer), **Pub Quiz** und seit v29 **Mario Kart**, **League of Legends**, **GeoGuessr** und **Valorant**.
 

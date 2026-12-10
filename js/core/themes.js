@@ -82,23 +82,29 @@
   const fx = (id = active) => defs.get(id) || DEFAULT_FX;
 
   let active = '';
+  // v47: Marken-Seiten (<html data-brand>) zeigen die ruhige Marke Sylasphere statt eines Spiel-Designs
+  const hasAttr = name => Boolean(hasDocument() && document.documentElement?.hasAttribute?.(name));
+  const isBrand = () => hasAttr('data-brand');
   function apply(id, { remember = true } = {}) {
     const theme = byId(override() || valid(id));
-    if (active === theme.id) return theme.id;
+    if (active === theme.id && !isBrand() === hasAttr('data-theme-on')) return theme.id;
     active = theme.id;
     const root = document.documentElement;
+    if (isBrand()) { root.removeAttribute('data-theme'); root.removeAttribute?.('data-theme-on'); renderStage(); return theme.id; }
+    root.setAttribute('data-theme-on', '');
     if (theme.id === DEFAULT) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme.id);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme.meta);
     if (remember) storage(s => s.setItem(LAST_KEY, theme.id));
     renderStage();
+    if (typeof setTimeout === 'function') setTimeout(() => window.SylasphereDesigns?.preload(theme.id), 0); // v47: Szenen des Design-Pakets nachladen (falls vorhanden)
     return theme.id;
   }
-  /** Design aus einem Quiz übernehmen (Moderator, Spieler, Zuschauer); v29: optional Theme der Runde */
+  /** Design aus einem Quiz übernehmen (Moderator, Spieler, Zuschauer); v47: nur noch pro Quiz (roundIndex wird ignoriert) */
   function applyQuiz(quizLike, roundIndex) {
     const quiz = quizLike?.quiz || quizLike;
-    const roundTheme = Number.isInteger(roundIndex) ? quiz?.rounds?.[roundIndex]?.theme : '';
-    quizTheme = byId(roundTheme) ? roundTheme : valid(quiz?.settings?.theme || DEFAULT);
+    // v47: Design nur noch pro Quiz – ein altes Runden-Design (round.theme) wird ignoriert
+    quizTheme = valid(quiz?.settings?.theme || DEFAULT);
     return apply(quizTheme);
   }
 
@@ -122,6 +128,7 @@
    */
   function renderStage() {
     if (!hasDocument() || !document.body) return;
+    if (isBrand()) { document.querySelector('.theme-stage')?.remove(); return; } // v47: Marke ohne Deko
     let stage = document.querySelector('.theme-stage');
     if (!stage) {
       stage = document.createElement('div');
@@ -263,6 +270,9 @@
 
   window.SylasphereThemes = {
     list: () => THEMES.map(t => Object.assign({}, t)), get: byId, apply, applyQuiz, picker, current: () => active, DEFAULT,
+    // v47: Marke an/aus (Moderator: Bibliothek = Marke, laufende Sitzung = Design des Quiz)
+    setBrand(on) { const root = document.documentElement; if (on) root.setAttribute('data-brand', 'sylasphere'); else root.removeAttribute('data-brand'); const id = active || DEFAULT; active = ''; return apply(id, { remember: false }); },
+    isBrand,
     isValid: id => Boolean(byId(id)), setDeviceTheme, deviceTheme,
     // v29
     register, fx, observe, transition, ceremony, sounds, motionSetting, setMotion, reducedMotion

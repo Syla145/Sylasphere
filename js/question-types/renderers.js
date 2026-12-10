@@ -15,9 +15,13 @@
     container.replaceChildren(box);
   }
 
+  // v47: optionale Szene des aktiven Designs (js/core/designs.js) – fehlt sie, bleibt alles wie bisher
+  const scene = (view, question, container, ctx) => Boolean(window.SylasphereDesigns?.render(window.SylasphereDesigns.viewOf(ctx, view), question, container, ctx, Kit()));
+
   function renderPlayer(question, container, context = {}) {
     const def = Types()?.get(question?.type);
     if (!def) return unsupported(question, container);
+    if (scene('phone', question, container, Object.assign({ onAnswer: () => {}, currentAnswer: null, readOnly: false, reveal: false, result: null }, context))) return;
     def.render(question, container, Object.assign({ onAnswer: () => {}, currentAnswer: null, readOnly: false, reveal: false, result: null }, context), Kit());
   }
 
@@ -26,6 +30,7 @@
     if (!def) return unsupported(question, container);
     const ctx = Object.assign({ onAnswer: () => {}, currentAnswer: null, readOnly: true, reveal: true, result: null }, context);
     if (def.moderatorAlwaysReveal) ctx.reveal = true;
+    if (scene('moderator', question, container, ctx)) return;
     def.render(question, container, ctx, Kit());
   }
 
@@ -34,6 +39,7 @@
     const def = Types()?.get(question?.type);
     if (!def) return unsupported(question, container);
     const ctx = Object.assign({ onAnswer: () => {}, currentAnswer: null, readOnly: true, reveal: false, result: null, players: [], answers: {}, present: true }, context);
+    if (scene(ctx.role === 'moderator' ? 'moderator' : 'beamer', question, container, ctx)) return;
     if (def.present) def.present(question, container, ctx, Kit());
     else def.render(question, container, ctx, Kit());
     container.querySelector('.question-shell')?.classList.add('is-present');

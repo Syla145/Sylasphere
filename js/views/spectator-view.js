@@ -47,7 +47,7 @@
         engine = await Online.connect(code, 'spectator');
         await engine.waitForState(); transport = 'online';
       } else { engine = new Session(code); transport = 'local'; }
-      els['spectator-connect'].hidden = true; els['spectator-live'].hidden = false;
+      els['spectator-connect'].hidden = true; els['spectator-live'].hidden = false; applyStage(); // v47: Bühne an
       window.SylasphereJoin?.keepAwake(true); // Beamer-Laptop bleibt an
       history.replaceState(null, '', `?code=${code}&mode=${transport}`);
       engine.subscribe(render);
@@ -59,7 +59,16 @@
     }
   }
 
+  // v47: Übergänge (js/core/motion.js) – nur wenn sich die Phase ändert (neue Frage, Auflösung, Zwischenstand …)
+  let motionPhase = '';
   function render(next) {
+    const Motion = window.SylasphereMotion;
+    const key = Motion && engine ? Motion.phaseKey(next, engine.getCurrent(next)) : '';
+    const animate = Boolean(Motion && motionPhase && key && key !== motionPhase);
+    motionPhase = key;
+    if (animate) Motion.run(() => renderNow(next), { view: 'beamer' }); else { renderNow(next); Motion?.tag(); }
+  }
+  function renderNow(next) {
     state = next;
     window.SylasphereTopics?.use(state.quiz?.quiz?.categories); // eigene Themen des Quiz
     window.SylasphereThemes?.applyQuiz(state.quiz, state.currentRoundIndex); // Design des Quiz (v29: optional pro Runde)
@@ -277,20 +286,33 @@
     cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(fitBeamer);
     clearTimeout(fitLate); fitLate = setTimeout(fitBeamer, 800); // v34: nach Animationen (Zoom, Tipps) noch einmal messen
   }
+  // v47: feste Bühne 1920×1080, gleichmäßig auf jede Fenstergröße skaliert (nichts bricht anders um, nie scrollen)
+  const STAGE_W = 1920, STAGE_H = 1080;
+  function applyStage() {
+    const live = els['spectator-live'];
+    const on = Boolean(live && !live.hidden);
+    document.body.classList.toggle('is-staged', on);
+    const scale = Math.min(innerWidth / STAGE_W, innerHeight / STAGE_H);
+    document.getElementById('beamer-stage')?.style.setProperty('--stage-scale', String(Math.max(0.1, scale)));
+    return on;
+  }
   function fitBeamer() {
     const live = els['spectator-live'];
-    if (!live || live.hidden) return;
-    const root = document.documentElement;
+    if (!live || live.hidden) { applyStage(); return; }
+    applyStage();
+    const stage = document.getElementById('beamer-stage');
     let fit = 1;
     live.style.setProperty('--fit', '1');
-    if (innerWidth <= 900) { live.classList.remove('is-fitted'); return; } // Handy/Tablet: normal scrollen
-    for (let i = 0; i < 12 && root.scrollHeight > innerHeight + 1 && fit > 0.5; i++) {
-      fit = Math.max(0.5, fit * Math.min(0.97, innerHeight / root.scrollHeight));
+    // Sicherheitsnetz: ist der Inhalt höher als die Bühne, wird er (wie bisher) verkleinert – gemessen in Bühnen-Pixeln
+    const over = () => (stage ? stage.scrollHeight > STAGE_H + 1 : document.documentElement.scrollHeight > innerHeight + 1);
+    const ratio = () => (stage ? STAGE_H / stage.scrollHeight : innerHeight / document.documentElement.scrollHeight);
+    for (let i = 0; i < 12 && over() && fit > 0.5; i++) {
+      fit = Math.max(0.5, fit * Math.min(0.97, ratio()));
       live.style.setProperty('--fit', fit.toFixed(3));
     }
     live.classList.toggle('is-fitted', fit < 1);
   }
-  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('resize', () => { applyStage(); scheduleFit(); });
   document.fonts?.ready?.then(scheduleFit); // v36: nach dem Laden der Schriften neu messen
   document.addEventListener('load', event => { if (event.target?.tagName === 'IMG') scheduleFit(); }, true);
 
@@ -341,7 +363,7 @@
     const gains = resolved ? (state.answers[current.question.id] || {}) : {};
     App.renderRanking(els['spectator-leaderboard'], ranked.map((p, i) => {
       const gain = Number(gains[p.id]?.awardedPoints) || 0;
-      return `<div class="leader-row presenter-row" data-pid="${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? `<em>+${Math.round(gain)}</em>` : ''}<b>${Math.round(p.score)} P</b></span></div>`;
+      return `<div class="leader-row presenter-row" data-pid="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? `<em>+${Math.round(gain)}</em>` : ''}<b>${Math.round(p.score)} P</b></span></div>`;
     }).join(''));
   }
 

@@ -1,0 +1,411 @@
+{
+ "name": "Casino",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "casino",
+    "name": "Casino-Nacht"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "felt",
+    "value": "#0d3a2b",
+    "usage": "Spieltisch-Filz: Grundfläche aller Szenen. ink, ink-muted, gold sind darauf lesbar."
+   },
+   {
+    "name": "felt-deep",
+    "value": "#072319",
+    "usage": "Tiefer Filz, Seitenhintergrund und Vignette am Rand."
+   },
+   {
+    "name": "felt-light",
+    "value": "#145a42",
+    "usage": "Lichtkegel auf dem Filz, hervorgehobene Felder."
+   },
+   {
+    "name": "panel",
+    "value": "#0b1c15",
+    "usage": "Dunkle Tafeln über dem Filz: Ranglisten, Infokästen, Handy-Karten."
+   },
+   {
+    "name": "rail",
+    "value": "#4a2416",
+    "usage": "Holzrand des Tisches – Rahmen um den Filz."
+   },
+   {
+    "name": "line",
+    "value": "#2c5a47",
+    "usage": "Dekorative Linien auf dem Filz (Feldgrenzen), ohne Kontrastzwang."
+   },
+   {
+    "name": "control-border",
+    "value": "#5e8f79",
+    "usage": "Ränder von Eingabefeldern auf Filz (3:1)."
+   },
+   {
+    "name": "ink",
+    "value": "#f4efe2",
+    "usage": "Text auf felt, felt-deep, panel (Elfenbein statt reinem Weiß)."
+   },
+   {
+    "name": "ink-muted",
+    "value": "#b8c7bd",
+    "usage": "Nebentext auf felt und panel (≥ 7:1)."
+   },
+   {
+    "name": "gold",
+    "value": "#d9b45a",
+    "usage": "Gold: Hauptaktion, Gewinner, richtige Antwort, Rahmen. Text darauf: on-gold."
+   },
+   {
+    "name": "gold-bright",
+    "value": "#f2d488",
+    "usage": "Gold-Glanzlicht, Hover, Jackpot-Ziffern."
+   },
+   {
+    "name": "gold-deep",
+    "value": "#9c7a2c",
+    "usage": "Gold im Schatten: Ränder, gedrückter Knopf."
+   },
+   {
+    "name": "on-gold",
+    "value": "#1a1208",
+    "usage": "Text und Symbole auf gold."
+   },
+   {
+    "name": "card-face",
+    "value": "#f7f3ea",
+    "usage": "Vorderseite einer Spielkarte."
+   },
+   {
+    "name": "card-back",
+    "value": "#7a1426",
+    "usage": "Kartenrücken (Bordeaux), mit gold-Muster."
+   },
+   {
+    "name": "suit-red",
+    "value": "#c8102e",
+    "usage": "♥ ♦ auf card-face (5:1)."
+   },
+   {
+    "name": "suit-black",
+    "value": "#141414",
+    "usage": "♠ ♣ auf card-face."
+   },
+   {
+    "name": "neon-pink",
+    "value": "#ff4fb0",
+    "usage": "Neon-Leuchtschrift (Raumcode, Titel) auf felt-deep. Immer mit Glow, nie für Fließtext."
+   },
+   {
+    "name": "neon-cyan",
+    "value": "#37e3ff",
+    "usage": "Zweite Neonfarbe: Timer, Live-Hinweise auf felt-deep."
+   },
+   {
+    "name": "chip-red",
+    "value": "#c62f36",
+    "usage": "Jeton rot (Spieler 1, 5, 9 …); Text weiß."
+   },
+   {
+    "name": "chip-blue",
+    "value": "#2463c7",
+    "usage": "Jeton blau; Text weiß."
+   },
+   {
+    "name": "chip-green",
+    "value": "#1b7a45",
+    "usage": "Jeton grün; Text weiß."
+   },
+   {
+    "name": "chip-black",
+    "value": "#1c1c1c",
+    "usage": "Jeton schwarz; Text weiß."
+   },
+   {
+    "name": "chip-purple",
+    "value": "#6d42b0",
+    "usage": "Jeton violett; Text weiß."
+   },
+   {
+    "name": "success",
+    "value": "#5fe39a",
+    "usage": "Richtig (neben gold) auf felt und panel."
+   },
+   {
+    "name": "danger",
+    "value": "#ff7b7b",
+    "usage": "Falsch, Fehler auf felt und panel."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Cinzel",
+    "file": "fonts/Cinzel-Variable.woff2",
+    "weight": "400 900"
+   },
+   {
+    "family": "Teko",
+    "file": "fonts/Teko-Variable.woff2",
+    "weight": "300 700"
+   },
+   {
+    "family": "Geist",
+    "file": "fonts/Geist-Variable.woff2",
+    "weight": "100 900"
+   }
+  ],
+  "families": {
+   "display": "\"Cinzel\", Georgia, serif",
+   "numbers": "\"Teko\", \"Geist\", sans-serif",
+   "sans": "\"Geist\", -apple-system, \"Segoe UI\", system-ui, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Bühne",
+    "family": "display",
+    "styles": [
+     {
+      "name": "casino-title",
+      "fontSize": "72px",
+      "lineHeight": "76px",
+      "fontWeight": 700,
+      "letterSpacing": "0.04em",
+      "usage": "Runden-Intro, Siegerehrung (Beamer). Großbuchstaben.",
+      "sample": "RUNDE 2 · MUSIK"
+     },
+     {
+      "name": "casino-question",
+      "fontSize": "56px",
+      "lineHeight": "66px",
+      "fontWeight": 600,
+      "letterSpacing": "0.01em",
+      "usage": "Frage auf dem Beamer.",
+      "sample": "Wie viele Knochen hat ein Mensch?"
+     },
+     {
+      "name": "casino-label",
+      "fontSize": "26px",
+      "lineHeight": "32px",
+      "fontWeight": 600,
+      "letterSpacing": "0.06em",
+      "usage": "Kleinste Beamer-Schrift: Tafeln, Rundenzeile.",
+      "sample": "FRAGE 4 / 12"
+     }
+    ]
+   },
+   {
+    "name": "Zahlen",
+    "family": "numbers",
+    "styles": [
+     {
+      "name": "jackpot",
+      "fontSize": "160px",
+      "lineHeight": "140px",
+      "fontWeight": 600,
+      "usage": "Punkte bei Siegerehrung, 7-7-7.",
+      "sample": "777"
+     },
+     {
+      "name": "score",
+      "fontSize": "48px",
+      "lineHeight": "44px",
+      "fontWeight": 500,
+      "usage": "Punkte und Timer auf dem Beamer.",
+      "sample": "12 450"
+     },
+     {
+      "name": "code",
+      "fontSize": "120px",
+      "lineHeight": "110px",
+      "fontWeight": 600,
+      "letterSpacing": "0.12em",
+      "usage": "Raumcode als Neon-Schild.",
+      "sample": "YP5323"
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "answer",
+      "fontSize": "36px",
+      "lineHeight": "42px",
+      "fontWeight": 650,
+      "usage": "Antworttext auf Spielkarten (Beamer).",
+      "sample": "Canberra"
+     },
+     {
+      "name": "body",
+      "fontSize": "17px",
+      "lineHeight": "26px",
+      "fontWeight": 450,
+      "usage": "Fließtext am Handy.",
+      "sample": "Setz deinen Chip auf die richtige Karte."
+     },
+     {
+      "name": "small",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 600,
+      "letterSpacing": "0.04em",
+      "usage": "Beschriftungen am Handy.",
+      "sample": "DU BIST AUF PLATZ 2"
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Haarabstand."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Eng."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Felder innen."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Handy-Rand."
+   },
+   {
+    "name": "space-5",
+    "value": "24px",
+    "usage": "Karten innen."
+   },
+   {
+    "name": "space-6",
+    "value": "32px",
+    "usage": "Abstand zwischen Spielkarten (Beamer)."
+   },
+   {
+    "name": "space-7",
+    "value": "48px",
+    "usage": "Szenen-Ränder."
+   },
+   {
+    "name": "space-8",
+    "value": "64px",
+    "usage": "Große Abstände."
+   },
+   {
+    "name": "space-9",
+    "value": "96px",
+    "usage": "Bühnenränder auf dem Beamer."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-card",
+    "value": "14px",
+    "usage": "Spielkarten (Seitenverhältnis 5:7)."
+   },
+   {
+    "name": "radius-panel",
+    "value": "20px",
+    "usage": "Tafeln, Handy-Karten."
+   },
+   {
+    "name": "radius-table",
+    "value": "120px",
+    "usage": "Spieltisch (große Rundung, Stadionform)."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Knöpfe, Chips, Neon-Röhren."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-card",
+    "value": "0 2px 0 rgba(0,0,0,0.25), 0 12px 28px rgba(0,0,0,0.45)",
+    "usage": "Spielkarte auf dem Filz."
+   },
+   {
+    "name": "shadow-lift",
+    "value": "0 6px 0 rgba(0,0,0,0.2), 0 24px 48px rgba(0,0,0,0.55)",
+    "usage": "Gewählte/aufgedeckte Karte (angehoben)."
+   },
+   {
+    "name": "glow-gold",
+    "value": "0 0 0 2px #d9b45a, 0 0 32px rgba(242,212,136,0.55)",
+    "usage": "Richtige Antwort, Gewinner."
+   },
+   {
+    "name": "glow-neon",
+    "value": "0 0 6px rgba(255,79,176,0.9), 0 0 24px rgba(255,79,176,0.6), 0 0 64px rgba(255,79,176,0.35)",
+    "usage": "Neon-Leuchtschrift (als text-shadow)."
+   }
+  ]
+ },
+ "duration": {
+  "note": "Wie Marke Sylasphere; Casino nutzt mehr Szenenzeit.",
+  "tokens": [
+   {
+    "name": "duration-fast",
+    "value": "160ms",
+    "usage": "Chip setzen, Knopf."
+   },
+   {
+    "name": "duration-base",
+    "value": "320ms",
+    "usage": "Karte anheben, Chips stapeln."
+   },
+   {
+    "name": "duration-flip",
+    "value": "600ms",
+    "usage": "Karte umdrehen (Auflösung)."
+   },
+   {
+    "name": "duration-reel",
+    "value": "1400ms",
+    "usage": "Spielautomat-Walzen (Runden-Intro, nur Beamer)."
+   },
+   {
+    "name": "duration-scene",
+    "value": "900ms",
+    "usage": "Szenenwechsel auf dem Beamer."
+   }
+  ]
+ },
+ "easing": {
+  "tokens": [
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "usage": "Standard."
+   },
+   {
+    "name": "ease-deal",
+    "value": "cubic-bezier(0.25, 1.2, 0.5, 1)",
+    "usage": "Karten austeilen: leichtes Nachschwingen."
+   },
+   {
+    "name": "ease-reel",
+    "value": "cubic-bezier(0.1, 0.7, 0.2, 1.05)",
+    "usage": "Walzen bremsen ab und rasten ein."
+   }
+  ]
+ }
+}

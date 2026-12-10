@@ -528,7 +528,6 @@
       const isCollapsed = collapsed.has(round.id);
       const meta = [`${round.questions.length} ${round.questions.length === 1 ? 'Frage' : 'Fragen'}`];
       if (Number(round.pointsMultiplier) !== 1) meta.push(`×${round.pointsMultiplier}`);
-      if (round.theme) meta.push('🎨');
       parts.push(`<div class="ed-round${isCollapsed ? ' is-collapsed' : ''}" data-round="${ri}">
         <div class="ed-round-head${sel.kind === 'round' && sel.ri === ri ? ' is-selected' : ''}" data-drop-round="${ri}">
           <span class="ed-grip" data-drag="round" data-ri="${ri}" title="Runde ziehen" aria-hidden="true">⠿</span>
@@ -890,14 +889,8 @@
     title.addEventListener('input', e => { round.title = e.target.value; queueSave(); });
     const mult = input('number', round.pointsMultiplier, 'input'); mult.min = '0'; mult.step = '0.1';
     mult.addEventListener('input', e => { round.pointsMultiplier = nonNegative(e.target.value, 1); queueSave(); });
-    // v29: eigenes Theme für diese Runde (leer = wie das Quiz)
-    const themeSelect = document.createElement('select');
-    themeSelect.className = 'select round-theme';
-    themeSelect.setAttribute('aria-label', 'Design dieser Runde');
-    themeSelect.innerHTML = `<option value="">wie das Quiz</option>${(window.SylasphereThemes?.list() || []).map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('')}`;
-    themeSelect.value = round.theme || '';
-    themeSelect.addEventListener('change', e => { if (e.target.value) round.theme = e.target.value; else delete round.theme; queueSave(); });
-    grid.append(spanField('Rundentitel', title, 'span-4'), spanField('Punkte-Multiplikator', mult, 'span-2'), spanField('Design dieser Runde', themeSelect, 'span-2'));
+    // v47: kein Runden-Design mehr – das Design gilt für das ganze Quiz (alte round.theme-Werte werden ignoriert)
+    grid.append(spanField('Rundentitel', title, 'span-6'), spanField('Punkte-Multiplikator', mult, 'span-2'));
     // v34: Format der Runde – normal oder Themen-Brett
     const format = document.createElement('select'); format.className = 'select';
     format.innerHTML = '<option value="">≡ Normale Runde</option><option value="board">▦ Themen-Brett</option>';

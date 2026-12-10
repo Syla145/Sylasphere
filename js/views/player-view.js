@@ -271,7 +271,16 @@
   // Während eine Sortier-Karte gezogen wird, keine Neu-Renderings (z. B. durch Antworten
   // anderer Spieler) durchlassen – sonst würde die Karte mitten im Ziehen ersetzt.
   let deferredState = null;
+  // v47: Übergänge (js/core/motion.js) – nur wenn sich die Phase ändert (neue Frage, Auflösung, Zwischenstand …)
+  let motionPhase = '';
   function render(next) {
+    const Motion = window.SylasphereMotion;
+    const key = Motion && engine ? Motion.phaseKey(next, engine.getCurrent(next)) : '';
+    const animate = Boolean(Motion && motionPhase && key && key !== motionPhase);
+    motionPhase = key;
+    if (animate) Motion.run(() => renderNow(next), { view: 'phone' }); else { renderNow(next); Motion?.tag(); }
+  }
+  function renderNow(next) {
     if (els['game-question']?.querySelector('.is-sorting')) { deferredState = next; return; }
     deferredState = null;
     state=next; window.SylasphereTopics?.use(state.quiz?.quiz?.categories); // eigene Themen des Quiz
@@ -722,7 +731,7 @@
     const gains = resolved ? (state.answers[current.question.id] || {}) : {};
     App.renderRanking(els['leaderboard'], ranked.map((p, i) => {
       const gain = Number(gains[p.id]?.awardedPoints) || 0;
-      return `<div class="leader-row ${p.id === playerId ? 'is-me' : ''}" data-pid="${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar small">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? `<em>+${Math.round(gain)}</em>` : ''}<b>${Math.round(p.score)} P</b></span></div>`;
+      return `<div class="leader-row ${p.id === playerId ? 'is-me' : ''}" data-pid="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar small">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? `<em>+${Math.round(gain)}</em>` : ''}<b>${Math.round(p.score)} P</b></span></div>`;
     }).join(''));
   }
 

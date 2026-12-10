@@ -52,7 +52,7 @@ html[data-theme="geo"] .theme-deco--compass{right:-24px;bottom:-24px;width:120px
 @keyframes geo-pin{0%{transform:translateY(-140px);opacity:0}25%{opacity:1}45%,100%{transform:none}}
 @keyframes geo-ripple{0%,40%{transform:scale(.2);opacity:0}50%{opacity:1}100%{transform:scale(2.2);opacity:0}}
 .geo-drop small{color:#a8f09a;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
-.geo-drop strong{font:900 italic clamp(1.9rem,7vw,3.1rem)/1.05 "Rubik",sans-serif;color:#f4f1ff;overflow-wrap:anywhere}
+.geo-drop strong{font:900 italic clamp(1.9rem,calc(7*var(--vw,1vw)),3.1rem)/1.05 "Rubik",sans-serif;color:#f4f1ff;overflow-wrap:anywhere}
 .geo-drop span{color:#ffe58a;font-weight:700}
 
 /* ---------- Siegerehrung: Ergebnis-Balken ---------- */

@@ -60,7 +60,7 @@ html[data-theme="kart"] .theme-deco--box3{left:46%;bottom:-20px;animation-delay:
 @keyframes kart-light-2{0%{background:#3a1010}36%{background:#ff2a1f;box-shadow:0 0 16px #ff2a1f}62%,100%{background:#2bd65a;box-shadow:0 0 18px #2bd65a}}
 @keyframes kart-light-3{0%{background:#3a1010}54%{background:#ff2a1f;box-shadow:0 0 16px #ff2a1f}62%,100%{background:#2bd65a;box-shadow:0 0 18px #2bd65a}}
 .kart-start small{color:#ffe066;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.kart-start strong{font:400 clamp(2rem,8vw,3.4rem)/1 "Luckiest Guy",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);overflow-wrap:anywhere}
+.kart-start strong{font:400 clamp(2rem,calc(8*var(--vw,1vw)),3.4rem)/1 "Luckiest Guy",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);overflow-wrap:anywhere}
 .kart-start span{color:#e6ecff;font-weight:800}
 .kart-go{opacity:0;animation:kart-go var(--tt-duration) steps(1) both}
 @keyframes kart-go{0%,61%{opacity:0}62%,100%{opacity:1}}

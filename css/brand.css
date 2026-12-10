@@ -1,0 +1,99 @@
+/* =====================================================================
+   Marke „Sylasphere“ (v47) – ruhig, klar, Iris-Violett (Vorlage: design/vorlagen/casino, tokens-sylasphere.json)
+   Gilt für alle Nicht-Spiel-Seiten: <html data-brand="sylasphere"> (Start, Bibliothek, Editor, Profil,
+   Admin, Spielmodi, Spielbericht). Auf diesen Seiten setzt themes.js kein Spiel-Design (keine Deko).
+   Die Tokens heißen --sy-*; die bestehenden Variablen (--bg, --accent …) werden darauf abgebildet,
+   damit alle Bausteine aus main.css/ui.css automatisch in der Marke erscheinen.
+   Eingebunden nach css/themes/index.css.
+   ===================================================================== */
+:root{
+  /* Tokens dunkel (Standard) */
+  --sy-bg:#0a0a0c;--sy-surface:#141418;--sy-surface-raised:#1d1d23;--sy-surface-sunken:#0f0f12;
+  --sy-line:#26262d;--sy-control-border:#64646e;
+  --sy-ink:#f5f5f7;--sy-ink-muted:#a3a3ad;--sy-ink-faint:#6f6f78;
+  --sy-brand:#a99cff;--sy-brand-strong:#c2b9ff;--sy-brand-soft:#221d40;--sy-on-brand:#120f2a;
+  --sy-success:#3ddc84;--sy-success-soft:#10291b;--sy-danger:#ff6b6b;--sy-danger-soft:#2e1414;--sy-warning:#ffc94d;--sy-warning-soft:#2b220c;
+  --sy-answer-a:#6f9bff;--sy-answer-b:#ffb547;--sy-answer-c:#39d6a0;--sy-answer-d:#ff7aa2;
+  --sy-font:"Geist",-apple-system,"Segoe UI",system-ui,sans-serif;
+  --sy-space-1:4px;--sy-space-2:8px;--sy-space-3:12px;--sy-space-4:16px;--sy-space-5:24px;--sy-space-6:32px;--sy-space-7:48px;--sy-space-8:64px;--sy-space-9:96px;
+  --sy-radius-sm:8px;--sy-radius-md:14px;--sy-radius-lg:22px;--sy-radius-xl:32px;--sy-radius-pill:999px;
+  --sy-shadow-1:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);--sy-shadow-2:0 2px 4px rgba(0,0,0,.5),0 24px 64px rgba(0,0,0,.5);
+  --sy-duration-fast:160ms;--sy-duration-base:280ms;--sy-duration-slow:480ms;--sy-duration-scene:900ms;
+  --sy-ease-out:cubic-bezier(.2,.8,.2,1);--sy-ease-in-out:cubic-bezier(.65,0,.35,1);--sy-ease-spring:cubic-bezier(.34,1.4,.64,1);
+}
+/* Hell (vorbereitet: <html data-brand="sylasphere" data-brand-mode="light">) */
+html[data-brand-mode="light"]{
+  --sy-bg:#f5f5f7;--sy-surface:#fff;--sy-surface-raised:#fff;--sy-surface-sunken:#ececf0;--sy-line:#e2e2e8;--sy-control-border:#8a8a94;
+  --sy-ink:#1d1d1f;--sy-ink-muted:#63636b;--sy-ink-faint:#8e8e96;--sy-brand:#5a48e0;--sy-brand-strong:#4a38cc;--sy-brand-soft:#ecebff;--sy-on-brand:#fff;
+  --sy-success:#1a7f42;--sy-success-soft:#e3f5ea;--sy-danger:#c62828;--sy-danger-soft:#fdeaea;--sy-warning:#8a5a00;--sy-warning-soft:#fff4d6;
+  --sy-shadow-1:0 1px 2px rgba(16,16,24,.06),0 8px 24px rgba(16,16,24,.08);--sy-shadow-2:0 2px 6px rgba(16,16,24,.08),0 24px 64px rgba(16,16,24,.14);
+}
+/* Abbildung auf die bestehenden Variablen (stärker als jedes data-theme) */
+html[data-brand],html[data-brand][data-theme]{
+  --bg:var(--sy-bg);--bg-deep:var(--sy-surface-sunken);--bg2:var(--sy-surface);--panel:var(--sy-surface);--panel2:var(--sy-surface-raised);
+  --surface:var(--sy-surface);--surface-hi:var(--sy-surface-raised);--input-bg:var(--sy-surface-sunken);
+  --text:var(--sy-ink);--text-soft:var(--sy-ink);--muted:var(--sy-ink-muted);--line:var(--sy-line);
+  --accent:var(--sy-brand);--accent-hi:var(--sy-brand-strong);--accent-soft:var(--sy-brand-strong);--accent-text:var(--sy-brand);--accent-grad-end:var(--sy-brand);
+  --accent2:var(--sy-answer-c);--accent2-text:var(--sy-answer-c);
+  --success:var(--sy-success);--success-text:var(--sy-success);--warning:var(--sy-warning);--warning-text:var(--sy-warning);--danger:var(--sy-danger);--danger-text:var(--sy-danger);
+  --on-accent:var(--sy-on-brand);--on-success:#06200e;--cat-text-l:82%;
+  --accent-rgb:169,156,255;--accent-soft-rgb:194,185,255;--accent2-rgb:57,214,160;--success-rgb:61,220,132;--danger-rgb:255,107,107;--warning-rgb:255,201,77;
+  --overlay-rgb:255,255,255;--shadow-rgb:0,0,0;--bg-rgb:10,10,12;--surface-rgb:20,20,24;
+  --shadow:var(--sy-shadow-1);--page-bg:none;
+  --font-body:var(--sy-font);--font-display:var(--sy-font);--font-title:var(--sy-font);--display-spacing:-.025em;
+  --radius:var(--sy-radius-lg);--radius-sm:var(--sy-radius-md);
+  color-scheme:dark;
+}
+html[data-brand][data-brand-mode="light"]{--accent-rgb:90,72,224;--overlay-rgb:16,16,24;--bg-rgb:245,245,247;--surface-rgb:255,255,255;color-scheme:light}
+
+/* ---------- ruhige Flächen: keine Verläufe, keine Show-Effekte ---------- */
+html[data-brand] body{background:var(--sy-bg);background-image:none;color:var(--sy-ink);font-family:var(--sy-font);-webkit-font-smoothing:antialiased}
+html[data-brand] body::before,html[data-brand] body::after{content:none;display:none}
+html[data-brand] .theme-stage,html[data-brand] .theme-decor{display:none!important}
+html[data-brand] .panel{background:var(--sy-surface);border-color:transparent;box-shadow:none;border-radius:var(--sy-radius-lg)}
+html[data-brand] .btn{border-radius:var(--sy-radius-md);font-weight:600;background:var(--sy-surface-raised);border-color:transparent;color:var(--sy-ink);transition:background var(--sy-duration-fast) var(--sy-ease-out),transform var(--sy-duration-fast) var(--sy-ease-out)}
+html[data-brand] .btn:hover:not(:disabled){transform:none;background:#26262e}
+html[data-brand] .btn--primary{background:var(--sy-brand);color:var(--sy-on-brand)}
+html[data-brand] .btn--primary:hover:not(:disabled){background:var(--sy-brand-strong)}
+html[data-brand] .btn--ghost{background:transparent;border-color:var(--sy-line)}
+html[data-brand] .btn--danger{background:var(--sy-danger-soft);color:var(--sy-danger)}
+html[data-brand] .input,html[data-brand] .select,html[data-brand] textarea.input{background:var(--sy-surface-sunken);border:1px solid var(--sy-control-border);border-radius:var(--sy-radius-md);color:var(--sy-ink)}
+html[data-brand] :focus-visible{outline:2px solid var(--sy-brand);outline-offset:2px}
+html[data-brand] .eyebrow,html[data-brand] .hero-badge{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sy-ink-muted)}
+html[data-brand] .notice{border-radius:var(--sy-radius-md)}
+html[data-brand] a{color:inherit}
+
+/* ---------- Kopfzeile: Sprechblasen-Logo + Wortmarke ---------- */
+.brand-mark:has(img){width:40px;height:40px;background:none;box-shadow:none;border-radius:0;padding:0}
+.brand-mark img{display:block;width:40px;height:40px}
+html[data-brand] .app-header{padding:20px 0}
+html[data-brand] .brand{font-weight:700;letter-spacing:-.01em;font-size:19px}
+html[data-brand] .brand small{display:none}
+
+/* ---------- Typografie (tokens-sylasphere.json) ---------- */
+html[data-brand] h1{letter-spacing:-.025em}
+html[data-brand] .hero h1{font-family:var(--sy-font);font-size:clamp(44px,6vw,64px);line-height:1;letter-spacing:-.035em;font-weight:700}
+html[data-brand] .hero h1 span{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--sy-ink)}
+html[data-brand] .hero p{color:var(--sy-ink-muted);font-size:17px;line-height:26px}
+
+/* ---------- Bibliothek wie Vorlage ---------- */
+html[data-brand] .lib-card{background:var(--sy-surface);border-color:transparent;border-radius:var(--sy-radius-lg)}
+html[data-brand] .lib-filter{border-color:transparent;padding:0;gap:8px}
+html[data-brand] .lib-filter button{background:var(--sy-surface-raised);color:var(--sy-ink-muted)}
+html[data-brand] .lib-filter button[aria-selected="true"]{background:var(--sy-brand-soft);color:var(--sy-brand)}
+html[data-brand] .lib-new{border:1.5px dashed var(--sy-control-border);background:transparent}
+html[data-brand] .lib-new span{color:var(--sy-brand)}
+html[data-brand] .lib-tag,html[data-brand] .lib-modes span,html[data-brand] .lib-modes i{background:rgba(10,10,12,.72)}
+
+/* ---------- Startseite: A B C D wie Vorlage ---------- */
+html[data-brand] .home-abcd{display:flex;gap:8px;margin-bottom:12px}
+html[data-brand] .home-abcd span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#0a0a0c}
+html[data-brand] .home-abcd span:nth-child(1){background:var(--sy-answer-a)}html[data-brand] .home-abcd span:nth-child(2){background:var(--sy-answer-b)}
+html[data-brand] .home-abcd span:nth-child(3){background:var(--sy-answer-c)}html[data-brand] .home-abcd span:nth-child(4){background:var(--sy-answer-d)}
+html:not([data-brand]) .home-abcd{display:none}
+html[data-brand] .notice{overflow-wrap:anywhere}
+html[data-brand] .hero h1 span{display:block}
+@media(max-width:760px){html[data-brand] .hero{text-align:left;padding-top:24px}html[data-brand] .hero p{margin:0}}
+/* Logo bleibt in jedem Design das Sprechblasen-Logo (Designs dürfen es nicht übermalen) */
+.brand .brand-mark:has(img){background:none!important;box-shadow:none!important;border:0!important;outline:0!important;clip-path:none!important}
+.brand .brand-mark:has(img)::before,.brand .brand-mark:has(img)::after{content:none!important;display:none!important}

@@ -1,0 +1,14 @@
+{
+  "designs": [
+    "neon",
+    "retro",
+    "light",
+    "pub",
+    "kart",
+    "legends",
+    "geo",
+    "tactical",
+    "casino"
+  ],
+  "hinweis": "Liste der Design-Pakete (v47). Neues Design: Ordner designs/<id>/ mit manifest.json + scenes/, hier eintragen."
+}

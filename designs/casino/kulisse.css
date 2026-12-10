@@ -1,0 +1,7 @@
+/* Casino-Nacht – gemeinsame Kulisse (v47): Spieltisch-Filz mit Lichtkegel und Vignette, Holzrand.
+   Wird von den Casino-Szenen (ab Phase C) genutzt: <div class="casino-kulisse"> als Hintergrund der Beamer-Bühne.
+   Ruhige Variante bei prefers-reduced-motion / „Animationen reduzieren“ (hier ohnehin ohne Bewegung). */
+.casino-kulisse{position:absolute;inset:0;background:
+  radial-gradient(ellipse 60% 55% at 50% 42%,var(--casino-felt-light) 0%,transparent 70%),
+  radial-gradient(ellipse 120% 100% at 50% 50%,var(--casino-felt) 40%,var(--casino-felt-deep) 100%);
+  box-shadow:inset 0 0 0 14px var(--casino-rail),inset 0 0 120px rgba(0,0,0,.55);color:var(--casino-ink);font-family:var(--casino-font-sans)}

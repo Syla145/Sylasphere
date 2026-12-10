@@ -1,0 +1,13 @@
+{
+  "id": "retro",
+  "name": "Retro-Show",
+  "stufe": "frei",
+  "fonts": [
+    "Bungee"
+  ],
+  "sounds": "standard",
+  "tokens": "css/main.css (:root)",
+  "kulisse": "",
+  "scenes": {},
+  "hinweis": "Bestehendes Design (v29) – Aussehen weiter aus css/themes bzw. main.css, noch ohne eigene Szenen."
+}

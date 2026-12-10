@@ -1,0 +1,13 @@
+{
+  "id": "legends",
+  "name": "League of Legends",
+  "stufe": "frei",
+  "fonts": [
+    "Cinzel"
+  ],
+  "sounds": "js/themes/legends.js",
+  "tokens": "css/themes/legends.css",
+  "kulisse": "css/themes/legends.css",
+  "scenes": {},
+  "hinweis": "Bestehendes Design (v29) – Aussehen weiter aus css/themes bzw. main.css, noch ohne eigene Szenen."
+}

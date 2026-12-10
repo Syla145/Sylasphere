@@ -1,0 +1,482 @@
+{
+ "name": "Sylasphere",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "dark",
+    "name": "Dunkel"
+   },
+   {
+    "id": "light",
+    "name": "Hell"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "bg",
+    "value": {
+     "dark": "#0a0a0c",
+     "light": "#f5f5f7"
+    },
+    "usage": "Seitenhintergrund. Ink, ink-muted und brand sind darauf lesbar."
+   },
+   {
+    "name": "surface",
+    "value": {
+     "dark": "#141418",
+     "light": "#ffffff"
+    },
+    "usage": "Karten und Panels auf bg."
+   },
+   {
+    "name": "surface-raised",
+    "value": {
+     "dark": "#1d1d23",
+     "light": "#ffffff"
+    },
+    "usage": "Erhobene Flächen: Modals, Menüs, aktive Karte (hell mit shadow-2)."
+   },
+   {
+    "name": "surface-sunken",
+    "value": {
+     "dark": "#0f0f12",
+     "light": "#ececf0"
+    },
+    "usage": "Vertiefte Flächen: Eingabefelder, Code-Felder, Fortschrittsbahn."
+   },
+   {
+    "name": "line",
+    "value": {
+     "dark": "#26262d",
+     "light": "#e2e2e8"
+    },
+    "usage": "Trennlinien und Kartenränder (dekorativ, kein Kontrastzwang)."
+   },
+   {
+    "name": "control-border",
+    "value": {
+     "dark": "#64646e",
+     "light": "#8a8a94"
+    },
+    "usage": "Rand von Eingabefeldern und Schaltern – mind. 3:1 auf bg und surface."
+   },
+   {
+    "name": "ink",
+    "value": {
+     "dark": "#f5f5f7",
+     "light": "#1d1d1f"
+    },
+    "usage": "Haupttext auf bg, surface, surface-raised."
+   },
+   {
+    "name": "ink-muted",
+    "value": {
+     "dark": "#a3a3ad",
+     "light": "#63636b"
+    },
+    "usage": "Nebentext, Beschriftungen – lesbar auf allen Flächen (≥ 5:1)."
+   },
+   {
+    "name": "ink-faint",
+    "value": {
+     "dark": "#6f6f78",
+     "light": "#8e8e96"
+    },
+    "usage": "Platzhalter, Deaktiviertes – nur für Unwichtiges oder Text ab 24 px."
+   },
+   {
+    "name": "brand",
+    "value": {
+     "dark": "#a99cff",
+     "light": "#5a48e0"
+    },
+    "usage": "Iris, die Markenfarbe: Hauptknopf, Fokus, Links, aktiver Zustand. Einmal pro Ansicht prominent."
+   },
+   {
+    "name": "brand-strong",
+    "value": {
+     "dark": "#c2b9ff",
+     "light": "#4a38cc"
+    },
+    "usage": "Hover/gedrückt von brand."
+   },
+   {
+    "name": "brand-soft",
+    "value": {
+     "dark": "#221d40",
+     "light": "#ecebff"
+    },
+    "usage": "Getönter Hintergrund für ausgewählte Elemente; Text darauf: brand oder ink."
+   },
+   {
+    "name": "on-brand",
+    "value": {
+     "dark": "#120f2a",
+     "light": "#ffffff"
+    },
+    "usage": "Text und Symbole auf brand-Flächen (nie weiß im dunklen Thema)."
+   },
+   {
+    "name": "focus",
+    "value": {
+     "dark": "{brand}",
+     "light": "{brand}"
+    },
+    "usage": "Fokusring: 2 px Abstand in bg, dann 2 px focus."
+   },
+   {
+    "name": "success",
+    "value": {
+     "dark": "#3ddc84",
+     "light": "#1a7f42"
+    },
+    "usage": "Richtig, verbunden, gespeichert."
+   },
+   {
+    "name": "success-soft",
+    "value": {
+     "dark": "#10291b",
+     "light": "#e3f5ea"
+    },
+    "usage": "Hintergrund für richtige Antwort / Erfolgsmeldung."
+   },
+   {
+    "name": "danger",
+    "value": {
+     "dark": "#ff6b6b",
+     "light": "#c62828"
+    },
+    "usage": "Falsch, Fehler, Löschen."
+   },
+   {
+    "name": "danger-soft",
+    "value": {
+     "dark": "#2e1414",
+     "light": "#fdeaea"
+    },
+    "usage": "Hintergrund für falsche Antwort / Fehlermeldung."
+   },
+   {
+    "name": "warning",
+    "value": {
+     "dark": "#ffc94d",
+     "light": "#8a5a00"
+    },
+    "usage": "Hinweis, Pause, wartet."
+   },
+   {
+    "name": "warning-soft",
+    "value": {
+     "dark": "#2b220c",
+     "light": "#fff4d6"
+    },
+    "usage": "Hintergrund für Hinweise."
+   },
+   {
+    "name": "answer-a",
+    "value": {
+     "dark": "#6f9bff",
+     "light": "#2f5fd0"
+    },
+    "usage": "Antwort A. Immer mit Buchstabe – Farbe nie allein."
+   },
+   {
+    "name": "answer-b",
+    "value": {
+     "dark": "#ffb547",
+     "light": "#a35f00"
+    },
+    "usage": "Antwort B. Immer mit Buchstabe."
+   },
+   {
+    "name": "answer-c",
+    "value": {
+     "dark": "#39d6a0",
+     "light": "#0f7b58"
+    },
+    "usage": "Antwort C. Immer mit Buchstabe."
+   },
+   {
+    "name": "answer-d",
+    "value": {
+     "dark": "#ff7aa2",
+     "light": "#c22e62"
+    },
+    "usage": "Antwort D. Immer mit Buchstabe."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Geist",
+    "file": "fonts/Geist-Variable.woff2",
+    "weight": "100 900"
+   }
+  ],
+  "families": {
+   "sans": "\"Geist\", -apple-system, \"Segoe UI\", system-ui, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "display",
+      "fontSize": "64px",
+      "lineHeight": "64px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.035em",
+      "usage": "Ein großer Satz pro Seite (Startseite, Bibliothek).",
+      "sample": "Dein Quiz. Deine Show."
+     },
+     {
+      "name": "headline",
+      "fontSize": "40px",
+      "lineHeight": "44px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.025em",
+      "usage": "Seitentitel.",
+      "sample": "Meine Quizze"
+     },
+     {
+      "name": "title",
+      "fontSize": "28px",
+      "lineHeight": "34px",
+      "fontWeight": 650,
+      "letterSpacing": "-0.015em",
+      "usage": "Abschnitts- und Modal-Titel, Frage am Handy.",
+      "sample": "Was ist die Hauptstadt von Australien?"
+     },
+     {
+      "name": "subhead",
+      "fontSize": "21px",
+      "lineHeight": "28px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.01em",
+      "usage": "Kartentitel, Spielernamen in Listen.",
+      "sample": "Show-Abend"
+     },
+     {
+      "name": "body",
+      "fontSize": "17px",
+      "lineHeight": "26px",
+      "fontWeight": 400,
+      "usage": "Fließtext, Antworten am Handy.",
+      "sample": "Tippe auf die Antwort, die du für richtig hältst."
+     },
+     {
+      "name": "callout",
+      "fontSize": "15px",
+      "lineHeight": "22px",
+      "fontWeight": 450,
+      "usage": "Knöpfe, Felder, Nebentexte.",
+      "sample": "Online-Sitzung erstellen"
+     },
+     {
+      "name": "footnote",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 500,
+      "usage": "Hinweise, Metadaten (18 Fragen · ca. 25 Min).",
+      "sample": "18 Fragen · ca. 25 Min"
+     },
+     {
+      "name": "eyebrow",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 600,
+      "letterSpacing": "0.08em",
+      "usage": "Überzeile in GROSSBUCHSTABEN über Titeln, sparsam.",
+      "sample": "MITSPIELEN"
+     }
+    ]
+   },
+   {
+    "name": "Beamer",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "room-code",
+      "fontSize": "120px",
+      "lineHeight": "120px",
+      "fontWeight": 800,
+      "letterSpacing": "0.08em",
+      "usage": "Raumcode auf Beamer und Lobby.",
+      "sample": "YP5323"
+     },
+     {
+      "name": "beamer-question",
+      "fontSize": "64px",
+      "lineHeight": "72px",
+      "fontWeight": 700,
+      "letterSpacing": "-0.02em",
+      "usage": "Frage auf dem Beamer (aus 5 m lesbar).",
+      "sample": "Wie viele Knochen hat ein Mensch?"
+     },
+     {
+      "name": "beamer-answer",
+      "fontSize": "40px",
+      "lineHeight": "48px",
+      "fontWeight": 600,
+      "usage": "Antworten und große Zahlen auf dem Beamer.",
+      "sample": "Canberra"
+     },
+     {
+      "name": "beamer-label",
+      "fontSize": "26px",
+      "lineHeight": "32px",
+      "fontWeight": 600,
+      "usage": "Kleinste Schrift auf dem Beamer: Namen, Punkte, Runde.",
+      "sample": "Runde 2 · Frage 4 / 12"
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Haarabstand: Symbol zu Text."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Eng: Chips, Zeilen in Listen."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Felder innen vertikal."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Standard-Innenabstand, Handy-Rand."
+   },
+   {
+    "name": "space-5",
+    "value": "24px",
+    "usage": "Karten innen, Abstand zwischen Karten."
+   },
+   {
+    "name": "space-6",
+    "value": "32px",
+    "usage": "Abschnitte innerhalb einer Seite."
+   },
+   {
+    "name": "space-7",
+    "value": "48px",
+    "usage": "Große Abschnitte."
+   },
+   {
+    "name": "space-8",
+    "value": "64px",
+    "usage": "Seitenblöcke (Desktop)."
+   },
+   {
+    "name": "space-9",
+    "value": "96px",
+    "usage": "Hero-Abstände wie apple.com."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-sm",
+    "value": "8px",
+    "usage": "Chips, kleine Felder, Buchstaben-Kacheln."
+   },
+   {
+    "name": "radius-md",
+    "value": "14px",
+    "usage": "Knöpfe, Eingabefelder, Antwort-Optionen."
+   },
+   {
+    "name": "radius-lg",
+    "value": "22px",
+    "usage": "Karten, Panels."
+   },
+   {
+    "name": "radius-xl",
+    "value": "32px",
+    "usage": "Große Hero-Karten, Modals."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Pillen: Status, Fortschritt."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-1",
+    "value": {
+     "dark": "0 1px 2px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.35)",
+     "light": "0 1px 2px rgba(16,16,24,0.06), 0 8px 24px rgba(16,16,24,0.08)"
+    },
+    "usage": "Karten über bg."
+   },
+   {
+    "name": "shadow-2",
+    "value": {
+     "dark": "0 2px 4px rgba(0,0,0,0.5), 0 24px 64px rgba(0,0,0,0.5)",
+     "light": "0 2px 6px rgba(16,16,24,0.08), 0 24px 64px rgba(16,16,24,0.14)"
+    },
+    "usage": "Modals, schwebende Menüs."
+   }
+  ]
+ },
+ "duration": {
+  "note": "Bewegung – Dauer. Handy nie über duration-slow.",
+  "tokens": [
+   {
+    "name": "duration-fast",
+    "value": "160ms",
+    "usage": "Hover, Drücken, Häkchen."
+   },
+   {
+    "name": "duration-base",
+    "value": "280ms",
+    "usage": "Ein-/Ausblenden, Karten tauschen."
+   },
+   {
+    "name": "duration-slow",
+    "value": "480ms",
+    "usage": "Seitenwechsel, Modals."
+   },
+   {
+    "name": "duration-scene",
+    "value": "900ms",
+    "usage": "Nur Beamer: Szenenwechsel, Morph zwischen Runden."
+   }
+  ]
+ },
+ "easing": {
+  "note": "Bewegung – Kurven.",
+  "tokens": [
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "usage": "Standard für alles, was erscheint oder sich bewegt."
+   },
+   {
+    "name": "ease-in-out",
+    "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "usage": "Morph zwischen zwei Zuständen (View Transitions)."
+   },
+   {
+    "name": "ease-spring",
+    "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+    "usage": "Kleiner Nachfederer: Punkte, Häkchen, Avatare. Sparsam."
+   }
+  ]
+ }
+}

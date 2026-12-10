@@ -1,0 +1,13 @@
+{
+  "id": "tactical",
+  "name": "Valorant",
+  "stufe": "frei",
+  "fonts": [
+    "Teko"
+  ],
+  "sounds": "js/themes/tactical.js",
+  "tokens": "css/themes/tactical.css",
+  "kulisse": "css/themes/tactical.css",
+  "scenes": {},
+  "hinweis": "Bestehendes Design (v29) – Aussehen weiter aus css/themes bzw. main.css, noch ohne eigene Szenen."
+}
