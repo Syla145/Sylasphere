@@ -62,6 +62,7 @@
       };
     },
 
+    bigReveal: q => winnerIds(q).map(String), // v45: Top-Antwort
     solutionText(q) {
       return winnerIds(q).map(id => { const option = Kit.optionById(q, id); return option ? `${option.text} (${option.value}%)` : id; }).join(' · ');
     },

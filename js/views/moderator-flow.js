@@ -6,12 +6,14 @@
    * ------------------------------------------------------------------
    * Der große Knopf und die Leertaste machen immer denselben „nächsten Schritt“:
    *   Lobby → ▶ Spiel starten → ❓ Frage öffnen → ⏹ Antworten schließen → ✓ Auflösen → ➜ Nächste Frage
-   *   … nach der letzten Frage → 🏁 Zur Siegerehrung · Spielende → 🔁 Nochmal spielen
+   *   … Rundenende → 📊 Zwischenstand → ➜ Nächste Runde: <Name> (v45)
+ *   … nach der letzten Frage → 🏁 Zur Siegerehrung · Spielende → 🔁 Nochmal spielen
    * Sonderfälle: Buzzer (Auflösen mit/ohne Gewinner), Mini-Spiele wie Zeitduell/Einordnen
    * (🎲 Spiel starten, danach steuert das Spiel selbst, am Ende ✓ Auflösen).
    *
    * facts: { status, players, hasQuestion, started, open, resolved, isLast, isFirst,
-   *          isBuzzer, contender, isGame, gameRunning, gameDone, stageStep, stage, stageLast, paused }
+   *          isBuzzer, contender, isGame, gameRunning, gameDone, stageStep, stage, stageLast, paused,
+ *          roundEnd, standingsOn, standingsShown, nextRound }   (v45: Zwischenstand nach jeder Runde)
    * → { key, label, disabled, hint, prev, skip, finish } (prev/skip/finish = { disabled })
    */
   function next(f) {
@@ -27,7 +29,13 @@
     }
     if (f.status === 'finished') return step('replay', '🔁 Nochmal spielen', { hint: 'Gleiche Spieler, Punkte auf 0' });
     if (!f.hasQuestion) return step('wait', 'Keine Frage', { disabled: true });
-    if (f.resolved) return f.isLast ? step('finish', '🏁 Zur Siegerehrung') : step('next', '➜ Nächste Frage');
+    if (f.resolved) {
+      if (f.isLast) return step('finish', '🏁 Zur Siegerehrung');
+      // v45: nach der letzten Frage einer Runde erst der Zwischenstand, dann „Nächste Runde: …“
+      if (f.roundEnd && f.standingsOn && !f.standingsShown) return step('standings', '📊 Zwischenstand', { hint: 'Top 5 auf dem Beamer, jeder sieht seinen Platz' });
+      if (f.roundEnd) return step('next', f.nextRound ? `➜ Nächste Runde: ${f.nextRound}` : '➜ Nächste Runde');
+      return step('next', '➜ Nächste Frage');
+    }
     if (!f.started) return step('open', '❓ Frage öffnen');
     if (f.isBuzzer) return f.contender ? step('resolve', '✅ Richtig & auflösen', { hint: 'Falsch? Rechts „❌ Falsch“ tippen' }) : step('resolve', 'Ohne Gewinner auflösen', { hint: 'Wartet auf den ersten Buzzer' });
     if (f.isGame) {

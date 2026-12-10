@@ -1,5 +1,15 @@
 # Sylasphere – Changelog
 
+## v45 – Fehler, Zwischenstand nach jeder Runde, große Auflösung
+- **📊 Zwischenstand nach jeder Runde:** Nach der letzten Frage einer Runde ist der nächste Schritt „📊 Zwischenstand“ (Leertaste). Der Beamer zeigt die Top 5 mit Auf- und Absteigern seit der letzten Runde (▲2 / ▼1, ab dem zweiten Zwischenstand), die Punkte zählen hoch, dazu „Als Nächstes: <Runde>“. Jedes Handy zeigt den eigenen Platz („Du bist auf Platz 2 – 40 P hinter Anna“ bzw. „Du führst – 30 P vor Ben“) mit Veränderung und Punkten der Runde. Danach „➜ Nächste Runde: <Name>“. Nicht nach der letzten Runde (dann kommt die Siegerehrung). Funktioniert auch nach dem Themen-Brett und vor dem Einsatz-Finale, lokal und online. Im Editor pro Quiz abschaltbar („📊 Zwischenstand nach jeder Runde“, Standard an).
+- **Große Auflösung am Beamer** für Multiple Choice, Wahr/falsch, Bilderquiz, Audio-Quiz, Dilemma und Publikums-Duell: oben groß „67 % lagen richtig · 4 von 6“ (Dilemma: „waren in der Mehrheit“, Publikums-Duell: „haben die Top-Antwort getroffen“), darunter große Balken in den A/B/C/D-Farben mit Anzahl und Avataren. Die richtige Antwort leuchtet grün, die anderen sind abgedunkelt, die Balken wachsen kurz an. Namen mit ✓/✗ kompakt darunter. Passt ohne Scrollen auf 1920×1080 und 1280×720. Am Handy steht dazu „67 % lagen richtig – du auch ✓“. Beim Moderator bleibt die Liste „Alle Antworten“. Andere Spielmodi, Brett-Felder und das Einsatz-Finale behalten ihre Auflösung.
+- **Fehler behoben:**
+  - Siegerehrung am Handy: Die Kopfzeile läuft am Spielende nicht mehr mit und die Seite springt nach oben – Platz 1 wird nicht mehr verdeckt.
+  - „Neu – so geht’s“ am Handy: Die große Erklärung kommt jetzt, bevor die Frage startet. Läuft der Timer, bleibt nur eine Zeile „🆕 Neu: … – so geht’s ?“ (antippen öffnet die Erklärung) – die Antworten sind bei 390×844 ohne Scrollen sichtbar.
+  - Lobby: keine Platzierungen („1“) mehr vor dem Start – weder beim Moderator noch am Handy (dort heißt die Liste „Wer ist da?“).
+- Teams gibt es noch nicht; der Zwischenstand zeigt deshalb Spieler.
+- Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v45-zwischenstand.js`.
+
 ## v44 – Admin: XP anpassen
 - Neuer Bereich **„⭐ XP anpassen“** auf `admin.html` (nur für Admins): Konten suchen (Name aus dem Profil), aktuelle XP und Stufe sehen, XP **setzen** oder **± Betrag** ändern, optional mit Grund.
 - Vorschau zeigt neuen Stand, neue Stufe und welche Emotes dazukommen oder wieder gesperrt werden. Speichern mit Rückfrage. XP gehen nie unter 0.

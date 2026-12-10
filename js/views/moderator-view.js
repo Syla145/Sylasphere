@@ -704,7 +704,8 @@
   }
 
   function renderPlayers() {
-    const players = App.rankPlayers(state.players);
+    const lobby = state.status === 'lobby'; // v45: vor dem Start keine Platzierungen (alle hätten „1“)
+    const players = lobby ? state.players.map(p => Object.assign({}, p, { place: '' })) : App.rankPlayers(state.players);
     App.setText(els['player-count'], String(players.length));
     if (!players.length) { els['players-list'].innerHTML = '<div class="empty-state compact">Noch keine Spieler beigetreten.</div>'; return; }
     if (expandedPlayer && !players.some(p => p.id === expandedPlayer)) expandedPlayer = '';
@@ -712,7 +713,7 @@
       const open = p.id === expandedPlayer;
       return `
       <div class="player-row${open ? ' is-open' : ''}" data-player="${App.escapeHTML(p.id)}" role="button" tabindex="0" aria-expanded="${open}" title="Antippen: Punkte ändern">
-        <div class="player-rank">${p.place}</div><div class="avatar mod-avatar">${App.escapeHTML(App.avatar(p.avatar))}<i class="mod-dot ${isOnline(p) ? 'is-on' : 'is-off'}" title="${isOnline(p) ? 'online' : 'nicht verbunden'}"></i></div>
+        <div class="player-rank"${lobby ? ' aria-hidden="true"' : ''}>${p.place}</div><div class="avatar mod-avatar">${App.escapeHTML(App.avatar(p.avatar))}<i class="mod-dot ${isOnline(p) ? 'is-on' : 'is-off'}" title="${isOnline(p) ? 'online' : 'nicht verbunden'}"></i></div>
         <div class="player-name"><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span>${App.formatPoints(p.score)}${isOnline(p) ? '' : ' · nicht verbunden'}</span>${playerStatus(p)}</div>
         ${open ? `<div class="score-controls score-controls--precise" aria-label="Punkte von ${App.escapeHTML(p.name)} anpassen">
           <button type="button" class="score-step" data-delta="-10" title="10 Punkte abziehen">−10</button>
@@ -775,6 +776,14 @@
       els['question-area'].innerHTML = finalPodium(App.rankPlayers(state.players)); els['answer-status'].innerHTML = resultsNotice(); return;
     }
     if (!current.question) { els['question-area'].innerHTML = '<div class="empty-state">Keine Frage verfügbar.</div>'; return; }
+    if (standingsInfo().shown) { // v45: Zwischenstand wie auf dem Beamer (kompakt)
+      const view = Standings().view(state);
+      const html = Standings().beamerHTML(view, { compact: true });
+      if (els['question-area'].dataset.standings !== html) { els['question-area'].dataset.standings = html; els['question-area'].innerHTML = html; Standings().animate(els['question-area']); }
+      els['answer-status'].innerHTML = `<div class="notice">Alle sehen jetzt den Zwischenstand. Weiter mit der Leertaste${view.nextTitle ? ` → <b>${App.escapeHTML(view.nextTitle)}</b>` : ''}.</div>`;
+      return;
+    }
+    delete els['question-area'].dataset.standings;
     if (renderShowPanel(current)) return; // v34: Brett / Einsatz-Finale
     if (!state.questionStartedAt) {
       els['question-area'].innerHTML = `<div class="round-intro moderator-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}${current.question.type === 'buzzer' ? ' · ohne Zeitlimit' : ` · ${current.question.timer || 0}s`}</p></div>`;
@@ -1167,6 +1176,10 @@
     timer.start(state.questionEndsAt);
   }
 
+  // v45: Zwischenstand nach der Runde (Logik in js/core/standings.js)
+  const Standings = () => window.SylasphereStandings;
+  const standingsInfo = () => Standings().roundInfo(state);
+
   // v31: Steuerung – großer Knopf „nächster Schritt“, klein darunter Zurück/Überspringen/Beenden
   function flowFacts(current) {
     const q = current.question;
@@ -1182,12 +1195,21 @@
       isFirst: index <= 0, isLast: index >= total - 1,
       isBuzzer: q?.type === 'buzzer', contender: Boolean(buzz?.contenderId),
       stageStep: isStepStages(q), stage: Number(state.stage) || 0, stageLast: Math.max(0, (Quiz.stagesOf(q)?.length || 1) - 1), paused: Boolean(state.paused),
-      isGame: Boolean(Game), gameRunning: Boolean(Game && game), gameDone: Boolean(Game && game && (Game.isOver ? Game.isOver(game) : game.phase === 'done'))
+      isGame: Boolean(Game), gameRunning: Boolean(Game && game), gameDone: Boolean(Game && game && (Game.isOver ? Game.isOver(game) : game.phase === 'done')),
+      // v45: Zwischenstand nach der Runde
+      roundEnd: Boolean(current.round && state.currentQuestionIndex >= (current.round.questions || []).length - 1 && standingsInfo().hasNext),
+      standingsOn: Standings().enabled(state), standingsShown: standingsInfo().shown, nextRound: standingsInfo().next?.title || ''
     };
   }
   function renderButtons(current) {
     step = Flow.next(flowFacts(current));
-    const custom = showStep(current); // v34: Brett / Einsatz-Finale
+    let custom = showStep(current); // v34: Brett / Einsatz-Finale
+    // v45: Brett fertig → erst der Zwischenstand (außer nach der letzten Runde)
+    if (custom?.key === 'board-end' && standingsInfo().hasNext) {
+      custom = Standings().enabled(state) && !standingsInfo().shown
+        ? Object.assign({}, custom, { key: 'standings', label: '📊 Zwischenstand', hint: 'Top 5 auf dem Beamer, jeder sieht seinen Platz' })
+        : Object.assign({}, custom, { label: `➜ Nächste Runde: ${standingsInfo().next?.title || ''}` });
+    }
     if (custom) step = Object.assign({}, step, custom);
     els['btn-next'].textContent = boardActive() ? '⏭ Überspringen' : 'Überspringen ›';
     const big = els['btn-next-step'];
@@ -1223,6 +1245,7 @@
         remember('Auflösung', q?.type === 'buzzer' ? '' : q?.id);
         await resolveWithShow(q);
       }
+      else if (key === 'standings') await engine.showStandings(); // v45
       else if (key === 'board-next') await boardNext();
       else if (key === 'board-shared') await boardShared();
       else if (key === 'board-end') await engine.goTo(state.currentRoundIndex + 1, 0);

@@ -47,6 +47,7 @@
         questionResults: {},
         scoredQuestionIds: [],
         roundSummaries: [],
+        standings: null,
         finishedAt: null
       };
       localStorage.setItem(`${STORAGE_PREFIX}${code}`, JSON.stringify(state));
@@ -197,6 +198,7 @@
           const i = state.roundSummaries.findIndex(x => x.roundId === entry.roundId); if (i >= 0) state.roundSummaries[i] = entry; else state.roundSummaries.push(entry);
         }
         state.questionOpen = false; state.questionEndsAt = null; state.questionStartedAt = null; state.stage = 0; state.stageReveal = null; state.media = null; state.game = null;
+        state.standings = null; // v45
         if (ri >= quiz.rounds.length) { state.status = 'finished'; state.finishedAt = Date.now(); return; }
         state.status = 'playing'; state.currentRoundIndex = ri; state.currentQuestionIndex = qi;
       });
@@ -258,6 +260,7 @@
         const defaultTimer = Number(state.quiz.quiz.settings.defaultTimer);
         const duration = Math.max(0, Number.isFinite(questionTimer) ? questionTimer : (Number.isFinite(defaultTimer) ? defaultTimer : 0));
         state.status = 'playing';
+        state.standings = null; // v45
         state.questionOpen = true;
         state.questionStartedAt = Date.now();
         state.questionEndsAt = duration > 0 ? Date.now() + duration * 1000 : null;
@@ -481,6 +484,7 @@
         state.questionOpen = false;
         state.questionEndsAt = null;
         state.stage = 0; state.stageReveal = null; state.media = null; state.game = null; state.questionStartedAt = null;
+        state.standings = null; // v45
         const quiz = state.quiz.quiz;
         let ri = state.currentRoundIndex;
         let qi = state.currentQuestionIndex + direction;
@@ -505,10 +509,20 @@
         state.currentQuestionIndex = qi;
       });
     }
+    /** v45: Zwischenstand nach der Runde zeigen – Stand der Runde merken (roundSummaries) und state.standings setzen */
+    showStandings() {
+      this.mutate(state => {
+        const round = state.quiz.quiz.rounds[state.currentRoundIndex];
+        if (!round) return;
+        const entry = { roundId: round.id, title: round.title, standings: state.players.slice().sort((a, b) => b.score - a.score).map(p => ({ id: p.id, name: p.name, score: p.score })), at: Date.now() };
+        const i = state.roundSummaries.findIndex(x => x.roundId === entry.roundId); if (i >= 0) state.roundSummaries[i] = entry; else state.roundSummaries.push(entry);
+        state.standings = { roundId: round.id, at: Date.now() };
+      });
+    }
     /** v28: XP und Statistiken gibt es nur online (lokal haben Spieler kein Konto) */
     saveResults() { return Promise.resolve({ local: true, eligible: false, reason: 'Im lokalen Modus gibt es keine XP.', saved: [], skipped: 0, errors: 0 }); }
 
-    finish(extra = {}) { this.mutate(state => { state.status = 'finished'; state.questionOpen = false; state.questionEndsAt = null; state.finishedAt = Date.now(); state.highlights = Array.isArray(extra.highlights) ? Quiz.clone(extra.highlights) : null; }); }
+    finish(extra = {}) { this.mutate(state => { state.standings = null; state.status = 'finished'; state.questionOpen = false; state.questionEndsAt = null; state.finishedAt = Date.now(); state.highlights = Array.isArray(extra.highlights) ? Quiz.clone(extra.highlights) : null; }); }
     /** v31: Nochmal spielen – gleiche Spieler, Punkte auf 0, zurück in die Lobby */
     restart() {
       this.mutate(state => {
@@ -516,7 +530,7 @@
         state.status = 'lobby'; state.currentRoundIndex = 0; state.currentQuestionIndex = 0;
         state.questionOpen = false; state.questionStartedAt = null; state.questionEndsAt = null;
         state.stage = 0; state.stageReveal = null; state.media = null; state.game = null; state.finishedAt = null; state.highlights = null;
-        state.paused = null; state.show = null; state.players.forEach(p => { p.ready = false; p.pick = null; });
+        state.paused = null; state.show = null; state.standings = null; state.players.forEach(p => { p.ready = false; p.pick = null; });
       });
     }
     resetScores() { this.mutate(state => { state.players.forEach(p => p.score = 0); state.answers = {}; state.questionResults = {}; state.scoredQuestionIds = []; state.roundSummaries = []; }); }

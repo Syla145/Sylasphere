@@ -99,6 +99,7 @@
     settings.theme = String(settings.theme || 'neon'); // Design (siehe js/core/themes.js)
     settings.finalWager = settings.finalWager === true; // v34: letzte Frage als Einsatz-Finale
     settings.explainModes = settings.explainModes !== false; // v35: Spielmodi beim ersten Mal erklären (Standard an)
+    settings.roundStandings = settings.roundStandings !== false; // v45: Zwischenstand nach jeder Runde (Standard an)
     let rounds = Array.isArray(raw.rounds) ? raw.rounds : [];
     if (!rounds.length && Array.isArray(raw.questions)) {
       rounds = [{ id: 'round_001', title: raw.roundTitle || 'Runde 1', pointsMultiplier: 1, questions: raw.questions }];
@@ -173,6 +174,7 @@
         points: Math.round(Number(record?.awardedPoints) || 0),
         correct: Number(record?.awardedPoints) > 0
       };
+      if (typeDef(question?.type)?.bigReveal && record?.answer != null) entry.choice = String(record.answer); // v45: gewählte Option (Avatare an den Balken)
       const mark = markOf ? markOf(question, record?.answer) : null; // v32: z. B. Schätzwert oder Klickpunkt für die Anzeige
       if (mark != null) entry.mark = mark;
       return entry;

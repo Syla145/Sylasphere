@@ -370,6 +370,7 @@
         publicStats: pub.publicStats ? clone(pub.publicStats) : null,
         scoreDeltas: pub.scoreDeltas ? clone(pub.scoreDeltas) : null,
         paused: pub.paused ? { since: Firebase.toLocalTime(this.context, pub.paused.since), remaining: pub.paused.remaining == null ? null : Number(pub.paused.remaining) } : null, // v33
+        standings: pub.standings && pub.standings.roundId ? { roundId: String(pub.standings.roundId), at: Firebase.toLocalTime(this.context, pub.standings.at) } : null, // v45: Zwischenstand nach der Runde
         removedIds: pub.removed && typeof pub.removed === 'object' ? Object.keys(pub.removed) : [],
         show: pub.show ? (window.SylasphereShow ? window.SylasphereShow.normalize(pub.show) : clone(pub.show)) : null // v34 (Firebase lässt leere Listen/Objekte weg → normalisieren): Themen-Brett / Einsatz-Finale (Stand vom Moderator-Rechner)
       };
@@ -508,13 +509,25 @@
         const entry = { roundId: round.id, title: round.title, standings: state.players.slice().sort(playerSort).map(p => ({ id: p.id, name: p.name, score: p.score })), at: Firebase.serverNow(this.context) };
         const i = summaries.findIndex(x => x.roundId === entry.roundId); if (i >= 0) summaries[i] = entry; else summaries.push(entry);
       }
-      if (ri >= quiz.rounds.length) { await this.patchPublic({ roundSummaries: summaries }); return this.finish(); }
+      if (ri >= quiz.rounds.length) { await this.patchPublic({ roundSummaries: summaries, standings: null }); return this.finish(); }
       const question = quiz.rounds[ri]?.questions[qi] || null;
       await this.patchPublic({
         status: 'playing', currentRoundIndex: ri, currentQuestionIndex: qi,
         questionOpen: false, questionStartedAt: null, questionEndsAt: null, stage: 0, stageReveal: null, media: null, game: null, answerLock: false,
-        currentQuestionId: question?.id || '', currentQuestion: null, questionResult: null, publicStats: null, scoreDeltas: null, roundSummaries: summaries
+        currentQuestionId: question?.id || '', currentQuestion: null, questionResult: null, publicStats: null, scoreDeltas: null, roundSummaries: summaries, standings: null
       });
+    }
+    /** v45: Zwischenstand nach der Runde – Stand der Runde in roundSummaries merken, public/standings setzen */
+    async showStandings() {
+      this.assertModerator();
+      const state = this.load();
+      const round = this.raw.hostQuiz?.quiz?.rounds?.[state.currentRoundIndex];
+      if (!round) return;
+      const summaries = Array.isArray(state.roundSummaries) ? clone(state.roundSummaries) : [];
+      const now = Firebase.serverNow(this.context);
+      const entry = { roundId: round.id, title: round.title, standings: state.players.slice().sort(playerSort).map(p => ({ id: p.id, name: p.name, score: p.score })), at: now };
+      const i = summaries.findIndex(x => x.roundId === entry.roundId); if (i >= 0) summaries[i] = entry; else summaries.push(entry);
+      await this.patchPublic({ roundSummaries: summaries, standings: { roundId: round.id, at: now } });
     }
     /** Einsatz-Finale: private Einsätze einsammeln (als Antwort auf eine eigene Einsatz-ID, nur Spieler + Moderator lesen sie) */
     async openWager(wagerId) { this.assertModerator(); await this.patchPublic({ currentQuestionId: wagerId, questionOpen: true, questionStartedAt: null, questionEndsAt: null, currentQuestion: null }); }
@@ -614,7 +627,7 @@
         await this.modules.database.update(this.roomRef, reset);
       }
       await this.patchPublic({
-        status: 'playing', questionOpen: true, questionStartedAt: now,
+        status: 'playing', standings: null, questionOpen: true, questionStartedAt: now,
         questionEndsAt: duration > 0 ? now + duration * 1000 : null,
         currentQuestionId: question.id,
         currentQuestion: publicQuestion(question, false),
@@ -933,13 +946,13 @@
         questionOpen: false, questionStartedAt: null, questionEndsAt: null, stage: 0, stageReveal: null, media: null, game: null, answerLock: false,
         currentQuestionId: nextQuestion?.id || '', currentQuestion: null,
         questionResult: null, publicStats: null, scoreDeltas: null,
-        roundSummaries: summaries
+        roundSummaries: summaries, standings: null
       });
     }
 
     async finish(extra = {}) {
       const highlights = Array.isArray(extra.highlights) && extra.highlights.length ? clean(extra.highlights) : null; // v27: Show-Ende
-      await this.patchPublic({ status: 'finished', questionOpen: false, questionEndsAt: null, finishedAt: Firebase.serverNow(this.context), highlights });
+      await this.patchPublic({ status: 'finished', standings: null, questionOpen: false, questionEndsAt: null, finishedAt: Firebase.serverNow(this.context), highlights });
     }
 
     /** v28: Ergebnisse, XP und Moderator-Statistik speichern (Spielende, nur Moderator) */
@@ -964,7 +977,7 @@
         status: 'lobby', currentRoundIndex: 0, currentQuestionIndex: 0,
         questionOpen: false, questionStartedAt: null, questionEndsAt: null, stage: 0, stageReveal: null, media: null, game: null, answerLock: false,
         currentQuestionId: this.raw.hostQuiz?.quiz?.rounds?.[0]?.questions?.[0]?.id || '', currentQuestion: null,
-        questionResult: null, publicStats: null, scoreDeltas: null, finishedAt: null, highlights: null, paused: null, show: null
+        questionResult: null, publicStats: null, scoreDeltas: null, finishedAt: null, highlights: null, paused: null, show: null, standings: null
       });
       const ready = {};
       Object.keys(this.raw.profiles || {}).forEach(uid => { if (this.raw.profiles[uid]?.ready) ready[`profiles/${uid}/ready`] = false; });

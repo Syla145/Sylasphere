@@ -96,6 +96,8 @@
       App.setText(els['spectator-progress'], window.SylasphereShowUI.progressText(current.round, state.show));
     }
     if (showState.finalHidden) els['beamer-side'].hidden = true; // Finale: Rangliste erst nach der Auflösung
+    const standingsUp = state.status === 'playing' && Boolean(window.SylasphereStandings?.roundInfo(state).shown); // v45
+    if (standingsUp) { App.setText(els['spectator-status'], 'Zwischenstand'); els['beamer-top'].hidden = true; els['beamer-side'].hidden = true; els['spectator-live'].dataset.phase = 'standings'; }
     renderQuestion(current); renderLeaderboard(); renderTimer(); renderPause(); renderModeCard(current);
     scheduleFit();
     window.SylasphereSfx?.observe(state, { current }); // v27
@@ -111,6 +113,7 @@
       els['spectator-stats'].innerHTML = ''; return;
     }
     if (!current.question) return;
+    if (renderStandings(shownEl)) return; // v45: Zwischenstand nach der Runde
     if (renderShowBeamer(current)) return; // v34: Brett / Einsatz-Finale
     delete shownEl.dataset.lobbyReady;
     if (!state.questionStartedAt) {
@@ -133,6 +136,16 @@
       return;
     }
     const answers = state.answers[current.question.id] || {};
+    // v45: große Auflösung (Balken in A/B/C/D-Farben, Avatare, „x % lagen richtig“) – nicht im Brett/Einsatz-Finale
+    const isFinalQ = state.show?.kind === 'final' && state.show.qid === current.question.id;
+    if (resolved && window.SylasphereBigReveal?.supports(current.question) && !result?.board && !isFinalQ) {
+      const counts = (state.online ? state.publicStats : (Object.keys(answers).length ? Quiz.aggregateStats(current.question, answers, result) : null))?.counts || null;
+      const key = 'big:' + JSON.stringify([current.question.id, result?.entries || null, counts, state.players.map(p => [p.id, p.avatar])]);
+      if (shown.dataset.renderKey !== key) { shown.innerHTML = window.SylasphereBigReveal.beamerHTML(current.question, { result, counts, players: state.players }); shown.dataset.renderKey = key; }
+      els['spectator-live'].dataset.phase = 'big-reveal';
+      els['spectator-stats'].innerHTML = '';
+      return;
+    }
     // v32: Präsentations-Ansicht (ohne Eingabefelder); Song-Enthüllung zeichnet bei neuen Antworten neu (Avatare an den Stufen)
     const live = Renderers.presentLive(current.question) ? Object.entries(answers).map(([id, r]) => `${id}:${r?.answer?.stage ?? r?.stage ?? ''}`).sort().join(',') : '';
     const key = JSON.stringify([current.question.id, resolved, result ?? null, live, state.players.length]);
@@ -163,6 +176,17 @@
   function finalPodium(ranked) {
     // v29: Siegerehrung im Stil des Themes (js/core/themes.js)
     return window.SylasphereThemes.ceremony(ranked, { role: 'spectator', className: 'presenter', eyebrow: 'Finale', title: App.winnerTitle(ranked) || 'Quiz beendet', after: window.SylasphereHighlights?.html(state.highlights) || '' });
+  }
+
+  // v45: Zwischenstand nach der Runde – Top 5 mit Pfeilen, Punkte zählen hoch
+  function renderStandings(shown) {
+    const S = window.SylasphereStandings;
+    if (!S || !S.roundInfo(state).shown) return false;
+    const view = S.view(state);
+    const key = `standings:${state.standings.at}:${JSON.stringify(view.rows.map(r => [r.id, r.score, r.name, r.avatar]))}`;
+    if (shown.dataset.renderKey !== key) { shown.dataset.renderKey = key; shown.innerHTML = S.beamerHTML(view); S.animate(shown); }
+    els['spectator-stats'].innerHTML = '';
+    return true;
   }
 
   // ================================================================ v34: Show-Formate
@@ -226,7 +250,8 @@
   function renderModeCard(current) {
     const Modes = window.SylasphereModes;
     let box = document.getElementById('beamer-mode-card');
-    const id = Modes && state.status === 'playing' && !state.questionStartedAt && !state.paused ? Modes.newTarget(state, current) : '';
+    const standingsUp = Boolean(window.SylasphereStandings?.roundInfo(state).shown); // v45: nicht über dem Zwischenstand
+    const id = Modes && state.status === 'playing' && !state.questionStartedAt && !state.paused && !standingsUp ? Modes.newTarget(state, current) : '';
     if (!id || dismissedModes.has(id)) { box?.remove(); return; }
     if (!box) {
       box = document.createElement('div'); box.id = 'beamer-mode-card'; box.className = 'beamer-mode-card'; box.setAttribute('role', 'status');

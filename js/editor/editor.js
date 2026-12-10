@@ -855,11 +855,18 @@
     explainCheck.addEventListener('change', e => { state.quiz.settings.explainModes = e.target.checked; queueSave(); });
     explainLabel.append(explainCheck, document.createTextNode(' 🆕 Spielmodi erklären'));
     explainBox.append(explainLabel, div('microcopy', 'Kommt ein Spielmodus zum ersten Mal dran, zeigen Beamer und Handys kurz „Neu: … – so geht\'s“. Am Handy gibt es an jeder Frage ein „?“.'));
+    // v45: Zwischenstand nach jeder Runde
+    const standBox = div('field-group ed-section');
+    const standLabel = document.createElement('label'); standLabel.className = 'ed-check';
+    const standCheck = document.createElement('input'); standCheck.type = 'checkbox'; standCheck.checked = state.quiz.settings.roundStandings !== false; standCheck.id = 'ed-round-standings';
+    standCheck.addEventListener('change', e => { state.quiz.settings.roundStandings = e.target.checked; queueSave(); });
+    standLabel.append(standCheck, document.createTextNode(' 📊 Zwischenstand nach jeder Runde'));
+    standBox.append(standLabel, div('microcopy', 'Nach der letzten Frage einer Runde zeigt der Beamer die Top 5 mit Auf- und Absteigern, jedes Handy den eigenen Platz. Nach der letzten Runde kommt direkt die Siegerehrung.'));
     const topics = div('field-group ed-section');
     topics.append(div('field-label', 'Themen im Quiz'));
     const topicBox = div('topic-manager'); topicBox.id = 'editor-categories';
     topics.append(topicBox, div('microcopy', 'Antippen, um Name, Icon oder Farbe anzupassen.'));
-    card.append(stats, grid, finalBox, explainBox, design, topics);
+    card.append(stats, grid, finalBox, explainBox, standBox, design, topics);
     requestAnimationFrame(() => { renderTheme(); renderCategories(); });
     return card;
   }

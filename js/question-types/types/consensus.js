@@ -60,6 +60,7 @@
       };
     },
 
+    bigReveal: (q, result) => (result && !result.noMajority ? (result.winningOptionIds || []).map(String) : []), // v45: Mehrheit
     solutionText(q, result) {
       const ids = result?.winningOptionIds || [];
       if (result && (result.noMajority || !ids.length) && Number(result.totalVotes) > 0) return 'Keine Mehrheit';

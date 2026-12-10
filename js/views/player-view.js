@@ -281,6 +281,8 @@
     if(!player){ const removed = (state.removedIds || []).includes(playerId); rejoinStore.set(null); return disconnect(removed ? 'Der Moderator hat dich aus dem Raum entfernt.' : 'Du bist nicht mehr Teil dieser Sitzung.'); }
     { const saved = rejoinStore.get(); if (saved && saved.code === state.code && saved.name !== player.name) rejoinStore.set(Object.assign(saved, { name: player.name, at: Date.now() })); } // Umbenennen durch den Moderator merken
     renderPause();
+    // v45: Spielende – Kopfzeile läuft nicht mehr mit (sonst verdeckt sie Platz 1 des Podests), Seite einmal nach oben
+    if (els['game-panel'].dataset.status !== state.status) { if (state.status === 'finished') window.scrollTo({ top: 0, behavior: 'smooth' }); els['game-panel'].dataset.status = state.status; }
     const current=engine.getCurrent(state); App.setText(els['game-code'],state.code); App.setText(els['player-score'],App.formatPoints(player.score));
     if (els['game-mode']) { const offline = transport === 'online' && state.onlineConnected === false; els['game-mode'].hidden = !offline; els['game-mode'].textContent = offline ? '↻ Verbindung …' : ''; els['game-mode'].classList.toggle('is-offline', offline); } // v31: kein Lokal/Online-Hinweis mehr, nur bei Verbindungsproblemen
     els['player-identity'].innerHTML=`<span class="avatar">${App.escapeHTML(App.avatar(player.avatar))}</span><span>${App.escapeHTML(player.name)}</span>`;
@@ -416,17 +418,22 @@
     const box = els['mode-help'];
     const Modes = window.SylasphereModes;
     if (!box || !Modes) return;
-    const id = state.status === 'playing' && current?.question && !state.paused ? Modes.target(state, current) : '';
+    const standingsUp = Boolean(window.SylasphereStandings?.roundInfo(state).shown); // v45: im Zwischenstand keine Spielmodus-Zeile
+    const id = state.status === 'playing' && current?.question && !state.paused && !standingsUp ? Modes.target(state, current) : '';
     const mode = id ? Modes.get(id) : null;
     if (!mode) { box.hidden = true; box.dataset.key = ''; box.innerHTML = ''; return; }
     const resolved = state.scoredQuestionIds?.includes(current.question.id);
     const fresh = Modes.enabled(state) && Modes.isNew(state, id) && !modesOk().has(id) && !resolved;
-    const key = `${id}:${fresh}`;
+    // v45: Die große Karte nur, solange die Frage noch nicht läuft (Moderator öffnet sie gleich).
+    // Läuft der Timer, bleibt nur eine Zeile „🆕 Neu: … – so geht's“ – die Antworten bleiben ohne Scrollen sichtbar.
+    const big = fresh && !state.questionStartedAt;
+    const key = `${id}:${fresh}:${big}`;
     box.hidden = false;
     if (box.dataset.key === key) return;
     box.dataset.key = key;
-    box.innerHTML = fresh
+    box.innerHTML = big
       ? Modes.cardHTML(id, { variant: 'phone', dismiss: '✓ Verstanden' })
+      : fresh ? `<button type="button" class="mode-chip is-new" data-mode-open aria-label="Neu: ${App.escapeHTML(mode.label)} – so geht's"><b class="mode-new">🆕 Neu</b> <span aria-hidden="true">${App.escapeHTML(mode.icon)}</span> ${App.escapeHTML(mode.label)} – so geht’s <b class="mode-q" aria-hidden="true">?</b></button>`
       : `<button type="button" class="mode-chip" data-mode-open aria-label="${App.escapeHTML(mode.label)} – so geht's"><span aria-hidden="true">${App.escapeHTML(mode.icon)}</span> ${App.escapeHTML(mode.label)} <b class="mode-q" aria-hidden="true">?</b></button>`;
     box.querySelector('[data-mode-dismiss]')?.addEventListener('click', () => { markModeOk(id); renderModeHelp(engine.getCurrent(state)); });
     box.querySelector('[data-mode-open]')?.addEventListener('click', () => openModeHelp(id));
@@ -470,6 +477,15 @@
       els['submit-answer'].hidden = true; els['answer-feedback'].innerHTML = ''; return;
     }
     if (!current.question) { els['game-question'].innerHTML = '<div class="empty-state">Warte auf die nächste Frage.</div>'; return; }
+    // v45: Zwischenstand nach der Runde – eigener Platz, Abstand, Veränderung
+    if (window.SylasphereStandings?.roundInfo(state).shown) {
+      const S = window.SylasphereStandings;
+      App.setText(els['game-status'], 'Zwischenstand');
+      const html = S.phoneHTML(S.view(state), playerId);
+      if (els['game-question'].dataset.standingsKey !== html) { els['game-question'].innerHTML = html; els['game-question'].dataset.standingsKey = html; }
+      els['submit-answer'].hidden = true; els['answer-feedback'].innerHTML = ''; return;
+    }
+    delete els['game-question'].dataset.standingsKey;
     if (renderShow(current)) return; // v34: Brett / Einsatz-Finale
     if (!state.questionStartedAt) {
       App.setText(els['game-status'], 'Bereit');
@@ -531,7 +547,8 @@
       els['submit-answer'].hidden = true;
       const correct = Quiz.correctAnswerText(current.question, questionResult); const points = answerRecord?.awardedPoints;
       const label = Quiz.solutionLabel(current.question);
-      els['answer-feedback'].innerHTML = `<div class="reveal-box"><span>${label}</span><strong>${App.escapeHTML(correct || '–')}</strong></div>${answerRecord ? `<div class="points-earned ${points > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${Math.round(points || 0)} P</strong><small>${App.escapeHTML(answerRecord.scoreDetail || '')}</small></div>` : '<div class="notice">Keine Antwort abgegeben.</div>'}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`;
+      const rateLine = window.SylasphereBigReveal?.phoneLine(current.question, { result: questionResult, players: state.players }, playerId) || ''; // v45
+      els['answer-feedback'].innerHTML = `${rateLine}<div class="reveal-box"><span>${label}</span><strong>${App.escapeHTML(correct || '–')}</strong></div>${answerRecord ? `<div class="points-earned ${points > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${Math.round(points || 0)} P</strong><small>${App.escapeHTML(answerRecord.scoreDetail || '')}</small></div>` : '<div class="notice">Keine Antwort abgegeben.</div>'}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`;
     }
   }
 
@@ -697,7 +714,9 @@
       const rows = Array.isArray(fin.rows) ? fin.rows : Object.values(fin.rows || {});
       if (fin.phase !== 'reveal' || (Number(fin.index) || 0) < rows.length - 1) { els['leaderboard'].innerHTML = '<p class="microcopy">🤫 Die Rangliste gibt es nach der Finale-Auflösung.</p>'; return; }
     }
-    const ranked = App.rankPlayers(state.players).slice(0, 10);
+    const lobby = state.status === 'lobby'; // v45: vor dem Start keine Platzierungen
+    const head = document.querySelector('.player-leader-panel h2'); if (head) head.textContent = lobby ? 'Wer ist da?' : 'Rangliste';
+    const ranked = (lobby ? state.players.map(p => Object.assign({}, p, { place: '' })) : App.rankPlayers(state.players)).slice(0, 10);
     const current = engine?.getCurrent(state);
     const resolved = Boolean(current?.question && state.scoredQuestionIds?.includes(current.question.id));
     const gains = resolved ? (state.answers[current.question.id] || {}) : {};

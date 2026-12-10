@@ -36,6 +36,7 @@
     // v34: Themen-Brett / Einsatz-Finale – nur richtig oder falsch
     judge(q, answer) { const correct = Kit.correctOption(q); return Boolean(correct && String(answer ?? '') === String(correct.id)); },
 
+    bigReveal: q => { const o = Kit.correctOption(q); return o ? [String(o.id)] : []; }, // v45: große Auflösung am Beamer (richtige Option)
     solutionText(q) { const option = Kit.correctOption(q); return option ? option.text : String(q.correctAnswer ?? ''); },
     answerLabel(q, answer) { return Kit.optionById(q, answer)?.text || String(answer ?? ''); },
 

@@ -43,6 +43,7 @@
       return { points: hit ? base : 0, detail: hit ? 'Richtig' : 'Falsch' };
     },
 
+    bigReveal: q => (['true', 'false'].includes(q.correctAnswer) ? [q.correctAnswer] : []), // v45
     solutionText: q => (q.correctAnswer === 'true' ? 'Wahr' : q.correctAnswer === 'false' ? 'Falsch' : ''),
     answerLabel: (q, answer) => ({ true: 'Wahr', false: 'Falsch' })[toId(answer)] || '–',
 
