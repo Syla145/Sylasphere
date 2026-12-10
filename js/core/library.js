@@ -1,0 +1,224 @@
+(function () {
+  'use strict';
+
+  /*
+   * Quiz-Bibliothek (v46) – gemeinsame Ansicht für Moderator-Start und Editor-Start.
+   * ------------------------------------------------------------------
+   * Karten statt Dropdown: Titelbild (settings.cover) oder Design-Farbe, Titel, Fragenanzahl,
+   * geschätzte Dauer, verwendete Spielmodi (max. 4 Symbole + „+n“), „zuletzt gespielt / bearbeitet“.
+   * Quellen: „Meine Quizze“ (SylasphereCloud, Übersicht userQuizzes/<uid>/index) und die Beispiele
+   * (data/quiz-list.json – Kennzahlen werden aus den Dateien berechnet). Dazu „📄 Meine Spiele“ (Spielberichte).
+   *
+   * Logik ohne DOM (estimate, filterItems, cardHTML …) wird in Node getestet; mount() baut die Oberfläche.
+   */
+  const LAST_PLAYED_KEY = 'sylasphere:lastPlayed';
+  const MAX_MODES = 4;
+  const Quiz = () => window.SchmobinQuiz;
+  const App = () => window.SchmobinApp;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+  // ---------- Kennzahlen ----------
+  const BUFFER_S = 25;       // Öffnen, Auflösen, Erklären pro Frage
+  const NO_TIMER_S = 45;     // Fragen ohne Timer (Buzzer, Lückentext …)
+  const GAME_S = 150;        // rundenbasierte Spiele (Zeitduell, Einordnen, Nenn-Spiele …)
+  const ROUND_S = 20;        // Rundenwechsel / Zwischenstand
+  /** → { questions, rounds, seconds, minutes, modes: [Spielmodus-IDs in Reihenfolge des ersten Auftretens] } */
+  function estimate(quizData) {
+    const quiz = quizData?.quiz || quizData || {};
+    const rounds = Array.isArray(quiz.rounds) ? quiz.rounds : [];
+    const defaultTimer = num(quiz.settings?.defaultTimer) || 20;
+    const modes = [];
+    let seconds = 0, questions = 0;
+    rounds.forEach(round => {
+      seconds += ROUND_S;
+      (round.questions || []).forEach(q => {
+        questions += 1;
+        if (q?.type && !modes.includes(q.type)) modes.push(q.type);
+        const game = Quiz()?.gameOf?.(q);
+        const timed = Quiz()?.hasTimer ? Quiz().hasTimer(q) : num(q?.timer) > 0;
+        const t = game ? GAME_S : timed ? (num(q.timer) || defaultTimer) : NO_TIMER_S;
+        seconds += t + BUFFER_S;
+      });
+    });
+    if (quiz.settings?.finalWager) seconds += 60;
+    const minutes = questions ? Math.max(1, Math.round(seconds / 60 / (seconds > 900 ? 5 : 1)) * (seconds > 900 ? 5 : 1)) : 0;
+    return { questions, rounds: rounds.length, seconds, minutes, modes };
+  }
+
+  /** Zusätzliche Felder für die Übersicht in „Meine Quizze“ (cloud-quizzes.js) */
+  function indexFields(quizData) {
+    const e = estimate(quizData);
+    const cover = String(quizData?.quiz?.settings?.cover || '').trim();
+    return { modes: e.modes.slice(0, 30).join(','), minutes: e.minutes, cover: /^https?:\/\//.test(cover) || cover.startsWith('./') || cover.startsWith('assets/') ? cover.slice(0, 600) : '' };
+  }
+
+  // ---------- zuletzt gespielt (pro Gerät; eigene Quizze zusätzlich online) ----------
+  function lastPlayedMap() { try { return JSON.parse(localStorage.getItem(LAST_PLAYED_KEY) || '{}') || {}; } catch (_) { return {}; } }
+  function markPlayed(key) {
+    if (!key) return;
+    try { const map = lastPlayedMap(); map[key] = Date.now(); localStorage.setItem(LAST_PLAYED_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  // ---------- Einträge ----------
+  /** Eintrag aus „Meine Quizze“ (Index) */
+  function cloudItem(entry, played = {}) {
+    const modes = Array.isArray(entry.modes) ? entry.modes : String(entry.modes || '').split(',').filter(Boolean);
+    const key = `cloud:${entry.id}`;
+    return {
+      key, id: entry.id, source: 'mine', title: String(entry.title || 'Ohne Titel'), description: String(entry.description || ''),
+      questions: num(entry.questionCount), minutes: num(entry.minutes) || (num(entry.questionCount) ? Math.max(1, Math.round(num(entry.questionCount) * 70 / 60)) : 0),
+      modes, cover: String(entry.cover || ''), theme: String(entry.theme || ''),
+      updatedAt: num(entry.updatedAt), playedAt: Math.max(num(entry.lastPlayedAt), num(played[key]))
+    };
+  }
+  /** Eintrag für ein Beispiel-Quiz (Datei in data/) */
+  function exampleItem(listEntry, quizData, played = {}) {
+    const file = String(listEntry.file || listEntry.filename || '');
+    const key = file;
+    const e = quizData ? estimate(quizData) : { questions: 0, minutes: 0, modes: [] };
+    return {
+      key, file, source: 'example', title: String(listEntry.title || quizData?.quiz?.title || file), description: String(listEntry.description || quizData?.quiz?.description || ''),
+      questions: e.questions, minutes: e.minutes, modes: e.modes, cover: String(quizData?.quiz?.settings?.cover || ''), theme: String(quizData?.quiz?.settings?.theme || ''),
+      updatedAt: 0, playedAt: num(played[key])
+    };
+  }
+
+  /** Suche (Titel, Beschreibung) + Filter 'all' | 'mine' | 'examples'; eigene zuerst, dann zuletzt gespielt/bearbeitet */
+  function filterItems(items, { query = '', filter = 'all' } = {}) {
+    const q = String(query || '').trim().toLocaleLowerCase('de');
+    return (items || [])
+      .filter(it => filter === 'all' || (filter === 'mine' ? it.source === 'mine' : it.source === 'example'))
+      .filter(it => !q || `${it.title} ${it.description}`.toLocaleLowerCase('de').includes(q))
+      .sort((a, b) => (a.source === b.source ? 0 : a.source === 'mine' ? -1 : 1) || Math.max(b.playedAt, b.updatedAt) - Math.max(a.playedAt, a.updatedAt));
+  }
+
+  function when(ms) {
+    if (!ms) return '';
+    const d = new Date(ms), today = new Date();
+    const yest = new Date(today); yest.setDate(today.getDate() - 1);
+    if (d.toDateString() === today.toDateString()) return `heute ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`;
+    if (d.toDateString() === yest.toDateString()) return 'gestern';
+    return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: d.getFullYear() === today.getFullYear() ? undefined : '2-digit' });
+  }
+  function coverStyle(item) {
+    const theme = window.SylasphereThemes?.get?.(item.theme || window.SylasphereThemes?.DEFAULT) || null;
+    const sw = theme?.swatch || ['#0c1327', '#7c5cff', '#28d7d0'];
+    const gradient = `linear-gradient(135deg, ${sw[0]}, ${sw[1]} 60%, ${sw[2]})`;
+    const url = item.cover && App()?.sanitizeURL ? App().sanitizeURL(item.cover) : '';
+    return url ? `background:${gradient};background-image:url("${String(url).replace(/"/g, '%22')}"), ${gradient};background-size:cover;background-position:center` : `background:${gradient}`;
+  }
+
+  /** Karten-HTML. primary: 'start' (Moderator) oder 'edit' (Editor) */
+  function cardHTML(item, { primary = 'start' } = {}) {
+    const icons = Quiz()?.TYPE_ICONS || {};
+    const labels = Quiz()?.TYPE_LABELS || {};
+    const modes = item.modes.slice(0, MAX_MODES).map(t => `<span title="${esc(labels[t] || t)}">${esc(icons[t] || '•')}</span>`).join('') + (item.modes.length > MAX_MODES ? `<i title="${esc(item.modes.slice(MAX_MODES).map(t => labels[t] || t).join(', '))}">+${item.modes.length - MAX_MODES}</i>` : '');
+    const meta = [
+      item.questions ? `${item.questions} ${item.questions === 1 ? 'Frage' : 'Fragen'}` : '',
+      item.minutes ? `⏱ ~${item.minutes} Min` : '',
+      item.playedAt ? `▶ gespielt ${when(item.playedAt)}` : item.updatedAt ? `✎ bearbeitet ${when(item.updatedAt)}` : ''
+    ].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+    const mine = item.source === 'mine';
+    const startBtn = `<button type="button" class="btn ${primary === 'start' ? 'btn--primary lib-grow' : ''}" data-lib="start" title="Starten">▶${primary === 'start' ? ' Starten' : ''}</button>`;
+    const editBtn = `<button type="button" class="btn ${primary === 'edit' ? 'btn--primary lib-grow' : ''}" data-lib="edit" title="Bearbeiten">✎${primary === 'edit' ? ' Bearbeiten' : ''}</button>`;
+    const actions = (primary === 'edit' ? editBtn + startBtn : startBtn + editBtn)
+      + `<button type="button" class="btn" data-lib="duplicate" title="Duplizieren">⧉</button>`
+      + (mine ? `<button type="button" class="btn btn--danger" data-lib="delete" title="Löschen">🗑</button>` : '');
+    return `<article class="lib-card" data-key="${esc(item.key)}"><div class="lib-cover" style="${esc(coverStyle(item))}"><span class="lib-tag">${mine ? '☁️ Meins' : '📁 Beispiel'}</span><div class="lib-modes">${modes}</div></div><div class="lib-body"><h3>${esc(item.title)}</h3>${item.description ? `<p>${esc(item.description)}</p>` : ''}<div class="lib-meta">${meta}</div><div class="lib-actions">${actions}</div></div></article>`;
+  }
+
+  // ---------- Oberfläche ----------
+  /**
+   * mount(container, { primary, newCard, onStart(item), onEdit(item), onImport(file), extraLinks: [{label, onClick}] })
+   * Lädt Beispiele + „Meine Quizze“ selbst; Duplizieren/Löschen erledigt die Bibliothek.
+   */
+  function mount(container, options = {}) {
+    if (!container) return null;
+    const ui = { items: [], query: '', filter: 'all', loading: true, error: '', reports: null };
+    container.classList.add('lib');
+    container.innerHTML = `<div class="lib-bar"><h2 class="lib-title">📚 ${esc(options.title || 'Quiz-Bibliothek')}</h2><input class="input lib-search" type="search" placeholder="🔍 Quiz suchen …" aria-label="Quiz suchen"><div class="lib-filter" role="tablist" aria-label="Filter">${[['all', 'Alle'], ['mine', '☁️ Meine Quizze'], ['examples', '📁 Beispiele'], ['games', '📄 Meine Spiele']].map(([id, label]) => `<button type="button" role="tab" data-filter="${id}" aria-selected="${id === 'all'}">${label}</button>`).join('')}</div></div><div class="lib-grid" aria-live="polite"></div><div class="lib-foot"></div>`;
+    const grid = container.querySelector('.lib-grid');
+    const search = container.querySelector('.lib-search');
+    const foot = container.querySelector('.lib-foot');
+    // Fußzeile: JSON-Import und weitere Links
+    const importLabel = document.createElement('label'); importLabel.className = 'lib-link'; importLabel.innerHTML = '⬆ JSON importieren<input type="file" accept=".json,application/json" hidden>';
+    importLabel.querySelector('input').addEventListener('change', event => { const file = event.target.files?.[0]; if (file) options.onImport?.(file); event.target.value = ''; });
+    foot.append(document.createTextNode('Eigene Datei? '), importLabel);
+    (options.extraLinks || []).forEach(link => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lib-link'; b.textContent = link.label; b.addEventListener('click', link.onClick); foot.append(b); });
+
+    const render = () => {
+      container.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.filter === ui.filter)));
+      if (ui.filter === 'games') { renderReports(); return; }
+      const list = filterItems(ui.items, ui);
+      const newCard = options.newCard ? `<button type="button" class="lib-new" data-lib-new><span>＋</span><b>Neues Quiz</b><small>Leer starten – die erste Runde ist schon angelegt</small></button>` : '';
+      const empty = ui.loading ? '<p class="microcopy lib-empty">Lade Quizze …</p>' : !list.length ? `<p class="microcopy lib-empty">${ui.query ? 'Kein Quiz passt zur Suche.' : ui.filter === 'mine' ? (window.SylasphereCloud?.available() ? 'Noch keine eigenen Quizze – lege im Editor eins an.' : 'Melde dich mit einem Moderator-Konto an, um eigene Quizze zu sehen.') : 'Keine Quizze gefunden.'}</p>` : '';
+      grid.innerHTML = newCard + list.map(it => cardHTML(it, options)).join('') + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
+    };
+    const renderReports = async () => {
+      const R = window.SylasphereReports;
+      grid.innerHTML = '<p class="microcopy lib-empty">Lade Spielberichte …</p>';
+      if (!R?.available()) { grid.innerHTML = '<p class="microcopy lib-empty">Spielberichte werden bei Online-Spielen mit Moderator-Konto gespeichert. Melde dich an, um sie hier zu sehen.</p>'; return; }
+      try { ui.reports = await R.list(); }
+      catch (error) { grid.innerHTML = `<div class="notice notice--warning lib-empty">Spielberichte konnten nicht geladen werden: ${esc(window.SylasphereAccount?.errorText?.(error) || error.message)}</div>`; return; }
+      if (ui.filter !== 'games') return;
+      const q = ui.query.trim().toLocaleLowerCase('de');
+      const rows = ui.reports.filter(r => !q || String(r.title).toLocaleLowerCase('de').includes(q));
+      grid.innerHTML = rows.length ? rows.map(r => `<a class="lib-report" href="./bericht.html?id=${encodeURIComponent(r.id)}"><b>📄 ${esc(r.title)}</b><span>${esc(when(r.at))} · ${num(r.players)} Spieler${r.winner ? ` · 🏆 ${esc(r.winner)}` : ''}</span></a>`).join('') : '<p class="microcopy lib-empty">Noch keine gespeicherten Spiele. Nach jedem Online-Spiel landet hier der Spielbericht.</p>';
+    };
+    const load = async () => {
+      ui.loading = !ui.items.length; if (ui.loading) render(); // beim Nachladen bleiben die Karten stehen
+      const played = lastPlayedMap();
+      const items = [];
+      const errors = [];
+      const Cloud = window.SylasphereCloud;
+      const cloudPromise = Cloud?.available() ? Cloud.list().catch(error => { errors.push(`Meine Quizze: ${window.SylasphereAccount?.errorText?.(error) || error.message}`); return []; }) : Promise.resolve([]);
+      const examplesPromise = fetch(`./data/quiz-list.json?cb=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
+        .then(list => Promise.all((Array.isArray(list) ? list : list.quizzes || []).map(entry => fetch(`./data/${String(entry.file || '').replace(/^\.\//, '')}`).then(r => r.ok ? r.json() : null).catch(() => null).then(data => exampleItem(entry, data, played)))))
+        .catch(error => { errors.push(`Beispiele: ${error.message}`); return []; });
+      const [cloud, examples] = await Promise.all([cloudPromise, examplesPromise]);
+      cloud.forEach(entry => items.push(cloudItem(entry, played)));
+      items.push(...examples);
+      ui.items = items; ui.loading = false; ui.error = errors.join(' · ');
+      render();
+    };
+    search.addEventListener('input', () => { ui.query = search.value; render(); });
+    container.querySelector('.lib-filter').addEventListener('click', event => { const b = event.target.closest('[data-filter]'); if (!b) return; ui.filter = b.dataset.filter; render(); });
+    grid.addEventListener('click', async event => {
+      if (event.target.closest('[data-lib-new]')) { options.onNew?.(); return; }
+      const btn = event.target.closest('[data-lib]'); if (!btn) return;
+      const item = ui.items.find(it => it.key === btn.closest('[data-key]')?.dataset.key); if (!item) return;
+      const action = btn.dataset.lib;
+      if (action === 'start') options.onStart?.(item);
+      else if (action === 'edit') options.onEdit?.(item);
+      else if (action === 'duplicate') duplicate(item, btn);
+      else if (action === 'delete') remove(item, btn);
+    });
+    async function duplicate(item, btn) {
+      const Cloud = window.SylasphereCloud;
+      if (!Cloud?.available()) { App()?.toast('Zum Duplizieren bitte mit einem Moderator-Konto anmelden – die Kopie landet in „Meine Quizze“.', 'error'); return; }
+      btn.disabled = true;
+      try {
+        if (item.source === 'mine') await Cloud.duplicate(item.id);
+        else {
+          const data = await fetch(`./data/${item.file}`).then(r => r.json());
+          if (data?.quiz) data.quiz.title = `${data.quiz.title || item.title} (Kopie)`;
+          await Cloud.save(data);
+        }
+        App()?.toast('Kopie in „Meine Quizze“ angelegt.', 'success');
+        await load();
+      } catch (error) { App()?.toast(window.SylasphereAccount?.errorText?.(error) || error.message, 'error'); btn.disabled = false; }
+    }
+    async function remove(item, btn) {
+      if (item.source !== 'mine') return;
+      if (!confirm(`„${item.title}“ endgültig aus „Meine Quizze“ löschen?\n\nDas kann nicht rückgängig gemacht werden.`)) return;
+      btn.disabled = true;
+      try { await window.SylasphereCloud.remove(item.id); options.onDeleted?.(item); App()?.toast('Gelöscht.', 'success'); await load(); }
+      catch (error) { App()?.toast(window.SylasphereAccount?.errorText?.(error) || error.message, 'error'); btn.disabled = false; }
+    }
+    load();
+    return { reload: load, get items() { return ui.items; }, avail: undefined };
+  }
+
+  window.SylasphereLibrary = { estimate, indexFields, cloudItem, exampleItem, filterItems, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
+})();

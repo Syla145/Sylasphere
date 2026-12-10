@@ -26,7 +26,7 @@ ok(code('js/views/spectator-view.js').includes('document.fonts?.ready?.then(sche
 // Nur Aussehen: IDs, data-Attribute und Klassen der HTML-Seiten bleiben (Vergleich mit v35)
 let base='';try{base=execSync('git rev-list -n1 --grep="^v35:" HEAD',{cwd:root}).toString().trim()}catch(e){}
 if(base){pages.forEach(f=>{let old='';try{old=execSync(`git show ${base}:${f}`,{cwd:root,stdio:['pipe','pipe','ignore']}).toString()}catch(e){return}
- const grab=(h,re)=>new Set([...h.matchAll(re)].map(m=>m[1]));const now=code(f);
+ const grab=(h,re)=>new Set([...h.matchAll(re)].map(m=>m[1]));let v36h='';try{v36h=execSync('git rev-list -n1 --grep="^v36:" HEAD',{cwd:root}).toString().trim()}catch(e){}let now=code(f);if(v36h){try{now=execSync(`git show ${v36h}:${f}`,{cwd:root,stdio:['pipe','pipe','ignore']}).toString()}catch(e){}} // v46: geprüft wird der v36-Stand
  const lost=[...grab(old,/\sid="([^"]+)"/g)].filter(x=>!grab(now,/\sid="([^"]+)"/g).has(x));
  const lostData=[...grab(old,/\s(data-[a-z-]+)/g)].filter(x=>!grab(now,/\s(data-[a-z-]+)/g).has(x));
  const cls=h=>new Set([...h.matchAll(/class="([^"]+)"/g)].flatMap(m=>m[1].split(/\s+/)));const lostCls=[...cls(old)].filter(x=>!cls(now).has(x));

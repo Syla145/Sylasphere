@@ -40,7 +40,9 @@
       description: String(quiz.description || '').slice(0, 300),
       roundCount: rounds.length,
       questionCount: rounds.reduce((sum, round) => sum + (Array.isArray(round.questions) ? round.questions.length : 0), 0),
-      theme: String(quiz.settings?.theme || '').slice(0, 20)
+      theme: String(quiz.settings?.theme || '').slice(0, 20),
+      // v46: Bibliothek – Spielmodi, geschätzte Dauer, Titelbild
+      ...(window.SylasphereLibrary ? window.SylasphereLibrary.indexFields(quizData) : {})
     };
   }
 
@@ -93,6 +95,13 @@
     return save(data);
   }
 
+  /** v46: „zuletzt gespielt“ in der Übersicht merken (beim Start einer Sitzung) */
+  async function touchPlayed(id) {
+    if (!validId(id)) return;
+    const { dbm, ref, uid } = ctx();
+    await dbm.update(ref('/'), { [`userQuizzes/${uid}/index/${id}/lastPlayedAt`]: dbm.serverTimestamp() });
+  }
+
   function formatDate(ms) {
     if (!ms) return '';
     const date = new Date(ms);
@@ -104,6 +113,6 @@
 
   window.SylasphereCloud = {
     available: () => Boolean(Account()?.canModerate()),
-    list, load, save, remove, duplicate, summary, formatDate, validId, MAX_JSON
+    list, load, save, remove, duplicate, touchPlayed, summary, formatDate, validId, MAX_JSON
   };
 })();

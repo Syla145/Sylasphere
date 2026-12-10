@@ -21,7 +21,7 @@ ok(Quiz.scoreAnswer(q,95,1).points===100,'legacy tolerance remains backwards com
 q=Quiz.normalizeQuiz({quiz:{title:'Tol',rounds:[{questions:[{...baseEstimate,tolerance:null}]}]}}).quiz.rounds[0].questions[0];
 ok(q.tolerance===null,'no tolerance remains disabled');
 const editorHtml=fs.readFileSync(path.join(root,'editor.html'),'utf8');
-ok(editorHtml.includes('Quiz editieren')&&editorHtml.includes('Neues Quiz erstellen'),'editor has explicit edit/new start choices');
+ok(editorHtml.includes('id="editor-library"')&&fs.readFileSync(path.join(root,'js/core/library.js'),'utf8').includes('Neues Quiz'),'editor start: library with „Neues Quiz“ card (v46 replaces the two start tiles)');
 ok(editorHtml.includes('editor-quiz-select'),'editor can load bundled quizzes');
 const editorJs=fs.readFileSync(path.join(root,'js/editor/editor.js'),'utf8')+fs.readFileSync(path.join(root,'js/question-types/types/estimate.js'),'utf8'); // v14: Typ-Editoren liegen in den Modulen
 ok((editorJs.includes('Erweiterte Einstellungen')||editorJs.includes("summary.textContent = 'Experten'"))&&editorJs.includes('Technische Fragen-ID'),'question ID only in advanced/expert settings (v30: „Experten“)');

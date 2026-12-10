@@ -45,13 +45,14 @@
   async function init() {
     await window.SylasphereTypes?.ready; // Fragetyp-Module sind geladen
     ['editor-start','editor-workspace','choose-edit-quiz','choose-new-quiz','editor-load-panel','editor-quiz-select','load-selected-quiz','continue-autosave','editor-import-start','editor-start-message','back-to-editor-start','new-quiz','editor-import','validate-quiz','export-quiz','autosave-state','preview-backdrop','preview-content','preview-close',
-      'ed-outline','ed-detail','ed-top-title','ed-save-state','ed-prev','ed-next','ed-preview','ed-issue-count','ed-menu-btn','ed-menu','ed-back','cloud-panel'].forEach(id => els[id] = document.getElementById(id));
+      'ed-outline','ed-detail','ed-top-title','ed-save-state','ed-prev','ed-next','ed-preview','ed-issue-count','ed-menu-btn','ed-menu','ed-back','cloud-panel','editor-library'].forEach(id => els[id] = document.getElementById(id));
     bindGlobal();
     bindStartScreen();
     await loadEditorQuizList();
     updateAutosaveChoice();
     showStart();
     initAccount();
+    openFromParam(); // v46: ?open=cloud:<id> bzw. ?open=<Beispieldatei> (aus der Bibliothek im Moderator)
   }
 
   // ---------------------------------------------------------------- Konto & Online-Speicher (v19)
@@ -93,42 +94,47 @@
     return null;
   }
 
+  // v46: Startbildschirm = Quiz-Bibliothek (js/core/library.js). Das Panel darüber zeigt nur noch den Anmelde-Hinweis.
+  let library = null;
   async function renderCloudPanel() {
     const panel = els['cloud-panel'];
-    if (!panel) return;
-    if (!Account() || !window.JHQuizFirebase) { panel.hidden = true; return; }
-    panel.hidden = false;
-    const hint = accountHint();
-    if (hint) {
-      panel.innerHTML = `<div class="section-title"><div><span class="eyebrow">☁️ Meine Quizze</span><h2>Online speichern</h2><p>${esc(hint.text)}</p></div></div>`;
-      if (hint.action) panel.querySelector('.section-title').append(button(hint.action, 'btn btn--primary', openLogin));
-      return;
+    if (panel) {
+      const hint = Account() && window.JHQuizFirebase ? accountHint() : null;
+      panel.hidden = !hint;
+      if (hint) {
+        panel.innerHTML = `<div class="section-title"><div><span class="eyebrow">☁️ Meine Quizze</span><h2>Online speichern</h2><p>${esc(hint.text)}</p></div></div>`;
+        if (hint.action) panel.querySelector('.section-title').append(button(hint.action, 'btn btn--primary', openLogin));
+      }
     }
-    panel.innerHTML = '<div class="section-title"><div><span class="eyebrow">☁️ Meine Quizze</span><h2>Deine gespeicherten Quizze</h2><p>Online gespeichert – auf jedem Gerät mit deinem Konto verfügbar.</p></div></div><div class="cloud-list"><p class="microcopy">Lade …</p></div>';
-    const listBox = panel.querySelector('.cloud-list');
-    let entries = [];
-    try { entries = await Cloud().list(); }
-    catch (error) { listBox.innerHTML = `<div class="notice notice--error">${esc(Account().errorText(error))}</div>`; return; }
-    if (!entries.length) { listBox.innerHTML = '<p class="microcopy" style="margin:0">Noch keine Quizze gespeichert. Öffne oder erstelle ein Quiz – es wird beim Bearbeiten automatisch hier gespeichert.</p>'; return; }
-    listBox.replaceChildren(...entries.map(entry => {
-      const row = div('cloud-row');
-      const info = div('cloud-row-info');
-      info.innerHTML = `<strong>${esc(entry.title)}</strong><span>${entry.roundCount || 0} Runden · ${entry.questionCount || 0} Fragen · ${esc(Cloud().formatDate(entry.updatedAt))}</span>`;
-      const actions = div('cloud-row-actions');
-      actions.append(
-        button('Öffnen', 'btn btn--primary btn--small', () => openCloudQuiz(entry.id)),
-        button('▶', 'btn btn--small', () => { location.href = `./moderator.html?quiz=${encodeURIComponent('cloud:' + entry.id)}`; }),
-        button('⧉', 'btn btn--small', async () => { try { await Cloud().duplicate(entry.id); App.toast('Kopie angelegt.', 'success'); renderCloudPanel(); } catch (e) { App.toast(Account().errorText(e), 'error'); } }),
-        button('🗑', 'btn btn--danger btn--small', async () => {
-          if (!confirm(`„${entry.title}“ endgültig aus „Meine Quizze“ löschen?`)) return;
-          try { await Cloud().remove(entry.id); if (entry.id === cloudId) setCloudId(''); App.toast('Gelöscht.', 'success'); renderCloudPanel(); }
-          catch (e) { App.toast(Account().errorText(e), 'error'); }
-        })
-      );
-      actions.children[1].title = 'Direkt moderieren'; actions.children[2].title = 'Duplizieren'; actions.children[3].title = 'Löschen';
-      row.append(info, actions);
-      return row;
-    }));
+    if (!els['editor-library'] || !window.SylasphereLibrary) return;
+    const avail = Boolean(Cloud()?.available());
+    if (library) { if (library.avail !== avail) { library.avail = avail; library.reload(); } return; } // nur bei echter Änderung neu laden
+    library = window.SylasphereLibrary.mount(els['editor-library'], {
+      primary: 'edit', newCard: true, title: 'Meine Quizze & Vorlagen',
+      onNew: () => { state = createBlankQuiz(); setCloudId(''); openWorkspace('Neues Quiz erstellt.'); },
+      onEdit: item => (item.source === 'mine' ? openCloudQuiz(item.id) : openExample(item.file)),
+      onStart: item => { location.href = `./moderator.html?quiz=${encodeURIComponent(item.key)}`; },
+      onImport: file => importIntoEditor(file, true),
+      onDeleted: item => { if (item.id === cloudId) setCloudId(''); },
+      extraLinks: localStorage.getItem(AUTOSAVE_KEY) ? [{ label: '↺ Letzten Entwurf fortsetzen', onClick: () => els['continue-autosave']?.click() }] : []
+    });
+    library.avail = avail;
+  }
+  /** v46: Beispiel-Quiz als Vorlage öffnen (wird beim Bearbeiten als eigenes Quiz gespeichert) */
+  async function openExample(file) {
+    const select = els['editor-quiz-select'];
+    if (select && ![...select.options].some(o => o.value === file)) { const o = document.createElement('option'); o.value = file; o.textContent = file; select.append(o); }
+    if (select) select.value = file;
+    await loadSelectedEditorQuiz();
+  }
+  async function openFromParam() {
+    const key = App.getParam('open');
+    if (!key) return;
+    history.replaceState(null, '', location.pathname);
+    if (key.startsWith('cloud:')) {
+      for (let i = 0; i < 40 && !(Cloud()?.available()); i++) await new Promise(r => setTimeout(r, 100)); // Anmeldung abwarten
+      if (Cloud()?.available()) openCloudQuiz(key.slice(6)); else App.toast('Zum Öffnen eigener Quizze bitte anmelden.', 'error');
+    } else openExample(key);
   }
 
   async function openCloudQuiz(id) {
@@ -201,11 +207,11 @@
 
   // ---------------------------------------------------------------- Startbildschirm
   function bindStartScreen() {
-    els['choose-edit-quiz'].addEventListener('click', () => {
+    els['choose-edit-quiz']?.addEventListener('click', () => {
       els['editor-load-panel'].hidden = false;
       els['editor-load-panel'].scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
-    els['choose-new-quiz'].addEventListener('click', () => {
+    els['choose-new-quiz']?.addEventListener('click', () => {
       state = createBlankQuiz();
       setCloudId('');
       openWorkspace('Neues Quiz erstellt.');
@@ -866,7 +872,12 @@
     topics.append(div('field-label', 'Themen im Quiz'));
     const topicBox = div('topic-manager'); topicBox.id = 'editor-categories';
     topics.append(topicBox, div('microcopy', 'Antippen, um Name, Icon oder Farbe anzupassen.'));
-    card.append(stats, grid, finalBox, explainBox, standBox, design, topics);
+    // v46: Titelbild für die Bibliothek (Link oder Upload über die Medienbibliothek)
+    const coverBox = div('field-group ed-section');
+    const Kit = window.SylasphereTypeKit;
+    if (Kit?.mediaField) coverBox.append(Kit.mediaField(state.quiz.settings, editorUI, 'cover', '🖼 Titelbild (optional)', 'image', 'https://… oder Datei hochladen', () => {}));
+    coverBox.append(div('microcopy', 'Erscheint als Bild auf der Karte in der Quiz-Bibliothek. Ohne Titelbild zeigt die Karte die Farben des Designs.'));
+    card.append(stats, grid, finalBox, explainBox, standBox, coverBox, design, topics);
     requestAnimationFrame(() => { renderTheme(); renderCategories(); });
     return card;
   }

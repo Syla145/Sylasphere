@@ -100,6 +100,7 @@
     settings.finalWager = settings.finalWager === true; // v34: letzte Frage als Einsatz-Finale
     settings.explainModes = settings.explainModes !== false; // v35: Spielmodi beim ersten Mal erklären (Standard an)
     settings.roundStandings = settings.roundStandings !== false; // v45: Zwischenstand nach jeder Runde (Standard an)
+    settings.cover = String(settings.cover || '').trim().slice(0, 600); // v46: Titelbild für die Bibliothek (optional)
     let rounds = Array.isArray(raw.rounds) ? raw.rounds : [];
     if (!rounds.length && Array.isArray(raw.questions)) {
       rounds = [{ id: 'round_001', title: raw.roundTitle || 'Runde 1', pointsMultiplier: 1, questions: raw.questions }];

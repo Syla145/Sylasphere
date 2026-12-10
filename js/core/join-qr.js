@@ -33,8 +33,9 @@
   function joinCard(code, mode, { size = 'large', title = 'Scannen & mitspielen' } = {}) {
     const url = joinUrl(code, mode);
     const esc = window.SchmobinApp.escapeHTML;
-    const shortUrl = url.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
-    return `<div class="join-qr join-qr--${size}"><div class="join-qr-code">${svg(url)}</div><div class="join-qr-text"><span class="eyebrow">${esc(title)}</span><strong class="join-qr-room">${esc(String(code || '').toUpperCase())}</strong><small>oder ${esc(shortUrl)} öffnen und den Code eingeben</small></div></div>`;
+    // v46: kurze, gut lesbare Adresse – die Startseite (dort Code eingeben), ohne https:// und ohne Dateiname
+    const shortUrl = new URL('./', location.href).href.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    return `<div class="join-qr join-qr--${size}"><div class="join-qr-code">${svg(url)}</div><div class="join-qr-text"><span class="eyebrow">${esc(title)}</span><strong class="join-qr-room">${esc(String(code || '').toUpperCase())}</strong><small class="join-qr-alt">oder <b class="join-qr-url">${esc(shortUrl)}</b> öffnen und den Code eingeben</small></div></div>`;
   }
 
   // ---------------------------------------------------------------- Bildschirm bleibt an

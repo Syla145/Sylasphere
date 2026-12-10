@@ -31,7 +31,7 @@
 
   async function init() {
     await window.SylasphereTypes?.ready; // Fragetyp-Module sind geladen
-    ['quiz-select','quiz-summary','quiz-import','create-session','create-online-session','firebase-status','setup-panel','session-panel','session-code','session-status','session-mode','transport-hint','players-list','player-count','question-area','answer-status','round-progress','timer-number','timer-ring','btn-next-step','mod-next-hint','mod-end-actions','btn-replay','btn-other-quiz','mod-share','mod-share-code','mod-qbar','mod-qbar-label','mod-qbar-count','btn-prev','btn-next','btn-finish','btn-pause','btn-undo','mod-tools','btn-new-session','btn-fullscreen','validation-box','player-link','spectator-link','copy-player-link','copy-spectator-link'].forEach(id => els[id] = document.getElementById(id));
+    ['library-panel','quiz-library','back-to-library','quiz-summary','create-session','create-online-session','firebase-status','setup-panel','session-panel','session-code','session-status','session-mode','transport-hint','players-list','player-count','question-area','answer-status','round-progress','timer-number','timer-ring','btn-next-step','mod-next-hint','mod-end-actions','btn-replay','btn-other-quiz','mod-share','mod-share-code','mod-qbar','mod-qbar-label','mod-qbar-count','btn-prev','btn-next','btn-finish','btn-pause','btn-undo','mod-tools','btn-new-session','btn-fullscreen','validation-box','player-link','spectator-link','copy-player-link','copy-spectator-link'].forEach(id => els[id] = document.getElementById(id));
     bind();
     if (Gate) await Gate.whenUnlocked();
     await loadQuizList();
@@ -46,19 +46,13 @@
   }
 
   function bind() {
-    els['quiz-select']?.addEventListener('change', () => loadSelectedQuiz());
-    els['quiz-import']?.addEventListener('change', async event => {
-      const file = event.target.files?.[0]; if (!file) return;
-      try { setQuiz(await App.readJSONFile(file), file.name); }
-      catch (error) { App.toast(error.message, 'error'); }
-      event.target.value = '';
-    });
+    els['back-to-library']?.addEventListener('click', () => showLibrary(true));
 
     els['create-session']?.addEventListener('click', () => safe(async () => {
       const validation = validateForStart(); if (!validation) return;
       await connectEngine(Session.create(validation.normalized), 'local');
       history.replaceState(null, '', `?code=${engine.code}&mode=local`);
-      App.toast(`Lokale Sitzung ${engine.code} erstellt.`, 'success');
+      App.toast(`Lokale Sitzung ${engine.code} erstellt.`, 'success'); rememberPlayed();
     }));
 
     els['create-online-session']?.addEventListener('click', () => safe(async () => {
@@ -79,7 +73,7 @@
         await connectEngine(instance, 'online');
         history.replaceState(null, '', `?code=${engine.code}&mode=online`);
         setFirebaseStatus('✓ Online-Modus bereit. Spieler können von überall beitreten.', 'ready');
-        App.toast(`Online-Sitzung ${engine.code} erstellt.`, 'success');
+        App.toast(`Online-Sitzung ${engine.code} erstellt.`, 'success'); rememberPlayed();
       } finally {
         button.textContent = original;
         button.disabled = !activeQuiz || !Validator.validate(activeQuiz).valid;
@@ -92,6 +86,7 @@
     els['btn-pause']?.addEventListener('click', togglePause);
     els['btn-undo']?.addEventListener('click', () => undo());
     els['btn-other-quiz']?.addEventListener('click', () => els['btn-new-session'].click());
+    document.getElementById('btn-report')?.addEventListener('click', () => window.open(reportURL(), '_blank', 'noopener')); // v46
     // Spieler antippen → Punkte-Knöpfe ein-/ausblenden
     els['players-list']?.addEventListener('click', event => {
       if (event.target.closest('.score-controls')) return;
@@ -156,11 +151,11 @@
     });
     els['btn-prev']?.addEventListener('click', () => safe(() => engine.move(-1)));
     els['btn-next']?.addEventListener('click', () => { if (boardActive()) skipBoardTurn(); else safe(() => engine.move(1)); });
-    els['btn-finish']?.addEventListener('click', () => { if (confirm('Quiz wirklich beenden? Es geht direkt zur Siegerehrung.')) safe(() => engine.finish({ highlights: window.SylasphereHighlights?.compute(state) || [] })); });
+    els['btn-finish']?.addEventListener('click', () => { document.getElementById('mod-more')?.removeAttribute('open'); if (confirm('Quiz wirklich beenden? Es geht direkt zur Siegerehrung.')) safe(() => engine.finish({ highlights: window.SylasphereHighlights?.compute(state) || [] })); });
     els['btn-new-session']?.addEventListener('click', async () => {
       try { await engine?.destroy?.(); } catch (_) {}
       engine = null; state = null; timer?.stop(); transport = 'local';
-      els['session-panel'].hidden = true; els['setup-panel'].hidden = false; document.body.classList.remove('has-mod-bar'); history.replaceState(null, '', location.pathname);
+      els['session-panel'].hidden = true; showLibrary(true); document.body.classList.remove('has-mod-bar'); history.replaceState(null, '', location.pathname);
     });
     els['btn-fullscreen']?.addEventListener('click', async () => {
       try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }
@@ -223,69 +218,50 @@
     engine = instance; transport = mode;
     const existing = mode === 'online' ? await engine.waitForState() : engine.load();
     if (!existing) { try { await engine.destroy?.(); } catch (_) {} engine = null; throw new Error('Sitzung nicht gefunden.'); }
-    els['setup-panel'].hidden = true; els['session-panel'].hidden = false; document.body.classList.add('has-mod-bar');
+    els['setup-panel'].hidden = true; els['library-panel'].hidden = true; els['session-panel'].hidden = false; document.body.classList.add('has-mod-bar');
     window.SylasphereJoin?.keepAwake(true); // Bildschirm des Moderator-Geräts bleibt an (Uhr beim Zeitduell!)
     engine.subscribe(render);
     engine.onReaction?.(reaction => window.SylasphereReactions?.show(reaction, id => (state?.players || []).find(p => p.id === id)?.name || '')); // v27
   }
 
+  // v46: Quiz-Bibliothek (js/core/library.js) statt Dropdown – „Starten“ wählt das Quiz, dann Sitzung erstellen
+  let library = null;
+  let activeKey = '';
+  function showLibrary(on) {
+    els['library-panel'].hidden = !on;
+    els['setup-panel'].hidden = on;
+    if (on) { library?.reload(); history.replaceState(null, '', location.pathname); }
+  }
   async function loadQuizList() {
-    const select = els['quiz-select'];
-    const previous = select.value;
-    let files = [];
-    let fileError = null;
-    try {
-      const response = await fetch(`./data/quiz-list.json?cb=${Date.now()}`, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const list = await response.json();
-      files = Array.isArray(list) ? list : list.quizzes || [];
-    } catch (error) { fileError = error; }
-
-    // v19: eigene Quizze aus dem Online-Speicher (nur mit freigeschaltetem Konto)
-    let cloud = [];
-    const Cloud = window.SylasphereCloud;
-    if (Cloud?.available()) {
-      try { cloud = await Cloud.list(); }
-      catch (error) { App.toast(`Meine Quizze konnten nicht geladen werden: ${window.SylasphereAccount.errorText(error)}`, 'error'); }
-    }
-
-    select.replaceChildren();
-    const group = (label, items) => {
-      if (!items.length) return;
-      const optgroup = document.createElement('optgroup'); optgroup.label = label;
-      items.forEach(item => optgroup.append(item));
-      select.append(optgroup);
-    };
-    group('☁️ Meine Quizze', cloud.map(entry => {
-      const option = document.createElement('option');
-      option.value = `cloud:${entry.id}`;
-      option.textContent = `${entry.title} · ${entry.questionCount || 0} Fragen`;
-      return option;
-    }));
-    group(cloud.length ? '📁 Beispiel-Quizze' : 'Quizze', files.map(item => {
-      const option = document.createElement('option'); option.value = item.file || item.filename || ''; option.textContent = item.title || option.value; option.dataset.description = item.description || '';
-      return option;
-    }));
-
-    const wanted = App.getParam('quiz') || previous;
-    if (wanted && [...select.options].some(option => option.value === wanted)) select.value = wanted;
-    if (select.options.length) await loadSelectedQuiz();
-    else els['quiz-summary'].innerHTML = `<div class="notice notice--error">Quiz-Liste konnte nicht geladen werden${fileError ? `: ${App.escapeHTML(fileError.message)}` : ''}. Eigene JSON-Dateien können weiterhin importiert werden.</div>`;
+    library = window.SylasphereLibrary.mount(els['quiz-library'], {
+      primary: 'start', title: 'Quiz-Bibliothek',
+      onStart: item => loadSelectedQuiz(item.key),
+      onEdit: item => { location.href = `./editor.html?open=${encodeURIComponent(item.key)}`; },
+      onImport: async file => { try { activeKey = ''; setQuiz(await App.readJSONFile(file), file.name); showLibrary(false); } catch (error) { App.toast(error.message, 'error'); } }
+    });
+    const wanted = App.getParam('quiz');
+    if (wanted && !App.getParam('code')) await loadSelectedQuiz(wanted);
   }
 
-  async function loadSelectedQuiz() {
-    const value = els['quiz-select'].value; if (!value) return;
+  async function loadSelectedQuiz(value) {
+    if (!value) return;
     try {
       if (value.startsWith('cloud:')) {
         const data = await window.SylasphereCloud.load(value.slice(6));
-        setQuiz(data, '☁️ Meine Quizze');
+        activeKey = value; setQuiz(data, '☁️ Meine Quizze'); showLibrary(false);
         return;
       }
       const safeFile = value.replace(/^\.\//, '');
       const response = await fetch(`./data/${safeFile}?cb=${Date.now()}`, { cache: 'no-store' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setQuiz(await response.json(), safeFile);
+      activeKey = safeFile; setQuiz(await response.json(), '📁 Beispiel'); showLibrary(false);
     } catch (error) { App.toast(`Quiz konnte nicht geladen werden: ${error.message}`, 'error'); }
+  }
+  /** v46: „zuletzt gespielt“ merken (Gerät + bei eigenen Quizzen online) */
+  function rememberPlayed() {
+    if (!activeKey) return;
+    window.SylasphereLibrary?.markPlayed(activeKey);
+    if (activeKey.startsWith('cloud:')) window.SylasphereCloud?.touchPlayed(activeKey.slice(6)).catch(() => {});
   }
 
   function setQuiz(input, source = '') {
@@ -363,6 +339,7 @@
     // QR-Code zum Beitreten (nur neu zeichnen, wenn sich Raum oder Modus ändert)
     const qrBox = document.getElementById('join-qr-small');
     const qrKey = `${state.code}|${transport}`;
+    if (qrBox) qrBox.hidden = state.status === 'lobby'; // v46: in der Lobby steht der große QR-Code schon in der Mitte
     if (qrBox && qrBox.dataset.key !== qrKey && window.SylasphereJoin) { qrBox.dataset.key = qrKey; qrBox.innerHTML = window.SylasphereJoin.joinCard(state.code, transport, { size: 'small', title: 'QR für Spieler' }); }
   }
 
@@ -586,7 +563,8 @@
   function modesLink() {
     const ids = window.SylasphereModes?.inQuiz(state.quiz) || [];
     if (!ids.length) return '';
-    const labels = ids.map(id => window.SylasphereModes.get(id)).filter(Boolean).map(m => `${m.icon} ${m.label}`).join(' · ');
+    const all = ids.map(id => window.SylasphereModes.get(id)).filter(Boolean).map(m => `${m.icon} ${m.label}`);
+    const labels = all.slice(0, 5).join(' · ') + (all.length > 5 ? ` · +${all.length - 5} weitere` : ''); // v46: höchstens 5
     return `<p class="lobby-modes"><a class="btn btn--small" href="./spielmodi.html?nur=${encodeURIComponent(ids.join(','))}" target="_blank" rel="noopener">🎲 Spielmodi ansehen</a><span class="microcopy">Heute: ${App.escapeHTML(labels)}</span></p>`;
   }
   /** v35: Kommt ein Spielmodus zum ersten Mal dran, erklären Beamer und Handys ihn kurz – hier der Hinweis + Tipps für den Moderator */
@@ -1123,9 +1101,37 @@
       saving.summary = await engine.saveResults(state); saving.status = 'done';
     }
     catch (error) { console.warn('Ergebnisse nicht gespeichert', error); saving.status = 'error'; saving.code = ''; }
+    await saveReport(); // v46
     if (state?.status === 'finished') els['answer-status'].innerHTML = resultsNotice();
   }
-  function resultsNotice() {
+  // v46: Spielbericht – im Browser merken (auch lokal) und bei Online-Spielen mit Konto in „Meine Spiele“ speichern
+  const reportState = { code: '', status: '', id: '', message: '' };
+  async function saveReport() {
+    const Report = window.SylasphereReport, Reports = window.SylasphereReports;
+    const fresh = engine?.load?.() || state;
+    if (!Report || !Reports || fresh?.status !== 'finished') return;
+    const key = `${fresh.code}|${fresh.finishedAt || ''}`;
+    if (reportState.code === key) return;
+    reportState.code = key; reportState.status = 'local'; reportState.id = ''; reportState.message = '';
+    const report = Report.build(fresh, { mode: transport === 'online' ? 'online' : 'local' });
+    Reports.keepLocal(fresh.code, report);
+    if (transport === 'online' && Reports.available()) {
+      reportState.status = 'busy';
+      try { reportState.id = (await Reports.save(report)).id; reportState.status = 'saved'; }
+      catch (error) { console.warn('Spielbericht nicht gespeichert', error); reportState.status = 'error'; reportState.message = Firebase.friendlyError ? Firebase.friendlyError(error) : error.message; }
+    }
+    const btn = document.getElementById('btn-report'); if (btn) btn.disabled = false;
+  }
+  function reportURL() { return reportState.id ? `./bericht.html?id=${encodeURIComponent(reportState.id)}` : `./bericht.html?room=${encodeURIComponent(state?.code || '')}`; }
+  function reportNotice() {
+    if (!reportState.status) return '';
+    if (reportState.status === 'saved') return `<div class="notice notice--success">📄 Spielbericht gespeichert („Meine Spiele“) – <a href="${reportURL()}" target="_blank" rel="noopener">ansehen, als CSV oder PDF</a></div>`;
+    if (reportState.status === 'busy') return '<div class="notice">📄 Spielbericht wird gespeichert …</div>';
+    if (reportState.status === 'error') return `<div class="notice notice--warning">📄 Spielbericht konnte nicht online gespeichert werden (sind die Firebase-Regeln für v46 veröffentlicht?). <a href="${reportURL()}" target="_blank" rel="noopener">Hier in diesem Browser ansehen</a></div>`;
+    return `<div class="notice">📄 <a href="${reportURL()}" target="_blank" rel="noopener">Spielbericht ansehen</a> (CSV/PDF)${transport === 'online' ? ' – zum Speichern in „Meine Spiele“ mit Moderator-Konto anmelden.' : ' – lokale Spiele werden nicht online gespeichert.'}</div>`;
+  }
+  function resultsNotice() { return xpNotice() + reportNotice(); }
+  function xpNotice() {
     if (transport !== 'online') return '<div class="notice">💻 Lokaler Modus: XP und Statistiken werden nur bei Online-Spielen gespeichert.</div>';
     if (saving.status === 'busy' || saving.status === 'idle') return '<div class="notice">💾 Ergebnisse werden gespeichert …</div>';
     if (saving.status === 'error' || !saving.summary) return '<div class="notice notice--warning">Ergebnisse konnten nicht gespeichert werden. Sind die neuen Firebase-Regeln (v28) veröffentlicht?</div>';
@@ -1225,6 +1231,7 @@
     els['mod-end-actions'].hidden = !finished;
     big.hidden = finished;
     document.querySelector('.mod-small')?.toggleAttribute('hidden', finished || state.status === 'lobby');
+    const more = document.getElementById('mod-more'); if (more) { more.hidden = finished || state.status === 'lobby'; if (more.hidden) more.open = false; } // v46: „Beenden“ im ⋯-Menü
     document.querySelector('.mod-next-label')?.toggleAttribute('hidden', finished);
   }
   let stepping = false;
@@ -1267,6 +1274,7 @@
     Object.keys(reviews).forEach(key => delete reviews[key]);
     duel.processed.clear(); duel.writtenSeq = 0;
     saving.code = ''; saving.status = 'idle'; saving.summary = null; // Ergebnisse der neuen Runde wieder sichern
+    reportState.code = ''; reportState.status = ''; reportState.id = ''; const rb = document.getElementById('btn-report'); if (rb) rb.disabled = true;
     await safe(() => engine.restart());
     App.toast('Neue Runde – alle Spieler sind in der Lobby.', 'success');
   }

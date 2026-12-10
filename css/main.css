@@ -2074,3 +2074,109 @@ html[data-motion="reduced"] .standings-row,html[data-motion="reduced"] .standing
 .big-reveal-names .is-no{opacity:.75}
 .big-reveal-phone{margin-top:12px}
 html[data-motion="reduced"] .big-reveal-fill,html[data-motion="reduced"] .big-reveal-avatars span{animation:none}
+/* ================= v46: Quiz-Bibliothek ================= */
+.lib-shell{padding:8px 0 42px}
+.lib{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.lib>*{min-width:0}
+.lib-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.lib-title{margin:0 8px 0 0;font-size:1.45rem}
+.lib-search{flex:1 1 220px;max-width:380px}
+.lib-filter{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;overflow-x:auto;max-width:100%}
+.lib-filter button{border:0;background:transparent;color:var(--text-soft);font:inherit;font-size:.85rem;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.lib-filter button[aria-selected="true"]{background:rgba(var(--accent-rgb),.22);color:var(--text)}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.lib-card{display:grid;grid-template-rows:118px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(var(--surface-rgb),.96);min-width:0}
+.lib-cover{position:relative;display:flex;align-items:flex-end;padding:10px 12px}
+.lib-tag{position:absolute;top:10px;left:10px;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff}
+.lib-modes{display:flex;gap:5px}
+.lib-modes span,.lib-modes i{min-width:30px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font-size:.95rem;font-style:normal}
+.lib-modes i{font-size:.78rem;font-weight:800}
+.lib-body{display:grid;gap:7px;padding:12px 14px 14px;align-content:start}
+.lib-body h3{margin:0;font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
+.lib-body p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.8rem;color:var(--muted)}
+.lib-actions{display:flex;gap:6px;margin-top:4px}
+.lib-actions .btn{padding:8px 11px;font-size:.88rem;min-width:40px}
+.lib-actions .lib-grow{flex:1}
+.lib-new{display:grid;place-items:center;align-content:center;gap:6px;text-align:center;min-height:240px;padding:20px;border:2px dashed rgba(var(--accent-rgb),.55);border-radius:16px;background:rgba(var(--accent-rgb),.07);color:var(--text);font:inherit;cursor:pointer}
+.lib-new span{font-size:3rem;line-height:1;color:var(--accent-text)}
+.lib-new b{font-size:1.15rem}
+.lib-new small{color:var(--muted)}
+.lib-new:hover,.lib-new:focus-visible{background:rgba(var(--accent-rgb),.14);outline:none}
+.lib-empty{grid-column:1/-1;margin:0}
+.lib-foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.86rem;color:var(--muted)}
+.lib-link{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent-text);cursor:pointer}
+.lib-report{grid-column:1/-1;display:grid;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(var(--overlay-rgb),.04);color:inherit}
+.lib-report span{color:var(--muted);font-size:.85rem}
+.lib-report:hover{border-color:rgba(var(--accent-rgb),.55)}
+@media(max-width:600px){.lib-grid{grid-template-columns:1fr}.lib-new{min-height:0;grid-template-columns:auto 1fr;text-align:left;justify-items:start;padding:14px 16px}.lib-new span{grid-row:span 2;font-size:2.2rem}.lib-title{font-size:1.25rem}.lib-search{max-width:none}}
+.editor-start-head.is-compact{text-align:left;max-width:none;margin:0 0 12px}
+.editor-start-head.is-compact p{margin:4px 0 0;color:var(--muted)}
+/* v46: Lobby – QR-Code betonen, kurze Adresse gut lesbar */
+.join-qr--large .join-qr-code{box-shadow:0 0 0 6px rgba(var(--accent-rgb),.35),0 16px 40px rgba(var(--shadow-rgb),.3)}
+.join-qr--large .join-qr-text .eyebrow{font-size:clamp(.95rem,1.4vw,1.3rem)}
+.join-qr-url{font-size:1.2em;color:var(--text);font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.beamer-mode-chip.is-more{opacity:.75;font-style:italic}
+/* ================= v46: Beamer – aus der Entfernung lesbar ================= */
+.beamer .question-meta .pill{font-size:clamp(.95rem,1.9vh,1.35rem);padding:.35em .85em}
+.beamer-progress .eyebrow{font-size:clamp(1rem,2.3vh,1.5rem)}
+.beamer-page .highlight-card{padding:clamp(12px,1.8vh,20px) clamp(14px,1.6vw,22px)}
+.beamer-page .highlight-icon{font-size:clamp(2rem,4.4vh,3rem)}
+.beamer-page .highlight-card small{font-size:clamp(.85rem,1.8vh,1.2rem)}
+.beamer-page .highlight-card strong{font-size:clamp(1.3rem,3vh,2rem)}
+.beamer-page .highlight-card span{font-size:clamp(.95rem,2vh,1.3rem)}
+/* Namen an Klickpunkten, Kreisen und an der Wavelength-Skala */
+.beamer .present-pin{max-width:170px}
+.beamer .present-pin i,.beamer .wl-pin .present-pin i{width:clamp(36px,5vh,54px);height:clamp(36px,5vh,54px);font-size:clamp(1.2rem,2.8vh,1.8rem)}
+.beamer .present-pin small{font-size:clamp(.85rem,1.9vh,1.25rem);max-width:160px;padding:2px 7px}
+/* Punktlandung und Hotspot: Bild/Karte deutlich größer (fitBeamer verkleinert notfalls – der Beamer scrollt nie) */
+.beamer .hotspot-stage{--hs-max:70vh}
+.beamer[data-phase="resolved"] .hotspot-stage{--hs-max:62vh}
+.beamer .hotspot-stage img{max-height:none}
+/* v46: „Beenden“ abgesetzt im ⋯-Menü */
+.mod-more{position:relative;justify-self:end}
+.mod-more>summary{list-style:none;cursor:pointer}
+.mod-more>summary::-webkit-details-marker{display:none}
+.mod-more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:grid;gap:6px;min-width:230px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.mod-more-menu small{margin:0}
+@media(max-width:760px){.mod-more-menu{top:auto;bottom:calc(100% + 8px)}}
+/* v46: Versions-Abzeichen nur noch auf admin.html */
+.version-tag:not(.is-visible){display:none}
+/* ================= v46: Spielbericht ================= */
+.report-shell{display:grid;gap:14px;padding-bottom:48px}
+.report-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.report-tools .microcopy{margin:0}
+.report{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.report>*{min-width:0}
+.report-shell{grid-template-columns:minmax(0,1fr)}
+.report h1{margin:0;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2}
+.report h2{margin:0 0 8px;font-size:1.15rem}
+.report h2 small{font-weight:600;color:var(--muted);font-size:.8rem}
+.rep-sub{margin:4px 0 0;color:var(--muted)}
+.rep-scroll{overflow-x:auto}
+.report table{border-collapse:collapse;width:100%;font-size:.9rem}
+.report th,.report td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.report th{background:rgba(var(--overlay-rgb),.06);font-weight:700;white-space:nowrap}
+.rep-questions td:nth-child(n+5),.rep-questions th:nth-child(n+5){text-align:center}
+.rep-num{font-variant-numeric:tabular-nums}
+.rep-r{color:var(--success-text);font-weight:800}.rep-f{color:var(--danger-text);font-weight:800}.rep-n{color:var(--muted)}
+.rep-hard td{background:rgba(var(--danger-rgb),.08)}
+.rep-rate{white-space:nowrap}
+.rep-bar{display:inline-block;height:9px;border-radius:5px;background:var(--accent);margin-right:6px;vertical-align:middle}
+.rep-hl{display:flex;flex-wrap:wrap;gap:8px}
+.rep-hl span{padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.rep-note{margin:0;color:var(--muted);font-size:.8rem}
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body::before,body::after,.app-header,.report-tools,.theme-decor{display:none!important}
+  .report-box{border:0!important;box-shadow:none!important;background:#fff!important;padding:0!important}
+  .report,.report *{color:#111!important}
+  .report th{background:#eee!important}
+  .report th,.report td{border-color:#ccc!important}
+  .rep-r{color:#15803d!important}.rep-f{color:#b91c1c!important}.rep-n{color:#888!important}
+  .rep-hard td{background:#fff1f0!important}
+  .rep-bar{background:#3b82f6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rep-scroll{overflow:visible}
+  tr{break-inside:avoid}
+}

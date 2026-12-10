@@ -306,6 +306,8 @@ Oben rechts auf der Spieler-, Zuschauer- und Moderator-Seite:
 - **Highlights am Ende:** Treffsicher, Buzzer-König, Knappste Schätzung, Punkte-Rakete, Pechvogel des Abends.
 - **Aufstiegs-Animation** in der Rangliste.
 - **Zwischenstand nach jeder Runde** (seit v45): Beamer zeigt die Top 5 mit ▲/▼ seit der letzten Runde, jedes Handy den eigenen Platz und den Abstand. Im Editor pro Quiz abschaltbar.
+- **Quiz-Bibliothek** (seit v46): Moderator- und Editor-Start zeigen alle Quizze als Karten (Titelbild, Fragen, Dauer, Spielmodi, zuletzt gespielt) mit Suche, Filter, Starten, Bearbeiten, Duplizieren, Löschen.
+- **Spielbericht** (seit v46): nach dem Spiel Endstand, Trefferquote pro Frage und richtig/falsch pro Spieler – als CSV für Excel oder druckbar/PDF. Online-Spiele mit Konto landen unter „📄 Meine Spiele“.
 - **Große Auflösung** (seit v45) bei Multiple Choice, Wahr/falsch, Bilder-, Audio-Quiz, Dilemma und Publikums-Duell: „67 % lagen richtig“, große Balken in A/B/C/D-Farben mit Avataren, richtige Antwort hervorgehoben.
 
 ## Designs

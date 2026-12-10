@@ -301,7 +301,8 @@
     const Modes = window.SylasphereModes;
     const ids = Modes ? Modes.inQuiz(state.quiz) : [];
     if (!ids.length) return '';
-    const chips = ids.map(id => Modes.get(id)).filter(Boolean).map(m => `<span class="beamer-mode-chip">${App.escapeHTML(m.icon)} ${App.escapeHTML(m.label)}</span>`).join('');
+    const modes = ids.map(id => Modes.get(id)).filter(Boolean);
+    const chips = modes.slice(0, 5).map(m => `<span class="beamer-mode-chip">${App.escapeHTML(m.icon)} ${App.escapeHTML(m.label)}</span>`).join('') + (modes.length > 5 ? `<span class="beamer-mode-chip is-more">+${modes.length - 5} weitere</span>` : ''); // v46: höchstens 5
     return `<div class="beamer-modes"><span class="eyebrow">Heute im Quiz</span><div class="beamer-mode-chips">${chips}</div><a class="link-btn" href="./spielmodi.html?nur=${encodeURIComponent(ids.join(','))}" target="_blank" rel="noopener">🎲 Spielmodi ansehen</a></div>`;
   }
   function renderLobby(shown) {

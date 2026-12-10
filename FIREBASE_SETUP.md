@@ -9,6 +9,19 @@ Die Firebase-Webkonfiguration und die Realtime-Database-URL sind bereits im Proj
 3. Den kompletten Inhalt aus `firebase-database.rules.json` einfügen.
 4. **Publish / Veröffentlichen**.
 
+## Neu in v46: Spielberichte („📄 Meine Spiele“)
+
+1. Firebase Console → **Realtime Database** → **Regeln**: den kompletten Inhalt von `firebase-database.rules.json` einfügen → **Veröffentlichen**.
+
+Neu ist nur ein Bereich:
+
+| Pfad | Wer | Inhalt |
+|---|---|---|
+| `gameReports/<uid>/index/<id>` | nur der Besitzer, nur Moderatoren/Admins | Titel, Datum, Anzahl Spieler, Sieger |
+| `gameReports/<uid>/data/<id>` | dito | der Bericht als JSON-Text (max. 200 000 Zeichen): Namen, Punkte, richtig/falsch je Frage, Highlights – keine Antworttexte |
+
+Alles andere bleibt unverändert. Storage- und Firestore-Regeln bleiben gleich. Ohne die neuen Regeln funktioniert alles außer dem Speichern der Berichte (der Moderator sieht dann einen Hinweis und kann den Bericht trotzdem im Browser öffnen).
+
 ## Neu in v44: XP anpassen auf `admin.html`
 
 1. Firebase Console → **Realtime Database** → **Regeln**: den kompletten Inhalt von `firebase-database.rules.json` einfügen → **Veröffentlichen**.
