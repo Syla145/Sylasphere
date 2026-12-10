@@ -1,0 +1,212 @@
+/* =====================================================================
+   Casino-Nacht – Szenen Paket 1 (v48): Beamer-Bühne, Lobby-Tisch, Spielautomat, Spielerleiste,
+   Chip-Türme, Jackpot, Handy-Rahmen. Maße 1:1 aus design/vorlagen/casino/html/ (Bühne 1920×1080).
+   Ruhige Variante: html[data-motion="reduced"] (folgt auch prefers-reduced-motion) → keine Bewegung.
+   ===================================================================== */
+
+/* ---------- Jeton ---------- */
+.cz-jeton{--s:88px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:grid;place-items:center;font-size:calc(var(--s) * .43);line-height:1;color:#f4efe2;font-weight:800;font-family:"Teko","Geist",sans-serif;
+  background:radial-gradient(circle,var(--chip,#c62f36) 52%,transparent 53%),repeating-conic-gradient(#f7f3ea 0 15deg,var(--chip,#c62f36) 15deg 45deg);
+  box-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.4)}
+.cz-jeton--s{--s:44px}.cz-jeton--l{--s:68px}.cz-jeton--m{--s:80px}.cz-jeton--xl{--s:88px}.cz-jeton--xxl{--s:112px}
+
+/* ---------- Beamer-Rahmen im Casino-Design (nur auf der Bühne) ---------- */
+html[data-theme="casino"] body.is-staged .beamer-stage{background:radial-gradient(ellipse 70% 60% at 50% 38%,#145a42 0%,#0d3a2b 48%,#072319 100%)}
+html[data-theme="casino"] body.is-staged .beamer-stage>main{margin:0}
+html[data-theme="casino"] body.is-staged .beamer{gap:0;padding:0}
+html[data-theme="casino"] body.is-staged .beamer-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;gap:0}
+html[data-theme="casino"] body.is-staged .presenter-main{background:none;border:0;box-shadow:none;padding:12px 96px 16px;min-height:0;display:flex;flex-direction:column}
+html[data-theme="casino"] body.is-staged .presenter-main:has(>#spectator-question[data-screen]){padding:0}
+html[data-theme="casino"] body.is-staged #spectator-question[data-screen]{flex:1;min-height:0;display:flex;flex-direction:column}
+html[data-theme="casino"] body.is-staged #spectator-question[data-screen]~#spectator-stats:empty{display:none}
+html[data-theme="casino"] body.is-staged .presenter-side{background:none;border:0;box-shadow:none;padding:0 96px 24px}
+html[data-theme="casino"] body.is-staged .presenter-side>.eyebrow,html[data-theme="casino"] body.is-staged .presenter-side>h2{display:none}
+html[data-theme="casino"] body.is-staged .presenter-side .leaderboard{display:block}
+/* Kopfzeile: Fortschritt in Gold (Cinzel), „CODE“ als Neon-Pille oben rechts, Timer-Ring in Cyan */
+html[data-theme="casino"] body.is-staged .beamer-stage>.app-header{position:absolute;top:28px;right:96px;z-index:6;margin:0;padding:0;width:auto}
+html[data-theme="casino"] body.is-staged .beamer-stage>.app-header .brand,html[data-theme="casino"] body.is-staged #spectator-status,html[data-theme="casino"] body.is-staged #spectator-mode:not(.is-offline){display:none}
+html[data-theme="casino"] body.is-staged .beamer-stage:has(#spectator-live[data-phase="lobby"])>.app-header,html[data-theme="casino"] body.is-staged .beamer-stage:has(#spectator-live[data-phase="finished"])>.app-header{display:none}
+html[data-theme="casino"] body.is-staged #spectator-code{display:inline-flex;align-items:center;gap:16px;padding:8px 20px;border-radius:999px;background:rgba(7,35,25,.85);box-shadow:inset 0 0 0 2px rgba(255,79,176,.35);border:0;font-family:"Teko",sans-serif;font-size:44px;line-height:40px;font-weight:500;letter-spacing:.12em;color:#ffe3f2;text-shadow:0 0 6px rgba(255,79,176,.9),0 0 24px rgba(255,79,176,.6)}
+html[data-theme="casino"] body.is-staged #spectator-code::before{content:"CODE";font-family:"Cinzel",serif;font-size:20px;letter-spacing:.2em;color:#37e3ff;text-shadow:none}
+html[data-theme="casino"] body.is-staged .beamer-top{min-height:72px;padding:28px 420px 0 96px;box-sizing:border-box}
+html[data-theme="casino"] body.is-staged #spectator-live[data-phase="intro"] .beamer-top{display:none}
+html[data-theme="casino"] body.is-staged #spectator-progress{font-family:"Cinzel",serif;font-weight:600;font-size:26px;letter-spacing:.08em;color:#d9b45a}
+html[data-theme="casino"] body.is-staged #beamer-count{font-size:22px;color:#b8c7bd;font-weight:500}
+html[data-theme="casino"] .beamer-timer .timer-fill{stroke:#37e3ff}
+html[data-theme="casino"] .beamer-timer{filter:drop-shadow(0 0 12px rgba(55,227,255,.35))}
+html[data-theme="casino"] .beamer-timer .timer-number{font-family:"Teko",sans-serif;font-weight:500}
+html[data-theme="casino"] body.is-staged .presenter .question-title{font-family:"Cinzel",serif;font-weight:600;line-height:1.18}
+/* Der Spielautomat ist am Beamer der Übergang – keine zusätzliche Einblendung darüber */
+.beamer-page .theme-transition--casino{display:none}
+
+/* ---------- Szenen-Grundlage ---------- */
+.cz-scene{position:relative;flex:1;min-height:0;box-sizing:border-box;color:#f4efe2;font-family:"Geist",system-ui,sans-serif}
+.cz-head{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;flex:none}
+.cz-head-title{font-family:"Cinzel",serif;font-weight:600;font-size:26px;letter-spacing:.08em;color:#d9b45a;text-transform:uppercase;overflow-wrap:anywhere}
+.cz-head-count{font-size:26px;color:#b8c7bd;white-space:nowrap}
+.cz-neon-cyan{font-family:"Cinzel",serif;font-size:28px;letter-spacing:.4em;color:#37e3ff;text-shadow:0 0 10px rgba(55,227,255,.7);text-transform:uppercase;text-align:center}
+
+/* ---------- Lobby: ovaler Spieltisch (Vorlage Main) ---------- */
+.cz-lobby{display:flex;flex-direction:column;gap:8px;padding:48px 96px}
+.cz-lobby-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:48px}
+.cz-table-area{position:relative;width:1180px;height:680px;flex:none}
+.cz-table{position:absolute;inset:70px 90px;border-radius:260px;background:radial-gradient(ellipse at 50% 45%,#145a42 0%,#0d3a2b 70%);box-shadow:0 0 0 22px #4a2416,0 0 0 26px #9c7a2c,0 40px 80px rgba(0,0,0,.6);display:grid;place-items:center}
+.cz-table-center{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.cz-table-label{font-family:"Cinzel",serif;font-size:26px;letter-spacing:.35em;color:#d9b45a;text-transform:uppercase}
+.cz-neon-code{font-family:"Teko",sans-serif;font-size:170px;line-height:150px;font-weight:500;letter-spacing:.12em;color:#ffe3f2;text-shadow:0 0 6px rgba(255,79,176,.9),0 0 24px rgba(255,79,176,.6),0 0 64px rgba(255,79,176,.35);animation:cz-neon 6s ease-in-out infinite}
+@keyframes cz-neon{0%,100%{opacity:1}46%{opacity:1}47%{opacity:.72}48%{opacity:1}50%{opacity:.85}51%{opacity:1}}
+.cz-table-empty{font-size:22px;color:#b8c7bd}
+.cz-seat{position:absolute;transform:translate(-50%,-50%);width:170px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cz-seat strong{font-size:24px;font-weight:650;line-height:1.15;overflow-wrap:anywhere;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.cz-size-s .cz-seat{width:132px}.cz-size-s .cz-seat strong{font-size:20px}
+.cz-seat.is-away{opacity:.5}
+.cz-seat.is-new .cz-jeton{animation:cz-drop .75s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes cz-drop{0%{transform:translateY(-120px) rotate(-200deg) scale(.6);opacity:0}60%{opacity:1}100%{transform:none}}
+.cz-seat--more strong{color:#b8c7bd}
+.cz-qr{width:300px;flex:none;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.cz-qr-box{width:300px;height:300px;box-sizing:border-box;padding:16px;border-radius:24px;background:#f7f3ea;box-shadow:0 0 0 8px #d9b45a;display:grid;place-items:center}
+.cz-qr-box svg,.cz-qr-box img{width:100%;height:100%;display:block}
+.cz-qr-title{font-family:"Cinzel",serif;font-size:30px;font-weight:600;color:#d9b45a;text-transform:uppercase;line-height:1.2}
+.cz-qr-alt{font-size:26px;line-height:1.35;color:#b8c7bd}.cz-qr-alt b{color:#f4efe2;overflow-wrap:anywhere}
+.cz-today{min-height:40px;font-size:24px;color:#b8c7bd;text-align:center}.cz-today b{color:#f4efe2;font-weight:600}.cz-today span{color:#b8c7bd}
+
+/* ---------- Runden-Intro: goldener Spielautomat (Vorlage RundenIntro) ---------- */
+.cz-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:40px 96px}
+.cz-slot{width:1000px;box-sizing:border-box;border-radius:40px;padding:28px;background:linear-gradient(180deg,#f2d488,#d9b45a 40%,#9c7a2c);box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:20px}
+.cz-bulbs{display:flex;justify-content:space-between;padding:0 12px}
+.cz-bulbs i{width:18px;height:18px;border-radius:50%;background:#f2d488;box-shadow:0 0 14px #f2d488;animation:cz-bulb .9s steps(1) infinite}
+.cz-bulbs i.is-odd{background:#9c7a2c;box-shadow:none;animation-delay:-.45s}
+@keyframes cz-bulb{0%{background:#f2d488;box-shadow:0 0 14px #f2d488}50%{background:#9c7a2c;box-shadow:none}}
+.cz-reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:14px;border-radius:20px;background:#4a2416}
+.cz-reel{position:relative;height:220px;border-radius:14px;background:#f7f3ea;overflow:hidden}
+.cz-reel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 22px 26px -14px rgba(0,0,0,.45),inset 0 -22px 26px -14px rgba(0,0,0,.45)}
+.cz-reel-strip{display:flex;flex-direction:column;transform:translateY(calc(var(--n) * -220px));animation:cz-spin var(--d,1.4s) cubic-bezier(.12,.55,.2,1.04) both}
+@keyframes cz-spin{from{transform:translateY(0)}to{transform:translateY(calc(var(--n) * -220px))}}
+.cz-reel-item{height:220px;flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 12px;text-align:center}
+.cz-reel-item.is-fill{justify-content:center}
+.cz-reel-item.is-fill i{font-style:normal;font-family:"Teko",sans-serif;font-size:120px;line-height:1;color:rgba(20,20,20,.5)}
+.cz-reel-item small{font-family:"Teko",sans-serif;font-size:40px;line-height:1;color:rgba(20,20,20,.25)}
+.cz-reel-text{font-family:"Cinzel",serif;font-weight:700;letter-spacing:.04em;color:#141414;text-transform:uppercase;line-height:1.05;overflow-wrap:anywhere;hyphens:auto}
+.cz-reel-text--l{font-size:46px}.cz-reel-text--m{font-size:36px}.cz-reel-text--s{font-size:28px}.cz-reel-text--xs{font-size:22px}
+.cz-slot-plate{text-align:center;font-family:"Cinzel",serif;font-weight:700;font-size:30px;letter-spacing:.25em;color:#1a1208;text-transform:uppercase;overflow-wrap:anywhere}
+.cz-intro-modes{font-size:28px;color:#b8c7bd;text-align:center}
+/* Nächste Frage innerhalb der Runde: eine Karte wird ausgeteilt */
+.cz-deal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:40px 96px}
+.cz-deal-card{position:relative;width:680px;min-height:400px;box-sizing:border-box;border-radius:24px;background:#f7f3ea;color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 72px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 24px 60px rgba(0,0,0,.5);animation:cz-deal .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cz-deal{from{transform:translate(-40px,-80px) rotate(-10deg) scale(.9);opacity:0}}
+.cz-deal-card small{font-family:"Cinzel",serif;font-size:24px;font-weight:700;letter-spacing:.2em;color:#7a1426;text-transform:uppercase}
+.cz-deal-card h1{margin:0;font-family:"Cinzel",serif;font-weight:700;font-size:64px;line-height:1.1;overflow-wrap:anywhere;color:#141414}
+.cz-deal-card p{margin:0;font-size:28px;color:#3b3b3b}
+.cz-deal-corner{position:absolute;top:18px;left:26px;font-family:"Teko",sans-serif;font-size:52px;line-height:1;color:#141414}
+.cz-deal-corner.is-red{color:#c8102e}.cz-deal-corner.is-bottom{top:auto;left:auto;bottom:18px;right:26px;transform:rotate(180deg)}
+.cz-deal-round{font-family:"Cinzel",serif;font-size:26px;letter-spacing:.12em;color:#d9b45a;text-transform:uppercase;text-align:center}
+
+/* ---------- Spielerleiste (Vorlagen FrageMC + Leiste12) ---------- */
+.cz-bar{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,300px));justify-content:center;gap:14px 24px;padding:16px 28px;border-radius:24px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47}
+.cz-bar-item{display:flex;align-items:center;gap:10px;min-width:0}
+.cz-bar-text{display:flex;flex-direction:column;min-width:0}
+.cz-bar-name{font-size:20px;font-weight:650;line-height:23px;overflow-wrap:anywhere}
+.cz-bar-score{display:flex;gap:8px;align-items:center}
+.cz-bar-score b{font-family:"Teko",sans-serif;font-size:28px;line-height:24px;font-weight:500;color:#f2d488}
+.cz-bar-score em{font-style:normal;font-family:"Teko",sans-serif;font-size:24px;line-height:22px;color:#5fe39a}
+.cz-dot{width:12px;height:12px;border-radius:50%;flex:none;background:rgba(247,243,234,.25)}
+.cz-dot.is-on{background:#5fe39a;box-shadow:0 0 8px rgba(95,227,154,.6);animation:cz-dot .4s ease-out}
+@keyframes cz-dot{from{transform:scale(2.2)}}
+.cz-bar--rows1 .cz-jeton{--s:56px}.cz-bar--rows1 .cz-bar-name{font-size:24px;line-height:28px}.cz-bar--rows1 .cz-bar-score b{font-size:34px;line-height:28px}
+.cz-bar-more .cz-bar-name{color:#b8c7bd}
+
+/* ---------- Zwischenstand: Chip-Türme (Vorlage Zwischenstand) ---------- */
+.cz-standings{display:flex;flex-direction:column;gap:16px;padding:24px 96px 32px}
+.cz-standings-title{margin:0;text-align:center;font-family:"Cinzel",serif;font-weight:700;font-size:72px;line-height:1.1;letter-spacing:.04em}
+.cz-towers{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;gap:48px;padding-bottom:24px;border-bottom:3px solid #9c7a2c}
+.cz-towers--7,.cz-towers--8{gap:28px}
+.cz-tower{display:flex;flex-direction:column;align-items:center;gap:12px;width:200px}
+.cz-towers--7 .cz-tower,.cz-towers--8 .cz-tower{width:172px}
+.cz-tower-lead{height:26px;font-family:"Cinzel",serif;font-size:22px;letter-spacing:.2em;color:#f2d488;text-transform:uppercase}
+.cz-tower-move{height:28px;font-size:24px;font-weight:700;color:#b8c7bd}
+.cz-tower-move.is-up{color:#5fe39a}.cz-tower-move.is-down{color:#ff7b7b}.cz-tower-move.is-new{color:#37e3ff}
+.cz-tower-score{font-family:"Teko",sans-serif;font-size:60px;line-height:50px;font-weight:500;color:#f2d488}
+.cz-stack{display:flex;flex-direction:column-reverse;align-items:center;min-height:12px}
+.cz-stack i{display:block;width:120px;height:18px;margin-top:-6px;border-radius:50%;background:var(--chip);box-shadow:inset 0 -5px 0 rgba(0,0,0,.35),0 0 0 1px rgba(247,243,234,.4);animation:cz-chip .38s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--k) * 45ms)}
+@keyframes cz-chip{from{transform:translateY(-140px);opacity:0}}
+.cz-tower-name{min-height:90px;font-size:26px;font-weight:650;line-height:30px;text-align:center;overflow-wrap:anywhere}
+.cz-standings-foot{display:flex;flex-direction:column;gap:6px;text-align:center;font-size:26px;color:#b8c7bd}.cz-standings-foot b{color:#f4efe2}
+
+/* ---------- Siegerehrung: Jackpot 7-7-7 + Podest (Vorlage Siegerehrung) ---------- */
+.cz-ceremony{display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 96px}
+.cz-jackpot-label{font-family:"Cinzel",serif;font-size:30px;letter-spacing:.5em;color:#d9b45a;text-transform:uppercase}
+.cz-sevens{display:flex;gap:16px;height:140px}
+.cz-seven{display:block;width:124px;height:140px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.cz-seven-strip{display:flex;flex-direction:column;transform:translateY(-560px);animation:cz-seven var(--d,1.2s) cubic-bezier(.12,.55,.2,1.04) both}
+@keyframes cz-seven{from{transform:translateY(0)}}
+.cz-seven-strip b{height:140px;flex:none;display:grid;place-items:center;font-family:"Teko",sans-serif;font-size:150px;line-height:120px;font-weight:500;color:#f2d488;text-shadow:0 0 30px rgba(242,212,136,.6)}
+.cz-winner{margin:0;text-align:center;font-family:"Cinzel",serif;font-weight:700;font-size:64px;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;overflow-wrap:anywhere;animation:cz-rise .6s 1.8s both}
+@keyframes cz-rise{from{transform:translateY(24px);opacity:0}}
+.cz-podium{flex:1;min-height:0;display:flex;align-items:flex-end;gap:24px}
+.cz-podium-place{display:flex;flex-direction:column;align-items:center;gap:12px;width:280px}
+.cz-podium-name{font-size:28px;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.cz-podium-place.is-1 .cz-podium-name{font-size:34px}
+.cz-podium-score{font-family:"Teko",sans-serif;font-size:44px;line-height:36px;font-weight:500;color:#f2d488}
+.cz-podium-block{width:100%;height:190px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#1b4a38,#0b1c15);display:grid;place-items:center;font-family:"Teko",sans-serif;font-size:110px;font-weight:500;color:#d9b45a;box-shadow:inset 0 0 0 2px #9c7a2c;transform-origin:bottom;animation:cz-grow .8s cubic-bezier(.2,.8,.2,1) both}
+.cz-podium-place.is-1 .cz-podium-block{height:260px;background:linear-gradient(180deg,#f2d488,#d9b45a);color:#1a1208;animation-delay:.9s}
+.cz-podium-place.is-2 .cz-podium-block{animation-delay:.5s}
+.cz-podium-place.is-3 .cz-podium-block{height:130px;animation-delay:.2s}
+@keyframes cz-grow{from{transform:scaleY(0)}}
+.cz-podium-place>:not(.cz-podium-block){animation:cz-rise .5s 1.3s both}
+.cz-awards{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.cz-award{width:300px;box-sizing:border-box;padding:16px 20px;border-radius:16px;background:rgba(11,28,21,.88);box-shadow:inset 0 0 0 1px #2c5a47;display:flex;flex-direction:column;gap:2px;animation:cz-rise .5s both;animation-delay:calc(2.2s + var(--i) * .15s)}
+.cz-award small{font-family:"Cinzel",serif;font-size:20px;letter-spacing:.15em;color:#d9b45a;text-transform:uppercase}
+.cz-award strong{font-size:26px;font-weight:700;overflow-wrap:anywhere}
+.cz-award span{font-size:20px;color:#b8c7bd;overflow-wrap:anywhere}
+
+/* ---------- Übergang (Handy/Moderator): Jeton fällt auf den Filz ---------- */
+.theme-transition--casino{background:rgba(7,35,25,.55)}
+.cz-tt{display:grid;justify-items:center;gap:8px;padding:22px 34px 20px;border-radius:22px;background:rgba(11,28,21,.97);box-shadow:0 0 0 2px #d9b45a,0 20px 50px rgba(0,0,0,.5);max-width:min(560px,100%);text-align:center;animation:tt-pop var(--tt-duration) ease both;color:#f4efe2}
+.cz-tt-chip{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#c62f36 52%,transparent 53%),repeating-conic-gradient(#f7f3ea 0 15deg,#c62f36 15deg 45deg);box-shadow:0 4px 0 rgba(0,0,0,.35);animation:cz-drop .7s cubic-bezier(.3,1.5,.5,1) both}
+.cz-tt small{font-family:"Cinzel",serif;color:#d9b45a;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
+.cz-tt strong{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(1.7rem,calc(6*var(--vw,1vw)),2.8rem);line-height:1.1;overflow-wrap:anywhere}
+.cz-tt span{color:#b8c7bd}
+.cz-mini-jackpot{display:grid;justify-items:center;margin:4px 0}
+.cz-mini-jackpot small{font-family:"Cinzel",serif;letter-spacing:.5em;color:#d9b45a;text-transform:uppercase;font-size:.85rem}
+.cz-mini-jackpot b{font-family:"Teko",sans-serif;font-weight:500;font-size:4.2rem;line-height:1;letter-spacing:.12em;color:#f2d488;text-shadow:0 0 24px rgba(242,212,136,.6)}
+
+/* ---------- Handy-Grundrahmen (Vorlagen HandyFrage + HandyErgebnis) ---------- */
+html[data-theme="casino"] .player-topbar{position:sticky;top:6px;margin-top:6px;padding:12px 14px;border-radius:18px;background:rgba(11,28,21,.92);box-shadow:inset 0 0 0 1px #2c5a47,0 10px 24px rgba(0,0,0,.35)}
+html[data-theme="casino"] .player-topbar #player-identity{font-weight:700;font-size:17px;gap:12px;min-width:0}
+html[data-theme="casino"] .player-topbar #player-identity>span:last-child{overflow-wrap:anywhere;min-width:0}
+html[data-theme="casino"] .player-topbar #player-identity .avatar{--s:44px;width:44px;height:44px;border-radius:50%;flex:none;font-size:19px;background:radial-gradient(circle,var(--chip,#c62f36) 52%,transparent 53%),repeating-conic-gradient(#f7f3ea 0 15deg,var(--chip,#c62f36) 15deg 45deg);box-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.35)}
+html[data-theme="casino"] #player-score{font-family:"Teko",sans-serif;font-size:32px;line-height:28px;font-weight:500;color:#f2d488}
+html[data-theme="casino"] #player-progress{color:#b8c7bd}
+html[data-theme="casino"] .player-progress-track #player-progress-bar{background:#d9b45a}
+html[data-theme="casino"] .player-timebar-track{background:rgba(55,227,255,.15)}
+html[data-theme="casino"] #player-timebar-fill{background:#37e3ff;box-shadow:0 0 10px #37e3ff}
+html[data-theme="casino"] #player-timer{font-family:"Teko",sans-serif;font-size:28px;line-height:24px;font-weight:500}
+html[data-theme="casino"] [data-chip="0"]{--chip:#c62f36}html[data-theme="casino"] [data-chip="1"]{--chip:#2463c7}html[data-theme="casino"] [data-chip="2"]{--chip:#1b7a45}html[data-theme="casino"] [data-chip="3"]{--chip:#1c1c1c}
+html[data-theme="casino"] [data-chip="4"]{--chip:#6d42b0}html[data-theme="casino"] [data-chip="5"]{--chip:#b5651d}html[data-theme="casino"] [data-chip="6"]{--chip:#0f7c86}html[data-theme="casino"] [data-chip="7"]{--chip:#8a1c4a}
+/* Ergebnis-Karte „+100“ mit Platz */
+.cz-result{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;padding:24px 16px;border-radius:24px;background:rgba(11,28,21,.9);box-shadow:inset 0 0 0 1px #2c5a47;text-align:center;color:#f4efe2;animation:cz-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.cz-result.is-win{box-shadow:0 0 0 2px #d9b45a,0 0 40px rgba(242,212,136,.25)}
+@keyframes cz-pop{from{transform:scale(.85);opacity:0}}
+.cz-result-verdict{font-family:"Cinzel",serif;font-size:16px;letter-spacing:.3em;color:#d9b45a;text-transform:uppercase}
+.cz-result-points{font-family:"Teko",sans-serif;font-size:96px;line-height:80px;font-weight:500;color:#f2d488}
+.cz-result:not(.is-win) .cz-result-points{color:#b8c7bd}
+.cz-result-solution{font-size:15px;color:#b8c7bd;overflow-wrap:anywhere}
+.cz-result small{font-size:13px;color:#b8c7bd;overflow-wrap:anywhere}
+.cz-place{margin-top:12px;padding:16px 18px;border-radius:18px;background:rgba(11,28,21,.9);color:#f4efe2;display:grid;gap:4px}
+.cz-place>span{font-size:13px;font-weight:600;letter-spacing:.06em;color:#b8c7bd;text-transform:uppercase}
+.cz-place strong{font-size:20px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.cz-place em{font-style:normal;font-size:14px;color:#b8c7bd}.cz-place em.is-up{color:#5fe39a}.cz-place em.is-down{color:#ff7b7b}
+
+/* ---------- Ruhige Variante: keine Bewegung, Endzustand sofort ---------- */
+html[data-motion="reduced"] .cz-neon-code,html[data-motion="reduced"] .cz-seat.is-new .cz-jeton,html[data-motion="reduced"] .cz-bulbs i,html[data-motion="reduced"] .cz-reel-strip,
+html[data-motion="reduced"] .cz-deal-card,html[data-motion="reduced"] .cz-dot.is-on,html[data-motion="reduced"] .cz-stack i,html[data-motion="reduced"] .cz-seven-strip,
+html[data-motion="reduced"] .cz-winner,html[data-motion="reduced"] .cz-podium-block,html[data-motion="reduced"] .cz-podium-place>*,html[data-motion="reduced"] .cz-award,
+html[data-motion="reduced"] .cz-tt,html[data-motion="reduced"] .cz-tt-chip,html[data-motion="reduced"] .cz-result{animation:none!important}
+/* „Neu: Spielmodus“-Karte erst, wenn die Walzen stehen */
+html[data-theme="casino"] body.is-staged #spectator-live[data-phase="intro"] .beamer-mode-card{animation:cz-rise .5s 2.6s both}
+html[data-motion="reduced"][data-theme="casino"] body.is-staged #spectator-live[data-phase="intro"] .beamer-mode-card{animation:none}
+/* Moderator (ruhige Marke): kleiner Hinweis „♠ Design: Casino“ (Vorlage Ablauf-Moderator) */
+#session-design[data-design="casino"]{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:0;background:#0d3a2b;color:#d9b45a;font-size:12px;font-weight:600}
+#session-design[hidden]{display:none}
+html[data-brand] .theme-transition--casino{display:none}
+html[data-theme="casino"] .podium-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}

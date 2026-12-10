@@ -1,5 +1,18 @@
 # Sylasphere – Changelog
 
+## v48 – Design-Revolution, Phase C1: Casino-Szenen Paket 1
+- **Neues Design „Casino-Nacht“** (♠, Premium) in der Design-Auswahl: Spieltisch-Filz, Gold, Neon-Pink/Cyan, Schriften Cinzel/Teko/Geist. Umsetzung der Vorlagen aus `design/vorlagen/casino/` mit echten Spieldaten.
+- **Lobby (Beamer):** ovaler Spieltisch, Spieler als Jetons mit Avatar rund um den Tisch (feste Jeton-Farbe pro Spieler), Raumcode als pinkes Neonschild in der Mitte, QR-Code rechts, Zeile „Heute am Tisch: …“ mit den Spielmodi des Quiz (höchstens 5 + „+n weitere“). Neue Spieler fallen als Jeton auf den Tisch.
+- **Spielstart:** Die Lobby morpht in die erste Runde – die Jetons wandern vom Tisch in die Spielerleiste, der Code in die Neon-Pille oben rechts.
+- **Runden-Intro:** goldener Spielautomat mit Lauflichtern, drei Walzen drehen und bleiben auf Runde / Thema / Fragenanzahl stehen. Weitere Fragen der Runde: eine Karte wird ausgeteilt (Frage x/y, Thema, Spielmodus).
+- **Spielerleiste** unten (Fragen und Auflösung): bis 6 Spieler einzeilig, 7–12 zweizeilig, ab 13 die besten 11 + „+n weitere“; grüner Punkt = hat geantwortet; Namen brechen um, nie abgeschnitten.
+- **Zwischenstand nach jeder Runde:** Chip-Türme wachsen (Höhe ∝ Punkte), Punkte zählen hoch, ▲/▼ Platzwechsel, „Führt“ über Platz 1; die Türme starten in der alten Reihenfolge und tauschen dann ihre Plätze.
+- **Siegerehrung:** Jackpot 7-7-7 (Walzen), „Anna gewinnt“ bzw. „… teilen den Jackpot“, Podest 2-1-3 und vier Auszeichnungen aus den echten Spieldaten (Highlights des Abends, ergänzt um Glückssträhne/Stammgast).
+- **Moderator:** bleibt in der ruhigen Marke Sylasphere mit kleinem Hinweis „♠ Design: Casino“ – alle Steuerelemente wie bisher.
+- **Handy:** Filz-Hintergrund, Kopfkarte mit Jeton, Name und Punkten, cyanfarbene Timer-Leiste, Antworten als Spielkarten mit Buchstabe + Farbe (A♠ B♥ C♦ D♣), nach der Auflösung Ergebnis-Karte „RICHTIG +100“ mit Platz („Du bist auf Platz 2 – 40 P hinter Anna“, ▲/▼ seit der letzten Runde).
+- **Ruhige Variante:** Bei „Animationen reduzieren“ (⚙️) bzw. Systemeinstellung stehen Walzen, Lauflichter, Türme und Podest sofort still im Endzustand.
+- Technik: Design-Pakete können jetzt ganze Bildschirme übernehmen (`SylasphereDesigns.registerScreen` – lobby, round-intro, player-bar, standings, ceremony, phone-result); fehlt einer, bleibt alles wie bisher. Alle anderen Designs unverändert. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v48-casino-szenen.js`.
+
 ## v47 – Design-Revolution, Phase B: Grundgerüst
 - **Marke „Sylasphere“** auf Start, Bibliothek (Moderator-Start), Editor, Profil, Admin, Spielmodi und Spielbericht: ruhiges Dunkel mit Iris-Violett nach `design/vorlagen/casino` (Tokens aus `tokens-sylasphere.json` in `css/brand.css`), Schrift Geist, neue Radien/Abstände, keine Show-Effekte. Neues **Sprechblasen-Logo „SY“** (SVG) auf allen Seiten. Startseite mit A·B·C·D-Kacheln und „Dein Quiz. / Deine Show.“ wie in der Vorlage. Auf diesen Seiten gilt nie ein Spiel-Design; der Moderator wechselt beim Start der Sitzung ins Design des Quiz.
 - **Design-Pakete:** Ein Ordner pro Design unter `designs/<id>/` mit `manifest.json` (id, name, stufe „frei“/„premium“, Schriften, Sounds, Tokens, Kulisse) und `scenes/`. Alle bisherigen Designs sind als Pakete ohne eigene Szenen registriert und sehen aus wie bisher.

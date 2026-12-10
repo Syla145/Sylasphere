@@ -66,6 +66,52 @@
     return fallback;
   }
 
+  // ---------- Bildschirme (v48) ----------
+  /*
+   * Neben den Szenen pro Spielmodus kann ein Design ganze Bildschirme übernehmen, die nicht zu einem Spielmodus gehören:
+   *   'lobby'         – Beamer-Lobby (ctx: { state, transport })
+   *   'round-intro'   – Beamer vor der Frage (ctx: { state, current }) – Runden-Start bzw. nächste Frage
+   *   'player-bar'    – Beamer-Spielerleiste statt Live-Tabelle (ctx: { state, current })
+   *   'standings'     – Beamer-Zwischenstand (ctx: { state, view })
+   *   'ceremony'      – Beamer-Siegerehrung (ctx: { state, ranked })
+   *   'phone-result'  – Handy-Ergebniskarte nach der Auflösung (ctx: { state, current, playerId, record, solution })
+   * Ein Bildschirm liefert HTML (String) oder { html, key?, mount(el) } – null/false = bisherige Darstellung.
+   */
+  const SCREENS = ['lobby', 'round-intro', 'player-bar', 'standings', 'ceremony', 'phone-result'];
+  const screens = new Map();         // "<design>|<bildschirm>" → fn(ctx)
+  function registerScreen(design, name, fn) {
+    if (!design || !name || typeof fn !== 'function') throw new Error('registerScreen braucht Design, Bildschirm und Funktion.');
+    screens.set(key(design, name), fn);
+    return fn;
+  }
+  function hasScreen(name, design = activeDesign()) { return Boolean(design && screens.has(key(design, name))); }
+  /** Bildschirm berechnen → { html, key, mount } oder null (Fehler → null, nie Absturz) */
+  function screen(name, ctx = {}, design = activeDesign()) {
+    const fn = design ? screens.get(key(design, name)) : null;
+    if (!fn) return null;
+    try {
+      const out = fn(ctx);
+      if (out == null || out === false) return null;
+      const html = typeof out === 'string' ? out : String(out.html || '');
+      return { html, key: out.key != null ? String(out.key) : hash(html), mount: typeof out.mount === 'function' ? out.mount : null, design, name };
+    } catch (error) {
+      console.warn(`Bildschirm ${name} fehlgeschlagen – bisherige Darstellung`, error);
+      return null;
+    }
+  }
+  /** Bildschirm in ein Element zeichnen (nur wenn sich etwas geändert hat). → true = gezeichnet */
+  function paint(el, name, ctx = {}) {
+    const out = screen(name, ctx);
+    if (!out || !el) return false;
+    const k = `screen:${out.design}:${name}:${out.key}`;
+    if (el.dataset.renderKey !== k) {
+      el.innerHTML = out.html; el.dataset.renderKey = k; el.dataset.scene = `${out.design}:${name}`;
+      try { out.mount?.(el, ctx); } catch (error) { console.warn('Bildschirm-Animation fehlgeschlagen', error); }
+    }
+    return true;
+  }
+  function hash(text) { let h = 5381; const s = String(text); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return `${s.length}.${(h >>> 0).toString(36)}`; }
+
   // ---------- Pakete (Manifeste) ----------
   function loadIndex() {
     if (!indexPromise) indexPromise = fetch(`${base()}index.json`, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { designs: [] })).catch(() => ({ designs: [] }));
@@ -98,9 +144,10 @@
     if (!id || typeof document === 'undefined') return 0;
     const m = await manifest(id);
     const files = Object.values(m.scenes || {}).filter(f => /^scenes\/[\w.-]+\.js$/.test(f));
+    const already = src => [...document.scripts].some(s => s.src && s.src.split('?')[0] === src); // v48: fest eingebunden (zuschauer/spieler/moderator)
     await Promise.all(files.map(file => new Promise(resolve => {
       const src = `${base()}${id}/${file}`;
-      if (loadedScripts.has(src)) return resolve();
+      if (loadedScripts.has(src) || already(src)) { loadedScripts.add(src); return resolve(); }
       loadedScripts.add(src);
       const s = document.createElement('script'); s.src = src; s.defer = true; s.onload = s.onerror = () => resolve();
       document.head.append(s);
@@ -109,5 +156,5 @@
     return files.length;
   }
 
-  window.SylasphereDesigns = { registerScene, sceneFor, render, viewOf, manifest, list, preload, normalizeManifest, VIEWS, _scenes: scenes };
+  window.SylasphereDesigns = { registerScene, sceneFor, render, viewOf, registerScreen, hasScreen, screen, paint, hash, SCREENS, manifest, list, preload, normalizeManifest, VIEWS, _scenes: scenes, _screens: screens };
 })();

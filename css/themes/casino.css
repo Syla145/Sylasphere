@@ -1,0 +1,52 @@
+/* =====================================================================
+   Design „Casino-Nacht“ (id: casino) – v48
+   Grundfarben/Schriften für alle Seiten im Casino-Design. Die Szenen (Lobby-Tisch, Spielautomat,
+   Chip-Türme, Jackpot, Spielerleiste, Handy-Rahmen) stehen in designs/casino/scenes/casino.css.
+   Farben aus design/vorlagen/casino/tokens-casino.json; eigene Zeichnungen, keine fremden Grafiken.
+   Schriften: Cinzel + Teko (SIL OFL 1.1), Geist (OFL) – lokal in assets/fonts/.
+   ===================================================================== */
+@font-face{font-family:"Cinzel";src:url("../../assets/fonts/cinzel-variable.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Teko";src:url("../../assets/fonts/teko-variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+
+html[data-theme="casino"]{
+  --bg:#0d3a2b;--bg-deep:#072319;--bg2:#0f4532;--panel:#0b1c15;--panel2:#12281e;--surface:#0f2a1f;--surface-hi:#173a2b;--input-bg:#072319;
+  --text:#f4efe2;--text-soft:#e3dccb;--muted:#b8c7bd;--line:rgba(244,239,226,.14);
+  --accent:#d9b45a;--accent-hi:#f2d488;--accent-soft:#f2d488;--accent-text:#f2d488;--accent-grad-end:#9c7a2c;
+  --accent2:#37e3ff;--accent2-text:#8beeff;
+  --success:#5fe39a;--success-text:#a9f0c6;--warning:#f2d488;--warning-text:#f2d488;--danger:#ff7b7b;--danger-text:#ffb0b0;
+  --on-accent:#1a1208;--on-success:#06200f;--cat-text-l:86%;
+  --accent-rgb:217,180,90;--accent-soft-rgb:242,212,136;--accent2-rgb:55,227,255;--success-rgb:95,227,154;--danger-rgb:255,123,123;--warning-rgb:242,212,136;
+  --overlay-rgb:244,239,226;--shadow-rgb:0,0,0;--bg-rgb:13,58,43;--surface-rgb:15,42,31;
+  --shadow:0 20px 55px rgba(0,0,0,.5);
+  --page-bg:radial-gradient(ellipse 70% 60% at 50% 38%,#145a42 0%,#0d3a2b 48%,#072319 100%);
+  --font-body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Cinzel",Georgia,serif;--font-title:"Cinzel",Georgia,serif;--display-spacing:.02em;
+  --radius:16px;--radius-sm:10px;
+}
+html[data-theme="casino"] h1,html[data-theme="casino"] h2{font-family:var(--font-display);font-weight:600;letter-spacing:.02em}
+html[data-theme="casino"] .question-title{font-family:"Cinzel",Georgia,serif;font-weight:600;letter-spacing:.01em}
+html[data-theme="casino"] .eyebrow{font-family:"Cinzel",Georgia,serif;color:#d9b45a;letter-spacing:.18em}
+html[data-theme="casino"] .btn--primary{background:#d9b45a;color:#1a1208;border-radius:999px;font-weight:800;box-shadow:0 4px 0 #9c7a2c,0 10px 20px rgba(0,0,0,.35)}
+html[data-theme="casino"] .btn--primary:hover:not(:disabled){background:#f2d488}
+html[data-theme="casino"] .panel{background:rgba(11,28,21,.88);border-color:#2c5a47}
+
+/* ---------- Antworten als Spielkarten: Buchstabe + Farbe + Symbol (A♠ B♥ C♦ D♣ – nie nur Farbe) ---------- */
+html[data-theme="casino"] .answer-btn{background:#f7f3ea;color:#141414;border-color:transparent;box-shadow:0 2px 0 rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.4)}
+html[data-theme="casino"] .answer-btn:hover:not(:disabled){background:#fffaf0;border-color:#d9b45a}
+html[data-theme="casino"] .answer-btn.is-selected{background:#f7f3ea;border-color:#d9b45a;box-shadow:0 0 0 3px #d9b45a,0 12px 24px rgba(0,0,0,.45);transform:translateY(-4px)}
+html[data-theme="casino"] .answer-btn .answer-index{background:none!important;box-shadow:none!important;border:0;width:auto;min-width:30px;font-family:"Teko","Geist",sans-serif;font-size:1.6em;line-height:1;font-weight:600;color:#141414;display:inline-flex;gap:2px;align-items:center}
+html[data-theme="casino"] .answer-btn .answer-index::after{font-size:.8em}
+html[data-theme="casino"] .answer-grid>:nth-child(4n+1) .answer-index::after{content:"♠"}
+html[data-theme="casino"] .answer-grid>:nth-child(4n+2) .answer-index::after{content:"♥"}
+html[data-theme="casino"] .answer-grid>:nth-child(4n+3) .answer-index::after{content:"♦"}
+html[data-theme="casino"] .answer-grid>:nth-child(4n+4) .answer-index::after{content:"♣"}
+html[data-theme="casino"] .answer-grid>:nth-child(4n+2) .answer-index,html[data-theme="casino"] .answer-grid>:nth-child(4n+3) .answer-index{color:#c8102e}
+html[data-theme="casino"] .answer-btn .answer-copy,html[data-theme="casino"] .answer-btn .answer-copy b{color:#141414}
+html[data-theme="casino"] .answer-btn .answer-copy small,html[data-theme="casino"] .answer-btn .answer-copy span{color:#3b3b3b}
+html[data-theme="casino"] .answer-btn.is-correct{background:#f7f3ea;border-color:transparent;box-shadow:0 0 0 4px #5fe39a,0 0 28px rgba(95,227,154,.45)}
+html[data-theme="casino"] .answer-btn.is-wrong{background:#e8e1d2;border-color:transparent;box-shadow:0 0 0 3px #ff7b7b}
+html[data-theme="casino"] .answer-btn:disabled{opacity:1}
+html[data-theme="casino"] .answer-btn.is-correct .answer-index,html[data-theme="casino"] .answer-btn.is-wrong .answer-index{color:#141414}
+html[data-theme="casino"] .answer-grid>:nth-child(4n+2).is-correct .answer-index,html[data-theme="casino"] .answer-grid>:nth-child(4n+3).is-correct .answer-index,html[data-theme="casino"] .answer-grid>:nth-child(4n+2).is-wrong .answer-index,html[data-theme="casino"] .answer-grid>:nth-child(4n+3).is-wrong .answer-index{color:#c8102e}
+/* „Neu: Spielmodus“-Karte deckend auf dem Filz */
+html[data-theme="casino"] .beamer-mode-card{background:#0b1c15;border-color:#9c7a2c;box-shadow:0 0 0 1px #9c7a2c,0 24px 60px rgba(0,0,0,.6)}

@@ -20,7 +20,7 @@ const Th=ctx.window.SylasphereThemes,Q=ctx.window.SchmobinQuiz,V=ctx.window.Schm
 const NEW=['kart','legends','geo','tactical'];
 // ---------- Katalog ----------
 const list=Th.list();
-ok(list.length===8&&new Set(list.map(t=>t.id)).size===8,'8 themes with unique ids');
+ok(list.length>=8&&new Set(list.map(t=>t.id)).size===list.length,'8+ themes with unique ids (v48: + Casino)');
 ok(JSON.stringify(NEW.map(id=>Th.get(id)?.name))==='["Mario Kart","League of Legends","GeoGuessr","Valorant"]','new theme names as approved');
 ok(NEW.every(id=>Th.get(id).fx===true&&Th.get(id).swatch.length===4&&/^#[0-9a-f]{6}$/i.test(Th.get(id).meta)),'catalog entries complete');
 // ---------- Dateien pro Theme ----------

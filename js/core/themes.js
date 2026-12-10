@@ -37,7 +37,9 @@
     { id: 'kart', name: 'Mario Kart', description: 'Rennstrecke: Zielflagge, Startampel, knallige Farben.', meta: '#0f1a44', swatch: ['#13205a', '#ffd21f', '#e8302a', '#2bb34a'], fx: true },
     { id: 'legends', name: 'League of Legends', description: 'Dunkles Blau, Gold und magisches Türkis.', meta: '#070d18', swatch: ['#0a1322', '#c8aa6e', '#0bc4e3', '#f0e6d2'], fx: true },
     { id: 'geo', name: 'GeoGuessr', description: 'Landkarte mit Höhenlinien, Nadeln und Kompass.', meta: '#160f33', swatch: ['#1c1440', '#7ee36b', '#ffd23f', '#f4f1ff'], fx: true },
-    { id: 'tactical', name: 'Valorant', description: 'Taktik-Shooter: Signalrot, Creme, kantige Formen.', meta: '#0f1419', swatch: ['#111820', '#ff4655', '#ece8e1', '#1f2933'], fx: true }
+    { id: 'tactical', name: 'Valorant', description: 'Taktik-Shooter: Signalrot, Creme, kantige Formen.', meta: '#0f1419', swatch: ['#111820', '#ff4655', '#ece8e1', '#1f2933'], fx: true },
+    // v48: erstes Premium-Design mit eigenen Szenen (designs/casino/) – Moderator bleibt in der ruhigen Marke (calmModerator)
+    { id: 'casino', name: 'Casino-Nacht', description: 'Spieltisch-Filz, Jetons, Spielautomat und Neon.', meta: '#072319', swatch: ['#0d3a2b', '#d9b45a', '#ff4fb0', '#f4efe2'], fx: true, calmModerator: true, badge: '♠', short: 'Casino' }
   ];
   const DEFAULT = 'neon';
   const LAST_KEY = 'sylasphere:last-theme';
@@ -194,7 +196,7 @@
    * → HTML des kompletten Final-Bildschirms. options: { eyebrow, title, after, className }
    */
   function ceremony(ranked, options = {}) {
-    const def = fx().ceremony || {};
+    const def = (isBrand() ? null : fx().ceremony) || {}; // v48: Marke (Moderator bei Casino) ohne Design-Effekte
     const App = window.SchmobinApp;
     const avatar = value => esc(App?.avatar ? App.avatar(value) : value);
     const points = value => esc(App?.formatPoints ? App.formatPoints(value) : `${Math.round(Number(value) || 0)} P`);

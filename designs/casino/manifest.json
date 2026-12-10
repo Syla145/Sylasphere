@@ -2,12 +2,19 @@
   "id": "casino",
   "name": "Casino-Nacht",
   "stufe": "premium",
-  "fonts": ["Cinzel", "Teko", "Geist"],
+  "fonts": [
+    "Cinzel",
+    "Teko",
+    "Geist"
+  ],
   "sounds": "",
   "tokens": "designs/casino/tokens.css",
   "kulisse": "designs/casino/kulisse.css",
-  "scenes": {},
-  "ready": false,
+  "scenes": {
+    "bildschirme": "scenes/casino.js"
+  },
+  "ready": true,
   "vorlage": "design/vorlagen/casino (Bilder, HTML, tokens-casino.json)",
-  "hinweis": "Phase B: Paket mit Tokens, Schriften und Kulisse – noch ohne Szenen, deshalb noch nicht in der Design-Auswahl."
+  "hinweis": "Phase C1 (v48): Szenen Paket 1 – Lobby, Runden-Intro, Spielerleiste, Zwischenstand, Siegerehrung, Handy-Rahmen. Spielmodus-Szenen folgen.",
+  "styles": "designs/casino/scenes/casino.css"
 }

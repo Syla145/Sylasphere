@@ -112,11 +112,15 @@
     window.SylasphereSfx?.observe(state, { current }); // v27
   }
 
+  // v48: Bildschirme eines Design-Pakets (js/core/designs.js – z. B. Casino: Spieltisch, Spielautomat, Chip-Türme, Jackpot)
+  const paintScreen = (el, name, ctx) => Boolean(window.SylasphereDesigns?.paint(el, name, Object.assign({ state, transport }, ctx)) && (el.dataset.screen = name));
   function renderQuestion(current) {
     const shownEl = els['spectator-question'];
-    if (state.status === 'lobby') { renderLobby(shownEl); els['spectator-stats'].innerHTML = ''; return; }
+    delete shownEl.dataset.screen; // wird von paintScreen wieder gesetzt
+    if (state.status === 'lobby') { if (!paintScreen(shownEl, 'lobby', {})) renderLobby(shownEl); els['spectator-stats'].innerHTML = ''; return; }
     lobbySeen.clear();
     if (state.status === 'finished') {
+      if (paintScreen(shownEl, 'ceremony', { ranked: App.rankPlayers(state.players) })) { els['spectator-stats'].innerHTML = ''; return; }
       const key = `final:${JSON.stringify(state.players.map(p => [p.id, p.score]))}:${JSON.stringify(state.highlights || null)}`;
       if (shownEl.dataset.renderKey !== key) { shownEl.innerHTML = finalPodium(App.rankPlayers(state.players)); shownEl.dataset.renderKey = key; }
       els['spectator-stats'].innerHTML = ''; return;
@@ -126,6 +130,7 @@
     if (renderShowBeamer(current)) return; // v34: Brett / Einsatz-Finale
     delete shownEl.dataset.lobbyReady;
     if (!state.questionStartedAt) {
+      if (paintScreen(shownEl, 'round-intro', { current })) { els['spectator-stats'].innerHTML = ''; return; }
       shownEl.dataset.renderKey = '';
       els['spectator-question'].innerHTML = `<div class="round-intro presenter"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h1>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h1><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}</p></div>`;
       els['spectator-stats'].innerHTML = ''; return;
@@ -192,6 +197,7 @@
     const S = window.SylasphereStandings;
     if (!S || !S.roundInfo(state).shown) return false;
     const view = S.view(state);
+    if (paintScreen(shown, 'standings', { view })) { els['spectator-stats'].innerHTML = ''; return true; }
     const key = `standings:${state.standings.at}:${JSON.stringify(view.rows.map(r => [r.id, r.score, r.name, r.avatar]))}`;
     if (shown.dataset.renderKey !== key) { shown.dataset.renderKey = key; shown.innerHTML = S.beamerHTML(view); S.animate(shown); }
     els['spectator-stats'].innerHTML = '';
@@ -359,6 +365,8 @@
     if (state.status !== 'playing') return; // Lobby/Spielende: keine Tabelle (Podest bzw. „Wer ist da?“)
     const ranked = App.rankPlayers(state.players).slice(0, 10);
     const current = engine.getCurrent(state);
+    if (paintScreen(els['spectator-leaderboard'], 'player-bar', { current })) return; // v48: Spielerleiste des Designs (Casino)
+    delete els['spectator-leaderboard'].dataset.screen;
     const resolved = Boolean(current?.question && state.scoredQuestionIds?.includes(current.question.id));
     const gains = resolved ? (state.answers[current.question.id] || {}) : {};
     App.renderRanking(els['spectator-leaderboard'], ranked.map((p, i) => {

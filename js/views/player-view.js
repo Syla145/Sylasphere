@@ -295,6 +295,7 @@
     const current=engine.getCurrent(state); App.setText(els['game-code'],state.code); App.setText(els['player-score'],App.formatPoints(player.score));
     if (els['game-mode']) { const offline = transport === 'online' && state.onlineConnected === false; els['game-mode'].hidden = !offline; els['game-mode'].textContent = offline ? '↻ Verbindung …' : ''; els['game-mode'].classList.toggle('is-offline', offline); } // v31: kein Lokal/Online-Hinweis mehr, nur bei Verbindungsproblemen
     els['player-identity'].innerHTML=`<span class="avatar">${App.escapeHTML(App.avatar(player.avatar))}</span><span>${App.escapeHTML(player.name)}</span>`;
+    { const order = state.players.slice().sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0) || String(a.id).localeCompare(String(b.id))); els['player-topbar'].dataset.chip = String(Math.max(0, order.findIndex(p => p.id === playerId)) % 8); } // v48: feste Jeton-Farbe (Reihenfolge des Beitritts) für Designs wie Casino
     renderLeaderboard(); renderStatus(current); augmentShow(current); renderModeHelp(current); renderTimer(current);
     if (state.paused && state.status === 'playing') App.setText(els['game-status'], 'Pause'); // v33
     window.SylasphereSfx?.observe(state, { current, playerId }); // v27: Soundeffekte + Vibration
@@ -557,6 +558,9 @@
       const correct = Quiz.correctAnswerText(current.question, questionResult); const points = answerRecord?.awardedPoints;
       const label = Quiz.solutionLabel(current.question);
       const rateLine = window.SylasphereBigReveal?.phoneLine(current.question, { result: questionResult, players: state.players }, playerId) || ''; // v45
+      const designResult = window.SylasphereDesigns?.screen('phone-result', { state, current, playerId, record: answerRecord || null, solution: correct || '' }); // v48: Ergebnis-Karte des Designs (Casino „+100“ mit Platz)
+      if (designResult) { const html = `<div data-design-result>${designResult.html}</div>${rateLine}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`; if (els['answer-feedback'].dataset.designHtml !== html || !els['answer-feedback'].querySelector('[data-design-result]')) { els['answer-feedback'].innerHTML = html; els['answer-feedback'].dataset.designHtml = html; } return; }
+      delete els['answer-feedback'].dataset.designHtml;
       els['answer-feedback'].innerHTML = `${rateLine}<div class="reveal-box"><span>${label}</span><strong>${App.escapeHTML(correct || '–')}</strong></div>${answerRecord ? `<div class="points-earned ${points > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${Math.round(points || 0)} P</strong><small>${App.escapeHTML(answerRecord.scoreDetail || '')}</small></div>` : '<div class="notice">Keine Antwort abgegeben.</div>'}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`;
     }
   }

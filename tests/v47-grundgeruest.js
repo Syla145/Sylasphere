@@ -34,8 +34,8 @@ const index=JSON.parse(read('designs/index.json'));const themeIds=Th.list().map(
 ok(themeIds.every(id=>index.designs.includes(id))&&index.designs.includes('casino'),'alle Designs + Casino als Pakete gelistet');
 for(const id of index.designs){const m=D.normalizeManifest(JSON.parse(read(`designs/${id}/manifest.json`)),id);
  ok(m.id===id&&['frei','premium'].includes(m.stufe)&&Array.isArray(m.fonts)&&typeof m.tokens==='string'&&typeof m.scenes==='object'&&exists(`designs/${id}/scenes`),`Paket ${id}: manifest + scenes/`);}
-const casino=JSON.parse(read('designs/casino/manifest.json'));ok(casino.stufe==='premium'&&casino.ready===false&&!Object.keys(casino.scenes).length,'Casino: Paket ohne Szenen, noch nicht auswählbar');
-ok(!themeIds.includes('casino'),'Casino noch nicht in der Design-Auswahl');
+const casino=JSON.parse(read('designs/casino/manifest.json'));ok(casino.stufe==='premium'&&casino.ready===true&&Object.keys(casino.scenes).length>0,'Casino: Paket mit Szenen (ab v48 auswählbar)');
+ok(themeIds.includes('casino'),'v48: Casino in der Design-Auswahl');
 const ct=read('designs/casino/tokens.css');ok(ct.includes('--casino-felt:#0d3a2b')&&ct.includes('--casino-gold:#d9b45a')&&ct.includes('--casino-neon-pink:#ff4fb0')&&/assets\/fonts\/cinzel-variable\.woff2/.test(ct)&&/teko-variable/.test(ct),'Casino-Tokens und Schriften');
 ok(exists('design/vorlagen/casino/README.md')&&exists('design/vorlagen/casino/bilder/Main.webp')&&!exists('design/vorlagen/sylasphere-design-casino.zip'),'Vorlage entpackt, Zip gelöscht');
 // ---------- 3. Szenen-System mit Rückfall

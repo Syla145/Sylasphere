@@ -315,10 +315,26 @@
     motionPhase = key;
     if (animate) Motion.run(() => renderNow(next), { view: 'moderator' }); else { renderNow(next); Motion?.tag(); }
   }
+  // v48: Premium-Designs mit eigenen Szenen (z. B. Casino) laufen nur auf Beamer + Handy – der Moderator bleibt in der
+  // ruhigen Marke Sylasphere und zeigt nur einen kleinen Hinweis „♠ Design: Casino“. Alle Steuerelemente bleiben gleich.
+  function syncCalmDesign() {
+    const T = window.SylasphereThemes;
+    if (!T?.list) return;
+    const id = state?.quiz?.quiz?.settings?.theme || '';
+    const def = T.list().find(t => t.id === id) || null;
+    const calm = Boolean(def?.calmModerator);
+    if (calm !== Boolean(T.isBrand?.())) T.setBrand(calm);
+    const badge = document.getElementById('session-design');
+    if (!badge) return;
+    badge.hidden = !calm;
+    badge.dataset.design = calm ? def.id : '';
+    App.setText(badge, calm ? `${def.badge || '🎨'} Design: ${def.short || def.name}` : '');
+  }
   function renderNow(next) {
     state = next;
     window.SylasphereTopics?.use(state.quiz?.quiz?.categories); // eigene Themen des Quiz
     window.SylasphereThemes?.applyQuiz(state.quiz, state.currentRoundIndex); // Design des Quiz (v29: optional pro Runde)
+    syncCalmDesign();
     window.SylasphereThemes?.observe(state); // v29: Übergang zwischen Fragen (auch auf dem Beamer-Rechner)
     const current = engine.getCurrent(state);
     App.setText(els['session-code'], state.code);
