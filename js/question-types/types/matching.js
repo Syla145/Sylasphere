@@ -13,6 +13,8 @@
 
   window.SylasphereTypes.register({
     type: 'matching',
+    // v53: Probelauf-Bot – richtige Paare, ab und zu vertauscht
+    botAnswer: (q, bot) => Kit.Bot.swapSome((q.pairs || []).map(p => String(p.right ?? '')), bot),
     label: 'Zuordnen',
     icon: '⇄',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

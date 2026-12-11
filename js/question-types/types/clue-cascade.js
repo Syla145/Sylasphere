@@ -46,6 +46,8 @@
 
   window.SylasphereTypes.register({
     type: 'clue-cascade',
+    // v53: Probelauf-Bot – loggt je nach Sicherheit früher oder später ein (null = noch warten)
+    botAnswer: (q, bot) => (Kit.Bot.wantsStage(bot, Number(bot.stage) || 0, (q.percents || []).length) ? { text: Kit.Bot.text(bot, q.solution) } : null),
     label: 'Hinweis-Kaskade',
     icon: '🕵️',
     help: {

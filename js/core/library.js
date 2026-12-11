@@ -147,8 +147,11 @@
         : `<button type="button" class="btn lib-pub" data-lib="publish" title="Eine Kopie als Beispiel für alle angemeldeten Moderatoren veröffentlichen">📢 Als Beispiel veröffentlichen</button>`)
       : '';
     const dupBtn = `<button type="button" class="btn" data-lib="duplicate" title="Duplizieren">⧉</button>`;
+    // v53: Probelauf – das Quiz allein am Laptop mit Bots testen (lokal, nichts geht online)
+    const trialBtn = `<button type="button" class="btn lib-row lib-trial" data-lib="trial" title="Allein mit Bots testen – Moderator, Beamer und Handy auf einem Bildschirm">🧪 Probelauf</button>`;
     const actions = (primary === 'edit' ? editBtn + startBtn + dupBtn : example ? startBtn + dupBtn + editBtn : startBtn + editBtn + dupBtn)
       + (mine ? `<button type="button" class="btn btn--danger" data-lib="delete" title="Löschen">🗑</button>` : '')
+      + trialBtn
       + publish;
     const tag = mine ? `☁️ Meins${item.published ? ' · 📢 veröffentlicht' : ''}` : item.source === 'public' ? `📁 Beispiel${item.author ? ` · ${item.author}` : ''}` : '📁 Beispiel';
     return `<article class="lib-card" data-key="${esc(item.key)}"><div class="lib-cover" style="${esc(coverStyle(item))}"><span class="lib-tag">${esc(tag)}</span><div class="lib-modes">${modes}</div></div><div class="lib-body"><h3>${esc(item.title)}</h3>${item.description ? `<p>${esc(item.description)}</p>` : ''}<div class="lib-meta">${meta}</div><div class="lib-actions">${actions}</div></div></article>`;
@@ -222,6 +225,7 @@
       else if (action === 'edit') options.onEdit?.(item);
       else if (action === 'duplicate') duplicate(item, btn);
       else if (action === 'delete') remove(item, btn);
+      else if (action === 'trial') trial(item, btn);
       else if (action === 'publish') publishItem(item, btn);
       else if (action === 'unpublish') unpublishItem(item, btn);
     });
@@ -251,6 +255,16 @@
       try { await window.SylasphereCloud.remove(item.id); options.onDeleted?.(item); App()?.toast('Gelöscht.', 'success'); await load(); }
       catch (error) { App()?.toast(window.SylasphereAccount?.errorText?.(error) || error.message, 'error'); btn.disabled = false; }
     }
+    /** v53: Quiz für den Probelauf bereitlegen (localStorage) und probelauf.html öffnen */
+    async function trial(item, btn) {
+      btn.disabled = true;
+      try {
+        const data = item.source === 'mine' ? await window.SylasphereCloud.load(item.id)
+          : item.source === 'public' ? await window.SylasphereExamples.load(item.id)
+            : await fetch(`./data/${item.file}`).then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
+        openTrial(data, item.source === 'mine' ? '☁️ Meine Quizze' : '📁 Beispiel');
+      } catch (error) { App()?.toast(`Probelauf nicht möglich: ${window.SylasphereAccount?.errorText?.(error) || error.message}`, 'error'); btn.disabled = false; }
+    }
     async function publishItem(item, btn) {
       const Ex = window.SylasphereExamples;
       if (!Ex?.canPublish() || item.source !== 'mine') return;
@@ -278,5 +292,11 @@
     return { reload: load, get items() { return ui.items; }, avail: undefined };
   }
 
-  window.SylasphereLibrary = { estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
+  /** v53: Probelauf starten (auch vom Editor genutzt) */
+  function openTrial(data, source = '', target = '') {
+    localStorage.setItem('sylasphere:trialQuiz', JSON.stringify({ data, source, at: Date.now() }));
+    if (target) window.open('./probelauf.html', target); else location.href = './probelauf.html';
+  }
+
+  window.SylasphereLibrary = { openTrial, estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
 })();

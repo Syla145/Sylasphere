@@ -272,6 +272,15 @@
   // ---------------------------------------------------------------- Registrierung
   window.SylasphereTypes.register({
     type: 'grid',
+    // v53: Probelauf-Bot – füllt Felder mit gültigen Begriffen (Trefferquote), sonst leer oder falsch
+    botAnswer(q, bot) {
+      const used = new Set();
+      return (q.cells || []).map(c => {
+        const free = (c.answers || []).map(String).filter(a => !used.has(Kit.cleanTerm(a)));
+        if (Kit.Bot.hit(bot, 0.9) && free.length) { const a = Kit.Bot.pick(bot.rng, free); used.add(Kit.cleanTerm(a)); return a; }
+        return bot.rng() < 0.5 ? '' : Kit.Bot.pick(bot.rng, Kit.Bot.WRONG);
+      });
+    },
     label: '3×3-Grid',
     icon: '▦',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

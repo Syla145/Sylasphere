@@ -726,6 +726,16 @@
   // ---------------------------------------------------------------- Registrierung
   window.SylasphereTypes.register({
     type: 'ranking',
+    // v53: Probelauf-Bot – legt die nächste Karte (Trefferquote: an die richtige Stelle), nur wenn er dran ist
+    botAnswer(q, bot) {
+      const g = bot.game;
+      if (!g || g.phase !== 'play' || g.active !== bot.me || !(g.pool || []).length) return null;
+      const item = g.pool[0], v = Number(q.items?.[item]?.value);
+      const right = (g.line || []).filter(e => Number(q.items?.[e.i]?.value) < v).length;
+      const slots = (g.line || []).length + 1;
+      const slot = Kit.Bot.hit(bot) || slots < 2 ? right : (right + 1 + Math.floor(bot.rng() * (slots - 1))) % slots;
+      return { turn: g.turn, item, slot, at: Date.now() };
+    },
     label: 'Einordnen',
     icon: '📶',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

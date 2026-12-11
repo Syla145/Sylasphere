@@ -24,6 +24,15 @@
 
   window.SylasphereTypes.register({
     type: 'fight-list',
+    // v53: Probelauf-Bot – nennt Begriffe aus der Lösungsliste (mit Trefferquote), sonst etwas Falsches
+    botAnswer(q, bot) {
+      const pool = (q.correctAnswers || []).map(String); const out = [];
+      for (let k = 0; k < Math.max(1, Number(q.maxEntries) || 3); k++) {
+        const free = pool.filter(p => !out.includes(p));
+        out.push(Kit.Bot.hit(bot, 0.9) && free.length ? Kit.Bot.pick(bot.rng, free) : Kit.Bot.pick(bot.rng, Kit.Bot.WRONG));
+      }
+      return [...new Set(out)];
+    },
     label: 'Fight List',
     icon: '✎',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

@@ -24,6 +24,8 @@
 
   window.SylasphereTypes.register({
     type: 'survey',
+    // v53: Probelauf-Bot – trifft mit „Trefferquote“ die Top-Antwort, sonst eine andere
+    botAnswer: (q, bot) => { const o = (q.options || []).slice().sort((a, b) => Number(b.value || 0) - Number(a.value || 0)); if (!o.length) return null; return String(Kit.Bot.hit(bot) ? o[0].id : Kit.Bot.pick(bot.rng, o.slice(1).length ? o.slice(1) : o).id); },
     label: 'Publikums-Duell',
     icon: '▥',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

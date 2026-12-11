@@ -54,6 +54,13 @@
 
   window.SylasphereTypes.register({
     type: 'pinpoint',
+    // v53: Probelauf-Bot – Kreis um das Ziel (mutig klein) oder daneben
+    botAnswer(q, bot) {
+      const r = ratioOf(q, null), a = bot.rng() * Math.PI * 2;
+      const off = Kit.Bot.between(bot.rng, 0.3, 6), ok = Kit.Bot.hit(bot);
+      const rad = Number(Kit.clamp(ok ? off + Kit.Bot.between(bot.rng, 0.3, 8) : off * Kit.Bot.between(bot.rng, 0.3, 0.9), RAD_MIN, RAD_MAX).toFixed(2));
+      return { x: Number(Kit.clamp(Number(q.targetX) + Math.cos(a) * off, 0, 100).toFixed(2)), y: Number(Kit.clamp(Number(q.targetY) + Math.sin(a) * off / r, 0, 100).toFixed(2)), rad, r };
+    },
     label: 'Punktlandung',
     icon: '◎',
     help: {

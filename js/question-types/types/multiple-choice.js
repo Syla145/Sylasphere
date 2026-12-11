@@ -4,6 +4,8 @@
 
   window.SylasphereTypes.register({
     type: 'multiple-choice',
+    // v53: Probelauf-Bot – wählt mit Wahrscheinlichkeit „Trefferquote“ die richtige Antwort
+    botAnswer: (q, bot) => Kit.Bot.choice(q, bot),
     label: 'Multiple Choice',
     icon: '◉',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

@@ -122,4 +122,5 @@ Fertig. Editor-Auswahl, Moderator, Spieler, Zuschauer, Prüfung, Punkte und Onli
 | `presentLive: true` | Präsentation bei jeder neuen Antwort neu zeichnen (Song-Enthüllung: Avatar an der Stufe). |
 | `presentShowsSolution: true` | Die Präsentation zeigt die Lösung selbst – der Beamer blendet keinen zweiten Lösungskasten ein. |
 | `mark(q, answer)` | Kleiner Wert pro Antwort für die Auflösung (Schätzwert, Klickpunkt). Landet in `result.entries[].mark`; der Beamer zeigt die Tipps dann als Avatare. |
+| `botAnswer(q, bot)` | v53: Bot-Verhalten im Probelauf. `bot = { rng, skill (0…1), me, players, game, stage, state }`. Gibt die Antwort zurück, wie ein Handy sie abschicken würde (`engine.submitAnswer`), oder `null` (nicht dran / noch warten). Helfer: `Kit.Bot` (`hit`, `choice`, `text`, `swapSome`, `noise`, `wantsStage` …). Ohne `botAnswer` geben Bots nichts ab und der Probelauf zeigt einen Hinweis. |
 | `judge(q, answer, { result, playerId })` | v34: Nur richtig (`true`) oder falsch (`false`), ohne Teilpunkte. Nur Typen mit `judge` dürfen ins Themen-Brett und ins Einsatz-Finale (`Quiz.BOARD_TYPES`: Multiple Choice, Schätzfrage, Song-Enthüllung). |

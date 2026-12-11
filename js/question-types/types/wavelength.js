@@ -57,6 +57,8 @@
 
   window.SylasphereTypes.register({
     type: 'wavelength',
+    // v53: Probelauf-Bot – streut um das Ziel
+    botAnswer: (q, bot) => ({ v: Number(Kit.clamp(Number(q.target) + Kit.Bot.noise(bot.rng) * 40 * (1.1 - (Number(bot.skill) || 0.6)), 0, 100).toFixed(1)) }),
     label: 'Wavelength',
     icon: '🎚️',
     help: {

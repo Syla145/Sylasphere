@@ -24,6 +24,8 @@
 
   window.SylasphereTypes.register({
     type: 'consensus',
+    // v53: Probelauf-Bot – Meinungen ballen sich (vordere Optionen etwas beliebter)
+    botAnswer: (q, bot) => { const o = q.options || []; return o.length ? String(o[Math.min(o.length - 1, Math.floor(Math.pow(bot.rng(), 1.6) * o.length))].id) : null; },
     label: 'Dilemma',
     icon: '◎',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

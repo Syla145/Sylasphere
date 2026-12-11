@@ -18,6 +18,8 @@
 
   window.SylasphereTypes.register({
     type: 'gap-text',
+    // v53: Probelauf-Bot – Lösung, Tippfehler oder falscher Begriff
+    botAnswer: (q, bot) => Kit.Bot.text(bot, (q.correctAnswers || [])[0]),
     label: 'Lückentext',
     icon: '✍',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

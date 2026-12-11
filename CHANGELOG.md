@@ -1,5 +1,16 @@
 # Sylasphere – Changelog
 
+## v53 – Probelauf: ein Quiz allein am Laptop testen
+- **„🧪 Probelauf“** an jeder Quiz-Karte der Bibliothek (Moderator und Editor) und oben im Editor (aktueller Stand, öffnet einen neuen Tab).
+- **Probelauf-Seite** (`probelauf.html`): Moderator-Ansicht groß, daneben die Beamer-Vorschau (echte 1920×1080-Bühne, gleichmäßig verkleinert, „↗ In neuem Fenster öffnen“) und ein Handy-Rahmen (390 px), in dem du optional selbst mitspielst. Alle Bereiche einklappbar.
+- **Nur lokal:** eigener Raum über die lokale Engine (localStorage + BroadcastChannel) mit Kennzeichen „🧪 Probelauf“ in Moderator, Beamer und Handy. Nichts geht nach Firebase: keine XP, keine Statistik, kein online gespeicherter Spielbericht, kein Online-Raum.
+- **Bots:** 1–16 (Standard 5) mit festen, lustigen Namen und Avataren (einer absichtlich lang), Trefferquote einstellbar (Standard 60 %). Sie antworten mit zufälliger Verzögerung innerhalb der Zeit, passend zum Spielmodus:
+  - Auswahl-Modi (Multiple Choice, Bild, Audio, Wahr/Falsch, Dilemma, Publikums-Duell) wählen; Schätzen/Wavelength streuen um die Lösung; Punktlandung/Hotspot setzen Kreise/Punkte nahe oder daneben; Sortieren/Zuordnen/Höher-Tiefer vertauschen ab und zu; Texteingaben nutzen die Lösung, einen Tippfehler oder einen falschen Begriff; Stufen-Modi loggen je nach Sicherheit früher oder später ein; Buzzer drücken nach Zufallszeit.
+  - Reihum-Spiele (Einordnen, Zeitduell, Knapp daneben, Zielsumme, ScrabbleLight) handeln, wenn sie dran sind; Themen-Brett: Bots wählen Felder und setzen beim Doppelfeld; Einsatz-Finale: Bots setzen zufällig.
+  - Fehlt einem Spielmodus das Bot-Verhalten, geben die Bots nichts ab und es erscheint ein Hinweis.
+- **Steuerleiste:** „🤖 Bots antworten jetzt“, „⏸ Bots pausieren“, „⏭ Zur nächsten Frage springen“ (ohne Wertung), Geschwindigkeit 1×/2×/4× für die Timer, „↺ Neu starten“.
+- Technik: Bot-Verhalten als optionale Typ-Funktion `botAnswer(q, bot)` (Helfer `Kit.Bot` in `kit.js`), Treiber `js/core/bots.js` (`SylasphereBots`), Seite `js/views/trial-view.js` (`SylasphereTrial`), Raum-Kennzeichen `state.trial`. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v53-probelauf.js`.
+
 ## v52 – Zoom für Punktlandung und Hotspot, Editor-Vorschau in voller Größe
 - **Zoom am Handy und im Editor-Test (Punktlandung, Hotspot):** zwei Finger zoomen (bis 4×) und verschieben, mit einem Finger verschieben, wenn gezoomt ist, Doppeltipp = 2× an dieser Stelle. Darunter die Knöpfe „−“, „+“ und „⤢ Ganzes Bild“ (≥ 44 px). Am PC zoomt Strg + Mausrad. Die Seite selbst zoomt und scrollt dabei nicht mit.
 - **Lupe:** Beim Setzen oder Ziehen von Punkt bzw. Kreis erscheint über dem Finger ein vergrößerter Ausschnitt mit Fadenkreuz.

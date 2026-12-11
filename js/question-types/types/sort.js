@@ -158,6 +158,8 @@
 
   window.SylasphereTypes.register({
     type: 'sort',
+    // v53: Probelauf-Bot – richtige Reihenfolge, ab und zu vertauscht
+    botAnswer: (q, bot) => Kit.Bot.swapSome((q.correctOrder && q.correctOrder.length ? q.correctOrder : q.items || []).map(String), bot),
     label: 'Sortierquiz',
     icon: '↕',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

@@ -315,6 +315,7 @@
   // v47: Übergänge (js/core/motion.js) – nur wenn sich die Phase ändert (neue Frage, Auflösung, Zwischenstand …)
   let motionPhase = '';
   function render(next) {
+    document.body.classList.toggle('is-trial', Boolean(next?.trial)); // v53: Probelauf-Kennzeichen
     const Motion = window.SylasphereMotion;
     const key = Motion && engine ? Motion.phaseKey(next, engine.getCurrent(next)) : '';
     const animate = Boolean(Motion && motionPhase && key && key !== motionPhase);

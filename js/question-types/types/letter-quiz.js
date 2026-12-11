@@ -172,6 +172,15 @@
 
   window.SylasphereTypes.register({
     type: 'letter-quiz',
+    // v53: Probelauf-Bot – nur wer dran ist: wählt einen offenen Buchstaben (✓/✗ entscheidest du am Moderator)
+    botAnswer(q, bot) {
+      const g = bot.game;
+      if (!g || g.phase !== 'play' || g.active !== bot.me) return null;
+      const open = (q.letters || []).map((l, i) => i).filter(i => !(g.solved || {})[i]);
+      if (!open.length) return null;
+      const index = Kit.Bot.pick(bot.rng, open);
+      return { turn: g.turn, index, text: Kit.Bot.text(bot, q.letters[index].solution), at: Date.now() };
+    },
     label: 'ScrabbleLight',
     icon: '🔤',
     help: {

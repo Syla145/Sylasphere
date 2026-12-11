@@ -7,6 +7,8 @@
 
   window.SylasphereTypes.register({
     type: 'higher-lower',
+    // v53: Probelauf-Bot – jede Karte mit „Trefferquote“ richtig
+    botAnswer: (q, bot) => (q.cards || []).slice(1).map((c, i) => { const up = Number(c.value) >= Number(q.cards[i].value); return Kit.Bot.hit(bot, 1.1) === up ? 'higher' : 'lower'; }),
     label: 'Higher / Lower',
     icon: '↗',
     hidden: true, // v24: aus der Auswahl entfernt (Feedback Quizabend), bestehende Fragen laufen weiter

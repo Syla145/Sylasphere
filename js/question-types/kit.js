@@ -764,7 +764,58 @@
     return { table, status, inputBox, panel, canInput, valuesHidden };
   })();
 
+  // ---------------------------------------------------------------- v53: Bots für den Probelauf
+  /*
+   * Helfer für die optionale Typ-Funktion botAnswer(q, bot) – bot = { rng, skill (0…1), me, players, game, stage, state }.
+   * botAnswer gibt die Antwort zurück, wie sie ein Spieler abschicken würde (engine.submitAnswer), oder null (= noch nicht / nicht dran).
+   */
+  const Bot = (() => {
+    const hit = (bot, factor = 1) => bot.rng() < Math.min(0.98, Math.max(0.02, (Number(bot.skill) || 0.6) * factor));
+    const pick = (rng, arr) => (arr && arr.length ? arr[Math.floor(rng() * arr.length) % arr.length] : undefined);
+    const between = (rng, a, b) => a + rng() * (b - a);
+    /** ungefähr normalverteilt (−1…1 meist) */
+    const noise = rng => (rng() + rng() + rng() - 1.5) / 1.5;
+    const WRONG = ['Keine Ahnung', 'Banane', 'Paris', 'Elvis', 'Mond', 'Blau', 'Pizza', 'Berlin', 'Kartoffel', 'Einhorn'];
+    /** Tippfehler: zwei Buchstaben tauschen oder einen weglassen */
+    function typo(text, rng) {
+      const t = String(text || '');
+      if (t.length < 4) return t;
+      const i = 1 + Math.floor(rng() * (t.length - 2));
+      return rng() < 0.5 ? t.slice(0, i) + t[i + 1] + t[i] + t.slice(i + 2) : t.slice(0, i) + t.slice(i + 1);
+    }
+    /** Lösungstext: richtig, mit Tippfehler (meist noch erkannt) oder ein falscher Begriff */
+    function text(bot, solution, others = []) {
+      if (!solution) return pick(bot.rng, WRONG);
+      if (hit(bot)) return bot.rng() < 0.2 ? typo(solution, bot.rng) : String(solution);
+      const wrong = others.filter(o => cleanTerm(o) !== cleanTerm(solution));
+      return pick(bot.rng, wrong.length ? wrong : WRONG);
+    }
+    /** Auswahl-Kachel: richtige Option-ID mit Wahrscheinlichkeit skill, sonst eine andere */
+    function choice(q, bot, correctId) {
+      const ids = (q.options || []).map(o => String(o.id));
+      if (!ids.length) return null;
+      const right = String(correctId ?? q.correctAnswer ?? '');
+      if (ids.includes(right) && hit(bot)) return right;
+      return pick(bot.rng, ids.filter(id => id !== right)) ?? ids[0];
+    }
+    /** Liste mit gelegentlichen Vertauschungen (Sortieren, Zuordnen) */
+    function swapSome(list, bot) {
+      const out = list.slice();
+      const swaps = hit(bot, 1.15) ? 0 : 1 + Math.floor(bot.rng() * 2);
+      for (let k = 0; k < swaps && out.length > 1; k++) { const i = Math.floor(bot.rng() * out.length); const j = (i + 1 + Math.floor(bot.rng() * (out.length - 1))) % out.length; [out[i], out[j]] = [out[j], out[i]]; }
+      return out;
+    }
+    /** Stufen-Modi: früher einloggen, je sicherer der Bot ist (null = noch warten) */
+    function wantsStage(bot, stage, count) {
+      const last = Math.max(0, (Number(count) || 1) - 1);
+      if (stage >= last) return true;
+      return bot.rng() < 0.2 + (Number(bot.skill) || 0.6) * 0.35 + stage * 0.2;
+    }
+    return { hit, pick, between, noise, typo, text, choice, swapSome, wantsStage, WRONG };
+  })();
+
   window.SylasphereTypeKit = {
+    Bot,
     modeText, Stages, Table, PLACE_PERCENTS, placePercent, Picks, fmtNumber, PicksUI,
     playerOf, pinHTML,
     clone, numberOr, clamp, normalizeTerm, escapeHTML, cleanTerm, matchTerm, editDistance,

@@ -13,6 +13,8 @@
 
   window.SylasphereTypes.register({
     type: 'true-false',
+    // v53: Probelauf-Bot
+    botAnswer: (q, bot) => (Kit.Bot.hit(bot) ? q.correctAnswer : (q.correctAnswer === 'true' ? 'false' : 'true')),
     label: 'Wahr oder falsch',
     icon: '⚖',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

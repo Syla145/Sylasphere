@@ -39,6 +39,7 @@ Aktuelle Version: siehe `CHANGELOG.md`.
 | `spielmodi.html` | alle | Alle Spielmodi erklärt – So geht's, Punkte, Moderator-Tipps und eine spielbare Demo (ab v35) |
 | `profil.html` | Angemeldete | Stufe, XP, Statistik, Emotes, Bestenliste; für Moderatoren die schwersten Fragen |
 | `admin.html` | Admin | Moderator-Anfragen freischalten, Rechte entziehen, alte Räume aufräumen |
+| `probelauf.html` | Moderatoren | 🧪 Probelauf (ab v53): ein Quiz allein am Laptop testen – Moderator, Beamer-Vorschau und Handy auf einem Bildschirm, dazu 1–16 Bots. Nur lokal: kein Online-Raum, keine XP, keine Statistik. Start über „🧪 Probelauf“ an jeder Quiz-Karte oder im Editor |
 
 ## So läuft ein Quizabend
 

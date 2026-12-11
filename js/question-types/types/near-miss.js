@@ -42,6 +42,17 @@
 
   window.SylasphereTypes.register({
     type: 'near-miss',
+    // v53: Probelauf-Bot – nennt einen freien Namen aus der Liste (Trefferquote: einen passenden), nur wenn er dran ist
+    botAnswer(q, bot) {
+      const g = bot.game;
+      if (!g || g.phase !== 'play' || !Kit.PicksUI.canInput(q, g, bot.me, mode(q))) return null;
+      const used = new Set((g.used || []).map(String)); // Schlüssel „L<index>“ (Listen-Treffer) bzw. der bereinigte Text
+      const free = (q.list || []).filter((e, i) => !used.has(`L${i}`) && !used.has(Kit.normalizeTerm(Kit.cleanTerm(e.name))));
+      if (!free.length) return null; // Liste aufgebraucht – der Moderator überspringt den Zug (⏭), wie bei echten Spielern
+      const goal = Number((q.targets || [])[Number(g.round) || 0]?.value); const score = e => Math.abs(Number(e.value) - goal);
+      const pickE = Kit.Bot.hit(bot) ? free.slice().sort((a, b) => score(a) - score(b))[0] : Kit.Bot.pick(bot.rng, free);
+      return { turn: g.turn, round: g.round, text: String(pickE.name), at: Date.now() };
+    },
     label: 'Knapp daneben',
     icon: '🎯',
     help: {

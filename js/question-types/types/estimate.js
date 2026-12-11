@@ -6,6 +6,12 @@
 
   window.SylasphereTypes.register({
     type: 'estimate',
+    // v53: Probelauf-Bot – streut um die Lösung (je höher die Trefferquote, desto enger)
+    botAnswer(q, bot) {
+      const min = Number(q.min) || 0, max = Number(q.max) || 100, step = Number(q.step) || 1;
+      const v = Number(q.correctAnswer) + Kit.Bot.noise(bot.rng) * (max - min) * 0.3 * (1.1 - (Number(bot.skill) || 0.6));
+      return Number(Kit.clamp(Math.round(v / step) * step, min, max).toFixed(6));
+    },
     label: 'Schätzfrage',
     icon: '≈',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

@@ -416,6 +416,13 @@
   // ---------------------------------------------------------------- Registrierung
   window.SylasphereTypes.register({
     type: 'time-duel',
+    // v53: Probelauf-Bot – nur wer dran ist: getippt = Lösung oder falsch, mündlich = passt (✓ entscheidest du am Moderator)
+    botAnswer(q, bot) {
+      const g = bot.game;
+      if (!g || g.phase !== 'play' || g.active !== bot.me) return null;
+      if (q.answerMode === 'typed') return { text: Kit.Bot.text(bot, q.items?.[g.deck?.[g.pos]]?.answer), pos: Number(g.pos) || 0 };
+      return { pass: true, pos: Number(g.pos) || 0, at: Date.now() };
+    },
     label: 'Zeitduell',
     icon: '⏱',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

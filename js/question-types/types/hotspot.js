@@ -4,6 +4,12 @@
 
   window.SylasphereTypes.register({
     type: 'hotspot',
+    // v53: Probelauf-Bot – Punkt im Zielbereich (Trefferquote) oder daneben
+    botAnswer(q, bot) {
+      const r = Number(q.imageRatio) > 0 ? Number(q.imageRatio) : 1, rad = Number(q.radius) || 10;
+      const a = bot.rng() * Math.PI * 2, d = Kit.Bot.hit(bot) ? bot.rng() * rad * 0.8 : rad * (1.4 + bot.rng() * 2.5);
+      return { x: Number(Kit.clamp(Number(q.targetX) + Math.cos(a) * d, 0, 100).toFixed(2)), y: Number(Kit.clamp(Number(q.targetY) + Math.sin(a) * d / r, 0, 100).toFixed(2)), r };
+    },
     label: 'Hotspot',
     icon: '⌖',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

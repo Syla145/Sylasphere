@@ -10,6 +10,8 @@
    */
   window.SylasphereTypes.register({
     type: 'buzzer',
+    // v53: Probelauf-Bot – drückt nach Zufallszeit (der Probelauf steuert die Zeit); getippt: Lösung oder daneben
+    botAnswer: (q, bot) => (q.buzzerMode === 'typed' ? Kit.Bot.text(bot, q.solution) : ''),
     label: 'Buzzer',
     icon: '⚡',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

@@ -80,6 +80,13 @@
 
   window.SylasphereTypes.register({
     type: 'song-reveal',
+    // v53: Probelauf-Bot – loggt je nach Sicherheit früher oder später ein
+    botAnswer(q, bot) {
+      if (!Kit.Bot.wantsStage(bot, Number(bot.stage) || 0, (q.stages || []).length)) return null;
+      const a = { title: Kit.Bot.text(bot, q.songTitle) };
+      if (q.guessArtist) a.artist = Kit.Bot.text(bot, q.artist);
+      return a;
+    },
     label: 'Song-Enthüllung',
     icon: '🎧',
     // v35: Erklärung für Spieler und Moderatoren (Neu-Karte, ?, Editor, spielmodi.html)

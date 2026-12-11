@@ -45,7 +45,7 @@
   async function init() {
     await window.SylasphereTypes?.ready; // Fragetyp-Module sind geladen
     ['editor-start','editor-workspace','choose-edit-quiz','choose-new-quiz','editor-load-panel','editor-quiz-select','load-selected-quiz','continue-autosave','editor-import-start','editor-start-message','back-to-editor-start','new-quiz','editor-import','validate-quiz','export-quiz','autosave-state','preview-backdrop','preview-content','preview-close',
-      'ed-outline','ed-detail','ed-top-title','ed-save-state','ed-prev','ed-next','ed-preview','ed-issue-count','ed-menu-btn','ed-menu','ed-back','cloud-panel','editor-library'].forEach(id => els[id] = document.getElementById(id));
+      'ed-outline','ed-detail','ed-top-title','ed-save-state','ed-prev','ed-next','ed-preview','ed-trial','ed-issue-count','ed-menu-btn','ed-menu','ed-back','cloud-panel','editor-library'].forEach(id => els[id] = document.getElementById(id));
     bindGlobal();
     bindStartScreen();
     await loadEditorQuizList();
@@ -377,6 +377,12 @@
     els['ed-prev'].addEventListener('click', () => go(-1));
     els['ed-next'].addEventListener('click', () => go(1));
     els['ed-back'].addEventListener('click', () => setMobileDetail(false, true));
+    // v53: Probelauf mit dem aktuellen Stand (neuer Tab, lokal – Bearbeiten geht hier weiter)
+    els['ed-trial']?.addEventListener('click', () => {
+      const result = Validator.validate(state);
+      if (!result.valid) App.toast(`Hinweis: Das Quiz hat noch ${result.errors.length} Fehler – der Probelauf startet trotzdem.`, 'error');
+      window.SylasphereLibrary?.openTrial(JSON.parse(JSON.stringify(state)), '✎ Editor', '_blank');
+    });
     els['ed-preview'].addEventListener('click', () => { const q = M.questionAt(state, selection) || M.questionAt(state, M.step(state, selection, 0)); if (q) openPreview(q); else App.toast('Noch keine Frage vorhanden.', 'error'); });
     els['ed-save-state'].addEventListener('click', () => {
       const action = els['ed-save-state'].dataset.action;
