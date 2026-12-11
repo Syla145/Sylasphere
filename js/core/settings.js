@@ -64,14 +64,16 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Einstellungen');
     const device = Themes()?.deviceTheme?.() || '';
+    const fixed = Themes()?.fixedTheme?.() || null; // v54: festes Show-Design des laufenden Quiz
+    const dis = fixed ? ' disabled aria-disabled="true"' : '';
     box.innerHTML = `
       <div class="media-modal-head"><div><span class="eyebrow">⚙️ Nur dieses Gerät</span><h2>Einstellungen</h2></div><button type="button" class="icon-btn" data-close title="Schließen">✕</button></div>
       <section class="settings-section"><h3>🎨 Design</h3>
-        <div class="settings-themes" role="radiogroup">
-          <button type="button" class="theme-option settings-auto${device ? '' : ' is-selected'}" data-theme-choice="" role="radio" aria-checked="${!device}"><span class="theme-swatch settings-auto-swatch">Quiz</span><strong>Wie im Quiz</strong></button>
-          ${themes.map(t => `<button type="button" class="theme-option${device === t.id ? ' is-selected' : ''}" data-theme-choice="${esc(t.id)}" role="radio" aria-checked="${device === t.id}" title="${esc(t.description)}"><span class="theme-swatch" style="background:${esc(t.swatch[0])}">${t.swatch.slice(1).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><strong>${esc(t.name)}</strong></button>`).join('')}
+        <div class="settings-themes${fixed ? ' is-locked' : ''}" role="radiogroup"${fixed ? ' aria-disabled="true"' : ''}>
+          <button type="button" class="theme-option settings-auto${device ? '' : ' is-selected'}" data-theme-choice="" role="radio" aria-checked="${!device}"${dis}><span class="theme-swatch settings-auto-swatch">Quiz</span><strong>Wie im Quiz</strong></button>
+          ${themes.map(t => `<button type="button" class="theme-option${device === t.id ? ' is-selected' : ''}" data-theme-choice="${esc(t.id)}" role="radio" aria-checked="${device === t.id}"${dis} title="${esc(t.description)}"><span class="theme-swatch" style="background:${esc(t.swatch[0])}">${t.swatch.slice(1).map(c => `<i style="background:${esc(c)}"></i>`).join('')}</span><strong>${esc(t.name)}</strong></button>`).join('')}
         </div>
-        <p class="microcopy">„Wie im Quiz“ übernimmt das Design, das der Moderator gewählt hat.</p>
+        ${fixed ? `<p class="notice settings-fixed" data-theme-fixed>🔒 Dieses Quiz läuft im Design „${esc(fixed.name)}“ – das Design ist vom Moderator festgelegt.${device ? ' Deine eigene Wahl gilt wieder bei Quizzen ohne festes Design.' : ''}</p>` : '<p class="microcopy">„Wie im Quiz“ übernimmt das Design, das der Moderator gewählt hat.</p>'}
       </section>
       <section class="settings-section"><h3>🎞️ Animationen</h3>
         <label class="settings-switch"><input type="checkbox" data-motion-toggle ${Themes()?.reducedMotion?.() ? 'checked' : ''}><span>Animationen reduzieren</span></label>
@@ -98,6 +100,7 @@
     backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
 
     box.querySelectorAll('[data-theme-choice]').forEach(b => b.addEventListener('click', () => {
+      if (Themes()?.fixedTheme?.()) return; // v54: festes Design – Auswahl gesperrt
       box.querySelectorAll('[data-theme-choice]').forEach(x => { x.classList.toggle('is-selected', x === b); x.setAttribute('aria-checked', String(x === b)); });
       Themes()?.setDeviceTheme(b.dataset.themeChoice);
     }));

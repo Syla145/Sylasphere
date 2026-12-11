@@ -39,7 +39,7 @@
     { id: 'geo', name: 'GeoGuessr', description: 'Landkarte mit Höhenlinien, Nadeln und Kompass.', meta: '#160f33', swatch: ['#1c1440', '#7ee36b', '#ffd23f', '#f4f1ff'], fx: true },
     { id: 'tactical', name: 'Valorant', description: 'Taktik-Shooter: Signalrot, Creme, kantige Formen.', meta: '#0f1419', swatch: ['#111820', '#ff4655', '#ece8e1', '#1f2933'], fx: true },
     // v48: erstes Premium-Design mit eigenen Szenen (designs/casino/) – Moderator bleibt in der ruhigen Marke (calmModerator)
-    { id: 'casino', name: 'Casino-Nacht', description: 'Spieltisch-Filz, Jetons, Spielautomat und Neon.', meta: '#072319', swatch: ['#0d3a2b', '#d9b45a', '#ff4fb0', '#f4efe2'], fx: true, calmModerator: true, badge: '♠', short: 'Casino' }
+    { id: 'casino', fest: true, name: 'Casino-Nacht', description: 'Spieltisch-Filz, Jetons, Spielautomat und Neon.', meta: '#072319', swatch: ['#0d3a2b', '#d9b45a', '#ff4fb0', '#f4efe2'], fx: true, calmModerator: true, badge: '♠', short: 'Casino' }
   ];
   const DEFAULT = 'neon';
   const LAST_KEY = 'sylasphere:last-theme';
@@ -53,8 +53,28 @@
   function storage(fn) { try { return fn(window.localStorage); } catch (_) { return null; } }
   function valid(id) { return byId(id) ? id : DEFAULT; }
 
+  /*
+   * v54: Feste Show-Designs. Designs mit eigenen Szenen tragen „fest: true“ (wie im Paket designs/<id>/manifest.json).
+   * Läuft ein Quiz mit festem Design, gilt es auf allen Geräten: eigenes Geräte-Design (⚙️), ?theme=… und
+   * gespeicherte Vorschau-Designs werden ignoriert – außer in der Editor-Vorschau (editor.html, vorschau.html)
+   * und im Probelauf (probelauf.html bzw. ?trial=1). Die gespeicherte Wahl bleibt und gilt wieder bei Quizzen ohne festes Design.
+   */
+  let quizTheme = DEFAULT;
+  let quizLoaded = false;
+  function previewPage() {
+    try {
+      if (/(^|\/)(editor|vorschau|probelauf)\.html$/.test(location.pathname || '')) return true;
+      return new URLSearchParams(location.search).get('trial') === '1';
+    } catch (_) { return false; }
+  }
+  /** Festes Design des laufenden Quiz (Theme-Objekt) oder null */
+  function fixedTheme() {
+    const theme = quizLoaded ? byId(quizTheme) : null;
+    return theme?.fest && !previewPage() ? theme : null;
+  }
   // Vorschau-Override: ?theme=retro in der Adresse (zum Ausprobieren) oder im Editor gesetzt
   function override() {
+    if (fixedTheme()) return ''; // v54: festes Design schlägt alles
     let fromUrl = '';
     try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch (_) {}
     if (byId(fromUrl)) return fromUrl;
@@ -63,7 +83,6 @@
     const device = storage(s => s.getItem(DEVICE_KEY));
     return byId(device) ? device : '';
   }
-  let quizTheme = DEFAULT;
   /** v26: eigenes Design für dieses Gerät ('' = wie im Quiz) */
   function setDeviceTheme(id) {
     storage(s => (byId(id) ? s.setItem(DEVICE_KEY, id) : s.removeItem(DEVICE_KEY)));
@@ -106,7 +125,9 @@
   function applyQuiz(quizLike, roundIndex) {
     const quiz = quizLike?.quiz || quizLike;
     // v47: Design nur noch pro Quiz – ein altes Runden-Design (round.theme) wird ignoriert
-    quizTheme = valid(quiz?.settings?.theme || DEFAULT);
+    const next = valid(quiz?.settings?.theme || DEFAULT);
+    if (next !== quizTheme || !quizLoaded) active = ''; // festes ↔ freies Design: neu anwenden
+    quizTheme = next; quizLoaded = true;
     return apply(quizTheme);
   }
 
@@ -276,6 +297,8 @@
     setBrand(on) { const root = document.documentElement; if (on) root.setAttribute('data-brand', 'sylasphere'); else root.removeAttribute('data-brand'); const id = active || DEFAULT; active = ''; return apply(id, { remember: false }); },
     isBrand,
     isValid: id => Boolean(byId(id)), setDeviceTheme, deviceTheme,
+    // v54: feste Show-Designs
+    fixedTheme, isFixed: id => Boolean(byId(id)?.fest), previewPage,
     // v29
     register, fx, observe, transition, ceremony, sounds, motionSetting, setMotion, reducedMotion
   };

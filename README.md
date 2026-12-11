@@ -318,6 +318,8 @@ Seit v47 hat jedes Design ein **Paket** unter `designs/<id>/` (`manifest.json` +
 
 Seit v48 gibt es das erste Design mit eigenen Szenen: **Casino-Nacht** (♠) – Lobby am ovalen Spieltisch mit Jetons, Spielautomat als Runden-Intro, Spielerleiste unten, Chip-Türme als Zwischenstand, Jackpot-Siegerehrung und ein Handy-Rahmen mit Spielkarten. Der Moderator bleibt dabei in der ruhigen Marke und zeigt nur „♠ Design: Casino“. Seit v49 haben auch die meisten Spielmodi eigene Casino-Szenen (Spielkarten, Roulettekessel, Wettfeld, Anzeigetafel, BUZZ-Knopf, halbes Rad, Zeitduell-Karten). Seit v50 sind alle Spielmodi im Casino-Stil – dazu Themen-Brett als Spieltisch und Einsatz-Finale mit „All-in?“ und Auflösung vom Letzten zum Ersten.
 
+**Feste Show-Designs (ab v54):** Designs mit eigenen Szenen (Casino-Nacht, künftig z. B. NFL, Weihnachten, Silvester, TV-Show, Krimi) sind *fest*: Läuft ein Quiz damit, sehen alle Geräte genau dieses Design. Ein eigenes Design aus ⚙️ und `?theme=…` werden dann ignoriert (die eigene Wahl gilt wieder bei Quizzen ohne festes Design); in ⚙️ ist die Auswahl ausgegraut mit Hinweis. Animationen reduzieren, Ton und Vibration bleiben einstellbar. Ausnahmen: Editor-Vorschau und Probelauf.
+
 
 Es gibt acht Designs: **Neon Arena**, **Retro-Show**, **Clean Light** (gut für Beamer), **Pub Quiz** und seit v29 **Mario Kart**, **League of Legends**, **GeoGuessr** und **Valorant**.
 

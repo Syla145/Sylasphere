@@ -245,7 +245,7 @@
       startHeartbeat();
       els['join-panel'].hidden=true; els['game-panel'].hidden=false;
       window.SylasphereJoin?.keepAwake(true); // Handy geht während des Quiz nicht in den Standby
-      history.replaceState(null,'',`?code=${code}&mode=${transport}`);
+      history.replaceState(null,'',`?code=${code}&mode=${transport}${['trial', 'theme'].map(k => (App.getParam(k) ? `&${k}=${encodeURIComponent(App.getParam(k))}` : '')).join('')}`); // v54: Probelauf/Vorschau-Kennzeichen behalten
       engine.subscribe(render);
       // v27: Emoji-Reaktionen (Leiste unter der Frage)
       window.SylasphereReactions?.attachBar(document.getElementById('reaction-bar'), emoji => Promise.resolve(engine.sendReaction?.(playerId, emoji)));

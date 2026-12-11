@@ -49,7 +49,7 @@
       } else { engine = new Session(code); transport = 'local'; }
       els['spectator-connect'].hidden = true; els['spectator-live'].hidden = false; applyStage(); // v47: Bühne an
       window.SylasphereJoin?.keepAwake(true); // Beamer-Laptop bleibt an
-      history.replaceState(null, '', `?code=${code}&mode=${transport}`);
+      history.replaceState(null, '', `?code=${code}&mode=${transport}${['trial', 'theme'].map(k => (App.getParam(k) ? `&${k}=${encodeURIComponent(App.getParam(k))}` : '')).join('')}`); // v54: Probelauf/Vorschau-Kennzeichen behalten
       engine.subscribe(render);
       engine.onReaction?.(reaction => window.SylasphereReactions?.show(reaction, id => (state?.players || []).find(p => p.id === id)?.name || '')); // v27
     } catch (error) {

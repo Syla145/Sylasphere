@@ -5,7 +5,7 @@
    * Design-Pakete und Szenen (v47)
    * ------------------------------------------------------------------
    * Jedes Design ist ein Ordner designs/<id>/ mit
-   *   manifest.json  – { id, name, stufe: "frei"|"premium", fonts[], sounds, tokens, kulisse, scenes{} }
+   *   manifest.json  – { id, name, stufe: "frei"|"premium", fonts[], sounds, tokens, kulisse, scenes{}, fest } – v54: fest: true = Show-Design mit eigenen Szenen, gilt auf allen Geräten (THEMES-Eintrag fest: true)
    *   scenes/        – optionale Szenen pro Spielmodus (z. B. scenes/multiple-choice.js)
    * Die Liste steht in designs/index.json. Bestehende Designs (Neon, Mario Kart …) sind Pakete ohne eigene
    * Szenen – ihr Aussehen kommt weiter aus css/themes/<id>.css und js/themes/<id>.js.

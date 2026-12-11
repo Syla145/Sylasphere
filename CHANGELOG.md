@@ -1,5 +1,12 @@
 # Sylasphere – Changelog
 
+## v54 – Show-Designs sind fest
+- **Feste Designs:** Das Design-Manifest hat das Feld `"fest": true` (im Katalog `fest: true`). Casino-Nacht ist fest; jedes neue Design mit eigenen Szenen (NFL, Weihnachten, Silvester, TV-Show, Krimi …) setzt es automatisch (Bauanleitung `.claude/skills/neues-design/SKILL.md`, geprüft im Test). Ältere Designs ohne Szenen bleiben wie bisher wählbar.
+- **Gilt auf allen Geräten:** Läuft ein Quiz mit festem Design, sehen Spieler, Beamer/Zuschauer, Moderator und Fernbedienung genau dieses Design. Ignoriert werden das eigene Geräte-Design aus ⚙️ (die Wahl bleibt gespeichert und gilt wieder bei Quizzen ohne festes Design), `?theme=…` in der Adresse und gespeicherte Vorschau-Designs – außer in der Editor-Vorschau und im Probelauf.
+- **⚙️:** Die Design-Auswahl ist dann ausgegraut mit Hinweis „Dieses Quiz läuft im Design „Casino-Nacht“ – das Design ist vom Moderator festgelegt.“ Weiter einstellbar: Animationen reduzieren, Ton, Vibration.
+- Nur der Moderator ändert das Design (im Editor pro Quiz) – wie bisher.
+- Technik: `SylasphereThemes.fixedTheme()`, `isFixed(id)`, `previewPage()` in `js/core/themes.js`. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v54-feste-designs.js`.
+
 ## v53 – Probelauf: ein Quiz allein am Laptop testen
 - **„🧪 Probelauf“** an jeder Quiz-Karte der Bibliothek (Moderator und Editor) und oben im Editor (aktueller Stand, öffnet einen neuen Tab).
 - **Probelauf-Seite** (`probelauf.html`): Moderator-Ansicht groß, daneben die Beamer-Vorschau (echte 1920×1080-Bühne, gleichmäßig verkleinert, „↗ In neuem Fenster öffnen“) und ein Handy-Rahmen (390 px), in dem du optional selbst mitspielst. Alle Bereiche einklappbar.

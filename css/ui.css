@@ -242,3 +242,7 @@ html .trial-seg .btn[aria-pressed="true"],html #trial-pause[aria-pressed="true"]
 .trial-phone-wrap{position:relative;overflow:hidden;display:flex;justify-content:center;padding:0 0 10px}
 .trial-phone{width:390px;height:800px;flex:none;border:0;border-radius:28px;box-shadow:0 0 0 6px rgba(var(--overlay-rgb),.12);transform-origin:top center;background:var(--bg)}
 @media(max-width:1000px){.trial-grid{grid-template-columns:1fr}.trial-frame-mod{height:calc(100*var(--vh,1vh) - 120px)}}
+
+/* v54: feste Show-Designs – Design-Auswahl in ⚙️ ausgegraut (Animationen, Ton, Vibration bleiben einstellbar) */
+.settings-themes.is-locked{opacity:.45;filter:grayscale(.6);pointer-events:none}
+.settings-fixed{margin-top:10px;font-weight:600}

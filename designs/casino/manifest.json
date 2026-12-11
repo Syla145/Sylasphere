@@ -2,6 +2,7 @@
   "id": "casino",
   "name": "Casino-Nacht",
   "stufe": "premium",
+  "fest": true,
   "fonts": [
     "Cinzel",
     "Teko",
