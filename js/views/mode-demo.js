@@ -275,21 +275,43 @@
     });
   }
 
-  /** v39: nur den Beamer einer (eigenen) Frage zeigen – verkleinert, wie bei „Mehr erfahren“ */
+  /**
+   * v39: nur den Beamer einer (eigenen) Frage zeigen.
+   * v52: echte 1920×1080-Bühne (wie zuschauer.html), gleichmäßig in das Vorschau-Feld verkleinert –
+   * komplett sichtbar, nichts abgeschnitten, kein Scrollen. Passt sich bei Größenänderung an.
+   */
+  const STAGE_W = 1920, STAGE_H = 1080;
   function renderBeamer(question, host) {
-    host.innerHTML = `<div class="mode-screens is-single"><figure class="mode-screen mode-screen--beamer"><div class="mode-screen-inner"><div class="beamer mode-mini-beamer"><div class="beamer-grid"><section class="panel presenter-main"><div class="presenter"></div></section></div></div></div><figcaption>📽️ Beamer</figcaption></figure></div>`;
-    const root = host.firstElementChild;
+    host.innerHTML = `<div class="preview-stage-wrap"><div class="preview-stage beamer-stage" role="img" aria-label="Beamer-Vorschau 1920 × 1080"><main><div class="beamer"><div class="beamer-grid"><section class="panel presenter-main"><div class="presenter"></div></section></div></div></main></div></div>`;
+    const wrap = host.firstElementChild;
+    const stage = wrap.firstElementChild;
+    const presenter = stage.querySelector('.presenter');
     try {
       const q = demoQuestion(question);
       const Game = Q().gameOf(q);
       const game = Game ? Game.start(q, [ME.id, BOTS[0].id], Date.now(), () => 0.9) : null; // wie die Handy-Demo (gleiche Reihenfolge)
-      R().renderPresent(q, root.querySelector('.presenter'), { players: PLAYERS, answers: {}, game, role: 'spectator', stage: 0 });
+      R().renderPresent(q, presenter, { players: PLAYERS, answers: {}, game, role: 'spectator', stage: 0 });
     } catch (error) {
-      root.querySelector('.presenter').innerHTML = `<div class="empty-state">Beamer-Vorschau nicht verfügbar (${esc(error.message)})</div>`;
+      presenter.innerHTML = `<div class="empty-state">Beamer-Vorschau nicht verfügbar (${esc(error.message)})</div>`;
     }
-    requestAnimationFrame(() => fit(root));
-    setTimeout(() => fit(root), 500);
+    const fitStage = () => {
+      if (!wrap.isConnected) { ro?.disconnect(); return; }
+      const k = stageScale(wrap.clientWidth, wrap.clientHeight);
+      stage.style.transform = `scale(${k})`;
+      // wie am echten Beamer: passt der Inhalt nicht in 1080 px, wird er verkleinert (nie gescrollt)
+      const main = stage.querySelector('main');
+      main.style.transform = ''; main.style.width = '';
+      const over = main.scrollHeight / Math.max(1, stage.clientHeight - 2 * 40);
+      if (over > 1) { const f = 1 / over; main.style.transform = `scale(${f})`; main.style.width = `${100 / f}%`; }
+    };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fitStage) : null;
+    ro?.observe(wrap);
+    requestAnimationFrame(fitStage);
+    setTimeout(fitStage, 500);
+    wrap.querySelectorAll('img').forEach(img => img.addEventListener('load', fitStage));
   }
+  /** Verkleinerung der 1920×1080-Bühne für einen Rahmen (ohne DOM, getestet) */
+  const stageScale = (w, h) => Math.max(0.05, Math.min((Number(w) || 0) / STAGE_W, (Number(h) || Infinity) / STAGE_H));
 
-  window.SylasphereModeDemo = { examples, renderPreview, mountDemo, renderBeamer, fit };
+  window.SylasphereModeDemo = { examples, renderPreview, mountDemo, renderBeamer, fit, stageScale, STAGE_W, STAGE_H };
 })();

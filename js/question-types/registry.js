@@ -113,7 +113,7 @@
       script.onerror = () => reject(new Error(`Spielmodus-Datei konnte nicht geladen werden: ${file}`));
       doc.head.append(script);
     });
-    return Promise.all(['kit.js', ...TYPE_FILES.map(file => `types/${file}.js`)].map(loadScript)).then(() => {
+    return Promise.all(['kit.js', 'zoom.js', ...TYPE_FILES.map(file => `types/${file}.js`)].map(loadScript)).then(() => {
       const missing = TYPE_FILES.filter(file => !types.has(file));
       if (missing.length) console.warn('Fragetypen nicht registriert (Dateiname ≠ type?):', missing.join(', '));
     });

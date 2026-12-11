@@ -8,7 +8,13 @@
    * (bei exakt gleich großen Kreisen alle Gleichen). Kreisgröße frei – auch übers ganze Bild.
    * Antwort: { x, y, rad, r } – Mittelpunkt in % der Bildbreite/-höhe, Radius in % der Bildbreite, r = Höhe/Breite.
    */
-  const RAD_MIN = 1, RAD_MAX = 100;
+  // v52: Untergrenze relativ zum Bild (0,25 % der Bildbreite) – im Zoom lassen sich sehr kleine Kreise ziehen
+  const RAD_MIN = 0.25, RAD_MAX = 100;
+  /** Regler 0…1000 logarithmisch: feine Schritte bei kleinen Kreisen */
+  const SLIDER = 1000;
+  const radFromSlider = v => Number((RAD_MIN * Math.pow(RAD_MAX / RAD_MIN, Kit.clamp(Number(v) || 0, 0, SLIDER) / SLIDER)).toFixed(2));
+  const sliderFromRad = r => Math.round(Math.log(Kit.clamp(Number(r) || 15, RAD_MIN, RAD_MAX) / RAD_MIN) / Math.log(RAD_MAX / RAD_MIN) * SLIDER);
+  const fmtRad = r => { const n = Number(r); return (n < 1 ? n.toFixed(2) : n < 10 ? n.toFixed(1) : String(Math.round(n))).replace('.', ','); };
   const clamp = Kit.clamp;
   const ratioOf = (q, answer) => (Number(q.imageRatio) > 0 ? Number(q.imageRatio) : (Number(answer?.r) > 0 ? Number(answer.r) : 1));
   const valid = a => a && typeof a === 'object' && Number.isFinite(Number(a.x)) && Number.isFinite(Number(a.y)) && Number(a.rad) > 0;
@@ -21,7 +27,7 @@
     const right = Object.entries(answers || {}).filter(([, rec]) => hits(q, rec?.answer)).map(([id, rec]) => ({ id, rad: Number(rec.answer.rad) }));
     if (!right.length) return { winners: [], best: null, hits: [] };
     const best = Math.min(...right.map(r => r.rad));
-    return { winners: right.filter(r => Math.abs(r.rad - best) < 0.05).map(r => r.id), best, hits: right.map(r => r.id) };
+    return { winners: right.filter(r => Math.abs(r.rad - best) < 0.005).map(r => r.id), best, hits: right.map(r => r.id) };
   }
 
   function stageWithImage(q, readOnly) {
@@ -84,12 +90,12 @@
       if (!valid(answer)) return { points: 0, detail: 'Kein Kreis gesetzt' };
       const hit = hits(q, answer);
       const won = result?.winners ? result.winners.map(String).includes(String(playerId)) : hit;
-      const size = `Kreis ${Number(Number(answer.rad).toFixed(1))} %`;
+      const size = `Kreis ${fmtRad(answer.rad)} %`;
       return { points: won ? base : 0, detail: won ? `🏆 Kleinster Treffer · ${size}` : hit ? `Treffer, aber ein kleinerer Kreis war besser · ${size}` : `Daneben · ${size}` };
     },
-    solutionText: (q, result) => (result?.winners?.length ? `Zielpunkt markiert · kleinster Treffer ${Number(Number(result.best).toFixed(1))} %` : 'Zielpunkt markiert'),
+    solutionText: (q, result) => (result?.winners?.length ? `Zielpunkt markiert · kleinster Treffer ${fmtRad(result.best)} %` : 'Zielpunkt markiert'),
     moderatorSolution: () => ({ text: 'Grün markiert auf dem Bild' }),
-    answerLabel: (q, a) => (valid(a) ? `Kreis ${Number(Number(a.rad).toFixed(1))} %` : 'Kein Kreis'),
+    answerLabel: (q, a) => (valid(a) ? `Kreis ${fmtRad(a.rad)} %` : 'Kein Kreis'),
     mark: (q, a) => (valid(a) ? { x: Number(a.x), y: Number(a.y), rad: Number(a.rad) } : null),
 
     present(q, container, ctx) {
@@ -103,11 +109,24 @@
         // große Kreise zuerst, damit kleine oben liegen
         const list = (ctx.result?.entries || []).filter(e => e.mark && Number(e.mark.rad) > 0).sort((a, b) => b.mark.rad - a.mark.rad);
         list.forEach(e => { const id = String(e.playerId); stage.append(circle(e.mark, won.has(id) ? 'is-winner' : hitSet.has(id) ? 'is-hit' : 'is-miss')); });
+        // v52: sehr kleine Kreise → Beamer zeigt automatisch einen Ausschnitt um die Lösung (Schilder-Abstände passen sich an)
+        const rads = list.map(e => Number(e.mark.rad));
+        const s = window.SylasphereZoom?.revealScale(Number(ctx.result?.best) > 0 ? Number(ctx.result.best) : (rads.length ? Math.min(...rads) : 0)) || 1;
         // Namensschilder: liegen zwei Kreismitten nah beieinander, rücken die Schilder auseinander (Namen nie verdeckt)
         const placed = [];
         list.slice().sort((a, b) => a.mark.y - b.mark.y || a.mark.x - b.mark.x).forEach(e => {
-          let { x, y } = e.mark;
-          for (let i = 0; i < 12 && placed.some(p => Math.abs(p.x - x) < 13 && Math.abs(p.y - y) < 15); i++) y = y + 15 > 97 ? y - 30 : y + 15;
+          // sichtbarer Bereich (beim Ausschnitt nur ein Teil des Bildes) – Schilder bleiben darin
+          const view = s > 1 && window.SylasphereZoom ? window.SylasphereZoom.focusView(q.targetX, q.targetY, s) : { s: 1, x: 0, y: 0 };
+          const lo = { x: -view.x / s + 6 / s, y: -view.y / s + 6 / s }, hi = { x: (100 - view.x) / s - 6 / s, y: (100 - view.y) / s - 17 / s }; // Schild reicht ~15 % unter den Anker
+          const free = (x, y) => !placed.some(p => Math.abs(p.x - x) < 14 / s && Math.abs(p.y - y) < 20 / s);
+          const x = Kit.clamp(e.mark.x, lo.x, hi.x);
+          const base = Kit.clamp(e.mark.y + (s > 1 ? 9 / s : 0), lo.y, hi.y); // im Ausschnitt unter die (kleinen) Kreise, damit sie sichtbar bleiben
+          let y = base;
+          // abwechselnd darunter/darüber ausweichen, nie aus dem sichtbaren Bereich
+          for (let i = 1; i < 16 && !free(x, y); i++) {
+            const cand = base + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 20 / s;
+            if (cand >= lo.y && cand <= hi.y) y = cand;
+          }
           placed.push({ x, y });
           const id = String(e.playerId);
           const pin = Kit.el('span', `hotspot-pin${won.has(id) ? ' is-hit' : ''}`);
@@ -116,6 +135,7 @@
           stage.append(pin);
         });
         stage.append(target(q));
+        if (s > 1) { window.SylasphereZoom.focus(stage, q.targetX, q.targetY, s); wrap.append(stage, Kit.el('div', 'present-note zoom-note', `🔍 Ausschnitt um die Lösung · ${String(s.toFixed(1)).replace('.', ',')}×`)); container.replaceChildren(wrap); return; }
       }
       wrap.append(stage);
       if (!ctx.reveal) wrap.append(Kit.el('div', 'present-note', '◎ Zieht euren Kreis – der kleinste richtige gewinnt'));
@@ -140,29 +160,49 @@
         if (answer) mine.classList.add(won ? 'is-winner' : hits(q, answer) ? 'is-hit' : 'is-miss');
         stage.append(target(q));
       }
-      const size = document.createElement('input'); size.type = 'range'; size.className = 'range pinpoint-size'; size.min = String(RAD_MIN); size.max = String(RAD_MAX); size.step = '0.5';
-      size.value = String(answer?.rad ?? 15); size.setAttribute('aria-label', 'Kreisgröße'); size.disabled = Boolean(ctx.readOnly);
+      const size = document.createElement('input'); size.type = 'range'; size.className = 'range pinpoint-size'; size.min = '0'; size.max = String(SLIDER); size.step = '1';
+      size.value = String(sliderFromRad(answer?.rad ?? 15)); size.setAttribute('aria-label', 'Kreisgröße'); size.disabled = Boolean(ctx.readOnly);
       const out = Kit.el('span', 'field-hint pinpoint-size-out');
-      const sync = () => { out.textContent = answer ? `${Number(answer.rad).toFixed(1).replace('.', ',')} % der Bildbreite` : 'Erst ins Bild tippen'; };
+      const sync = () => { out.textContent = answer ? `${fmtRad(answer.rad)} % der Bildbreite` : 'Erst ins Bild tippen'; };
       const send = () => { draw(); sync(); ctx.onAnswer?.(answer ? { x: answer.x, y: answer.y, rad: answer.rad, r: Number(ratio().toFixed(4)) } : null); };
+      let zoom = null;
       if (!ctx.readOnly) {
-        stage.tabIndex = 0; stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', 'Kreismitte im Bild setzen');
-        stage.addEventListener('pointerup', event => {
-          const rect = stage.getBoundingClientRect();
-          answer = {
-            x: Number(clamp((event.clientX - rect.left) / rect.width * 100, 0, 100).toFixed(2)),
-            y: Number(clamp((event.clientY - rect.top) / rect.height * 100, 0, 100).toFixed(2)),
-            rad: Number(size.value) || 15
-          };
-          send();
-        });
-        size.addEventListener('input', () => { if (answer) { answer.rad = clamp(Number(size.value) || 15, RAD_MIN, RAD_MAX); send(); } else sync(); });
+        stage.tabIndex = 0; stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', 'Kreismitte im Bild setzen (zwei Finger zoomen)');
+        size.addEventListener('input', () => { if (answer) { answer.rad = Kit.clamp(radFromSlider(size.value), RAD_MIN, RAD_MAX); send(); } else sync(); });
       }
+      // v52: Zoom + Lupe. Punkt setzen/ziehen, am Kreisrand ziehen = Größe ändern. Alles bleibt in % des Bildes.
+      const hist = [];
+      const onPoint = (pt, phase) => {
+        if (phase === 'undo') { if (hist.length) { answer = hist.pop(); send(); } return; }
+        if (phase === 'start') { hist.push(answer ? Object.assign({}, answer) : null); if (hist.length > 3) hist.shift(); }
+        if (!pt) return;
+        if (phase === 'resize' || phase === 'resize-end' || (phase === 'start' && answer && resizing)) {
+          if (!answer) return;
+          const rad = Math.hypot(pt.x - answer.x, (pt.y - answer.y) * ratio());
+          answer.rad = Number(Kit.clamp(rad, RAD_MIN, RAD_MAX).toFixed(2));
+          size.value = String(sliderFromRad(answer.rad));
+        } else {
+          answer = { x: Number(pt.x.toFixed(2)), y: Number(pt.y.toFixed(2)), rad: answer?.rad ?? (radFromSlider(size.value) || 15) };
+        }
+        if (phase === 'end' || phase === 'resize-end') send(); else { draw(); sync(); }
+      };
+      let resizing = false;
+      const hitTest = (pt, pxPct) => {
+        resizing = false;
+        if (!answer) return null;
+        const d = Math.hypot(pt.x - answer.x, (pt.y - answer.y) * ratio()) * pxPct; // Abstand in Bildschirm-Pixeln
+        const rim = answer.rad * pxPct;
+        if (rim > 34 && Math.abs(d - rim) < 22) { resizing = true; return 'resize'; }
+        if (d < 26) return 'move';
+        return null;
+      };
       draw(); sync();
+      if (window.SylasphereZoom) zoom = window.SylasphereZoom.attach(stage, { key: `${q.id || ''}:${ctx.reveal ? 'r' : 'q'}`, readOnly: Boolean(ctx.readOnly), onPoint, hitTest });
       const controls = Kit.el('label', 'field-group pinpoint-controls');
       controls.append(Kit.el('span', 'field-label', '◎ Kreisgröße – klein = mutig'), size, out);
       wrap.append(stage);
-      if (!ctx.reveal) wrap.append(controls, Kit.el('p', 'question-hint', `◎ ${Kit.modeText('pinpoint')}`));
+      if (zoom) wrap.append(zoom.controls);
+      if (!ctx.reveal) wrap.append(controls, Kit.el('p', 'question-hint', `◎ ${Kit.modeText('pinpoint')} Zwei Finger zoomen, am Kreisrand ziehen ändert die Größe.`));
       container.replaceChildren(wrap);
     },
 
@@ -188,17 +228,21 @@
         if (src && preview.getAttribute('src') !== src) preview.src = src;
       };
       image.addEventListener('input', e => { q.image = e.target.value; sync(); ui.queueSave(); });
-      stage.addEventListener('pointerup', event => {
+      // v52: Zielpunkt mit Zoom + Lupe setzen (genauer als bisher, Werte in % des Bildes)
+      const before = [];
+      const zoom = window.SylasphereZoom?.attach(stage, { onPoint: (pt, phase) => {
         if (!preview.getAttribute('src')) return;
-        const rect = stage.getBoundingClientRect();
-        q.targetX = Number(clamp((event.clientX - rect.left) / Math.max(1, rect.width) * 100, 0, 100).toFixed(1));
-        q.targetY = Number(clamp((event.clientY - rect.top) / Math.max(1, rect.height) * 100, 0, 100).toFixed(1));
-        sync(); ui.queueSave();
-      });
+        if (phase === 'start') before.push([q.targetX, q.targetY]);
+        if (phase === 'undo') { const b = before.pop(); if (b) { [q.targetX, q.targetY] = b; sync(); ui.queueSave(); } return; }
+        if (!pt) return;
+        q.targetX = Number(pt.x.toFixed(2)); q.targetY = Number(pt.y.toFixed(2)); sync();
+        if (phase === 'end') ui.queueSave();
+      } });
       sync();
-      box.append(div('editor-help', 'Klicke oder tippe auf den Zielpunkt. Die Spieler ziehen einen Kreis darum – nur der kleinste Kreis, der den Punkt enthält, bekommt die Punkte.'), stage);
+      box.append(div('editor-help', 'Klicke oder tippe auf den Zielpunkt (zum Zoomen: Strg + Mausrad, zwei Finger oder die Knöpfe). Die Spieler ziehen einen Kreis darum – nur der kleinste Kreis, der den Punkt enthält, bekommt die Punkte.'), stage);
+      if (zoom) box.append(zoom.controls);
     }
   });
 
-  window.SylaspherePinpoint = { winners, hits, distance }; // für Tests
+  window.SylaspherePinpoint = { winners, hits, distance, radFromSlider, sliderFromRad, fmtRad, RAD_MIN, RAD_MAX }; // für Tests
 })();

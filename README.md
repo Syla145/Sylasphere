@@ -204,8 +204,8 @@ Alle Spielmodi mit Erklärung und spielbarer Demo stehen auf **`spielmodi.html`*
 | ⇄ | Zuordnen | Paare bilden, zum Beispiel Land ↔ Hauptstadt |
 | ✍ | Lückentext | Wort eintippen, der Moderator bestätigt (Rechtschreibung ist egal) |
 | ✎ | Fight List | Möglichst viele passende Begriffe sammeln. Jeder Treffer bringt die „Punkte je Treffer“ (optional mit Höchstpunkten). Das System zählt die Treffer, auch mit kleinen Tippfehlern, und du kannst die Zahl pro Spieler anpassen |
-| ⌖ | Hotspot | Auf einem Bild die gesuchte Stelle treffen |
-| ◎ | Punktlandung | Wie Hotspot, aber jeder zieht einen Kreis um die vermutete Stelle (Größe frei, auch übers ganze Bild). Nur der kleinste Kreis, der den Zielpunkt enthält, bekommt die Punkte |
+| ⌖ | Hotspot | Auf einem Bild die gesuchte Stelle treffen (ab v52 mit Zoom: zwei Finger, Doppeltipp, Knöpfe, Lupe) |
+| ◎ | Punktlandung | Wie Hotspot, aber jeder zieht einen Kreis um die vermutete Stelle (Größe frei, auch übers ganze Bild). Nur der kleinste Kreis, der den Zielpunkt enthält, bekommt die Punkte. Ab v52 mit Zoom und Lupe, Kreise bis 0,25 % der Bildbreite |
 | 🎚️ | Wavelength | Zwei Pole (z. B. kalt ↔ heiß), ein Begriff und eine geheime Zielposition: Alle drehen den Zeiger, Zonen 4 / 3 / 2 / 0 (Breite einstellbar). Zeiger am Beamer erst bei der Auflösung |
 | ▥ | Publikums-Duell | Die häufigste Umfrage-Antwort finden |
 | ◎ | Dilemma | Punkte für die Antwort der Mehrheit – nur ab 2 Stimmen; wählen alle unterschiedlich, gibt es „Keine Mehrheit“ und 0 Punkte |

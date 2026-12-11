@@ -91,6 +91,9 @@
           pin.innerHTML = Kit.pinHTML(Kit.playerOf(ctx.players, e.playerId));
           stage.append(pin);
         });
+        // v52: sehr kleiner Zielbereich → Beamer zeigt automatisch einen Ausschnitt um die Lösung
+        const s = window.SylasphereZoom?.revealScale(Number(q.radius)) || 1;
+        if (s > 1) { window.SylasphereZoom.focus(stage, q.targetX, q.targetY, s); wrap.append(stage, el('div', 'present-note zoom-note', `🔍 Ausschnitt um die Lösung · ${String(s.toFixed(1)).replace('.', ',')}×`)); container.replaceChildren(wrap); return; }
       }
       wrap.append(stage);
       container.replaceChildren(wrap);
@@ -128,19 +131,28 @@
         target.style.left = `${q.targetX}%`; target.style.top = `${q.targetY}%`;
         stage.append(zone, target);
       }
-      if (!ctx.readOnly) {
-        stage.tabIndex = 0; stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', 'Zielpunkt im Bild auswählen');
-        stage.addEventListener('pointerup', event => {
-          const rect = stage.getBoundingClientRect();
-          const point = {
-            x: Number(Kit.clamp((event.clientX - rect.left) / rect.width * 100, 0, 100).toFixed(2)),
-            y: Number(Kit.clamp((event.clientY - rect.top) / rect.height * 100, 0, 100).toFixed(2)),
-            r: Number(ratioOf().toFixed(4))
-          };
-          placeAnswer(point); ctx.onAnswer?.(point);
-        });
-      }
-      wrap.append(stage, el('p', 'question-hint', ctx.reveal ? '⌖ Der Zielbereich ist eingeblendet.' : `⌖ ${Kit.modeText('hotspot')}`));
+      // v52: Zoom (zwei Finger, Doppeltipp, Knöpfe) + Lupe beim Setzen/Ziehen; Punkt bleibt in % des Bildes
+      let zoom = null;
+      if (!ctx.readOnly) { stage.tabIndex = 0; stage.setAttribute('role', 'button'); stage.setAttribute('aria-label', 'Zielpunkt im Bild auswählen (zwei Finger zoomen)'); }
+      const hist = [];
+      const onPoint = (pt, phase) => {
+        if (phase === 'undo') {
+          if (!hist.length) return;
+          const prev = hist.pop();
+          if (prev) { placeAnswer(prev); ctx.onAnswer?.(prev); } else { answer = null; answerMarker.hidden = true; ctx.onAnswer?.(null); }
+          return;
+        }
+        if (phase === 'start') { hist.push(answer && Number.isFinite(answer.x) ? Object.assign({}, answer) : null); if (hist.length > 3) hist.shift(); }
+        if (!pt) return;
+        const point = { x: Number(pt.x.toFixed(2)), y: Number(pt.y.toFixed(2)), r: Number(ratioOf().toFixed(4)) };
+        placeAnswer(point);
+        if (phase === 'end') ctx.onAnswer?.(point);
+      };
+      const hitTest = (pt, pxPct) => (answer && Number.isFinite(answer.x) && Math.hypot(pt.x - answer.x, (pt.y - answer.y) * ratioOf()) * pxPct < 26 ? 'move' : null);
+      if (window.SylasphereZoom) zoom = window.SylasphereZoom.attach(stage, { key: `${q.id || ''}:${ctx.reveal ? 'r' : 'q'}`, readOnly: Boolean(ctx.readOnly), onPoint, hitTest });
+      wrap.append(stage);
+      if (zoom) wrap.append(zoom.controls);
+      wrap.append(el('p', 'question-hint', ctx.reveal ? '⌖ Der Zielbereich ist eingeblendet.' : `⌖ ${Kit.modeText('hotspot')} Zwei Finger oder Doppeltipp zoomen.`));
       container.replaceChildren(wrap);
     },
 
@@ -190,15 +202,20 @@
       updateNumber('targetY', yInput, 0, 100);
       updateNumber('radius', radiusInput, 1, 50);
       image.addEventListener('input', e => { q.image = e.target.value; syncPreview(); ui.queueSave(); });
-      stage.addEventListener('pointerup', event => {
+      // v52: Zielpunkt mit Zoom + Lupe setzen
+      const before = [];
+      const zoom = window.SylasphereZoom?.attach(stage, { onPoint: (pt, phase) => {
         if (!previewImage.getAttribute('src')) return;
-        const rect = stage.getBoundingClientRect();
-        q.targetX = Number(Kit.clamp((event.clientX - rect.left) / Math.max(1, rect.width) * 100, 0, 100).toFixed(1));
-        q.targetY = Number(Kit.clamp((event.clientY - rect.top) / Math.max(1, rect.height) * 100, 0, 100).toFixed(1));
-        xInput.value = q.targetX; yInput.value = q.targetY; syncPreview(); ui.queueSave();
-      });
+        if (phase === 'start') before.push([q.targetX, q.targetY]);
+        if (phase === 'undo') { const b = before.pop(); if (b) { [q.targetX, q.targetY] = b; xInput.value = q.targetX; yInput.value = q.targetY; syncPreview(); ui.queueSave(); } return; }
+        if (!pt) return;
+        q.targetX = Number(pt.x.toFixed(1)); q.targetY = Number(pt.y.toFixed(1));
+        xInput.value = q.targetX; yInput.value = q.targetY; syncPreview();
+        if (phase === 'end') ui.queueSave();
+      } });
       syncPreview();
-      box.append(div('editor-help', 'Zielpunkt direkt im Bild setzen: Klicke oder tippe auf die gesuchte Position. Den Radius kannst du darunter feinjustieren.'), stage);
+      box.append(div('editor-help', 'Zielpunkt direkt im Bild setzen: Klicke oder tippe auf die gesuchte Position (zoomen: Strg + Mausrad, zwei Finger oder die Knöpfe). Den Radius kannst du darunter feinjustieren.'), stage);
+      if (zoom) box.append(zoom.controls);
     },
 
     stats: {

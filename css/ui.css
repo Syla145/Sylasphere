@@ -187,3 +187,30 @@ html[data-motion="reduced"] .btn:active,html[data-motion="reduced"] .home-conten
 .lib-actions .lib-row{flex:1 1 100%}
 .ed-copy-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 8px 8px 14px;border:1px solid rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.10);font-weight:600}
 .ed-copy-notice .btn{min-width:44px;min-height:44px}
+
+/* v52: Bild-Zoom für Punktlandung/Hotspot (js/question-types/zoom.js) – nur die Ansicht wird gezoomt */
+.zoom-layer{position:relative;transform-origin:0 0;will-change:transform}
+.hotspot-stage.is-zoomable{touch-action:none;-webkit-touch-callout:none;user-select:none;overscroll-behavior:contain}
+.hotspot-stage.is-zoomed{cursor:grab}
+.zoom-layer .hotspot-marker,.zoom-loupe .hotspot-marker{transform:translate(-50%,-50%) scale(var(--inv,1))}
+.zoom-layer .hotspot-pin,.zoom-loupe .hotspot-pin{scale:var(--inv,1);transform-origin:50% 17px}
+.zoom-layer .pinpoint-circle,.zoom-loupe .pinpoint-circle{border-width:calc(3px * var(--inv,1))}
+.zoom-layer .pinpoint-circle.is-winner,.zoom-loupe .pinpoint-circle.is-winner{border-width:calc(4px * var(--inv,1))}
+.zoom-layer .hotspot-zone,.zoom-loupe .hotspot-zone{border-width:calc(2px * var(--inv,1))}
+.zoom-controls{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.zoom-controls .zoom-btn{min-width:44px;min-height:44px;padding:8px 12px;font-size:1.1rem;font-weight:700}
+.zoom-controls .zoom-btn:last-child{margin-left:auto;font-size:.92rem}
+.zoom-level{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
+.zoom-loupe{position:fixed;z-index:9999;width:128px;height:128px;border-radius:50%;overflow:hidden;pointer-events:none;background:var(--bg-deep);border:3px solid var(--text);box-shadow:0 10px 30px rgba(var(--shadow-rgb),.55)}
+.zoom-loupe>.zoom-layer img{display:block;width:100%;height:100%;max-height:none}
+.zoom-loupe::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 0 1px rgba(var(--shadow-rgb),.6)}
+.hotspot-stage.is-focus{cursor:default}
+.zoom-note{margin-top:6px}
+@media (hover:hover){.hotspot-stage.is-zoomable:not(.is-zoomed) .zoom-layer{cursor:crosshair}}
+
+/* v52: Editor-Vorschau – echte 1920×1080-Bühne, gleichmäßig verkleinert (nie abgeschnitten, nie gescrollt) */
+.preview-stage-wrap{position:relative;width:min(100%, calc((calc(100*var(--vh,1vh)) - 230px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.preview-stage{--vw:19.2px;--vh:10.8px;position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;box-sizing:border-box;padding:40px 24px;display:flex;flex-direction:column;background:var(--page-bg,none),var(--bg);pointer-events:none}
+.preview-stage>main{flex:1;min-height:0;display:flex;flex-direction:column;transform-origin:0 0}
+.preview-stage .beamer{flex:1;min-height:0}
+.preview-stage .beamer-grid{grid-template-columns:1fr}

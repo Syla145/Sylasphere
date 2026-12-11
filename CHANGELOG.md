@@ -1,5 +1,15 @@
 # Sylasphere – Changelog
 
+## v52 – Zoom für Punktlandung und Hotspot, Editor-Vorschau in voller Größe
+- **Zoom am Handy und im Editor-Test (Punktlandung, Hotspot):** zwei Finger zoomen (bis 4×) und verschieben, mit einem Finger verschieben, wenn gezoomt ist, Doppeltipp = 2× an dieser Stelle. Darunter die Knöpfe „−“, „+“ und „⤢ Ganzes Bild“ (≥ 44 px). Am PC zoomt Strg + Mausrad. Die Seite selbst zoomt und scrollt dabei nicht mit.
+- **Lupe:** Beim Setzen oder Ziehen von Punkt bzw. Kreis erscheint über dem Finger ein vergrößerter Ausschnitt mit Fadenkreuz.
+- **Punktlandung:** Den eigenen Punkt kann man verschieben, am Kreisrand ziehen ändert die Größe. Der Kreis darf jetzt bis 0,25 % der Bildbreite klein sein (bisher 1 %); der Regler ist dafür feiner bei kleinen Kreisen. „Kleiner/Größer“ im Casino-Design passen sich an.
+- **Wertung unverändert:** Positionen und Kreisgrößen bleiben in % des Bildes – Zoom ändert nur die Ansicht.
+- **Beamer zoomt nicht mit.** Bei der Auflösung zeigt er automatisch einen Ausschnitt um die Lösung, wenn die Kreise bzw. der Zielbereich sehr klein sind („🔍 Ausschnitt um die Lösung · 2,5×“).
+- **Editor:** Zielpunkt setzen ebenfalls mit Zoom und Lupe.
+- **Editor-Vorschau „So sieht es im Spiel aus“:** Der Beamer wird als echte 1920×1080-Bühne gezeigt und gleichmäßig in das Vorschau-Feld verkleinert – komplett sichtbar, nichts abgeschnitten, kein Scrollen; passt sich der Fenstergröße an.
+- Technik: `js/question-types/zoom.js` (`SylasphereZoom`: Rechnung `clampView`/`zoomAt`/`focusView`/`revealScale` ohne DOM, `attach` = Gesten/Knöpfe/Lupe, `focus` = fester Ausschnitt), geladen über die Registry. Neuer Test: `tests/v52-zoom.js`.
+
 ## v51 – Beispiele veröffentlichen
 - **Bibliothek (Admins):** Bei eigenen Quizzen gibt es „📢 Als Beispiel veröffentlichen“. Veröffentlichte Quizze tragen „📢 veröffentlicht“ und haben „📢 Neu veröffentlichen“ und „Zurückziehen“. Zurückziehen löscht nur das Beispiel, dein Quiz bleibt.
 - **Kopie zum Zeitpunkt der Veröffentlichung:** Das Beispiel ist eine Kopie. Änderst du später dein Original, bleibt das Beispiel gleich, bis du erneut veröffentlichst.

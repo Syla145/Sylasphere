@@ -177,7 +177,7 @@
     if (!size || ctx.readOnly || ctx.reveal) return;
     const row = document.createElement('div'); row.className = 'czm-pin-btns';
     const nudge = d => { size.value = String(Math.min(Number(size.max), Math.max(Number(size.min), Number(size.value) + d))); size.dispatchEvent(new Event('input', { bubbles: true })); };
-    [['Kleiner', () => nudge(-2)], ['Größer', () => nudge(2)], ['Neu', () => { ctx.onAnswer?.(null); pinpointPhone(q, container, Object.assign({}, ctx, { currentAnswer: null })); }]].forEach(([label, fn]) => {
+    [['Kleiner', () => nudge(-60)], ['Größer', () => nudge(60)], ['Neu', () => { ctx.onAnswer?.(null); pinpointPhone(q, container, Object.assign({}, ctx, { currentAnswer: null })); }]].forEach(([label, fn]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn czm-step'; b.textContent = label; b.addEventListener('click', fn); row.append(b);
     });
     container.querySelector('.pinpoint-controls')?.after(row);
