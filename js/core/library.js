@@ -84,11 +84,25 @@
     };
   }
 
+  /** v51: Eintrag für ein veröffentlichtes Beispiel (Firestore publicExamples/<id>) */
+  function publicItem(entry, played = {}) {
+    const key = `pub:${entry.id}`;
+    const modes = Array.isArray(entry.modes) ? entry.modes : String(entry.modes || '').split(',').filter(Boolean);
+    return {
+      key, id: entry.id, source: 'public', title: String(entry.title || 'Ohne Titel'), description: String(entry.description || ''),
+      questions: num(entry.questionCount), minutes: num(entry.minutes), modes, cover: String(entry.cover || ''), theme: String(entry.theme || ''),
+      author: String(entry.author || ''), publishedAt: num(entry.publishedAt),
+      updatedAt: 0, playedAt: num(played[key])
+    };
+  }
+  /** Beispiel = Repo-Datei (data/) oder veröffentlichtes Beispiel */
+  const isExample = item => item?.source === 'example' || item?.source === 'public';
+
   /** Suche (Titel, Beschreibung) + Filter 'all' | 'mine' | 'examples'; eigene zuerst, dann zuletzt gespielt/bearbeitet */
   function filterItems(items, { query = '', filter = 'all' } = {}) {
     const q = String(query || '').trim().toLocaleLowerCase('de');
     return (items || [])
-      .filter(it => filter === 'all' || (filter === 'mine' ? it.source === 'mine' : it.source === 'example'))
+      .filter(it => filter === 'all' || (filter === 'mine' ? it.source === 'mine' : isExample(it)))
       .filter(it => !q || `${it.title} ${it.description}`.toLocaleLowerCase('de').includes(q))
       .sort((a, b) => (a.source === b.source ? 0 : a.source === 'mine' ? -1 : 1) || Math.max(b.playedAt, b.updatedAt) - Math.max(a.playedAt, a.updatedAt));
   }
@@ -110,22 +124,34 @@
   }
 
   /** Karten-HTML. primary: 'start' (Moderator) oder 'edit' (Editor) */
-  function cardHTML(item, { primary = 'start' } = {}) {
+  function cardHTML(item, { primary = 'start', canPublish = false } = {}) {
     const icons = Quiz()?.TYPE_ICONS || {};
     const labels = Quiz()?.TYPE_LABELS || {};
     const modes = item.modes.slice(0, MAX_MODES).map(t => `<span title="${esc(labels[t] || t)}">${esc(icons[t] || '•')}</span>`).join('') + (item.modes.length > MAX_MODES ? `<i title="${esc(item.modes.slice(MAX_MODES).map(t => labels[t] || t).join(', '))}">+${item.modes.length - MAX_MODES}</i>` : '');
     const meta = [
       item.questions ? `${item.questions} ${item.questions === 1 ? 'Frage' : 'Fragen'}` : '',
       item.minutes ? `⏱ ~${item.minutes} Min` : '',
-      item.playedAt ? `▶ gespielt ${when(item.playedAt)}` : item.updatedAt ? `✎ bearbeitet ${when(item.updatedAt)}` : ''
+      item.playedAt ? `▶ gespielt ${when(item.playedAt)}` : item.updatedAt ? `✎ bearbeitet ${when(item.updatedAt)}` : item.publishedAt ? `📢 ${when(item.publishedAt)}` : ''
     ].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
     const mine = item.source === 'mine';
     const startBtn = `<button type="button" class="btn ${primary === 'start' ? 'btn--primary lib-grow' : ''}" data-lib="start" title="Starten">▶${primary === 'start' ? ' Starten' : ''}</button>`;
-    const editBtn = `<button type="button" class="btn ${primary === 'edit' ? 'btn--primary lib-grow' : ''}" data-lib="edit" title="Bearbeiten">✎${primary === 'edit' ? ' Bearbeiten' : ''}</button>`;
-    const actions = (primary === 'edit' ? editBtn + startBtn : startBtn + editBtn)
-      + `<button type="button" class="btn" data-lib="duplicate" title="Duplizieren">⧉</button>`
-      + (mine ? `<button type="button" class="btn btn--danger" data-lib="delete" title="Löschen">🗑</button>` : '');
-    return `<article class="lib-card" data-key="${esc(item.key)}"><div class="lib-cover" style="${esc(coverStyle(item))}"><span class="lib-tag">${mine ? '☁️ Meins' : '📁 Beispiel'}</span><div class="lib-modes">${modes}</div></div><div class="lib-body"><h3>${esc(item.title)}</h3>${item.description ? `<p>${esc(item.description)}</p>` : ''}<div class="lib-meta">${meta}</div><div class="lib-actions">${actions}</div></div></article>`;
+    const example = isExample(item);
+    // v51: Beispiele werden nie selbst verändert – Bearbeiten öffnet eine Kopie
+    const editBtn = example
+      ? `<button type="button" class="btn ${primary === 'edit' ? 'btn--primary lib-grow' : 'lib-row'}" data-lib="edit" title="Als Kopie bearbeiten – das Beispiel bleibt unverändert">✎ Als Kopie bearbeiten</button>`
+      : `<button type="button" class="btn ${primary === 'edit' ? 'btn--primary lib-grow' : ''}" data-lib="edit" title="Bearbeiten">✎${primary === 'edit' ? ' Bearbeiten' : ''}</button>`;
+    // v51: Admins veröffentlichen eigene Quizze als Beispiel
+    const publish = mine && canPublish
+      ? (item.published
+        ? `<button type="button" class="btn lib-pub" data-lib="publish" title="Das Beispiel durch den aktuellen Stand ersetzen">📢 Neu veröffentlichen</button><button type="button" class="btn lib-pub" data-lib="unpublish" title="Beispiel zurückziehen – dein Quiz bleibt erhalten">Zurückziehen</button>`
+        : `<button type="button" class="btn lib-pub" data-lib="publish" title="Eine Kopie als Beispiel für alle angemeldeten Moderatoren veröffentlichen">📢 Als Beispiel veröffentlichen</button>`)
+      : '';
+    const dupBtn = `<button type="button" class="btn" data-lib="duplicate" title="Duplizieren">⧉</button>`;
+    const actions = (primary === 'edit' ? editBtn + startBtn + dupBtn : example ? startBtn + dupBtn + editBtn : startBtn + editBtn + dupBtn)
+      + (mine ? `<button type="button" class="btn btn--danger" data-lib="delete" title="Löschen">🗑</button>` : '')
+      + publish;
+    const tag = mine ? `☁️ Meins${item.published ? ' · 📢 veröffentlicht' : ''}` : item.source === 'public' ? `📁 Beispiel${item.author ? ` · ${item.author}` : ''}` : '📁 Beispiel';
+    return `<article class="lib-card" data-key="${esc(item.key)}"><div class="lib-cover" style="${esc(coverStyle(item))}"><span class="lib-tag">${esc(tag)}</span><div class="lib-modes">${modes}</div></div><div class="lib-body"><h3>${esc(item.title)}</h3>${item.description ? `<p>${esc(item.description)}</p>` : ''}<div class="lib-meta">${meta}</div><div class="lib-actions">${actions}</div></div></article>`;
   }
 
   // ---------- Oberfläche ----------
@@ -153,7 +179,7 @@
       const list = filterItems(ui.items, ui);
       const newCard = options.newCard ? `<button type="button" class="lib-new" data-lib-new><span>＋</span><b>Neues Quiz</b><small>Leer starten – die erste Runde ist schon angelegt</small></button>` : '';
       const empty = ui.loading ? '<p class="microcopy lib-empty">Lade Quizze …</p>' : !list.length ? `<p class="microcopy lib-empty">${ui.query ? 'Kein Quiz passt zur Suche.' : ui.filter === 'mine' ? (window.SylasphereCloud?.available() ? 'Noch keine eigenen Quizze – lege im Editor eins an.' : 'Melde dich mit einem Moderator-Konto an, um eigene Quizze zu sehen.') : 'Keine Quizze gefunden.'}</p>` : '';
-      grid.innerHTML = newCard + list.map(it => cardHTML(it, options)).join('') + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
+      grid.innerHTML = newCard + list.map(it => cardHTML(it, Object.assign({}, options, { canPublish: Boolean(window.SylasphereExamples?.canPublish()) }))).join('') + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
     };
     const renderReports = async () => {
       const R = window.SylasphereReports;
@@ -176,9 +202,12 @@
       const examplesPromise = fetch(`./data/quiz-list.json?cb=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
         .then(list => Promise.all((Array.isArray(list) ? list : list.quizzes || []).map(entry => fetch(`./data/${String(entry.file || '').replace(/^\.\//, '')}`).then(r => r.ok ? r.json() : null).catch(() => null).then(data => exampleItem(entry, data, played)))))
         .catch(error => { errors.push(`Beispiele: ${error.message}`); return []; });
-      const [cloud, examples] = await Promise.all([cloudPromise, examplesPromise]);
-      cloud.forEach(entry => items.push(cloudItem(entry, played)));
-      items.push(...examples);
+      const Ex = window.SylasphereExamples;
+      const publicPromise = Ex?.available() ? Ex.list({ fresh: true }).catch(error => { errors.push(`Veröffentlichte Beispiele: ${Ex.errorText(error)}`); return []; }) : Promise.resolve([]);
+      const [cloud, examples, published] = await Promise.all([cloudPromise, examplesPromise, publicPromise]);
+      const pubIds = new Set(published.map(p => p.id));
+      cloud.forEach(entry => items.push(Object.assign(cloudItem(entry, played), { published: pubIds.has(entry.id) })));
+      items.push(...examples, ...published.map(entry => publicItem(entry, played)));
       ui.items = items; ui.loading = false; ui.error = errors.join(' · ');
       render();
     };
@@ -193,6 +222,8 @@
       else if (action === 'edit') options.onEdit?.(item);
       else if (action === 'duplicate') duplicate(item, btn);
       else if (action === 'delete') remove(item, btn);
+      else if (action === 'publish') publishItem(item, btn);
+      else if (action === 'unpublish') unpublishItem(item, btn);
     });
     async function duplicate(item, btn) {
       const Cloud = window.SylasphereCloud;
@@ -200,7 +231,11 @@
       btn.disabled = true;
       try {
         if (item.source === 'mine') await Cloud.duplicate(item.id);
-        else {
+        else if (item.source === 'public') {
+          const data = await window.SylasphereExamples.load(item.id);
+          if (data?.quiz) data.quiz.title = `${data.quiz.title || item.title} (Kopie)`;
+          await Cloud.save(data);
+        } else {
           const data = await fetch(`./data/${item.file}`).then(r => r.json());
           if (data?.quiz) data.quiz.title = `${data.quiz.title || item.title} (Kopie)`;
           await Cloud.save(data);
@@ -216,9 +251,32 @@
       try { await window.SylasphereCloud.remove(item.id); options.onDeleted?.(item); App()?.toast('Gelöscht.', 'success'); await load(); }
       catch (error) { App()?.toast(window.SylasphereAccount?.errorText?.(error) || error.message, 'error'); btn.disabled = false; }
     }
+    async function publishItem(item, btn) {
+      const Ex = window.SylasphereExamples;
+      if (!Ex?.canPublish() || item.source !== 'mine') return;
+      const again = item.published;
+      if (!confirm(again
+        ? `„${item.title}“ neu veröffentlichen?\n\nDas Beispiel wird durch den aktuellen Stand deines Quiz ersetzt.`
+        : `„${item.title}“ als Beispiel veröffentlichen?\n\nAlle angemeldeten Moderatoren sehen dann eine Kopie (mit Lösungen) unter „📁 Beispiele“. Spätere Änderungen an deinem Quiz bleiben privat, bis du erneut veröffentlichst.`)) return;
+      btn.disabled = true;
+      try {
+        const result = await Ex.publish(item.id);
+        App()?.toast(again ? 'Beispiel aktualisiert.' : 'Als Beispiel veröffentlicht.', 'success');
+        if (result.media.problems.length) App()?.toast(`Achtung: ${result.media.problems.length} Medien-Link(s) können andere evtl. nicht öffnen (${result.media.problems[0].reason}). Bitte die Datei neu hochladen und erneut veröffentlichen.`, 'error');
+        await load();
+      } catch (error) { App()?.toast(Ex.errorText(error), 'error'); btn.disabled = false; }
+    }
+    async function unpublishItem(item, btn) {
+      const Ex = window.SylasphereExamples;
+      if (!Ex?.canPublish()) return;
+      if (!confirm(`Beispiel „${item.title}“ zurückziehen?\n\nDein Quiz in „Meine Quizze“ bleibt unverändert erhalten.`)) return;
+      btn.disabled = true;
+      try { await Ex.unpublish(item.id); App()?.toast('Beispiel zurückgezogen.', 'success'); await load(); }
+      catch (error) { App()?.toast(Ex.errorText(error), 'error'); btn.disabled = false; }
+    }
     load();
     return { reload: load, get items() { return ui.items; }, avail: undefined };
   }
 
-  window.SylasphereLibrary = { estimate, indexFields, cloudItem, exampleItem, filterItems, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
+  window.SylasphereLibrary = { estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
 })();

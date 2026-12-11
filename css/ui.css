@@ -180,3 +180,10 @@ html[data-motion="reduced"] .btn:active,html[data-motion="reduced"] .home-conten
 @media (min-width:1000px) and (max-height:680px){
   .home-main .hero.hero--compact .hero-badge,.home-main .hero.hero--compact p{display:none}
 }
+
+/* v51: Bibliothek – Veröffentlichen-Knöpfe, Editor-Hinweis „Kopie“ */
+.lib-actions{flex-wrap:wrap}
+.lib-actions .lib-pub{flex:1 1 auto}
+.lib-actions .lib-row{flex:1 1 100%}
+.ed-copy-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 8px 8px 14px;border:1px solid rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.10);font-weight:600}
+.ed-copy-notice .btn{min-width:44px;min-height:44px}

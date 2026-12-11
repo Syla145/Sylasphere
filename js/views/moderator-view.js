@@ -253,6 +253,12 @@
         activeKey = value; setQuiz(data, '☁️ Meine Quizze'); showLibrary(false);
         return;
       }
+      if (value.startsWith('pub:')) { // v51: veröffentlichtes Beispiel (Firestore)
+        for (let i = 0; i < 40 && !window.SylasphereExamples?.available(); i++) await new Promise(r => setTimeout(r, 100)); // Anmeldung abwarten
+        const data = await window.SylasphereExamples.load(value.slice(4));
+        activeKey = value; setQuiz(data, '📁 Beispiel'); showLibrary(false);
+        return;
+      }
       const safeFile = value.replace(/^\.\//, '');
       const response = await fetch(`./data/${safeFile}?cb=${Date.now()}`, { cache: 'no-store' });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -1,7 +1,8 @@
 rules_version = '2';
 
-// Sylasphere – Firestore-Regeln, ab v25.1
-// Firestore enthält nur die Liste uploaders/<uid>: Wer darf Dateien hochladen?
+// Sylasphere – Firestore-Regeln, ab v25.1 (v51: veröffentlichte Beispiele)
+// uploaders/<uid>        → Wer darf Dateien hochladen? (pflegt admin.html)
+// publicExamples/<id>    → veröffentlichte Beispiel-Quizze (Kopie + Titel, Beschreibung, Autor, Datum)
 // WICHTIG: DEINE_ADMIN_UID durch deine Konto-ID ersetzen (steht in der Realtime Database unter admins).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -11,6 +12,20 @@ service cloud.firestore {
     match /uploaders/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
       allow write: if isAdmin();
+    }
+    // v51: Beispiele – lesen alle angemeldeten Konten (Google/E-Mail, keine Gäste), schreiben nur Admins
+    match /publicExamples/{id} {
+      allow read: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && id.matches('^[A-Za-z0-9_-]{4,40}$')
+        && request.resource.data.keys().hasOnly(['title', 'description', 'author', 'authorUid', 'publishedAt', 'questionCount', 'minutes', 'modes', 'cover', 'theme', 'json'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() <= 900000
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 160
+        && request.resource.data.authorUid == request.auth.uid;
     }
     match /{document=**} {
       allow read, write: if false;

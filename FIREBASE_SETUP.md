@@ -9,6 +9,21 @@ Die Firebase-Webkonfiguration und die Realtime-Database-URL sind bereits im Proj
 3. Den kompletten Inhalt aus `firebase-database.rules.json` einfügen.
 4. **Publish / Veröffentlichen**.
 
+## Neu in v51: Beispiele veröffentlichen (Firestore)
+
+1. Firebase Console → **Firestore Database** → **Regeln**: den kompletten Inhalt von `firestore.rules` einfügen.
+   **Wichtig:** Wie beim ersten Mal `DEINE_ADMIN_UID` durch deine Konto-ID ersetzen (dieselbe ID wie in der Realtime Database unter `admins`). Am einfachsten: In deinen bisherigen Regeln nur den neuen Block `match /publicExamples/{id} { … }` vor `match /{document=**}` einfügen.
+2. **Veröffentlichen**.
+
+Neu ist nur ein Bereich:
+
+| Pfad | Lesen | Schreiben | Inhalt |
+|---|---|---|---|
+| `publicExamples/<id>` | alle angemeldeten Konten (Google/E-Mail, keine Gäste) | nur Admins (`isAdmin()`) | Kopie des Quiz als JSON-Text (max. 900 000 Zeichen) + Titel, Beschreibung, Autor, Datum, Kennzahlen |
+
+**Realtime Database und Storage bleiben unverändert.** Bilder/Audio aus hochgeladenen Dateien stehen im Quiz als Download-Link mit Token und sind damit für alle lesbar, die das Beispiel spielen – dafür ist keine Storage-Regel nötig. Beim Veröffentlichen warnt die Bibliothek, falls ein Link das nicht erfüllt.
+Ohne die neuen Regeln funktioniert alles wie bisher; nur „Als Beispiel veröffentlichen“ meldet einen Berechtigungsfehler.
+
 ## Neu in v46: Spielberichte („📄 Meine Spiele“)
 
 1. Firebase Console → **Realtime Database** → **Regeln**: den kompletten Inhalt von `firebase-database.rules.json` einfügen → **Veröffentlichen**.

@@ -89,6 +89,7 @@ Die Einrichtung in Firebase steht Schritt für Schritt in **`FIREBASE_SETUP.md`*
 Im **Editor** (`editor.html`):
 
 - **Neues Quiz erstellen** oder ein vorhandenes öffnen. Möglich sind „Meine Quizze“, die Beispiel-Quizze aus `data/` und JSON-Dateien.
+- **Beispiele veröffentlichen (ab v51):** Admins können eigene Quizze in der Bibliothek mit „📢 Als Beispiel veröffentlichen“ für alle angemeldeten Konten freigeben (Kopie zum Zeitpunkt der Veröffentlichung, „Zurückziehen“ jederzeit). Beispiele öffnen sich im Editor immer als Kopie („✎ Als Kopie bearbeiten“).
 - **Aufbau (seit v30):**
   - Links die **Gliederung** mit „⚙️ Quiz“ (Titel, Beschreibung, Standard-Timer/-Punkte, Design, Themen), den Runden (einklappbar) und den Fragen als kompakte Zeilen (Symbol, Textanfang, Punkte, ⚠️ bei Problemen).
   - In der Mitte immer genau **eine** Frage, Runde oder „⚙️ Quiz“.

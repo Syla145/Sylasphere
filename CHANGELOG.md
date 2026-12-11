@@ -1,5 +1,14 @@
 # Sylasphere – Changelog
 
+## v51 – Beispiele veröffentlichen
+- **Bibliothek (Admins):** Bei eigenen Quizzen gibt es „📢 Als Beispiel veröffentlichen“. Veröffentlichte Quizze tragen „📢 veröffentlicht“ und haben „📢 Neu veröffentlichen“ und „Zurückziehen“. Zurückziehen löscht nur das Beispiel, dein Quiz bleibt.
+- **Kopie zum Zeitpunkt der Veröffentlichung:** Das Beispiel ist eine Kopie. Änderst du später dein Original, bleibt das Beispiel gleich, bis du erneut veröffentlichst.
+- **„📁 Beispiele“** zeigt jetzt die Beispiele aus dem Repo (data/) und die veröffentlichten Beispiele zusammen (mit Autor). Sichtbar für alle angemeldeten Konten.
+- **„✎ Als Kopie bearbeiten“** statt „Bearbeiten“ bei allen Beispielen; im Editor steht „Du bearbeitest eine Kopie – das Beispiel bleibt unverändert.“ Gespeichert wird als neues Quiz in „Meine Quizze“.
+- **Bilder/Audio:** Hochgeladene Dateien stehen als Download-Link mit Token im Quiz und sind damit für alle lesbar, die das Beispiel spielen – die Storage-Regeln bleiben unverändert. Beim Veröffentlichen warnt die Bibliothek, wenn ein Link das nicht erfüllt (z. B. Speicher-Link ohne Token).
+- **Firebase:** neue Firestore-Regel für `publicExamples/<id>` (lesen: angemeldete Konten, schreiben: Admins), siehe `FIREBASE_SETUP.md`. Realtime Database und Storage unverändert.
+- Technik: `js/core/public-examples.js` (`SylasphereExamples`: list/load/publish/unpublish, `mediaCheck`, `buildDoc`), Bibliothek `publicItem`/`isExample` (Schlüssel `pub:<id>`), Moderator und Editor öffnen `pub:<id>`. Neuer Test: `tests/v51-beispiele.js`.
+
 ## v50 – Design-Revolution, Phase C3: Casino-Szenen Paket 3
 - **Weitere Spielmodi im Casino-Design** (Vorlagen aus `design/vorlagen/casino/`):
   - **Höher/Tiefer:** Kartenkette mit ▲ Höher / ▼ Tiefer und Jetons pro Tipp; bei der Auflösung die Werte auf den Karten.

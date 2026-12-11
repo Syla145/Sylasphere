@@ -111,8 +111,8 @@
     if (library) { if (library.avail !== avail) { library.avail = avail; library.reload(); } return; } // nur bei echter Änderung neu laden
     library = window.SylasphereLibrary.mount(els['editor-library'], {
       primary: 'edit', newCard: true, title: 'Meine Quizze & Vorlagen',
-      onNew: () => { state = createBlankQuiz(); setCloudId(''); openWorkspace('Neues Quiz erstellt.'); },
-      onEdit: item => (item.source === 'mine' ? openCloudQuiz(item.id) : openExample(item.file)),
+      onNew: () => { state = createBlankQuiz(); setCloudId(''); setCopyNotice(false); openWorkspace('Neues Quiz erstellt.'); },
+      onEdit: item => (item.source === 'mine' ? openCloudQuiz(item.id) : item.source === 'public' ? openPublicExample(item.id) : openExample(item.file)),
       onStart: item => { location.href = `./moderator.html?quiz=${encodeURIComponent(item.key)}`; },
       onImport: file => importIntoEditor(file, true),
       onDeleted: item => { if (item.id === cloudId) setCloudId(''); },
@@ -134,7 +134,33 @@
     if (key.startsWith('cloud:')) {
       for (let i = 0; i < 40 && !(Cloud()?.available()); i++) await new Promise(r => setTimeout(r, 100)); // Anmeldung abwarten
       if (Cloud()?.available()) openCloudQuiz(key.slice(6)); else App.toast('Zum Öffnen eigener Quizze bitte anmelden.', 'error');
+    } else if (key.startsWith('pub:')) {
+      for (let i = 0; i < 40 && !window.SylasphereExamples?.available(); i++) await new Promise(r => setTimeout(r, 100)); // Anmeldung abwarten
+      openPublicExample(key.slice(4));
     } else openExample(key);
+  }
+  /** v51: veröffentlichtes Beispiel als Kopie öffnen – gespeichert wird als neues eigenes Quiz */
+  async function openPublicExample(id) {
+    try {
+      const data = window.SylasphereExamples.copyOf(await window.SylasphereExamples.load(id));
+      const result = Validator.validate(data);
+      state = result.normalized;
+      setCloudId('');
+      openWorkspace(`Kopie von „${state.quiz.title}“ geöffnet.`);
+      setCopyNotice(true);
+    } catch (error) { App.toast(`Öffnen fehlgeschlagen: ${window.SylasphereExamples?.errorText(error) || error.message}`, 'error'); }
+  }
+  /** v51: Hinweis „Du bearbeitest eine Kopie“ (Beispiele bleiben unverändert) */
+  function setCopyNotice(on) {
+    let box = document.getElementById('ed-copy-notice');
+    if (!on) { box?.remove(); return; }
+    if (!box) {
+      box = document.createElement('div'); box.id = 'ed-copy-notice'; box.className = 'notice ed-copy-notice'; box.setAttribute('role', 'status');
+      box.innerHTML = '<span>📁 Du bearbeitest eine Kopie – das Beispiel bleibt unverändert.</span><button type="button" class="btn btn--ghost" aria-label="Hinweis schließen">✕</button>';
+      box.querySelector('button').addEventListener('click', () => box.remove());
+      const top = els['editor-workspace'].querySelector('.ed-top');
+      if (top) top.after(box); else els['editor-workspace'].prepend(box);
+    }
   }
 
   async function openCloudQuiz(id) {
@@ -143,6 +169,7 @@
       const result = Validator.validate(data);
       state = result.normalized;
       setCloudId(id);
+      setCopyNotice(false);
       openWorkspace(`„${state.quiz.title}“ geöffnet.`);
       if (!result.valid) App.toast('Hinweis: Das Quiz enthält noch Fehler (siehe „✓ Prüfen“).', 'error');
     } catch (error) { App.toast(`Öffnen fehlgeschlagen: ${Account().errorText(error)}`, 'error'); }
@@ -269,7 +296,8 @@
       if (!result.valid) { App.toast('Das Quiz enthält Fehler. Bitte zuerst korrigieren oder als JSON importieren.', 'error'); return; }
       state = result.normalized;
       setCloudId('');
-      openWorkspace(`„${state.quiz.title}“ geladen.`);
+      openWorkspace(`Kopie von „${state.quiz.title}“ geöffnet.`);
+      setCopyNotice(true);
     } catch (error) { App.toast(`Quiz konnte nicht geladen werden: ${error.message}`, 'error'); }
   }
 
@@ -280,6 +308,7 @@
       if (!result.valid) { showValidationDialog(result); App.toast('Import enthält Fehler und wurde nicht übernommen.', 'error'); return false; }
       state = result.normalized;
       setCloudId('');
+      setCopyNotice(false);
       if (openAfter) openWorkspace(`„${state.quiz.title}“ importiert.`);
       else { selection = firstSelection(); structuralChange(); App.toast('Quiz importiert.', 'success'); }
       return true;
