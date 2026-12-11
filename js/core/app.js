@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v55';
+  const APP_VERSION = 'v56';
 
   const App = {
     version: APP_VERSION,

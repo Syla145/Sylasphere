@@ -26,8 +26,9 @@
     const t = Kit.el('div');
     t.innerHTML = Kit.PicksUI.table(q, game, ctx.players, {
       hidden: Kit.PicksUI.valuesHidden(ctx),
+      ...(ctx.reveal && game?.phase === 'done' ? { order: Kit.PicksUI.revealOrder(Game.placements(game, q)), winners: Game.placements(game, q).filter(p => p.winner && Number.isFinite(p.distance)).map(p => String(p.playerId)) } : {}), // v56: schlechtester zuerst, Gewinner zuletzt
       rowLabel,
-      footer: { label: 'Summe', cell: id => { const picks = game.picks[id] || []; const s = sumOf(picks); return s == null || !picks.length ? '…' : `<strong>${Kit.escapeHTML(Kit.fmtNumber(s))}${Kit.escapeHTML(unit(q))}</strong>${picks.length >= q.picks ? `<small>±${Kit.escapeHTML(Kit.fmtNumber(Math.abs(s - q.target)))}</small>` : ''}`; } }
+      footer: { label: 'Summe', cell: id => { const picks = game.picks[id] || []; const s = sumOf(picks); return s == null || !picks.length ? '<span class="picks-q">?</span>' : `<strong>${Kit.escapeHTML(Kit.fmtNumber(s))}${Kit.escapeHTML(unit(q))}</strong>${picks.length >= q.picks ? `<small>±${Kit.escapeHTML(Kit.fmtNumber(Math.abs(s - q.target)))}</small>` : ''}`; } }
     });
     if (t.firstElementChild) wrap.append(t.firstElementChild);
     if (!game) wrap.append(Kit.el('div', 'present-note', `➕ Jeder nennt ${q.picks}× – wer am nächsten an ${Kit.fmtNumber(q.target)}${unit(q)} kommt, gewinnt`));

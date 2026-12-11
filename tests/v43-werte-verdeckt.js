@@ -73,6 +73,6 @@ const Kit=ctx.window.SylasphereTypeKit;
 ok(Kit.PicksUI.valuesHidden({role:'player'})&&Kit.PicksUI.valuesHidden({role:'spectator',reveal:false}),'Handy und Beamer: Werte verdeckt');
 ok(!Kit.PicksUI.valuesHidden({role:'player',reveal:true})&&!Kit.PicksUI.valuesHidden({role:'moderator'}),'Auflösung und Moderator: Werte sichtbar');
 const kit=fs.readFileSync(path.join(root,'js/question-types/kit.js'),'utf8');
-ok(kit.includes("if (hidden) return")&&kit.includes("hidden ? '<span class=\"picks-hidden\">"),'Tabelle: Zellen und Summe/Abstand verdeckt');
+ok(kit.includes("if (hidden) return")&&kit.includes("hidden ? '<span class=\"picks-q\">?</span>'"),'Tabelle: Zellen und Summe/Abstand verdeckt (v56: nur „?“)');
 for(const t of ['near-miss','target-sum']){const src=fs.readFileSync(path.join(root,`js/question-types/types/${t}.js`),'utf8');ok(src.includes('hidden: Kit.PicksUI.valuesHidden(ctx)'),t+' nutzt das Verdecken');}
 console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);

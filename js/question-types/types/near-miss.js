@@ -31,9 +31,10 @@
     const t = Kit.el('div');
     t.innerHTML = Kit.PicksUI.table(q, game, ctx.players, {
       hidden: Kit.PicksUI.valuesHidden(ctx),
+      ...(ctx.reveal && game?.phase === 'done' ? { order: Kit.PicksUI.revealOrder(Game.placements(game, q)), winners: Game.placements(game, q).filter(p => p.winner && Number.isFinite(p.distance)).map(p => String(p.playerId)) } : {}), // v56: schlechtester zuerst, Gewinner zuletzt
       rowLabel: rowLabel(q),
       cellExtra: (pick, r) => (pick.value != null && q.targets?.[r] ? ` · <b>±${Kit.escapeHTML(Kit.fmtNumber(Math.abs(pick.value - q.targets[r].value)))}</b>` : ''),
-      footer: { label: 'Abstand gesamt', cell: id => { const d = distanceOf(game.picks[id] || [], q); return Number.isFinite(d) ? `<strong>${Kit.escapeHTML(Kit.fmtNumber(d))}</strong>` : '…'; } }
+      footer: { label: 'Abstand gesamt', cell: id => { const d = distanceOf(game.picks[id] || [], q); return Number.isFinite(d) ? `<strong>${Kit.escapeHTML(Kit.fmtNumber(d))}</strong>` : '<span class="picks-q">?</span>'; } }
     });
     if (t.firstElementChild) wrap.append(t.firstElementChild);
     if (!game) wrap.append(Kit.el('div', 'present-note', `🎯 ${q.targets.length} Ziele – wer insgesamt am nächsten dran ist, gewinnt`));

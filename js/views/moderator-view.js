@@ -631,7 +631,7 @@
       const max = show.phase === 'wager' ? Show().maxDoubleStake(state.players.find(p => p.id === show.current?.by)?.score, round) : 0;
       els['answer-status'].innerHTML = modeNoticeHTML(current) + (show.phase === 'pick' ? '<p class="microcopy">Nur du siehst 💎 (Doppel-Feld). Ein Feld anklicken = für den Spieler wählen.</p>'
         : show.phase === 'wager' ? `<div class="notice show-mod-stake"><span>💎 Einsatz für ${App.escapeHTML(nameOf(show.current?.by))} (0 – ${max} P):</span><input class="input" type="number" min="0" max="${max}" step="10" data-stake value="${Math.min(max, 100)}"><button type="button" class="btn btn--small" data-stake-set>Übernehmen</button></div>`
-        : show.phase === 'play' ? `<div class="notice">${show.current?.shared ? '👥 Alle spielen dieses Feld mit.' : `${App.escapeHTML(nameOf(show.current?.by))} antwortet${round.board.coGuess ? ', die anderen raten ohne Punkte mit' : ''}.`} Leertaste: Frage öffnen.</div>${moderatorSolution(q, null, true)}`
+        : show.phase === 'play' ? `<div class="notice">${show.current?.shared ? '👥 Alle spielen dieses Feld mit.' : `${App.escapeHTML(nameOf(show.current?.by))} antwortet${round.board.othersGuess ? ', die anderen raten ohne Punkte mit' : ''}.`} Leertaste: Frage öffnen.</div>${moderatorSolution(q, null, true)}`
         : show.phase === 'shared' ? '<div class="notice">👥 Die restlichen Felder reichen nicht mehr für eine ganze Runde – alle spielen sie gemeinsam (normale Wertung).</div>'
         : '<div class="notice notice--success">✓ Alle Felder gespielt.</div>');
       els['answer-status'].querySelector('[data-stake-set]')?.addEventListener('click', () => {

@@ -222,8 +222,8 @@ html[data-theme="casino"] .czm-phone-wl .wl-needle{stroke:#37e3ff}
 html[data-theme="casino"] .czm-phone-wl .wl-hub{fill:#d9b45a}
 html[data-theme="casino"] .czm-phone-wl .wl-pole{font-family:"Cinzel",serif;text-transform:uppercase;font-size:.85rem}
 /* Buzzer am Handy: großer roter Knopf „BUZZ!“ */
-html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden]){display:grid;place-items:center;width:min(300px,78vw);height:min(300px,78vw);margin:12px auto;border-radius:50%;padding:0;border:0;font-size:0;background:radial-gradient(circle at 40% 35%,#ff7b7b,#d6343f 55%,#a50d25);box-shadow:0 0 0 10px #d9b45a,0 10px 0 10px #4a2416,0 26px 40px rgba(0,0,0,.5)}
-html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::after{content:"BUZZ!";font-family:"Cinzel",serif;font-weight:700;font-size:52px;color:#f7f3ea}
+html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden]){position:relative;display:block;width:min(300px,calc(78*var(--vw,1vw)));height:min(300px,calc(78*var(--vw,1vw)));aspect-ratio:1;line-height:0;color:transparent;overflow:hidden;margin:12px auto;border-radius:50%;padding:0;border:0;font-size:0;background:radial-gradient(circle at 40% 35%,#ff7b7b,#d6343f 55%,#a50d25);box-shadow:0 0 0 10px #d9b45a,0 10px 0 10px #4a2416,0 26px 40px rgba(0,0,0,.5)}
+html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::after{content:"BUZZ!";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:.08em;line-height:1;font-family:"Cinzel",serif;font-weight:700;font-size:clamp(40px,calc(13*var(--vw,1vw)),52px);letter-spacing:.04em;color:#f7f3ea} /* v56: exakt mittig */
 html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:disabled{filter:grayscale(.8);opacity:.6}
 html[data-theme="casino"] #game-panel[data-type="buzzer"] #submit-answer:active:not(:disabled){transform:translateY(6px);box-shadow:0 0 0 10px #d9b45a,0 4px 0 10px #4a2416}
 /* Wahr/Falsch am Handy: Rot und Schwarz */
@@ -263,3 +263,24 @@ html[data-theme="casino"] .czm-phone-est .estimate-value{font-size:64px}
 html[data-theme="casino"] body.is-staged .beamer-top{flex:none}
 .czm-fl-n9,.czm-fl-n10,.czm-fl-n11,.czm-fl-n12,.czm-fl-n13{width:680px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
 .czm-fl-n9 .czm-fl-p b,.czm-fl-n10 .czm-fl-p b,.czm-fl-n11 .czm-fl-p b,.czm-fl-n12 .czm-fl-p b,.czm-fl-n13 .czm-fl-p b{font-size:17px}
+/* v56: Wavelength-Auflösung – Linien über den Rahmen hinaus, Schild mit Chip/Name/Punkten am Ende */
+.czm-wl-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.czm-wl-info{margin:0;font-size:24px;color:#e3dccb;text-align:center}.czm-wl-info span{font-family:"Cinzel",serif;letter-spacing:.2em;color:#d9b45a;text-transform:uppercase;font-size:18px}.czm-wl-info b{color:#f4efe2}
+.czm-wl-reveal{position:relative;width:var(--w);height:var(--h);flex:none;margin-bottom:36px}
+.czm-wl-tag .cz-jeton{--s:38px}
+.czm-wl-reveal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.czm-wl-zone{opacity:.42}
+.czm-wl-zone--4{fill:#37d67a;opacity:.5}.czm-wl-zone--3{fill:#f2d488}.czm-wl-zone--2{fill:#d9b45a;opacity:.3}
+.czm-wl-zone-edge{fill:none;stroke:#f2d488;stroke-width:2;stroke-dasharray:8 8;opacity:.7}
+.czm-wl-line{stroke:#b8c7bd;stroke-width:4;stroke-linecap:round;opacity:.9}
+.czm-wl-line.is-hit{stroke:#37d67a;stroke-width:5}
+.czm-wl-tag{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;width:172px;min-height:54px;box-sizing:border-box;padding:4px 8px 4px 5px;border-radius:14px;background:rgba(11,28,21,.94);box-shadow:inset 0 0 0 2px #6d7d74,0 8px 20px rgba(0,0,0,.45);z-index:3;animation:czm-tag-in .5s ease-out both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes czm-tag-in{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%)}}
+.czm-wl-tag.is-hit{box-shadow:inset 0 0 0 3px #37d67a,0 8px 20px rgba(0,0,0,.45)}
+.czm-wl-tag span{display:grid;min-width:0;line-height:1.1}
+.czm-wl-tag b{font-size:16px;color:#f4efe2;overflow-wrap:anywhere}
+.czm-wl-tag em{font-style:normal;white-space:nowrap;font-size:15px;font-weight:700;color:#9aa8a0}
+.czm-wl-tag.is-hit em{color:#37d67a}
+.czm-wl-legend{margin:0;font-size:22px;color:#e3dccb;text-align:center}
+.czm-wavelength.is-v56 .czm-wl-poles{bottom:-40px}
+html[data-motion="reduced"] .czm-wl-tag{animation:none}

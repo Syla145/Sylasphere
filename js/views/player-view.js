@@ -309,6 +309,11 @@
   let boardSel = '', showKey = '';
   const roundOf = () => state.quiz.quiz.rounds[state.currentRoundIndex];
   const myScore = () => state.players.find(p => p.id === playerId)?.score || 0;
+  /** v56: Themen-Brett – ein anderer Spieler ist dran und Mitraten ist aus → nur zuschauen (keine Antwort speichern) */
+  function watchingOnly(question) {
+    const show = boardShow();
+    return Boolean(question && show && show.current?.qid === question.id && !show.current.shared && show.current.by !== playerId && !roundOf()?.board?.othersGuess);
+  }
   function boardShow() {
     const round = roundOf();
     return state.status === 'playing' && Quiz.isBoardRound(round) && state.show?.kind === 'board' && state.show.roundId === round.id ? state.show : null;
@@ -352,7 +357,7 @@
       else if (show.phase === 'wager' && mine) {
         const max = Show().maxDoubleStake(myScore(), round);
         top = `${ShowUI().zoomHTML(round, show, state.players, { me: playerId })}<div class="panel panel-pad show-stake"><span class="eyebrow">💎 Doppel-Feld – dein Einsatz</span><div class="estimate-value" data-stake-out>${Math.min(max, 100)} P</div><input type="range" min="0" max="${max}" step="10" value="${Math.min(max, 100)}" data-stake><div class="range-labels"><span>0</span><span>${max} P</span></div><button type="button" class="btn btn--primary" data-stake-send>Einsatz setzen</button><span class="microcopy">Richtig: +Einsatz · Falsch: 0 (keine Minuspunkte)</span></div>`;
-      } else if (show.phase === 'wager' || show.phase === 'play') top = ShowUI().zoomHTML(round, show, state.players, { me: playerId }) + (show.phase === 'play' && !mine && !show.current?.shared ? `<p class="microcopy show-hint">${round.board.coGuess ? '👀 Gleich kommt die Frage – du kannst ohne Punkte mitraten.' : 'Gleich kommt die Frage – schau zu.'}</p>` : '');
+      } else if (show.phase === 'wager' || show.phase === 'play') top = ShowUI().zoomHTML(round, show, state.players, { me: playerId }) + (show.phase === 'play' && !mine && !show.current?.shared ? `<p class="microcopy show-hint">${round.board.othersGuess ? '👀 Gleich kommt die Frage – du kannst ohne Punkte mitraten.' : 'Gleich kommt die Frage – schau zu.'}</p>` : '');
       else if (show.phase === 'shared') top = '<div class="notice">👥 Die letzten Felder spielen alle zusammen – normale Wertung.</div>';
       else top = '<div class="notice notice--success">✓ Brett fertig.</div>';
       const clickable = show.phase === 'pick' && mine;
@@ -406,6 +411,7 @@
   }
   /** Während/nach der Brett-Frage: Mitraten-Hinweis, „Hätten es auch gewusst“; Finale: eigenes Ergebnis */
   function augmentShow(current) {
+    els['game-question'].classList.remove('is-watching'); els['game-question'].querySelectorAll('.show-watch').forEach(n => n.remove()); // v56
     const q = current.question;
     if (!q || !state.questionStartedAt) return;
     const show = boardShow();
@@ -415,8 +421,14 @@
       const mine = show.current.by === playerId;
       const round = roundOf();
       if (!resolved && !mine) {
-        fb.insertAdjacentHTML('afterbegin', `<div class="notice show-coguess">${round.board.coGuess ? `👀 <b>Mitraten</b> – ${App.escapeHTML(state.players.find(p => p.id === show.current.by)?.name || '')} ist dran, du bekommst keine Punkte.` : `${App.escapeHTML(state.players.find(p => p.id === show.current.by)?.name || '')} antwortet – schau zu.`}</div>`);
-        if (!round.board.coGuess) els['game-question'].querySelectorAll('button,input,textarea,select').forEach(el => { el.disabled = true; });
+        (round.board.othersGuess ? fb : els['game-question']).insertAdjacentHTML('afterbegin', `<div class="notice show-coguess${round.board.othersGuess ? '' : ' show-watch'}">${round.board.othersGuess ? `👀 <b>Mitraten</b> – ${App.escapeHTML(state.players.find(p => p.id === show.current.by)?.name || '')} ist dran, du bekommst keine Punkte.` : `<b>${App.escapeHTML(state.players.find(p => p.id === show.current.by)?.name || '')}</b> ist dran – schau zu`}</div>`);
+        if (!round.board.othersGuess) {
+          // v56: nur wer dran ist, antwortet – die anderen sehen die Frage ohne Eingabe
+          els['game-question'].classList.add('is-watching');
+          els['game-question'].querySelectorAll('button,input,textarea,select').forEach(el => { el.disabled = true; });
+          if (els['submit-answer']) els['submit-answer'].hidden = true;
+          fb.querySelectorAll('.autosave-note').forEach(n => n.remove());
+        }
       }
       if (resolved) fb.insertAdjacentHTML('afterbegin', ShowUI().alsoRightHTML(state.questionResults?.[q.id]?.board, state.players));
     }
@@ -698,6 +710,7 @@
     if (!engine || !state) return;
     const current = engine.getCurrent(state);
     if (!current.question || current.question.id !== autoSaveQuestion || draftAnswer == null) return;
+    if (watchingOnly(current.question)) return; // v56
     if (!state.questionOpen || (state.questionEndsAt && Date.now() > Number(state.questionEndsAt) + 400)) return;
     const serialized = JSON.stringify([current.question.id, draftAnswer]);
     if (serialized === lastSaved) return;
@@ -722,6 +735,7 @@
     if(!engine)return;
     const current = engine.getCurrent(state);
     if (!current.question) return;
+    if (watchingOnly(current.question)) return; // v56: beim Themen-Brett nur zuschauen
     if (current.question.type !== 'buzzer' && draftAnswer == null) return;
     if (current.question.type === 'buzzer' && current.question.buzzerMode === 'text' && !String(draftAnswer ?? '').trim()) return;
     const payload = current.question.type === 'buzzer' && current.question.buzzerMode === 'spoken' ? null : draftAnswer;

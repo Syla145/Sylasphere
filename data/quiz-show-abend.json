@@ -88,8 +88,7 @@
             300,
             500
           ],
-          "doubles": 1,
-          "coGuess": true
+          "doubles": 1
         },
         "questions": [
           {

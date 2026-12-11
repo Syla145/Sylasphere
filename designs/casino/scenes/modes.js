@@ -12,7 +12,7 @@
    * den Spielmodi (js/question-types/types/*.js): Optionen, result.entries (Auflösung), result.counts (Dilemma),
    * result.kind 'buzzer', ctx.game (Zeitduell). Am Handy wird die bisherige Eingabe gezeichnet und nur ergänzt
    * (Feinknöpfe beim Schätzen, Rot/Schwarz-Kessel + „etwas links/rechts“ bei Wavelength) – Eingaben bleiben gleich.
-   * Die Modelle (choiceModel, estimateModel, wavelengthModel, duelModel, fightModel, rouletteLanding …) sind ohne DOM.
+   * Die Modelle (choiceModel, estimateModel, wavelengthModel, wavelengthLayout, duelModel, fightModel, rouletteLanding …) sind ohne DOM.
    * Ruhige Variante: html[data-motion="reduced"] in modes.css; Kessel/Karten-Flip ohne Bewegung.
    */
   const ID = 'casino';
@@ -85,11 +85,69 @@
     const zones = Array.isArray(q.zones) && q.zones.length === 3 ? q.zones.map(Number) : [2, 6, 10];
     const target = num(q.target, 50);
     const players = list(ctx.players);
-    const marks = list(ctx.result?.entries).filter(e => e.mark && Number.isFinite(Number(e.mark.v))).map(e => ({ id: e.playerId, name: e.name, v: Number(e.mark.v), p: num(e.mark.p), dist: Math.abs(Number(e.mark.v) - target), player: players.find(p => p.id === e.playerId) || null })).sort((a, b) => a.v - b.v);
+    const marks = list(ctx.result?.entries).filter(e => e.mark && Number.isFinite(Number(e.mark.v))).map(e => ({ id: e.playerId, name: e.name, v: Number(e.mark.v), p: num(e.mark.p), dist: Math.abs(Number(e.mark.v) - target), points: Math.round(num(e.points)), player: players.find(p => p.id === e.playerId) || null })).sort((a, b) => a.v - b.v);
     const lanes = [];
     marks.forEach(m => { let lane = lanes.findIndex(last => m.v - last >= 7); if (lane < 0) { lane = lanes.length; lanes.push(m.v); } else lanes[lane] = m.v; m.lane = lane; });
     const best = marks.length ? marks.slice().sort((a, b) => a.dist - b.dist)[0] : null;
     return { target, zones, marks, best, left: q.leftLabel || 'links', right: q.rightLabel || 'rechts', clue: q.clue || '' };
+  }
+  /**
+   * v56: Wavelength-Auflösung – jede Spieler-Linie läuft vom Mittelpunkt über den Rahmen hinaus, am Ende sitzt ein Schild
+   * (Chip, Name, Punkte). Die Linien sind unterschiedlich lang (Bahnen), damit sich die Schilder nie überlappen.
+   * Rechnung in Pixeln der Bühne (ohne DOM): o = { w, h, cx, cy, rim, laneStart, laneStep, lanes, boxW, boxH }
+   */
+  const WL_GEO = { w: 1700, h: 720, cx: 850, cy: 700, rim: 260, laneStart: 310, laneStep: 40, lanes: 8, boxW: 172, boxH: 60, gap: 4 };
+  function wavelengthLayout(marks, o = WL_GEO) {
+    const at = (v, r) => { const t = Math.PI * (1 - clamp(v / 100, 0, 1)); return [o.cx + r * Math.cos(t), o.cy - r * Math.sin(t)]; };
+    const overlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    const g = o.gap || 0, placed = [];
+    // Schild am Linienende: mittig dahinter, darüber, rechts daneben oder darunter (das Linienende berührt immer das Schild)
+    // Höhe je Schild aus der Namenslänge (lange Namen brechen um, nie gekürzt): Namenszeilen + Punktezeile
+    const heightOf = m => Math.max(o.boxH, 12 + (Math.max(1, Math.ceil(String(m.name || '').length * 8.6 / (o.boxW - 58))) + 1) * 19);
+    const boxAt = (v, r, side = 'c', h = o.boxH) => {
+      const [ex, ey] = at(v, r);
+      const [mx, my] = at(v, r + h / 2 + 4);
+      const c = side === 'u' ? [ex, ey - h / 2 - 4] : side === 'l' ? [ex + o.boxW / 2 + 4, ey] : side === 'd' ? [ex, ey + h / 2 + 4] : side === 'r' ? [ex - o.boxW / 2 - 4, ey] : [mx, my];
+      return { x: c[0] - o.boxW / 2 - g, y: c[1] - h / 2 - g, w: o.boxW + 2 * g, h: h + 2 * g, cx: c[0], cy: c[1] };
+    };
+    const SIDES = ['c', 'u', 'l', 'd', 'r'];
+    const inside = b => b.x >= -90 && b.x + b.w <= o.w + 90 && b.y >= -10 && b.y + b.h <= o.cy - 20;
+    return list(marks).slice().sort((a, b) => a.v - b.v).map((m, i) => {
+      // Linien abwechselnd kurz/lang; dann so weit nach außen, bis das Schild frei steht
+      let best = null;
+      const h = heightOf(m);
+      const first = o.laneStart + (i % 2) * o.laneStep;
+      search: for (let r = first; r <= o.laneStart + o.lanes * o.laneStep * 3; r += 10) {
+        const [, ey] = at(m.v, r);
+        if (ey < -10) break;
+        for (const side of SIDES) {
+          const box = boxAt(m.v, r, side, h);
+          if (!inside(box)) continue;
+          const hit = placed.reduce((sum, b) => sum + overlap(box, b), 0);
+          if (!best || hit < best.hit) best = { r, box, hit };
+          if (!hit) break search;
+        }
+      }
+      if (!best) best = { r: first, box: boxAt(m.v, first, 'c', h), hit: Infinity };
+      // Notfall (sehr viele Zeiger an fast derselben Stelle): Linie läuft radial über den Rahmen und knickt dann zum nächsten freien Platz
+      let bend = null;
+      if (best.hit > 0) {
+        bend: for (let k = 1; k <= 40; k++) for (const dir of [1, -1]) {
+          const v2 = m.v + dir * k;
+          if (v2 < 0 || v2 > 100) continue;
+          for (let r = o.laneStart; r <= o.laneStart + o.lanes * o.laneStep * 3; r += 20) {
+            const [, ey2] = at(v2, r);
+            if (ey2 < -10) break;
+            const box = boxAt(v2, r, 'c', h);
+            if (!inside(box) || placed.some(b => overlap(box, b) > 0)) continue;
+            best = { r: o.laneStart - 10, box, hit: 0 }; bend = at(v2, r); break bend;
+          }
+        }
+      }
+      placed.push(best.box);
+      const [ex, ey] = at(m.v, best.r);
+      return Object.assign({}, m, { lane: Math.round((best.r - o.laneStart) / o.laneStep), r: best.r, ex, ey, bx: bend ? bend[0] : null, by: bend ? bend[1] : null, lx: best.box.cx, ly: best.box.cy, h, overlap: best.hit });
+    });
   }
   /** Zeitduell: wer ist am Zug, wer als Nächstes (und danach) – funktioniert mit beliebig vielen Spielern */
   function duelModel(game, players, now = Date.now()) {
@@ -311,10 +369,36 @@
     container.innerHTML = `<div class="czm czm-estimate${reveal ? ' is-reveal' : ''}">${titleHTML(q)}<div class="czm-est-row"><div class="czm-half"><svg viewBox="0 0 1000 540" aria-hidden="true"><path class="czm-rimarc" d="${ring(0, 1, R2, R2 + 14)}"/>${segments(20, R1, R2)}${ticks}${needle}<circle class="czm-hubc" cx="${CX}" cy="${CY}" r="44"/></svg>${pins}<span class="czm-half-min">${esc(withUnit(m.min, m.unit))}</span><span class="czm-half-max">${esc(withUnit(m.max, m.unit))}</span></div>${side}</div></div>`;
   }
 
+  function wavelengthRevealHTML(q, m, players) {
+    const o = WL_GEO, W = window.SylasphereWavelength;
+    const at = (v, r) => { const t = Math.PI * (1 - clamp(v / 100, 0, 1)); return [o.cx + r * Math.cos(t), o.cy - r * Math.sin(t)]; };
+    const wedge = (a, b, r) => { const [x1, y1] = at(a, r), [x2, y2] = at(b, r); return `M${o.cx},${o.cy} L${f(x1)},${f(y1)} A${r},${r} 0 0 1 ${f(x2)},${f(y2)} Z`; };
+    const arcs = (n, r) => Array.from({ length: n }, (_, i) => `<path class="czm-seg ${i % 2 ? 'is-black' : 'is-red'}" d="${wedge(i * 100 / n, (i + 1) * 100 / n, r)}"/>`).join('');
+    const placed = wavelengthLayout(m.marks);
+    const outer = Math.max(o.rim + 60, ...placed.map(x => x.r + 14));
+    const t = m.target, [a, b, c] = m.zones;
+    // Lösungs-Keil reicht über den Rahmen bis hinter die Schilder → jede Linie lässt sich farblich einer Zone zuordnen
+    const bands = [[t - c, t - b, 2], [t - b, t - a, 3], [t - a, t + a, 4], [t + a, t + b, 3], [t + b, t + c, 2]].map(([x, y, p]) => [clamp(x, 0, 100), clamp(y, 0, 100), p]).filter(([x, y]) => y > x)
+      .map(([x, y, p]) => `<path class="czm-wl-zone czm-wl-zone--${p}" d="${wedge(x, y, outer)}"/>`).join('');
+    const [tx, ty] = at(t, outer);
+    const lines = placed.map(x => (x.bx == null
+      ? `<line class="czm-wl-line${x.p ? ' is-hit' : ''}" x1="${o.cx}" y1="${o.cy}" x2="${f(x.ex)}" y2="${f(x.ey)}"/>`
+      : `<polyline class="czm-wl-line${x.p ? ' is-hit' : ''}" fill="none" points="${o.cx},${o.cy} ${f(x.ex)},${f(x.ey)} ${f(x.bx)},${f(x.by)}"/>`)).join('');
+    const pts = x => (W?.pointsForZone ? W.pointsForZone(q, x.p) : x.points);
+    const tags = placed.map((x, i) => `<div class="czm-wl-tag${x.p ? ' is-hit' : ' is-miss'}" style="left:${f(x.lx / o.w * 100)}%;top:${f(x.ly / o.h * 100)}%;--i:${i}">${x.player ? jeton(x.player, players, 's') : ''}<span><b>${esc(x.name || x.player?.name || 'Spieler')}</b><em>${x.p ? `${esc(W?.zoneName ? W.zoneName(x.p) : 'Treffer')} +${pts(x)}` : 'daneben · 0'}</em></span></div>`).join('');
+    const legend = W?.legendText ? `<p class="czm-wl-legend">${esc(W.legendText(q))}</p>` : '';
+    return `<div class="czm-wl-reveal" style="--w:${o.w}px;--h:${o.h}px"><svg viewBox="0 0 ${o.w} ${o.h}" aria-hidden="true">${bands}<path class="czm-wl-rim" d="${wedge(0, 100, o.rim + 18)}"/>${arcs(24, o.rim)}<path class="czm-wl-in" d="${wedge(0, 100, o.rim * .55)}"/><g class="czm-wl-over">${[[t - c, t + c]].map(([x, y]) => `<path class="czm-wl-zone-edge" d="${wedge(clamp(x, 0, 100), clamp(y, 0, 100), outer)}"/>`).join('')}</g>${lines}<line class="czm-needle is-cyan" x1="${o.cx}" y1="${o.cy}" x2="${f(tx)}" y2="${f(ty)}"/><circle class="czm-hubc" cx="${o.cx}" cy="${o.cy}" r="34"/></svg>${tags}<div class="czm-wl-poles"><span>◀ ${esc(m.left)}</span><span>${esc(m.right)} ▶</span></div></div>${legend}`;
+  }
   function wavelengthBeamer(q, container, ctx) {
     const reveal = Boolean(ctx.reveal);
     const m = wavelengthModel(q, ctx);
     const players = list(ctx.players);
+    if (reveal) {
+      // v56: große Auflösung mit verlängerten Linien und Schildern
+      const info = `<p class="czm-wl-info"><span>Geheime Stelle</span> <b>${esc(m.clue || '–')}</b>${m.best ? ` · <b>${esc(m.best.name)}</b> lag am nächsten dran` : ''}</p>`;
+      container.innerHTML = `<div class="czm czm-wavelength is-reveal is-v56">${titleHTML(q)}<div class="czm-wl-stage">${wavelengthRevealHTML(q, m, players)}${info}</div></div>`;
+      return;
+    }
     const R = 450, RIN = 250;
     const t = m.target / 100, [a, b, c] = m.zones.map(z => z / 100);
     const bands = reveal ? [[t - c, t - b, 2], [t - b, t - a, 3], [t - a, t + a, 4], [t + a, t + b, 3], [t + b, t + c, 2]].map(([x, y, p]) => [clamp(x, 0, 1), clamp(y, 0, 1), p]).filter(([x, y]) => y > x).map(([x, y, p]) => `<path class="czm-band czm-band--${p}" d="${pie(x, y, R + 4)}"/>`).join('') : '';
@@ -419,7 +503,7 @@
   }
 
   // ================================================================ Registrieren
-  const api = { SUITS, rouletteHTML, mountRoulette, jeton, choiceModel, dilemmaModel, estimateModel, wavelengthModel, duelModel, fightModel, rouletteLanding, POCKETS, textSize, fmtClock };
+  const api = { SUITS, rouletteHTML, mountRoulette, jeton, choiceModel, dilemmaModel, estimateModel, wavelengthModel, wavelengthLayout, WL_GEO, duelModel, fightModel, rouletteLanding, POCKETS, textSize, fmtClock };
   window.SylasphereCasinoModes = api;
   const D = window.SylasphereDesigns;
   if (D?.registerScene) {

@@ -1,5 +1,15 @@
 # Sylasphere – Changelog
 
+## v56 – Korrekturen aus der Testrunde (Casino + Spielmodi)
+- **„Neu · so geht's“ am Beamer:** Die Karte sitzt jetzt IN der Intro-Karte oben im freien Bereich über dem Runden-/Fragentitel (Runden-Intro und Fragen-Start, auch im Casino-Spielautomaten bzw. der Kartenszene). Sie verdeckt nichts und verschwindet wie bisher mit Leertaste/Klick bzw. beim Start der Frage.
+- **Wavelength-Auflösung (Casino):** Jede Spieler-Linie läuft vom goldenen Mittelpunkt über den Rahmen hinaus; am Ende sitzt ein Schild mit Chip, Name und Punkten (Treffer grün mit Zone, z. B. „Nah dran +100“, daneben grau „daneben · 0“). Die Linien sind unterschiedlich lang, damit sich die Schilder nie überlappen – bei sehr vielen Zeigern an fast derselben Stelle knickt eine Linie hinter dem Rahmen zum nächsten freien Platz. Der Lösungs-Keil (Zonen) reicht ebenfalls über den Rahmen hinaus, so lässt sich jede Linie farblich einer Zone zuordnen. Darunter Legende und „Geheime Stelle … · … lag am nächsten dran“.
+- **Lückentext-Auflösung:** Die Lösung erscheint golden IN der Lücke (Casino und Standard, kein roter Rest mehr). Das Feld „Der Moderator hat die Antworten geprüft“ entfällt; Lösung und Antworten rücken direkt unter den Satz.
+- **Hinweis-Kaskade-Auflösung (Casino):** Die Lösung erscheint als aufgedeckte Karte („Lösung: Albert Einstein“), darunter wer bei welchem Hinweis eingeloggt hat und richtig/falsch lag. Standard: Lösung größer.
+- **Handy-Buzzer (Casino):** „BUZZ!“ steht exakt mittig im Knopf, auch bei 360 px.
+- **Knapp daneben / Zielsumme (Tabelle):** Leere und noch verdeckte Felder zeigen nur „?“ (kein „…“, kein „🔒 bei der Auflösung“), Zellen gleich hoch. Im Kopf steht der Avatar über dem vollen Namen (Umbruch nur an Wortgrenzen). Bei der Auflösung werden die Spalten Spieler für Spieler aufgedeckt – vom größten Abstand bis zum kleinsten, der Gewinner kommt zuletzt und ist golden umrandet.
+- **Themen-Brett:** Nur wer dran ist, antwortet. „Andere dürfen ohne Punkte mitraten“ ist jetzt eine Einstellung im Editor, Standard aus (das alte Mitraten-Häkchen wird ignoriert). Die anderen sehen am Handy „<Name> ist dran – schau zu“ mit der Frage, aber ohne Eingabe; es wird auch nichts gespeichert.
+- Technik: `SylasphereCasinoModes.wavelengthLayout` (Platzierung der Schilder ohne DOM), `Kit.PicksUI.revealOrder`, `PicksUI.table({ order, winners })`, Brett-Feld `board.othersGuess`, `watchingOnly()` in player-view. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v56-casino-korrekturen.js`.
+
 ## v55 – Korrekturen aus der Testrunde
 - **„Neu · so geht's“ am Beamer:** Die Erklärkarte liegt jetzt oben mittig im freien Bereich über dem Runden-/Fragentitel (Runden-Intro und Fragen-Start) statt als Overlay unten über dem Inhalt. Sie verdeckt nichts und verschwindet wie bisher mit Leertaste/Klick bzw. automatisch.
 - **Handy:** Die Kopfzeile mit Name und Punkten scrollt normal mit und verdeckt die Frage nicht mehr.

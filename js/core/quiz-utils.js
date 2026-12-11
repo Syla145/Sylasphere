@@ -61,7 +61,7 @@
   }
   /*
    * v34: Themen-Brett – Runde mit format: 'board'
-   *   board: { topics: ['Geografie', …], values: [100, 300, 500], doubles: 0, coGuess: true }
+   *   board: { topics: ['Geografie', …], values: [100, 300, 500], doubles: 0, othersGuess: false }
    *   Jede Frage bekommt cell: { t: Themen-Index, v: Zeilen-Index }; ihre Punkte = Feldwert.
    *   Fragen ohne (gültiges/freies) Feld rücken in das nächste freie Feld (Thema für Thema, von oben nach unten).
    */
@@ -75,7 +75,7 @@
       topics,
       values: (values.length ? values : [100, 300, 500]).slice(0, 8),
       doubles: Math.max(0, Math.min(5, Math.round(numberOr(b.doubles, 0)))),
-      coGuess: b.coGuess !== false
+      othersGuess: b.othersGuess === true // v56: „Andere dürfen ohne Punkte mitraten“ – Standard aus (das alte coGuess wird ignoriert)
     };
     const rows = r.board.values.length;
     const taken = new Set();

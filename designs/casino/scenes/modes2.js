@@ -149,7 +149,8 @@
     },
     // Stufen-Modi zeigen „Eingeloggt“ schon in ihrer Stufen-Leiste (wird per CSS zur Casino-Tafel)
     grid: () => info('Bingo-Regel', '<p>Jedes richtige Feld gibt Punkte – für jede Zeile, Spalte und Diagonale passt ein Begriff.</p>'),
-    'gap-text': (q, ctx) => info(ctx.reveal ? 'Lösung' : 'Lückentext', ctx.reveal ? '<p>Der Moderator hat die Antworten geprüft – siehe unten.</p>' : `<p>Ergänzt das fehlende Wort auf dem Handy. ${Object.keys(ctx.answers || {}).length} von ${list(ctx.players).length} haben geantwortet.</p>`)
+    // v56: bei der Auflösung keine Seitenkarte – die Lösung steht golden IN der Lücke, die Antworten rücken nach oben
+    'gap-text': (q, ctx) => (ctx.reveal ? '' : info('Lückentext', `<p>Ergänzt das fehlende Wort auf dem Handy. ${Object.keys(ctx.answers || {}).length} von ${list(ctx.players).length} haben geantwortet.</p>`))
   };
   function stagesSide(q, ctx, cascade = false) {
     const m = stagesModel(q, ctx); const players = list(ctx.players);

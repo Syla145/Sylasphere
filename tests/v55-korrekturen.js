@@ -14,7 +14,7 @@ const css=read('css/main.css')+read('css/ui.css'),czcss=read('designs/casino/sce
 
 // ---------- 1. Neu-Karte oben im freien Bereich
 {const sv=read('js/views/spectator-view.js');const rule=css.match(/\.beamer-mode-card\{[^}]*\}/)?.[0]||'';
- ok(/position:relative/.test(rule)&&!/position:fixed/.test(rule)&&sv.includes("getElementById('beamer-top')")&&/top\.after\(box\)/.test(sv),'Neu-Karte: im Fluss oben unter der Kopfzeile, kein Overlay');}
+ ok(/position:relative/.test(rule)&&!/position:fixed/.test(rule)&&sv.includes("host.prepend(box)"),'Neu-Karte: im Fluss in der Intro-Karte (v56), kein Overlay');}
 // ---------- 2. Handy-Kopfzeile scrollt mit
 {const rule=read('css/main.css').match(/\.player-topbar\{[^}]*\}/)?.[0]||'';ok(/position:relative/.test(rule)&&!/sticky|fixed/.test(rule),'Handy-Kopfzeile nicht fixiert');}
 // ---------- 3. Favicon/Icons
@@ -85,5 +85,5 @@ const css=read('css/main.css')+read('css/ui.css'),czcss=read('designs/casino/sce
  ok(!/slice\(0, *\d+\)\s*\+\s*'…'/.test(read('designs/casino/scenes/modes2.js'))&&!read('designs/casino/scenes/modes2.js').includes("' …' : ''"),'Casino-Seitenkarten kürzen keine Namen');}
 // ---------- Editor-Fehler: passender Hinweis bei der Bild-Enthüllung
 {const adv=Kit.mediaAdvice('https://example.com/bild.jpg','image',{needsCors:true});ok(adv.some(a=>/Bild-Enthüllung/.test(a.text))&&!adv.some(a=>/Song/.test(a.text)),'Bild-Enthüllung: Bild-Hinweis statt Song-Hinweis');}
-ok(read('js/core/app.js').includes("APP_VERSION = 'v55'"),'Version v55');
+ok(/APP_VERSION = 'v5[5-9]'/.test(read('js/core/app.js')),'Version ab v55');
 console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);

@@ -322,3 +322,30 @@ html .podium .podium-place>.podium-rank,html .podium .podium-place>b{flex:none;h
 .picks-order-item.is-next{border-style:dashed;border-color:var(--accent)}
 .picks-order-item.is-done{opacity:.55}
 .beamer .picks-order{font-size:1.2rem}
+/* v56: Neu-Karte sitzt in der Intro-Karte oben über dem Runden-/Fragentitel */
+.round-intro>.beamer-mode-card,.cz-intro>.beamer-mode-card,.cz-deal>.beamer-mode-card{width:min(1100px,100%);margin:0 auto 18px;justify-self:center;align-self:start}
+.cz-intro>.beamer-mode-card .mode-card,.cz-deal>.beamer-mode-card .mode-card{text-align:left}
+.beamer-mode-card .mode-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));column-gap:44px;padding-left:1.4em}
+/* v56: Lückentext-Auflösung – Antworten rücken nach oben; Kaskade: Lösung groß */
+body.is-staged #spectator-question:has(.gap-blank.is-solution){flex:none!important;min-height:0!important}
+.beamer .stage-solution strong,body.is-staged .stage-solution strong{font-size:3.4rem}
+.beamer .stage-solution .eyebrow,body.is-staged .stage-solution .eyebrow{font-size:1rem}
+/* v56: Nenn-Spiele-Tabelle – Avatar über dem Namen (Namen brechen nur an Wortgrenzen), gleich hohe Zellen, „?“ für leer/verdeckt */
+.picks-table th.picks-head{vertical-align:bottom;min-width:90px}
+.picks-table th.picks-head .picks-avatar{display:grid;margin:0 auto 4px}
+.picks-table th.picks-head .picks-name{display:block;max-width:none;overflow-wrap:normal;word-break:normal;hyphens:manual;text-align:center;line-height:1.15}
+.picks-table td{vertical-align:middle;height:3.4em;box-sizing:border-box}
+.picks-table td strong{overflow-wrap:break-word}
+.picks-q,.picks-table small.picks-hidden{display:block;text-align:center;font-weight:800;font-size:1.25em;opacity:.55;line-height:1}
+.picks-table td.is-empty{text-align:center}
+.picks-table .is-winner{box-shadow:inset 0 0 0 2px var(--warning)}
+.picks-table th.is-winner .picks-name{color:var(--warning)}
+/* Auflösung Spalte für Spalte: schlechtester zuerst, Gewinner zuletzt */
+.picks-table.is-staged-reveal .picks-col{animation:picksColIn .55s ease both;animation-delay:calc(var(--col,0) * .9s)}
+@keyframes picksColIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html[data-motion="reduced"] .picks-table.is-staged-reveal .picks-col{animation:none}
+/* v56: Themen-Brett – wer nicht dran ist, schaut zu (Frage sichtbar, keine Eingabe) */
+#game-question.is-watching .answer-grid,#game-question.is-watching .input,#game-question.is-watching .question-hint{opacity:.55}
+#game-question.is-watching .question-hint{display:none}
+#game-question.is-watching :is(button,input,select,textarea){opacity:.45;pointer-events:none}
+.show-watch{margin-bottom:12px;font-size:1.05rem;text-align:center}

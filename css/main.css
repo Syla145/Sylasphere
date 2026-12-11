@@ -199,7 +199,7 @@ html.moderator-locked #setup-panel,html.moderator-locked #session-panel,html.mod
 .tf-choice{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(var(--overlay-rgb),.03);cursor:pointer;font-weight:700}
 .tf-choice.is-selected{border-color:rgba(var(--success-rgb),.55);background:rgba(var(--success-rgb),.09)}
 .gap-blank{display:inline-block;min-width:4.5em;margin:0 .15em;padding:0 .3em;border-bottom:3px dashed rgba(var(--accent-soft-rgb),.8);color:var(--accent-text);text-align:center;line-height:1.15}
-.gap-blank.is-solution{border-bottom-style:solid;border-color:var(--success);color:var(--success-text)}
+.gap-blank.is-solution{border-bottom-style:solid;border-color:var(--warning);color:var(--text);background:rgba(var(--warning-rgb),.22);border-radius:10px;padding:0 .35em;box-shadow:0 0 0 2px rgba(var(--warning-rgb),.7);font-weight:800} /* v56: Lösung golden in der Lücke */
 .gap-input-field{margin-top:16px}
 .gap-input{font-size:1.15rem;min-height:52px}
 .gap-own-answer{margin-top:12px;color:var(--muted)}

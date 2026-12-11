@@ -928,7 +928,7 @@
     format.innerHTML = '<option value="">≡ Normale Runde</option><option value="board">▦ Themen-Brett</option>';
     format.value = Quiz.isBoardRound(round) ? 'board' : '';
     format.addEventListener('change', e => {
-      if (e.target.value === 'board') { round.format = 'board'; round.board = round.board || { topics: [], values: [100, 300, 500], doubles: 0, coGuess: true }; Quiz.normalizeBoard(round); }
+      if (e.target.value === 'board') { round.format = 'board'; round.board = round.board || { topics: [], values: [100, 300, 500], doubles: 0, othersGuess: false }; Quiz.normalizeBoard(round); }
       else { delete round.format; }
       structuralChange();
     });
@@ -962,9 +962,9 @@
     settings.append(labelField('Punkte je Zeile', values));
     settings.append(numberField('Doppel-Felder', b.doubles, 0, 5, n => { b.doubles = n; }));
     const co = document.createElement('label'); co.className = 'ed-check';
-    const coBox = document.createElement('input'); coBox.type = 'checkbox'; coBox.checked = b.coGuess !== false;
-    coBox.addEventListener('change', e => { b.coGuess = e.target.checked; queueSave(); });
-    co.append(coBox, document.createTextNode(' Mitraten (ohne Punkte)'));
+    const coBox = document.createElement('input'); coBox.type = 'checkbox'; coBox.checked = b.othersGuess === true;
+    coBox.addEventListener('change', e => { b.othersGuess = e.target.checked; queueSave(); });
+    co.append(coBox, document.createTextNode(' Andere dürfen ohne Punkte mitraten')); // v56: Standard aus – nur wer dran ist, antwortet
     settings.append(co);
     box.append(settings);
     // Raster: Themen oben, Punkte links; Fragen per Ziehen (oder Antippen + Ziel antippen) tauschen

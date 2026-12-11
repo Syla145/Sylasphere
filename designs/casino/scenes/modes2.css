@@ -89,6 +89,9 @@ html[data-theme="casino"] .grid9-cell.is-wrong{background:rgba(122,20,38,.85);co
 /* Lückentext: Satz auf einer Karte, Lücke rot mit Goldrand */
 html[data-theme="casino"] body.is-staged .czm-dress--gap-text>.question-title{grid-column:1;justify-self:center;max-width:1300px;padding:48px 56px;border-radius:28px;background:#f7f3ea;color:#141414;box-shadow:0 24px 60px rgba(0,0,0,.5);line-height:1.5}
 html[data-theme="casino"] .question-type-gap-text .gap-blank{display:inline-block;min-width:5em;height:1.05em;vertical-align:middle;border-radius:10px;background:#7a1426;box-shadow:0 0 0 3px #d9b45a;color:transparent}
+/* v56: Auflösung – Lösung golden IN der Lücke (kein roter Rest), Inhalt oben statt mittig */
+html[data-theme="casino"] .question-type-gap-text .gap-blank.is-solution{height:auto;min-width:0;padding:.02em .4em .06em;line-height:1.2;vertical-align:baseline;background:linear-gradient(180deg,#f7e3a6,#d9b45a);box-shadow:0 0 0 3px #9c7a2c,0 6px 18px rgba(156,122,44,.45);color:#1a1208;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+html[data-theme="casino"] body.is-staged .czm-dress--gap-text:has(.gap-blank.is-solution){align-content:start}
 
 /* ScrabbleLight: Buchstaben-Kacheln (aufgedeckt creme, offen rot) */
 html[data-theme="casino"] .czm-dress .letters-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
@@ -286,3 +289,20 @@ html[data-theme="casino"] body.is-staged .czm-dress--gap-text>.question-title{pa
 /* Punktlandung/Hotspot nach der Auflösung etwas niedriger (Platz für die Spielerleiste mit 2 Zeilen) */
 html[data-theme="casino"] body.is-staged #spectator-live[data-phase="resolved"] .czm-dress .hotspot-stage{max-height:440px}
 html[data-theme="casino"] body.is-staged #spectator-live[data-phase="resolved"] .czm-dress .hotspot-stage img{max-height:416px}
+/* v56: Lückentext-Auflösung – Satzkarte oben, Lösung + Antworten rücken direkt darunter (kein leerer Bereich) */
+html[data-theme="casino"] body.is-staged #spectator-question:has(.czm-dress--gap-text .gap-blank.is-solution){flex:none}
+html[data-theme="casino"] body.is-staged #spectator-question:has(.czm-dress--gap-text .gap-blank.is-solution)>.question-shell,html[data-theme="casino"] body.is-staged .czm-dress--gap-text:has(.gap-blank.is-solution){flex:none}
+/* v56: Hinweis-Kaskade – Lösung als aufgedeckte Karte + wer bei welchem Hinweis richtig/falsch lag */
+html[data-theme="casino"] body.is-staged .czm-dress--clue-cascade .stage-result{display:grid;gap:14px;grid-column:1/-1}
+html[data-theme="casino"] .czm-dress .stage-solution{justify-self:center;display:flex;align-items:center;gap:26px;padding:18px 44px;border-radius:22px;background:#f7f3ea;color:#141414;border:0;box-shadow:0 0 0 4px #d9b45a,0 24px 60px rgba(0,0,0,.5);animation:czm-flip .6s ease both}
+html[data-theme="casino"] .czm-dress .stage-solution .eyebrow{font-family:"Cinzel",serif;letter-spacing:.25em;color:#9c7a2c;font-size:22px;text-transform:uppercase}
+html[data-theme="casino"] .czm-dress .stage-solution strong{font-family:"Cinzel",serif;font-size:56px;line-height:1.05;color:#141414}
+html[data-theme="casino"] .czm-dress .stage-result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px 16px}
+html[data-theme="casino"] .czm-dress .stage-result-row{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto;padding:8px 14px;border-radius:12px;background:rgba(11,28,21,.88);border-left:4px solid #2c5a47;color:#e3dccb;font-size:20px}
+html[data-theme="casino"] .czm-dress .stage-result-row.is-right{border-left-color:#37d67a}
+html[data-theme="casino"] .czm-dress .stage-result-row.is-wrong{border-left-color:#d6343f}
+html[data-theme="casino"] .czm-dress .stage-result-row b{font-family:"Teko",sans-serif;font-size:28px;color:#f2d488}
+html[data-theme="casino"] .czm-dress .stage-who{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-theme="casino"] .czm-dress .stage-who strong{overflow-wrap:anywhere}
+@keyframes czm-flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+html[data-motion="reduced"] .czm-dress .stage-solution{animation:none}
