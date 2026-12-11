@@ -267,7 +267,7 @@
   }
 
   // v35: „Neu: <Spielmodus> – so geht's“ – kommt ein Spielmodus zum ersten Mal dran, erscheint vor dem Start kurz eine Karte.
-  // Sie liegt über dem Bild (kein Scrollen), blockiert nichts und verschwindet mit dem Start der Frage oder per Leertaste/Klick.
+  // v55: Sie steht oben mittig im Fluss (verdeckt nichts) und verschwindet mit dem Start der Frage oder per Leertaste/Klick.
   const dismissedModes = new Set();
   function renderModeCard(current) {
     const Modes = window.SylasphereModes;
@@ -278,7 +278,9 @@
     if (!box) {
       box = document.createElement('div'); box.id = 'beamer-mode-card'; box.className = 'beamer-mode-card'; box.setAttribute('role', 'status');
       box.addEventListener('click', hideModeCard);
-      els['spectator-live'].append(box);
+      // v55: oben mittig im freien Bereich (unter der Kopfzeile, über Runden-/Fragentitel) – kein Overlay mehr
+      const top = document.getElementById('beamer-top');
+      if (top) top.after(box); else els['spectator-live'].prepend(box);
     }
     if (box.dataset.mode !== id) { box.dataset.mode = id; box.innerHTML = `${Modes.cardHTML(id, { variant: 'beamer' })}<small class="mode-card-hint">Leertaste oder Klick: ausblenden</small>`; }
   }

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v54';
+  const APP_VERSION = 'v55';
 
   const App = {
     version: APP_VERSION,
@@ -121,7 +121,7 @@
   App.winnersOf = ranked => (ranked || []).filter(p => p.place === 1);
   /** v31: „🏆 Anna gewinnt!“ bzw. „🤝 Gleichstand! Anna & Ben“ (HTML-sicher) */
   /** v31: Namen bei Gleichstand als eigene, kleinere Zeile unter dem Titel */
-  App.winnerNames = winners => `<small class="final-names">${winners.slice(0, 4).map(p => App.escapeHTML(p.name)).join(' & ')}${winners.length > 4 ? ' …' : ''}</small>`;
+  App.winnerNames = winners => `<small class="final-names">${winners.map(p => App.escapeHTML(p.name)).join(' & ')}</small>`;
   App.winnerTitle = function (ranked) {
     const winners = App.winnersOf(ranked);
     if (!winners.length) return '';

@@ -527,7 +527,7 @@
     const answers = state.answers[q.id] || {};
     if (boardActive() && show?.kind === 'board' && show.current?.qid === q.id) {
       const round = curRound();
-      const sc = Show().scoreCell(show, round, state.players, answers, judgeFor(q, options), Number(round.pointsMultiplier) || 1);
+      const sc = Show().scoreCell(show, round, state.players, answers, judgeFor(q, options), 1);
       return engine.resolveQuestion(Object.assign({}, options, { override: sc.scores, extraResult: sc.result }));
     }
     if (finalActive() && show?.kind === 'final' && show.qid === q.id) {

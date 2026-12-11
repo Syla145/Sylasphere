@@ -26,7 +26,6 @@
       {
         "id": "round_demo_1",
         "title": "Warm-up",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "demo_q1",
@@ -130,7 +129,6 @@
       {
         "id": "round_demo_2",
         "title": "Sortieren & Sammeln",
-        "pointsMultiplier": 1.5,
         "questions": [
           {
             "id": "demo_q5",
@@ -232,7 +230,6 @@
       {
         "id": "round_demo_3",
         "title": "Finale",
-        "pointsMultiplier": 2,
         "questions": [
           {
             "id": "demo_q10",

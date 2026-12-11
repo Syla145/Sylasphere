@@ -271,7 +271,7 @@
       correct: correctOf(game, playerId), lives: toNumber(game.lives[playerId], 0), out: game.eliminated.includes(playerId), winner: winners.includes(playerId)
     }));
   }
-  /** Punkte eines Platzes: Karten × Kartenpunkte + Platz-% der Fragenpunkte (base enthält den Runden-Multiplikator) */
+  /** Punkte eines Platzes: Karten × Kartenpunkte + Platz-% der Fragenpunkte */
   function pointsFor(q, place, base) {
     if (!place) return 0;
     const mult = Number(q.points) > 0 ? base / Number(q.points) : 1;
@@ -336,7 +336,7 @@
       const uncover = game.phase === 'done'
         ? `<p class="microcopy">${game.winners?.length ? `${esc(game.winners.map(h.name).join(' & '))} darf die restlichen Karten jetzt mündlich einordnen. ` : ''}Mit „👁 Aufdecken“ sehen alle die komplette Reihenfolge${instant(q) ? '' : ' mit allen Werten'}.</p><div class="duel-buttons"><button type="button" class="btn duel-big" data-duel="uncover">👁 Aufdecken</button></div>`
         : '<p class="microcopy">Die komplette Reihenfolge ist für alle sichtbar.</p>';
-      return `<div class="duel-control"><div class="notice notice--success"><strong>${esc(endText(game, h.name))}</strong> Tippe auf „✓ Auflösen“ (Leertaste), dann gibt es die Punkte (Vorschau unten, ohne Runden-Multiplikator).</div>${uncover}<div class="answer-review">${chips}</div></div>`;
+      return `<div class="duel-control"><div class="notice notice--success"><strong>${esc(endText(game, h.name))}</strong> Tippe auf „✓ Auflösen“ (Leertaste), dann gibt es die Punkte (Vorschau unten).</div>${uncover}<div class="answer-review">${chips}</div></div>`;
     }
     const remaining = game.pool.map(i => ({ i, v: valueAt(q, i) })).sort((a, b) => a.v - b.v);
     const secret = remaining.map(e => `<span class="chip">${esc(q.items[e.i]?.name || '?')} · ${esc(fmtValue(e.v, unit))}</span>`).join('');

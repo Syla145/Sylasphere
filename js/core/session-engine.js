@@ -344,8 +344,7 @@
         if (state.scoredQuestionIds.includes(question.id)) return;
         state.questionOpen = false; state.questionEndsAt = null;
         const answers = state.answers[question.id] || {};
-        const roundMultiplier = Number(round?.pointsMultiplier);
-        const multiplier = Number.isFinite(roundMultiplier) ? Math.max(0, roundMultiplier) : 1;
+        const multiplier = 1; // v55: Runden-Multiplikator abgeschafft
         // Typen wie „Gleich gedacht“ berechnen ihr Ergebnis erst aus allen Antworten
         const names = Object.fromEntries(state.players.map(player => [player.id, player.name]));
         let typeResult = Quiz.isBuzzer(question) ? null : Quiz.resolveResult(question, answers, Object.assign({ game: state.game || null, names }, options));

@@ -60,7 +60,7 @@ ok(Q.scoreAnswer(tf,'false',1).points===100&&Q.scoreAnswer(tf,'true',1).points==
 ok(Q.scoreAnswer(tf,'falsch',1).points===100,'true-false accepts german words');
 ok(Q.scoreAnswer(mt,mt.pairs.map(p=>p.right),1).points===200,'matching all correct');
 ok(Q.scoreAnswer(mt,['Ottawa','Canberra','',''],1).points===100,'matching partial credit');
-ok(Q.scoreAnswer(mt,['ottawa ','CANBERRA','Brasília','Bern'],2).points===400,'matching tolerant + multiplier');
+ok(Q.scoreAnswer(mt,['ottawa ','CANBERRA','Brasília','Bern'],2).points===200,'matching tolerant (v55: ohne Multiplikator)');
 const pubM=Q.publicQuestion(mt,false);ok(!('pairs' in pubM)&&pubM.lefts.length===4&&pubM.rights.length===4,'matching pairs hidden online');
 ok(JSON.stringify(pubM.rights)===JSON.stringify(Q.publicQuestion(mt,false).rights),'matching shuffle stable across calls');
 ok(JSON.stringify(pubM.rights.slice().sort())===JSON.stringify(mt.pairs.map(p=>p.right).sort()),'matching rights complete');

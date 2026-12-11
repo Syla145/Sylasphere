@@ -19,7 +19,6 @@
       {
         "id": "round_sample_1",
         "title": "Test-Runde",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "q_sample_mc",

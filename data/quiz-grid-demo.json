@@ -13,7 +13,6 @@
       {
         "id": "round_grid",
         "title": "3×3-Grid",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "grid_geo",

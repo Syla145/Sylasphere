@@ -77,8 +77,8 @@ ok(all.filter(q=>q.type==='wavelength').length===2&&all.filter(q=>q.type==='pinp
 // ---------- Wavelength
 ok([80,82,78,84,76,88,72,90,70,91,69].map(v=>WL.zonePoints(wl,v)).join()==='4,4,4,3,3,2,2,2,2,0,0','Zonen 4/3/2/0 bei ±2/±6/±10');
 const sc=(q,a,r,id)=>Q.scoreAnswer(q,a,1,r||null,id||'p').points;
-ok(sc(wl,{v:81})===100&&sc(wl,{v:75})===75&&sc(wl,{v:71})===50&&sc(wl,{v:50})===0&&sc(wl,null)===0,'Punkte 100 / 75 / 50 / 0');
-const wide=Object.assign({},wl,{zones:[5,10,20]});ok(sc(wide,{v:88})===75,'Zonenbreite einstellbar');
+ok(sc(wl,{v:81})===200&&sc(wl,{v:75})===100&&sc(wl,{v:71})===50&&sc(wl,{v:50})===0&&sc(wl,null)===0,'v55: Punkte +200 / +100 / +50 / 0 (fest je Zone)');
+const wide=Object.assign({},wl,{zones:[5,10,20]});ok(sc(wide,{v:88})===100,'Zonenbreite einstellbar');
 const pub=Q.publicQuestion(wl,false);ok(!('target' in pub)&&pub.leftLabel==='kalt'&&pub.clue==='Kaffee','online: Zielposition versteckt, Pole + Begriff sichtbar');
 const nwl=Q.normalizeQuiz({quiz:{title:'t',rounds:[{questions:[{id:'w',type:'wavelength',text:'x',category:'x',clue:'y',target:150,zones:[9,2,1]}]}]}}).quiz.rounds[0].questions[0];
 ok(nwl.target===100&&nwl.zones[0]<=nwl.zones[1]&&nwl.zones[1]<=nwl.zones[2],'Werte begrenzt, Zonen aufsteigend');

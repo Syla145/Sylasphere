@@ -26,7 +26,7 @@
       card.append(Kit.el('span', 'eyebrow', `Ziel ${game.round + 1} von ${q.targets.length}`), Kit.el('strong', '', current.text || `Ziel: ${Kit.fmtNumber(current.value)}`));
       wrap.append(card);
     }
-    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players, ctx.reveal); wrap.append(status.firstElementChild);
+    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players, ctx.reveal); wrap.append(...status.children); // v55: inkl. Reihenfolge
     if (ctx.role === 'player' || ctx.onInput) Kit.PicksUI.inputBox(wrap, q, game, ctx, mode(q), q.placeholder || 'Name eingeben …');
     const t = Kit.el('div');
     t.innerHTML = Kit.PicksUI.table(q, game, ctx.players, {
@@ -60,7 +60,7 @@
       short: 'Nenne den Namen, der am nächsten am Ziel liegt – über mehrere Ziele zählt der Gesamtabstand.',
       steps: [
         'Es gibt mehrere Ziele, z. B. „Ich bin der 18. reichste Mensch der Welt“.',
-        'Reihum nennt jeder einen Namen – jeder Name nur einmal. Abstand = wie weit sein Wert (z. B. Rang 7) vom Ziel (18) weg ist: 11.',
+        'Reihum nennt jeder einen Namen (Runde 2 in umgekehrter Reihenfolge) – jeder Name nur einmal pro Runde. Abstand = wie weit sein Wert (z. B. Rang 7) vom Ziel (18) weg ist: 11.',
         'Die Abstände aller Ziele werden zusammengezählt. Die Werte und Abstände siehst du erst bei der Auflösung.'
       ],
       scoring: 'Kleinster Gesamtabstand gewinnt: 1. Platz 100 %, dann 70 / 50 / 30 % der Punkte, alle weiteren 10 %.',
@@ -79,6 +79,7 @@
     normalize(q) {
       q.timer = 0; // rundenbasiert, ohne gemeinsamen Timer
       q.mode = mode(q);
+      q.dupScope = Kit.dupScope(q); // v55: Standard „innerhalb einer Runde“
       q.targets = (Array.isArray(q.targets) ? q.targets : []).map(t => ({ text: String(t?.text ?? '').slice(0, 160), value: Kit.numberOr(Kit.Table.number(t?.value), 0) })).slice(0, 12);
       q.list = (Array.isArray(q.list) ? q.list : []).map(e => ({ name: String(e?.name ?? '').trim().slice(0, 120), value: e?.value == null || e.value === '' ? null : Kit.Table.number(e.value), image: String(e?.image ?? '') })).filter(e => e.name).slice(0, 2000);
       q.placeholder = String(q.placeholder ?? 'Name eingeben …').slice(0, 60);
@@ -110,10 +111,10 @@
     editor(q, ui, box) {
       const { div, input, button, labelField } = ui;
       const modeSel = document.createElement('select'); modeSel.className = 'select';
-      modeSel.innerHTML = '<option value="turns">Reihum – nacheinander (kein Name doppelt)</option><option value="all">Alle gleichzeitig – wer zuerst nennt, hat den Namen</option>';
+      modeSel.innerHTML = '<option value="turns">Reihum – nacheinander (Runde 2 umgekehrt)</option><option value="all">Alle gleichzeitig – wer zuerst nennt, hat den Namen</option>';
       modeSel.value = q.mode; modeSel.addEventListener('change', e => { q.mode = e.target.value; ui.queueSave(); });
       const ph = input('text', q.placeholder, 'input'); ph.addEventListener('input', e => { q.placeholder = e.target.value; ui.queueSave(); });
-      const g = div('dynamic-grid'); g.append(labelField('Ablauf', modeSel), labelField('Hinweis im Eingabefeld', ph)); box.append(g);
+      const g = div('dynamic-grid'); g.append(labelField('Ablauf', modeSel), labelField('Hinweis im Eingabefeld', ph)); g.append(Kit.PicksUI.dupField(q, ui)); box.append(g); // v55
       const tBox = div('picks-targets-editor');
       const draw = () => {
         tBox.replaceChildren(div('field-label', 'Ziele (Text für alle + Zahl, z. B. Rang)'));

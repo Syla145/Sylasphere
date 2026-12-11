@@ -92,14 +92,17 @@
         stage.append(zone, target);
         (ctx.result?.entries || []).forEach(e => {
           if (!e.mark || !Number.isFinite(Number(e.mark.x))) return;
-          const pin = el('span', `hotspot-pin${e.correct ? ' is-hit' : ''}`);
+          const pin = el('span', `hotspot-pin ${e.correct ? 'is-hit' : 'is-miss'}`);
           pin.style.left = `${e.mark.x}%`; pin.style.top = `${e.mark.y}%`;
-          pin.innerHTML = Kit.pinHTML(Kit.playerOf(ctx.players, e.playerId));
+          pin.innerHTML = Kit.pinHTML(Kit.playerOf(ctx.players, e.playerId), '', e.correct ? 'Treffer' : 'Daneben');
           stage.append(pin);
         });
+        // v55: darunter klar, wer getroffen hat (mit Punkten)
+        const list = document.createElement('div'); list.innerHTML = Kit.hitListHTML(ctx.result?.entries, ctx.players);
         // v52: sehr kleiner Zielbereich → Beamer zeigt automatisch einen Ausschnitt um die Lösung
         const s = window.SylasphereZoom?.revealScale(Number(q.radius)) || 1;
-        if (s > 1) { window.SylasphereZoom.focus(stage, q.targetX, q.targetY, s); wrap.append(stage, el('div', 'present-note zoom-note', `🔍 Ausschnitt um die Lösung · ${String(s.toFixed(1)).replace('.', ',')}×`)); container.replaceChildren(wrap); return; }
+        if (s > 1) { window.SylasphereZoom.focus(stage, q.targetX, q.targetY, s); wrap.append(stage, el('div', 'present-note zoom-note', `🔍 Ausschnitt um die Lösung · ${String(s.toFixed(1)).replace('.', ',')}×`), ...list.childNodes); container.replaceChildren(wrap); return; }
+        wrap.append(stage, ...list.childNodes); container.replaceChildren(wrap); return;
       }
       wrap.append(stage);
       container.replaceChildren(wrap);

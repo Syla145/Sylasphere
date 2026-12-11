@@ -48,9 +48,13 @@
       const votes = ids.length || num(counts?.[o.id], 0);
       return { id: String(o.id), text: String(o.text ?? ''), letter: LETTERS[i] || String(i + 1), suit: SUITS[i % 4], red: isRed(i), votes, voters: ids.map(id => players.find(p => p.id === id)).filter(Boolean), win: win.has(String(o.id)), value: num(o.value, null) };
     });
-    const total = rows.reduce((s, r) => s + r.votes, 0);
+    const given = rows.reduce((s, r) => s + r.votes, 0);
+    // v55: Spieler ohne Antwort zählen als falsch
+    const answeredIds = new Set(entries.map(e => String(e.playerId)));
+    const missing = entries.length ? players.filter(p => !answeredIds.has(String(p.id))) : [];
+    const total = given + missing.length;
     const right = rows.filter(r => r.win).reduce((s, r) => s + r.votes, 0);
-    return { rows, total, right, percent: total ? Math.round(right / total * 100) : 0, maxVotes: Math.max(0, ...rows.map(r => r.votes)) };
+    return { rows, total, given, right, missing, percent: total ? Math.round(right / total * 100) : 0, maxVotes: Math.max(0, ...rows.map(r => r.votes)) };
   }
   /** Dilemma: Gleichstand = niemand bekommt Punkte (result.noMajority) */
   function dilemmaModel(q, ctx = {}) {
@@ -144,7 +148,7 @@
     const state = reveal ? (r.win ? ' is-win' : ' is-lose') : '';
     return `<div class="czm-scard${state}${r.red ? ' is-red' : ''}">${corner(r)}<b class="czm-scard-text">${esc(r.text)}</b>${reveal ? `<span class="czm-scard-votes">${r.win ? '✓ ' : ''}${r.votes} ${r.voters.slice(0, 4).map(p => esc(avatar(p.avatar))).join('')}</span>` : ''}</div>`;
   }
-  function percentHTML(m) { return `<div class="czm-percent"><b>${m.percent} %</b><span>lagen richtig</span></div>`; }
+  function percentHTML(m) { return `<div class="czm-percent"><b>${m.percent} %</b><span>${m.right} von ${m.total} richtig</span>${m.missing?.length ? `<small class="czm-none">Keine Antwort: ${m.missing.map(p => `${esc(avatar(p.avatar))} ${esc(p.name)}`).join(' · ')}</small>` : ''}</div>`; }
 
   // ---------- Halbes Rad (SVG 1000×540, Mittelpunkt 500/500)
   const CX = 500, CY = 500;
@@ -266,7 +270,7 @@
       : `<div class="czm-sv"><span class="czm-sv-rank">${i + 1}</span><b>noch verdeckt</b></div>`).join('');
     const top = ranked[0];
     const info = reveal
-      ? `<div class="czm-info"><small>Top-Antwort</small><p><b>${esc(top?.text || '–')}</b> – ${m.percent} % lagen richtig.</p></div>`
+      ? `<div class="czm-info"><small>Top-Antwort</small><p><b>${esc(top?.text || '–')}</b> – ${m.percent} % · ${m.right} von ${m.total} richtig.</p></div>`
       : `<div class="czm-info"><small>Umfrage</small><p>Was hat das Publikum am häufigsten gesagt? ${ranked.length} Antworten sind verdeckt.</p></div>`;
     container.innerHTML = `<div class="czm czm-survey${reveal ? ' is-reveal' : ''}">${titleHTML(q)}<div class="czm-sv-row"><div class="czm-sv-board czm-sv-n${Math.min(ranked.length, 8)}">${slots}</div>${info}</div></div>`;
   }
@@ -318,7 +322,7 @@
     const needle = reveal ? `<line class="czm-needle is-cyan" x1="${CX}" y1="${CY}" x2="${f(nx)}" y2="${f(ny)}"/>` : '';
     const pins = reveal ? m.marks.map(x => `<span class="czm-pin${x.p ? ' is-hit' : ''}" style="${pos(x.v / 100, R - 50 - x.lane * 70)}">${x.player ? jeton(x.player, players, 's') : ''}</span>`).join('') : '';
     const info = reveal
-      ? `<div class="czm-info"><small>Geheime Stelle</small>${m.clue ? `<p class="czm-clue">${esc(m.clue)}</p>` : ''}<p>Goldene Mitte = volle Punkte, heller Rand = weniger.${m.best ? ` <b>${esc(m.best.name)}</b> lag am nächsten dran.` : ''}</p></div>`
+      ? `<div class="czm-info"><small>Geheime Stelle</small>${m.clue ? `<p class="czm-clue">${esc(m.clue)}</p>` : ''}<p>${esc(window.SylasphereWavelength?.legendText?.(q) || 'Goldene Mitte = volle Punkte, heller Rand = weniger.')}</p>${m.best ? `<p><b>${esc(m.best.name)}</b> lag am nächsten dran.</p>` : ''}</div>`
       : `<div class="czm-info"><small>Wo liegt …</small><p class="czm-clue">${esc(m.clue || '–')}</p><p>Dreht euren Zeiger auf dem Handy – die geheime Stelle ist verdeckt.</p></div>`;
     container.innerHTML = `<div class="czm czm-wavelength${reveal ? ' is-reveal' : ''}">${titleHTML(q)}<div class="czm-wl-row"><div class="czm-half czm-half--wl"><svg viewBox="0 0 1000 540" aria-hidden="true"><path class="czm-wl-rim" d="${pie(0, 1, R + 22)}"/>${segments(24, 0, R)}${bands}<path class="czm-wl-in" d="${pie(0, 1, RIN)}"/>${needle}<circle class="czm-hubc" cx="${CX}" cy="${CY}" r="44"/></svg>${pins}<div class="czm-wl-poles"><span>◀ ${esc(m.left)}</span><span>${esc(m.right)} ▶</span></div></div>${info}</div></div>`;
   }

@@ -24,7 +24,6 @@
       {
         "id": "party_round_1",
         "title": "Runde 1 · Locker rein",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "party_sport_players",
@@ -143,7 +142,6 @@
       {
         "id": "party_round_2",
         "title": "Runde 2 · Bauchgefühl",
-        "pointsMultiplier": 1.25,
         "questions": [
           {
             "id": "party_estimate_earth",
@@ -233,7 +231,6 @@
       {
         "id": "party_round_3",
         "title": "Runde 3 · Finale",
-        "pointsMultiplier": 1.5,
         "questions": [
           {
             "id": "party_sort_history",

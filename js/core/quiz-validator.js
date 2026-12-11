@@ -25,7 +25,6 @@
       const rp = `quiz.rounds[${ri}]`;
       addId(round.id, `${rp}.id`);
       if (!round.title.trim()) warnings.push({ path: `${rp}.title`, message: 'Rundentitel ist leer.' });
-      if (!Number.isFinite(Number(round.pointsMultiplier)) || Number(round.pointsMultiplier) < 0) errors.push({ path: `${rp}.pointsMultiplier`, message: 'Punkte-Multiplikator muss eine Zahl ≥ 0 sein.' });
       if (!round.questions.length) warnings.push({ path: `${rp}.questions`, message: 'Runde enthält keine Fragen.' });
       // v47: Runden-Design entfällt (round.theme wird ignoriert, keine Warnung mehr)
 

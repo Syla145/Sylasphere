@@ -90,7 +90,7 @@ g=say(g,g.order[0],'Australien');ok(g.picks[g.order[0]][0].value===6&&g.picks[g.
 const t1=g.turn;g=say(g,g.order[1],'australien');ok(g.note.reason==='used'&&g.turn===t1+1&&g.active===g.order[1],'doppelter Name abgelehnt, nochmal dran');
 g=say(g,g.order[1],'Atlantis');ok(g.picks[g.order[1]][0].value===null,'unbekannter Name: Wert trägt der Moderator ein');
 g=say(g,g.order[2],'Indien');
-ok(g.round===1&&g.waiting[0]===g.order[1],'nächste Runde, Startspieler rotiert');
+ok(g.round===1&&g.waiting[0]===g.order[g.order.length-1]&&g.roundOrder.join()===g.order.slice().reverse().join()&&g.used.length===0,'v55: Runde 2 umgekehrt (Schlange), Sperrliste pro Runde geleert');
 for(let r=1;r<nm.targets.length;r++)for(const id of g.waiting.slice()){g=say(g,id,['Mexiko','Iran','Peru','Tschad','Sudan','Libyen'][r*3+g.waiting.length%3]||('X'+r+id));}
 ok(g.phase==='check','am Ende Werte offen → Prüfphase');
 const miss=[];g.order.forEach(id=>g.picks[id].forEach((p,k)=>{if(p.value==null)miss.push([id,k])}));

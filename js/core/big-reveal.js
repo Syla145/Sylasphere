@@ -36,15 +36,19 @@
       const avatars = (byOption[id] || []).map(e => { const p = players.find(x => x.id === e.playerId); return { id: e.playerId, name: e.name || p?.name || '', avatar: p?.avatar || '🙂' }; });
       return { id, text: String(o.text ?? ''), letter: LETTERS[i] || String(i + 1), count, correct: winners.includes(id), avatars, survey: o.value != null && question.type === 'survey' ? Number(o.value) : null };
     });
-    const total = Math.max(answered, options.reduce((s, o) => s + o.count, 0));
-    options.forEach(o => { o.share = total ? o.count / total : 0; });
+    // v55: Spieler ohne Antwort zählen als falsch (Quote über alle Spieler im Raum)
+    const answeredIds = new Set(entries.map(e => String(e.playerId)));
+    const missing = (players || []).filter(p => p && !answeredIds.has(String(p.id))).map(p => ({ id: p.id, name: p.name || '', avatar: p.avatar || '🙂' }));
+    const given = Math.max(answered, options.reduce((s, o) => s + o.count, 0));
+    const total = given + (entries.length ? missing.length : 0);
+    options.forEach(o => { o.share = given ? o.count / given : 0; });
     const correct = entries.length ? entries.filter(e => e.correct).length : options.filter(o => o.correct).reduce((s, o) => s + o.count, 0);
     const rate = total ? Math.round(correct / total * 100) : 0;
     const noMajority = question.type === 'consensus' && Boolean(result?.noMajority) && total > 0;
-    const verb = question.type === 'consensus' ? 'waren in der Mehrheit' : question.type === 'survey' ? 'haben die Top-Antwort getroffen' : 'lagen richtig';
-    const headline = !total ? 'Keine Antworten' : noMajority ? (result?.tie ? 'Gleichstand' : 'Keine Mehrheit') : `${rate} %`;
-    const sub = !total ? 'Niemand hat geantwortet.' : noMajority ? (result?.tie ? 'Gleichstand an der Spitze – niemand bekommt Punkte.' : 'Alle haben unterschiedlich gewählt – keine Punkte.') : `${verb} · ${correct} von ${total}`;
-    return { options, answered: total, correct, rate, headline, sub, winners, noMajority };
+    const what = question.type === 'consensus' ? 'in der Mehrheit' : question.type === 'survey' ? 'mit der Top-Antwort' : 'richtig';
+    const headline = !given ? 'Keine Antworten' : noMajority ? (result?.tie ? 'Gleichstand' : 'Keine Mehrheit') : `${rate} %`;
+    const sub = !given ? 'Niemand hat geantwortet.' : noMajority ? (result?.tie ? 'Gleichstand an der Spitze – niemand bekommt Punkte.' : 'Alle haben unterschiedlich gewählt – keine Punkte.') : `${correct} von ${total} ${what}`;
+    return { options, answered: total, given, correct, rate, headline, sub, winners, noMajority, missing: entries.length ? missing : [] };
   }
 
   const MAX_AVATARS = 8;
@@ -62,7 +66,7 @@
       return `<div class="big-reveal-bar c${i % 4}${state}" style="--share:${Math.max(0, Math.min(1, o.share)).toFixed(3)};--i:${i}"><span class="big-reveal-letter">${esc(o.letter)}</span><div class="big-reveal-track"><i class="big-reveal-fill"></i><div class="big-reveal-label"><span class="big-reveal-text"><b>${esc(o.text)}</b>${tag}${survey}</span><span class="big-reveal-avatars">${avatars}</span><span class="big-reveal-count">${o.count}</span></div></div></div>`;
     }).join('');
     const entries = Array.isArray(data?.result?.entries) ? data.result.entries : [];
-    const chips = options.names === false || !entries.length ? '' : `<div class="big-reveal-names">${entries.slice(0, 24).map(e => `<span class="${e.correct ? 'is-ok' : 'is-no'}">${e.correct ? '✓' : '✗'} ${esc(e.name)}${e.points ? ` +${Math.round(e.points)}` : ''}</span>`).join('')}${entries.length > 24 ? `<span>+${entries.length - 24}</span>` : ''}</div>`;
+    const chips = options.names === false || !entries.length ? '' : `<div class="big-reveal-names">${entries.map(e => `<span class="${e.correct ? 'is-ok' : 'is-no'}">${e.correct ? '✓' : '✗'} ${esc(e.name)}${e.points ? ` +${Math.round(e.points)}` : ''}</span>`).join('')}${m.missing.length ? `<span class="big-reveal-none">⏳ Keine Antwort: ${m.missing.map(p => `${esc(avatarOf(p.avatar))} ${esc(p.name)}`).join(' · ')}</span>` : ''}</div>`;
     return `<div class="big-reveal${m.noMajority ? ' is-nomajority' : ''}"><div class="big-reveal-head">${img}<p class="big-reveal-q">${esc(question.text || question.question || '')}</p></div><div class="big-reveal-rate"><strong>${esc(m.headline)}</strong><span>${esc(m.sub)}</span></div><div class="big-reveal-bars">${bars}</div>${chips}</div>`;
   }
 
@@ -75,7 +79,8 @@
     if (m.noMajority) return data?.result?.tie ? '<div class="notice big-reveal-phone">🤝 Gleichstand an der Spitze – niemand bekommt Punkte.</div>' : '<div class="notice big-reveal-phone">🤷 Keine Mehrheit – alle haben unterschiedlich gewählt.</div>';
     const verb = question.type === 'consensus' ? 'waren in der Mehrheit' : question.type === 'survey' ? 'haben die Top-Antwort getroffen' : 'lagen richtig';
     const tail = !me ? '' : me.correct ? ' – du auch ✓' : ' – du leider nicht';
-    return `<div class="notice ${me?.correct ? 'notice--success' : ''} big-reveal-phone"><b>${m.rate} % ${verb}</b>${tail}</div>`;
+    const none = !me && (data?.players || []).some(p => p.id === playerId) ? ' – du hattest keine Antwort' : '';
+    return `<div class="notice ${me?.correct ? 'notice--success' : ''} big-reveal-phone"><b>${m.rate} % ${verb}</b> · ${m.correct} von ${m.answered}${tail}${none}</div>`;
   }
 
   window.SylasphereBigReveal = { supports, model, beamerHTML, phoneLine };

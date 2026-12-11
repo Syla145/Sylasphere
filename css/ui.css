@@ -246,3 +246,79 @@ html .trial-seg .btn[aria-pressed="true"],html #trial-pause[aria-pressed="true"]
 /* v54: feste Show-Designs – Design-Auswahl in ⚙️ ausgegraut (Animationen, Ton, Vibration bleiben einstellbar) */
 .settings-themes.is-locked{opacity:.45;filter:grayscale(.6);pointer-events:none}
 .settings-fixed{margin-top:10px;font-weight:600}
+
+/* v55: „Neu · so geht's“ am Beamer als kompakte Karte oben mittig (im Fluss, verdeckt nichts) */
+.beamer-mode-card .mode-card{gap:6px;padding:14px 22px}
+.beamer-mode-card .mode-steps{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding-left:1.2em}
+.beamer-mode-card .mode-steps li{flex:1 1 300px}
+.mode-card--beamer .mode-card-head strong{font-size:clamp(1.4rem,calc(2.2*var(--vw,1vw)),2.2rem)}
+.mode-card--beamer .mode-short{font-size:clamp(1.05rem,calc(1.5*var(--vw,1vw)),1.6rem)}
+.mode-card--beamer .mode-steps,.mode-card--beamer .mode-scoring{font-size:clamp(.95rem,calc(1.15*var(--vw,1vw)),1.25rem)}
+
+/* v55: Auflösung – „Keine Antwort“ (zählt als falsch) */
+.big-reveal-none,.czm-none{display:block;width:100%;margin-top:4px;color:var(--muted);font-size:.9em;overflow-wrap:anywhere}
+.czm-percent .czm-none{font-size:16px;max-width:900px;text-align:center}
+
+/* v55: Zwischenstand – Platz 1–3 groß, alle übrigen kompakt in 1–3 Spalten (nie „+n weitere“, Namen umbrechen statt kürzen) */
+.standings-row.is-top1{transform-origin:left center}
+.standings-row.is-top1 .standings-name b{font-size:clamp(1.8rem,calc(5.2*var(--vh,1vh)),3.4rem)}
+.standings-rest{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:6px 14px;margin-top:clamp(8px,calc(1.4*var(--vh,1vh)),16px)}
+.standings-small{display:grid;grid-template-columns:2.2em 2.6em 1.8em minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--overlay-rgb),.04);font-size:clamp(1rem,calc(2.2*var(--vh,1vh)),1.5rem);animation:standingsIn .5s calc(var(--i,0)*60ms) both}
+.standings-small-rank{color:var(--muted);text-align:right}
+.standings-small-name{min-width:0;overflow-wrap:anywhere;line-height:1.15;font-weight:700}
+.standings-small-score{font-variant-numeric:tabular-nums}
+.standings-small .standings-move{font-size:.75em}
+html[data-motion="reduced"] .standings-small{animation:none}
+@keyframes standingsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* v55: Namen nie kürzen – Schilder an Punkten/Kreisen umbrechen */
+.present-pin small{max-width:9em;text-align:center;line-height:1.15}
+.czm-board-by{flex-wrap:wrap;text-align:center;overflow-wrap:anywhere}
+
+/* v55: Siegerehrung – echte Stufenhöhen (Reihenfolge 2 – 1 – 3): Platz 1 deutlich am höchsten */
+html .podium{align-items:flex-end;min-height:0}
+html .podium .podium-place{justify-content:flex-start}
+/* v55: echte Stufen – Namen reservieren 3 Zeilen (gleich hoher Inhalt), die Stufe kommt als Sockel unten dazu: 1 > 2 > 3 */
+html .podium .podium-place strong{min-height:calc(3*1.2em);display:flex;align-items:center;justify-content:center;text-align:center}
+html .podium .podium-place{min-height:0!important;padding-bottom:10px}
+html .podium .podium-place--1{--step:170px}
+html .podium .podium-place--2{--step:105px}
+html .podium .podium-place--3{--step:50px}
+html .podium .podium-place>.podium-rank,html .podium .podium-place>b{flex:none;height:var(--step,50px);display:flex;align-items:flex-end;justify-content:center;margin-top:8px;padding-top:0}
+@media (max-width:760px){html .podium .podium-place--1{--step:100px}html .podium .podium-place--2{--step:62px}html .podium .podium-place--3{--step:30px}}
+
+/* v55: Wavelength – Legende mit echten Punkten */
+.wl-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:10px auto 0;font-weight:700}
+.wl-legend-item{display:inline-flex;align-items:center;gap:6px}
+.wl-legend-dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--surface-2,rgba(var(--text-rgb),.15))}
+.wl-legend-dot.wl-band--2{background:var(--warning)}
+.wl-legend-dot.wl-band--3{background:var(--danger)}
+.wl-legend-dot.wl-band--4{background:var(--accent2,var(--accent))}
+.beamer .wl-legend{font-size:1.4rem}
+/* v55: Hotspot-Auflösung – wer hat getroffen */
+.hotspot-pin.is-hit{z-index:4}
+.hotspot-pin.is-hit .present-pin i{border-color:var(--success);box-shadow:0 0 0 4px rgba(var(--success-rgb),.45)}
+.hotspot-pin.is-hit .present-pin small{background:var(--success);color:var(--bg-deep,var(--bg))}
+.hotspot-pin.is-miss{opacity:.8}
+.hotspot-pin.is-miss .present-pin i{border-color:var(--danger)}
+.hit-list{display:grid;gap:8px;margin:12px auto 0;width:100%;max-width:1100px}
+.hit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.hit-row.is-hit{border-color:rgba(var(--success-rgb),.7)}
+.hit-row.is-miss{border-color:rgba(var(--danger-rgb),.5)}
+.hit-row>strong{flex:none}
+.hit-chips{display:flex;flex-wrap:wrap;gap:6px 10px}
+.hit-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--surface-hi);overflow-wrap:anywhere}
+.hit-chip i{font-style:normal;font-size:1.15em}
+.hit-chip em{font-style:normal;font-weight:800;opacity:.85}
+.hit-row.is-hit .hit-chip em{color:var(--success)}
+.hit-none{opacity:.7}
+.beamer .hit-list{font-size:1.25rem}
+/* v55: Nenn-Spiele – Reihenfolge der aktuellen Runde */
+.picks-order{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0}
+.picks-order-label{font-weight:800;opacity:.85}
+.picks-order ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.picks-order-item{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
+.picks-order-item em{font-style:normal;font-size:.8em;font-weight:800;opacity:.85}
+.picks-order-item.is-active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(var(--accent-rgb),.4);font-weight:800}
+.picks-order-item.is-next{border-style:dashed;border-color:var(--accent)}
+.picks-order-item.is-done{opacity:.55}
+.beamer .picks-order{font-size:1.2rem}

@@ -5,13 +5,31 @@
   "display": "standalone",
   "background_color": "#0a1020",
   "theme_color": "#0a1020",
-  "description": "Sylasphere – Quiz Arena v17 mit lokalem Modus und Firebase Realtime Online-Multiplayer.",
+  "description": "Sylasphere – Quiz Arena: Multiplayer-Quiz für Moderator, Spieler am Handy und Beamer.",
   "icons": [
     {
-      "src": "./assets/jh-quiz-icon.svg",
+      "src": "./assets/brand/mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/brand/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

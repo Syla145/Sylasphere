@@ -14,7 +14,6 @@
       {
         "id": "round_warmup",
         "title": "Aufwärmen",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "w_1",
@@ -75,7 +74,6 @@
       {
         "id": "round_board",
         "title": "Themen-Brett",
-        "pointsMultiplier": 1,
         "format": "board",
         "board": {
           "topics": [
@@ -499,7 +497,6 @@
       {
         "id": "round_final",
         "title": "Einsatz-Finale",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "f_1",

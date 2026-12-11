@@ -108,30 +108,32 @@
   // ---------- HTML (Strings, ohne DOM) ----------
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const avatarOf = a => (window.SchmobinApp?.avatar ? window.SchmobinApp.avatar(a) : (a || '🙂'));
-  /** Beamer (und Moderator-Mitte): Top 5 mit Pfeilen, Punkte zählen hoch (data-count-from/-to, siehe animate) */
+  /** v55: Beamer (und Moderator-Mitte): Platz 1–3 groß hervorgehoben, darunter ALLE übrigen kompakt (2–3 Spalten) – nie „+n weitere“ */
+  const TOP_BIG = 3;
+  const restColumns = n => (n > 14 ? 3 : n > 5 ? 2 : 1);
   function beamerHTML(v, options = {}) {
     if (!v) return '';
-    const top = v.rows.slice(0, options.limit || TOP);
+    const big = v.rows.slice(0, TOP_BIG);
+    const rest = v.rows.slice(TOP_BIG);
     const lead = Math.max(1, ...v.rows.map(r => r.score));
-    const rows = top.map((r, i) => {
-      const gap = i > 0 && top[0].score > r.score ? `<small>${Math.round(top[0].score - r.score)} P hinter Platz 1</small>` : '';
+    const rows = big.map((r, i) => {
+      const gap = i > 0 && big[0].score > r.score ? `<small>${Math.round(big[0].score - r.score)} P hinter Platz 1</small>` : '';
       const fill = Math.max(4, Math.round(Math.max(0, r.score) / lead * 100));
-      return `<div class="standings-row${r.place === 1 ? ' is-first' : ''}" style="--i:${i}" data-pid="${esc(r.id)}" data-morph="p-${esc(r.id)}"><i class="standings-fill" style="width:${fill}%"></i><span class="standings-rank">${r.place}</span><span class="standings-move is-${moveClass(r)}">${esc(moveLabel(r))}</span><span class="standings-avatar">${esc(avatarOf(r.avatar))}</span><span class="standings-name"><b>${esc(r.name)}</b>${gap}</span><span class="standings-points"><b data-count-from="${Math.round(r.prevScore)}" data-count-to="${Math.round(r.score)}">${Math.round(r.score)}</b><small>${r.gain >= 0 ? '+' : '−'}${Math.round(Math.abs(r.gain))}</small></span></div>`;
+      return `<div class="standings-row is-top is-top${Math.min(3, r.place)}${r.place === 1 ? ' is-first' : ''}" style="--i:${i}" data-pid="${esc(r.id)}" data-morph="p-${esc(r.id)}"><i class="standings-fill" style="width:${fill}%"></i><span class="standings-rank">${r.place}</span><span class="standings-move is-${moveClass(r)}">${esc(moveLabel(r))}</span><span class="standings-avatar">${esc(avatarOf(r.avatar))}</span><span class="standings-name"><b>${esc(r.name)}</b>${gap}</span><span class="standings-points"><b data-count-from="${Math.round(r.prevScore)}" data-count-to="${Math.round(r.score)}">${Math.round(r.score)}</b><small>${r.gain >= 0 ? '+' : '−'}${Math.round(Math.abs(r.gain))}</small></span></div>`;
     }).join('');
-    const more = v.rows.length > top.length ? `<p class="standings-more">+ ${v.rows.length - top.length} weitere</p>` : '';
+    const small = rest.map((r, i) => `<div class="standings-small" style="--i:${i + TOP_BIG}" data-pid="${esc(r.id)}" data-morph="p-${esc(r.id)}"><b class="standings-small-rank">${r.place}</b><span class="standings-move is-${moveClass(r)}">${esc(moveLabel(r))}</span><span class="standings-small-avatar">${esc(avatarOf(r.avatar))}</span><span class="standings-small-name">${esc(r.name)}</span><b class="standings-small-score">${Math.round(r.score)}</b></div>`).join('');
+    const restHTML = rest.length ? `<div class="standings-rest" style="--cols:${restColumns(rest.length)}">${small}</div>` : '';
     const next = v.nextTitle ? `<div class="standings-next">Als Nächstes: <b>${esc(v.nextTitle)}</b>${v.nextCount ? ` · ${v.nextCount} ${v.nextCount === 1 ? 'Frage' : 'Fragen'}` : ''}</div>` : '';
-    return `<div class="standings-beamer${options.compact ? ' is-compact' : ''}"><div class="standings-head"><span class="eyebrow">Nach ${esc(v.roundTitle)}</span><h1>📊 Zwischenstand</h1></div><div class="standings-list">${rows}${more}</div>${next}</div>`;
+    return `<div class="standings-beamer${options.compact ? ' is-compact' : ''}"><div class="standings-head"><span class="eyebrow">Nach ${esc(v.roundTitle)}</span><h1>📊 Zwischenstand</h1></div><div class="standings-list">${rows}</div>${restHTML}${next}</div>`;
   }
   /** Handy: eigener Platz, Abstand, Veränderung + kleine Top-5-Liste */
   function phoneHTML(v, playerId) {
     if (!v) return '';
     const t = phoneText(v, playerId);
     const mine = t ? `<div class="standings-me"><span class="eyebrow">Nach ${esc(v.roundTitle)}</span><span class="standings-me-label">Dein Platz</span><strong class="standings-me-place">${t.place}.</strong>${t.moveText ? `<span class="standings-move is-${t.moveClass}">${esc(t.moveText)}</span>` : ''}<span class="standings-me-gap">${esc(t.gapText)}</span><small>${esc(t.gainText)}</small></div>` : `<div class="standings-me"><span class="eyebrow">Nach ${esc(v.roundTitle)}</span><strong class="standings-me-gap">📊 Zwischenstand</strong></div>`;
-    const top = v.rows.slice(0, TOP);
-    const meRow = v.rows.find(r => r.id === playerId);
-    const list = top.concat(meRow && !top.includes(meRow) ? [meRow] : []).map(r => `<div class="standings-mini-row${r.id === playerId ? ' is-me' : ''}"><b>${r.place}</b><span>${esc(avatarOf(r.avatar))}</span><span class="standings-mini-name">${esc(r.name)}${r.id === playerId ? ' (du)' : ''}</span><i class="standings-move is-${moveClass(r)}">${esc(moveLabel(r))}</i><b>${Math.round(r.score)}</b></div>`).join('');
+    const list = v.rows.map(r => `<div class="standings-mini-row${r.id === playerId ? ' is-me' : ''}"><b>${r.place}</b><span>${esc(avatarOf(r.avatar))}</span><span class="standings-mini-name">${esc(r.name)}${r.id === playerId ? ' (du)' : ''}</span><i class="standings-move is-${moveClass(r)}">${esc(moveLabel(r))}</i><b>${Math.round(r.score)}</b></div>`).join('');
     const next = v.nextTitle ? `<div class="notice standings-next-phone">Gleich geht es weiter mit <b>${esc(v.nextTitle)}</b>.</div>` : '';
-    return `<div class="standings-phone">${mine}<div class="standings-mini"><span class="eyebrow">Top ${Math.min(TOP, v.rows.length)}</span>${list}</div>${next}</div>`;
+    return `<div class="standings-phone">${mine}<div class="standings-mini"><span class="eyebrow">Alle ${v.rows.length} Spieler</span>${list}</div>${next}</div>`;
   }
   /** Punkte hochzählen (nur im Browser; bei „Animationen reduzieren“ sofort der Endwert) */
   function animate(root, duration = 1400) {

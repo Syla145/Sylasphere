@@ -1,5 +1,25 @@
 # Sylasphere – Changelog
 
+## v55 – Korrekturen aus der Testrunde
+- **„Neu · so geht's“ am Beamer:** Die Erklärkarte liegt jetzt oben mittig im freien Bereich über dem Runden-/Fragentitel (Runden-Intro und Fragen-Start) statt als Overlay unten über dem Inhalt. Sie verdeckt nichts und verschwindet wie bisher mit Leertaste/Klick bzw. automatisch.
+- **Handy:** Die Kopfzeile mit Name und Punkten scrollt normal mit und verdeckt die Frage nicht mehr.
+- **Favicon:** Alle Seiten zeigen das Sprechblasen-Logo „SY“ (auch Apple-Touch-Icon und App-Symbole im Manifest, 192/512 px und maskierbar).
+- **„x % lagen richtig“:** Spieler ohne Antwort zählen als falsch. Anzeige z. B. „83 % · 5 von 6 richtig“ und darunter eine Zeile „⏳ Keine Antwort“ mit Avataren – bei allen Spielmodi mit Prozentanzeige (Standard und Casino).
+- **Zwischenstand:** Platz 1–3 groß hervorgehoben, darunter **alle** übrigen Spieler kompakt (ab 6 übrigen Spielern zwei-, ab 15 dreispaltig) – kein „+ n weitere“ mehr. Casino: Chip-Türme für die Top 3, der Rest kompakt darunter. Handy: „Alle N Spieler“.
+- **Runden-Multiplikator entfernt:** Das Feld ist aus dem Editor verschwunden, alte Werte werden ignoriert – jede Frage bringt genau ihre Punkte.
+- **3×3-Grid:** Punkte-Chip zeigt „20 P je richtigem Feld · +50 Bonus für volles Grid“; der Bonus bleibt im Editor einstellbar.
+- **Wavelength:** Feste Punkte je Zone – Volltreffer **+200**, Nah dran **+100**, Grob **+50**, außerhalb 0. Die Werte stellst du im Editor direkt an den Zonen ein (das allgemeine Feld „Punkte“ entfällt). Die Skala zeigt +200/+100/+50 statt 4/3/2, bei der Auflösung steht eine Legende darunter, im Detail pro Spieler z. B. „Nah dran · 100 P“.
+- **Hotspot-Auflösung:** An jedem gesetzten Punkt Avatar + Name, Treffer grün hervorgehoben, Fehlklicks rot umrandet; darunter die Liste „✓ Getroffen“ / „✗ Daneben“ mit Punkten.
+- **Knapp daneben + Zielsumme:**
+  - Schlangen-Reihenfolge: Runde 1 wie ausgelost, Runde 2 genau umgekehrt, Runde 3 wieder wie Runde 1 usw.
+  - Neue Einstellung pro Frage „Doppelte Namen verboten: innerhalb einer Runde (Standard) / im ganzen Spiel“. Bei „innerhalb einer Runde“ wird die Sperrliste zu Beginn jeder Runde geleert. Bestehende Fragen nutzen den Standard.
+  - Beamer, Handy und Moderator zeigen die Reihenfolge der aktuellen Runde (wer dran ist, wer als Nächstes kommt, wer schon genannt hat).
+  - Die Bots im Probelauf richten sich automatisch nach der Sperrliste der aktuellen Runde.
+- **Siegerehrung:** Podest mit echten Stufenhöhen – Platz 1 deutlich am höchsten, Platz 2 mittel, Platz 3 am niedrigsten (Reihenfolge 2 – 1 – 3), auch im Casino.
+- **Namen nie abgekürzt:** Kein „…“ mehr bei Namen (Podest, Leiste, Highlights, Zwischenstand, Reaktionen, Klickpunkte, Casino-Seitenkarten, Handy) – lange Namen brechen um.
+- **Editor:** Bei der Bild-Enthüllung stand für fremde Bild-Links der Hinweis zur Song-Enthüllung – jetzt der passende Bild-Hinweis.
+- Technik: `Kit.snakeOrder`, `Kit.dupScope`, `Kit.PicksUI.orderHTML/dupField`, `Kit.hitListHTML`; `SylasphereWavelength.pointsForZone/legendText`; `SylasphereBigReveal.model` liefert `given`/`missing`. Keine Änderung an den Firebase-Regeln. Neuer Test: `tests/v55-korrekturen.js`.
+
 ## v54 – Show-Designs sind fest
 - **Feste Designs:** Das Design-Manifest hat das Feld `"fest": true` (im Katalog `fest: true`). Casino-Nacht ist fest; jedes neue Design mit eigenen Szenen (NFL, Weihnachten, Silvester, TV-Show, Krimi …) setzt es automatisch (Bauanleitung `.claude/skills/neues-design/SKILL.md`, geprüft im Test). Ältere Designs ohne Szenen bleiben wie bisher wählbar.
 - **Gilt auf allen Geräten:** Läuft ein Quiz mit festem Design, sehen Spieler, Beamer/Zuschauer, Moderator und Fernbedienung genau dieses Design. Ignoriert werden das eigene Geräte-Design aus ⚙️ (die Wahl bleibt gespeichert und gilt wieder bei Quizzen ohne festes Design), `?theme=…` in der Adresse und gespeicherte Vorschau-Designs – außer in der Editor-Vorschau und im Probelauf.

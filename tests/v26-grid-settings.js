@@ -23,7 +23,7 @@ ok(Q.reviewParts(q).length===9&&Q.reviewParts(q)[0].label==='Hauptstadt × Europ
 const full=['Berlin','Tokio','Kairo','Lissabon','Colombo','Dakar','Hamburg','Shanghai','Lagos'];
 ok(Q.scoreAnswer(q,full,1).points===9*20+50,'full grid: 9×20 + 50 bonus = '+Q.scoreAnswer(q,full,1).points);
 ok(Q.scoreAnswer(q,dup,1).points===8*20,'8 right, no bonus');
-ok(Q.scoreAnswer(q,full,2).points===2*(9*20+50),'round multiplier doubles cell points and bonus');
+ok(Q.scoreAnswer(q,full,2).points===9*20+50,'v55: kein Runden-Multiplikator mehr');
 const verdicts={p:Object.fromEntries(Array.from({length:9},(_,k)=>[`c${k}`,k<5]))};
 ok(Q.scoreAnswer(q,full,1,{verdicts},'p').points===100,'moderator verdicts override (5 right = 100)');
 ok(Q.scoreAnswer(q,null,1).points===0,'no answer = 0');

@@ -40,7 +40,6 @@
       rounds: q.rounds.map(round => ({
         id: round.id,
         title: round.title,
-        pointsMultiplier: Number(round.pointsMultiplier),
         ...(round.theme ? { theme: String(round.theme) } : {}), // v29: Theme der Runde
         ...(round.format ? { format: String(round.format) } : {}), // v34/v35: Themen-Brett – Spieler sehen den Spielmodus
         questions: round.questions.map(previewQuestion)
@@ -735,8 +734,7 @@
         const allAnswers = answersByQuestion(answersSnap.val() || {});
         const answers = allAnswers[question.id] || {};
         const scores = scoresSnap.val() || {};
-        const roundMultiplier = Number(round?.pointsMultiplier);
-        const multiplier = Number.isFinite(roundMultiplier) ? Math.max(0, roundMultiplier) : 1;
+        const multiplier = 1; // v55: Runden-Multiplikator abgeschafft
         // Typen wie „Gleich gedacht“ berechnen ihr Ergebnis erst aus allen Antworten
         const names = Object.fromEntries(Object.entries(this.raw.profiles || {}).map(([uid, profile]) => [uid, String(profile?.name || 'Spieler')]));
         let typeResult = Quiz.isBuzzer(question) ? null : Quiz.resolveResult(question, answers, Object.assign({ game: state.game || null, names }, options));

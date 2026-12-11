@@ -6,7 +6,7 @@
    * ------------------------------------------------------------------
    * THEMEN-BRETT (Runde mit format: 'board', siehe quiz-utils.normalizeBoard)
    *  - Feste Reihenfolge (Lobby). Pro Wahl-Runde ist jeder genau einmal dran: Feld wählen, allein antworten.
-   *    Richtig → Feldwert (× Runden-Multiplikator), falsch → 0. Keine Teilpunkte.
+   *    Richtig → Feldwert, falsch → 0. Keine Teilpunkte.
    *  - Vor jeder Wahl-Runde: Reichen die freien Felder nicht mehr für alle, spielen alle die Restfelder
    *    gemeinsam (normale Wertung für alle).
    *  - Mitraten: Wer nicht dran ist, darf ohne Punkte mitraten → „Hätten es auch gewusst“.

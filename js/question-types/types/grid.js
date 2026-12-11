@@ -296,6 +296,7 @@
       moderator: 'Knobelaufgabe für 2–3 Minuten. Vorbereiten: 3 Zeilen, 3 Spalten und für jedes Feld möglichst viele gültige Antworten („📋 Alle Felder einfügen“ spart Zeit). Nach dem Schließen prüfst du die Felder – bekannte Antworten und Tippfehler sind vorgeschlagen.'
     },
     solutionLabel: 'Gültige Antworten',
+    pointsLabel: q => `${q.points} P je richtigem Feld${bonusOf(q) ? ` · +${bonusOf(q)} Bonus für volles Grid` : ''}`, // v55
     review: 'manual',
     defaults: () => ({
       text: 'Fülle das Grid!', points: 20, bonus: 50, timer: 180,

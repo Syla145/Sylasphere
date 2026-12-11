@@ -53,7 +53,7 @@
     const r = clone(round || {});
     r.id = String(r.id || `round_${index + 1}`);
     r.title = String(r.title || `Runde ${index + 1}`);
-    r.pointsMultiplier = numberOr(r.pointsMultiplier, 1);
+    delete r.pointsMultiplier; // v55: Runden-Multiplikator abgeschafft (alte Werte werden ignoriert)
     if (r.theme) r.theme = String(r.theme); else delete r.theme; // v29: eigenes Theme für diese Runde (leer = wie das Quiz)
     r.questions = Array.isArray(r.questions) ? r.questions.map((q, qIndex) => normalizeQuestion(q, qIndex, settings)) : [];
     if (r.format === 'board') normalizeBoard(r); else delete r.format;
@@ -103,7 +103,7 @@
     settings.cover = String(settings.cover || '').trim().slice(0, 600); // v46: Titelbild für die Bibliothek (optional)
     let rounds = Array.isArray(raw.rounds) ? raw.rounds : [];
     if (!rounds.length && Array.isArray(raw.questions)) {
-      rounds = [{ id: 'round_001', title: raw.roundTitle || 'Runde 1', pointsMultiplier: 1, questions: raw.questions }];
+      rounds = [{ id: 'round_001', title: raw.roundTitle || 'Runde 1', questions: raw.questions }];
     }
     const quiz = {
       id: String(raw.id || `quiz_${slug(raw.title || 'sylasphere')}`),
@@ -182,13 +182,12 @@
     }).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name, 'de'));
   }
   /** Punkte für eine Antwort. result = Ergebnis aus resolveResult (falls der Typ eins hat). */
-  function scoreAnswer(question, answer, multiplier = 1, result = null, playerId = '') {
+  function scoreAnswer(question, answer, _unused = 1, result = null, playerId = '') {
+    // v55: kein Runden-Multiplikator mehr – Punkte = genau das, was der Spielmodus vergibt
     const def = typeDef(question?.type);
     const base = Math.max(0, numberOr(question?.points, 0));
-    const mult = Math.max(0, numberOr(multiplier, 1));
     const scored = def ? def.score(question, answer, { base, result, playerId, kit: window.SylasphereTypeKit }) : { points: 0, detail: '' };
-    const raw = Number(scored?.points) || 0;
-    return { points: Math.round(raw * mult), basePoints: raw, detail: String(scored?.detail ?? '') };
+    return { points: Math.round(Number(scored?.points) || 0), detail: String(scored?.detail ?? '') };
   }
   function correctAnswerText(question, result = null) { return typeDef(question?.type)?.solutionText(question, result) ?? ''; }
   function answerLabel(question, answer) {
@@ -229,7 +228,9 @@
   function reviewParts(question) { return typeDef(question?.type)?.reviewParts?.(question) || null; }
   function hasTimer(question) { return !typeDef(question?.type)?.noTimer; }
   /** v38: Punkte-Anzeige einer Frage (z. B. Fight List: „25 P je Treffer“) */
-  function pointsLabel(question) { return typeDef(question?.type)?.pointsLabel?.(question) || `${question?.points ?? 0} Punkte`; }
+  function pointsLabel(question) {
+    return typeDef(question?.type)?.pointsLabel?.(question) || `${question?.points ?? 0} Punkte`;
+  }
   function isBuzzer(question) { return typeDef(question?.type)?.interaction === 'buzzer'; }
 
   // ---------------- v34: Show-Formate (Themen-Brett, Einsatz-Finale)

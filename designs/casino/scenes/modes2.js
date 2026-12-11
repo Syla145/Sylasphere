@@ -32,7 +32,7 @@
   const chipOf = (players, id) => (window.SylasphereCasino?.chipColor ? window.SylasphereCasino.chipColor(players, id) : '#c62f36');
   const avatar = a => (App()?.avatar ? App().avatar(a) : (a || '🙂'));
   const jeton = (p, players, size = 's') => `<span class="cz-jeton cz-jeton--${size}" style="--chip:${chipOf(players, p?.id)}">${esc(avatar(p?.avatar))}</span>`;
-  const shortName = n => { const s = String(n || ''); return s.length > 16 && s.includes('-') ? `${s.split('-')[0]}-${s.split('-')[1].slice(0, 1)}.` : s; };
+  const shortName = n => String(n || ''); // v55: Namen nie kürzen (umbrechen statt abschneiden)
   const titleHTML = q => `<div class="czm-head"><h1 class="czm-q">${esc(q.text || '')}</h1></div>`;
   const fmtNum = n => (Number.isInteger(n) ? n.toLocaleString('de-DE') : String(Math.round(n * 100) / 100).replace('.', ','));
 
@@ -140,7 +140,7 @@
       const m = pinpointModel(q, ctx); const players = list(ctx.players);
       if (!m.best) return info('Kleinster Treffer', `<p>${m.total ? 'Niemand hat die Stelle eingekreist.' : 'Keine Kreise abgegeben.'}</p>`);
       const p = players.find(x => x.id === m.best.playerId) || { id: m.best.playerId };
-      return info('Kleinster Treffer', `<div class="czm-best-row">${jeton(p, players, 'm')}<div><b>${esc(m.best.name)}</b><span>Kreis ${esc(fmtNum(Math.round(m.best.mark.rad * 10) / 10))} % – getroffen</span></div></div><p>${m.hits.length} von ${m.total} haben getroffen.${m.miss.length ? ` Daneben: ${esc(m.miss.slice(0, 3).map(e => shortName(e.name)).join(', '))}${m.miss.length > 3 ? ' …' : ''}.` : ''}</p>`);
+      return info('Kleinster Treffer', `<div class="czm-best-row">${jeton(p, players, 'm')}<div><b>${esc(m.best.name)}</b><span>Kreis ${esc(fmtNum(Math.round(m.best.mark.rad * 10) / 10))} % – getroffen</span></div></div><p>${m.hits.length} von ${m.total} haben getroffen.${m.miss.length ? ` Daneben: ${esc(m.miss.map(e => shortName(e.name)).join(', '))}.` : ''}</p>`);
     },
     hotspot: (q, ctx) => {
       if (!ctx.reveal) return info('Trefferzone', '<p>Tippt auf dem Handy auf die richtige Stelle im Bild.</p>');
@@ -154,7 +154,7 @@
   function stagesSide(q, ctx, cascade = false) {
     const m = stagesModel(q, ctx); const players = list(ctx.players);
     if (!m.logged.length) return info('Eingeloggt', `<p>${cascade ? 'Noch niemand – je früher, desto mehr Punkte.' : 'Noch niemand eingeloggt.'}</p>`);
-    return info('Eingeloggt', `${m.logged.slice(0, 7).map(l => `<div class="czm-match-p">${jeton(l, players, 's')}<span>${esc(shortName(l.name))}</span><b>${cascade ? `nach Hinweis ${l.stage + 1}` : `Stufe ${l.stage + 1}`}</b></div>`).join('')}${m.logged.length > 7 ? `<p>+ ${m.logged.length - 7} weitere</p>` : ''}${cascade && !ctx.reveal ? '<p class="czm-muted">Lösung erst nach dem letzten Hinweis</p>' : ''}`);
+    return info('Eingeloggt', `${m.logged.map(l => `<div class="czm-match-p">${jeton(l, players, 's')}<span>${esc(shortName(l.name))}</span><b>${cascade ? `nach Hinweis ${l.stage + 1}` : `Stufe ${l.stage + 1}`}</b></div>`).join('')}${cascade && !ctx.reveal ? '<p class="czm-muted">Lösung erst nach dem letzten Hinweis</p>' : ''}`);
   }
   /** Song-Enthüllung: Roulettekessel (dreht, solange ein Ausschnitt läuft) */
   function songBeamer(q, container, ctx) {

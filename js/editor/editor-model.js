@@ -127,13 +127,13 @@
   function addRound(state, afterRi) {
     const rs = rounds(state);
     const index = Number.isInteger(afterRi) ? afterRi + 1 : rs.length;
-    rs.splice(index, 0, { id: uid('round'), title: `Runde ${rs.length + 1}`, pointsMultiplier: 1, questions: [] });
+    rs.splice(index, 0, { id: uid('round'), title: `Runde ${rs.length + 1}`, questions: [] });
     return { kind: 'round', ri: index };
   }
   /** Neue Frage hinter der Auswahl einfügen (Frage → dahinter, Runde → ans Ende, Quiz → letzte Runde) */
   function insertQuestion(state, sel, question) {
     const rs = rounds(state);
-    if (!rs.length) rs.push({ id: uid('round'), title: 'Runde 1', pointsMultiplier: 1, questions: [] });
+    if (!rs.length) rs.push({ id: uid('round'), title: 'Runde 1', questions: [] });
     let ri = rs.length - 1, index = rs[ri].questions.length;
     if (sel?.kind === 'question' && rs[sel.ri]) { ri = sel.ri; index = sel.qi + 1; }
     else if (sel?.kind === 'round' && rs[sel.ri]) { ri = sel.ri; index = rs[ri].questions.length; }

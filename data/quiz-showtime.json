@@ -26,7 +26,6 @@
       {
         "id": "show_round_1",
         "title": "Runde 1 · Warm-up",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "show_mc_canberra",
@@ -132,7 +131,6 @@
       {
         "id": "show_round_2",
         "title": "Runde 2 · Showtime",
-        "pointsMultiplier": 1.25,
         "questions": [
           {
             "id": "show_survey_movie",
@@ -208,7 +206,6 @@
       {
         "id": "show_round_3",
         "title": "Runde 3 · Final Mix",
-        "pointsMultiplier": 1.5,
         "questions": [
           {
             "id": "show_sort_planets",
@@ -265,7 +262,6 @@
       {
         "id": "round_new_formats",
         "title": "Neue Formate",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "show_tf",
@@ -796,7 +792,6 @@
       {
         "id": "show_round_reveal",
         "title": "Enthüllungen",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "show_clue_einstein",
@@ -929,7 +924,6 @@
       {
         "id": "show_round_gespuer",
         "title": "Gespür & Punktlandung",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "show_wl_kaffee",
@@ -988,7 +982,6 @@
       {
         "id": "show_round_nennen",
         "title": "Nennen & Raten",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "show_nm_flaeche",

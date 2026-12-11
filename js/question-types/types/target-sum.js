@@ -21,7 +21,7 @@
     const card = Kit.el('div', 'picks-target');
     card.append(Kit.el('span', 'eyebrow', 'Zielsumme'), Kit.el('strong', '', `${Kit.fmtNumber(q.target)}${unit(q)}`));
     wrap.append(card);
-    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players, ctx.reveal); wrap.append(status.firstElementChild);
+    const status = Kit.el('div'); status.innerHTML = Kit.PicksUI.status(game, ctx.players, ctx.reveal); wrap.append(...status.children); // v55: inkl. Reihenfolge
     if (ctx.role === 'player' || ctx.onInput) Kit.PicksUI.inputBox(wrap, q, game, ctx, 'turns', q.placeholder || 'Name eingeben …');
     const t = Kit.el('div');
     t.innerHTML = Kit.PicksUI.table(q, game, ctx.players, {
@@ -54,7 +54,7 @@
       short: 'Nenne reihum Namen, deren Werte zusammen möglichst genau die Zielsumme ergeben.',
       steps: [
         'Es gibt eine Zielsumme, z. B. 120 Mio. € Marktwert.',
-        'Reihum nennt jeder einen Namen – jeder Name nur einmal. Jeder baut seine eigene Summe aus mehreren Nennungen.',
+        'Reihum nennt jeder einen Namen (Runde 2 in umgekehrter Reihenfolge) – jeder Name nur einmal pro Runde. Jeder baut seine eigene Summe aus mehreren Nennungen.',
         'Am Ende zählt, wie weit deine Summe vom Ziel weg ist – drüber und drunter zählen gleich. Werte und Summen siehst du erst bei der Auflösung.'
       ],
       scoring: 'Am nächsten dran gewinnt: 1. Platz 100 %, dann 70 / 50 / 30 % der Punkte, alle weiteren 10 %.',
@@ -73,6 +73,7 @@
       q.picks = Kit.clamp(Math.round(Kit.numberOr(q.picks, 3)), 1, 10);
       q.list = (Array.isArray(q.list) ? q.list : []).map(e => ({ name: String(e?.name ?? '').trim().slice(0, 120), value: e?.value == null || e.value === '' ? null : Kit.Table.number(e.value), image: String(e?.image ?? '') })).filter(e => e.name).slice(0, 2000);
       q.placeholder = String(q.placeholder ?? 'Name eingeben …').slice(0, 60);
+      q.dupScope = Kit.dupScope(q); // v55: Standard „innerhalb einer Runde“
     },
     validate(q, report) {
       if (q.list.some(e => e.value == null)) report.warn('list', 'In der Liste fehlen bei manchen Namen die Werte – die trägst du dann im Spiel ein.');
@@ -106,8 +107,8 @@
       const n = input('number', q.picks, 'input'); n.min = '1'; n.max = '10';
       n.addEventListener('input', e => { q.picks = Kit.clamp(Math.round(Number(e.target.value) || 3), 1, 10); ui.queueSave(); });
       const ph = input('text', q.placeholder, 'input'); ph.addEventListener('input', e => { q.placeholder = e.target.value; ui.queueSave(); });
-      const g = div('dynamic-grid'); g.append(labelField('Zielsumme', target), labelField('Einheit', un), labelField('Nennungen je Spieler (N)', n), labelField('Hinweis im Eingabefeld', ph));
-      box.append(g, div('editor-help', 'Reihum nennt jeder Spieler einen Namen, bis jeder N Namen hat. Kein Name doppelt. Am nächsten an der Zielsumme gewinnt – drüber oder drunter ist egal.'));
+      const g = div('dynamic-grid'); g.append(labelField('Zielsumme', target), labelField('Einheit', un), labelField('Nennungen je Spieler (N)', n), labelField('Hinweis im Eingabefeld', ph), Kit.PicksUI.dupField(q, ui)); // v55
+      box.append(g, div('editor-help', 'Reihum nennt jeder Spieler einen Namen, bis jeder N Namen hat – Runde 2 in umgekehrter Reihenfolge, dann wieder wie Runde 1. Kein Name doppelt (je nach Einstellung innerhalb einer Runde oder im ganzen Spiel). Am nächsten an der Zielsumme gewinnt – drüber oder drunter ist egal.'));
       const listInfo = div('field-hint');
       const showList = () => { listInfo.textContent = q.list.length ? `📋 ${q.list.length} Namen in der Liste (z. B. ${q.list.slice(0, 3).map(e => `${e.name} = ${Kit.fmtNumber(e.value)}`).join(', ')})` : 'Keine Liste – du trägst die Werte im Spiel selbst ein.'; };
       box.append(Kit.Table.importer(ui, { title: 'Liste (optional): Name; Wert; Bildlink', valueLabel: 'Wert', onRows: rows => { q.list = rows; showList(); ui.queueSave(); } }), listInfo,

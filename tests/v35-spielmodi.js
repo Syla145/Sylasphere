@@ -60,7 +60,7 @@ ok(/Neu<\/?|Neu' : 'Spielmodus'/.test(code('js/core/modes.js'))&&M.cardHTML('con
 // ---------- Einbindung ----------
 {const ed=code('js/editor/editor.js'),pv=code('js/views/player-view.js'),sv=code('js/views/spectator-view.js'),mv=code('js/views/moderator-view.js');
  ok(ed.includes('Mehr erfahren')&&ed.includes('showTypeInfo')&&ed.includes('Spielmodi erklären')&&ed.includes('explainModes'),'Editor: „Mehr erfahren“ + Schalter');
- ok(sv.includes('renderModeCard')&&sv.includes("'Escape'")&&/position:fixed/.test(code('css/main.css').match(/\.beamer-mode-card\{[^}]*\}/)?.[0]||''),'Beamer: Neu-Karte schwebt (kein Scrollen), Leertaste blendet aus');
+ ok(sv.includes('renderModeCard')&&sv.includes("'Escape'")&&/position:relative/.test(code('css/main.css').match(/\.beamer-mode-card\{[^}]*\}/)?.[0]||'')&&sv.includes("getElementById('beamer-top')"),'Beamer: Neu-Karte schwebt (kein Scrollen), Leertaste blendet aus');
  ok(pv.includes('renderModeHelp')&&pv.includes('data-mode-open')&&pv.includes('✓ Verstanden')&&code('spieler.html').includes('id="mode-help"'),'Handy: Karte zum Wegtippen + „?“');
  ok(mv.includes('modeNoticeHTML')&&mv.includes('modesLink')&&sv.includes('modesStrip'),'Moderator-Hinweis + Lobby-Links');
  ['moderator.html','spieler.html','zuschauer.html','editor.html','spielmodi.html'].forEach(f=>ok(/js\/core\/modes\.js\?v=\d+/.test(code(f)),`${f}: modes.js eingebunden`));

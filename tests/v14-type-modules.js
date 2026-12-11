@@ -43,10 +43,10 @@ T.register({
 });
 ok(Q.SUPPORTED_TYPES.includes('true-false'),'new type appears in SUPPORTED_TYPES');
 ok(Q.TYPE_LABELS['true-false']==='Wahr oder falsch','new type label available');
-const tf={quiz:{title:'TF',rounds:[{pointsMultiplier:2,questions:[{id:'tf1',type:'true-false',text:'Die Erde ist rund.',category:'Test',points:50,correctAnswer:'true'}]}]}};
+const tf={quiz:{title:'TF',rounds:[{pointsMultiplier:2,questions:[{id:'tf1',type:'true-false',text:'Die Erde ist rund.',category:'Test',points:100,correctAnswer:'true'}]}]}};
 const tv=V.validate(tf);ok(tv.valid,'new type validates without core changes');
 const tq=tv.normalized.quiz.rounds[0].questions[0];
-ok(Q.scoreAnswer(tq,true,2).points===100,'new type scored with round multiplier');
+ok(Q.scoreAnswer(tq,true,2).points===100&&!('pointsMultiplier' in tv.normalized.quiz.rounds[0]),'v55: alter Runden-Multiplikator wird ignoriert');
 ok(!('correctAnswer' in Q.publicQuestion(tq,false)),'new type solution hidden online automatically');
 // Spielbar in der lokalen Engine
 const e=Session.create(tf);const p1=e.joinPlayer('Anna','🦊');const p2=e.joinPlayer('Ben','🐼');e.startGame();e.startQuestion();

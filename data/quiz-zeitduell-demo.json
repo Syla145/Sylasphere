@@ -13,7 +13,6 @@
       {
         "id": "round_duel",
         "title": "Zeitduell",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "duel_spoken",

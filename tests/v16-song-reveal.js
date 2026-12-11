@@ -87,7 +87,7 @@ ok(sc({title:'x',artist:'y',stage:1},{title:true,artist:true})===150,'stage 2 = 
 ok(sc({title:'x',artist:'y',stage:3},{title:true,artist:false})===25,'stage 4 title only = 25 % × ½');
 ok(sc({title:'x',artist:'y',stage:0},{title:false,artist:false})===0,'wrong = 0');
 const titleOnly=Object.assign({},song,{guessArtist:false});
-ok(Q.scoreAnswer(titleOnly,{title:'x',stage:2},2,{verdicts:{p:true}},'p').points===200,'title-only mode: 50 % × multiplier 2');
+ok(Q.scoreAnswer(titleOnly,{title:'x',stage:2},2,{verdicts:{p:true}},'p').points===100,'title-only mode: 50 % (v55: ohne Multiplikator)');
 ok(Q.autoCheck(song,{title:' sylasphere theme ',artist:'demo band'},'title')===true&&Q.autoCheck(song,{artist:'Demo Band'},'artist')===true,'auto suggestions incl. aliases');
 ok(Q.autoCheck(song,{title:'Sylasfere'},'title')===null,'typos left for moderator');
 const warnQ=V.validate({quiz:{title:'w',rounds:[{questions:[Object.assign({},song,{id:'w1',audio:'./assets/sylasphere-theme.mp3'})]}]}});

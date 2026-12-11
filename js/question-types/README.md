@@ -53,7 +53,7 @@ Fertig. Editor-Auswahl, Moderator, Spieler, Zuschauer, Prüfung, Punkte und Onli
     // Fehler/Hinweise für „Quiz prüfen“
     validate(q, report) { if (typeof q.correctAnswer !== 'boolean') report.error('correctAnswer', 'Lösung fehlt.'); },
 
-    // Punkte ohne Runden-Multiplikator (den rechnet der Kern drauf). base = Punkte der Frage, playerId = Spieler, result = Ergebnis aus resolve()
+    // base = Punkte der Frage, playerId = Spieler, result = Ergebnis aus resolve()
     score(q, answer, { base }) {
       const hit = answer === q.correctAnswer;
       return { points: hit ? base : 0, detail: hit ? 'Richtig' : 'Falsch' };

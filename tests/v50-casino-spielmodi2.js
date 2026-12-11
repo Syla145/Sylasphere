@@ -35,7 +35,7 @@ const mm=M2.matchModel({id:'m',pairs:[{left:'Paris',right:'Frankreich'},{left:'R
 ok(mm.rows[0].hits===2&&mm.rows[1].hits===0&&mm.links.length===2&&mm.links.every(l=>l.to>=0),'Zuordnen: Antworten „links → rechts“ werden richtig gezählt');
 const pm=M2.pinpointModel({},{result:{entries:[{playerId:'a',mark:{rad:8},correct:true},{playerId:'b',mark:{rad:3},correct:true},{playerId:'c',mark:{rad:2},correct:false}]}});
 ok(pm.best.playerId==='b'&&pm.hits.length===2&&pm.miss.length===1,'Punktlandung: kleinster Treffer gewinnt');
-ok(M2.shortName('Bernadette-Sophie Langername')==='Bernadette-S.'&&M2.shortName('Anna')==='Anna','kurze Namen nur auf dem Brett');
+ok(M2.shortName('Bernadette-Sophie Langername')==='Bernadette-Sophie Langername','v55: Namen werden nie gekürzt (auch nicht auf dem Brett)');
 // ---------- 3. Themen-Brett
 const round={id:'r',format:'board',board:{topics:['Erdkunde','Tiere'],values:[100,300]},questions:[{id:'q1',cell:{t:0,v:0}},{id:'q2',cell:{t:1,v:0}},{id:'q3',cell:{t:0,v:1}},{id:'q4',cell:{t:1,v:1}}]};
 const show={kind:'board',phase:'play',order:['a','b'],cycle:['a','b'],active:'a',used:{q2:{by:'b',correct:true}},current:{qid:'q3',by:'a',value:300},doubles:[],seq:3};

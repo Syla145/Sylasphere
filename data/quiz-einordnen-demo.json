@@ -13,7 +13,6 @@
       {
         "id": "round_rank",
         "title": "Einordnen",
-        "pointsMultiplier": 1,
         "questions": [
           {
             "id": "rank_population",

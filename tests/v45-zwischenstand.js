@@ -95,7 +95,7 @@ let t=St.phoneText(v,'a');ok(t.place===2&&t.gapText==='Du bist auf Platz 2 – 5
 t=St.phoneText(v,'c');ok(t.gapText==='Du führst – 50 P vor Anna','Handy: „Du führst – 50 P vor Anna“');
 t=St.phoneText(St.view(Object.assign({},s,{players:pl(400,400,100)})),'a');ok(/Gleichstand auf Platz 1 mit Ben/.test(t.gapText),'Gleichstand wird benannt');
 const html=St.beamerHTML(v);ok(html.includes('📊 Zwischenstand')&&html.includes('Als Nächstes: <b>Runde 3</b>')&&(html.match(/standings-row/g)||[]).length===3,'Beamer-HTML: Top-Liste und nächste Runde');
-const many=St.view(Object.assign({},s,{players:Array.from({length:8},(_,i)=>({id:'p'+i,name:'P'+i,score:i*10}))}));ok((St.beamerHTML(many).match(/class="standings-row/g)||[]).length===5&&St.beamerHTML(many).includes('+ 3 weitere'),'Beamer: Top 5');
+const many=St.view(Object.assign({},s,{players:Array.from({length:8},(_,i)=>({id:'p'+i,name:'P'+i,score:i*10}))}));ok((St.beamerHTML(many).match(/class="standings-row/g)||[]).length===3&&(St.beamerHTML(many).match(/standings-small"/g)||[]).length===5&&!St.beamerHTML(many).includes('weitere'),'Beamer: Top 3 groß, alle übrigen kompakt (v55)');
 ok(St.phoneHTML(many,'p0').includes('(du)'),'Handy: eigener Platz auch außerhalb der Top 5');
 // ---------- Engines (lokal + online): showStandings, Zurücksetzen beim Weitergehen
 const qdata=JSON.parse(read('data/quiz-showtime.json'));
@@ -123,7 +123,7 @@ const qdata=JSON.parse(read('data/quiz-showtime.json'));
  const mc={id:'q',type:'multiple-choice',text:'?',options:[{id:'a',text:'A'},{id:'b',text:'B'},{id:'c',text:'C'}],correctAnswer:'b'};
  const ents=[{playerId:'a',name:'Anna',choice:'b',correct:true,points:100},{playerId:'b',name:'Ben',choice:'b',correct:true,points:100},{playerId:'c',name:'Clara',choice:'a',correct:false,points:0}];
  const mm=BR.model(mc,{result:{entries:ents},counts:{a:1,b:2,c:0},players:pl(0,0,0)});ok(mm.rate===67&&mm.headline==='67 %'&&mm.options[1].correct&&!mm.options[0].correct&&mm.options[1].avatars.length===2,'67 % lagen richtig, richtige Option markiert, Avatare');
- const bh=BR.beamerHTML(mc,{result:{entries:ents},counts:{a:1,b:2,c:0},players:pl(0,0,0)});ok(bh.includes('is-correct')&&bh.includes('is-wrong')&&bh.includes('lagen richtig · 2 von 3')&&bh.includes('✓ richtig'),'Beamer-HTML: hervorgehoben/abgedunkelt');
+ const bh=BR.beamerHTML(mc,{result:{entries:ents},counts:{a:1,b:2,c:0},players:pl(0,0,0)});ok(bh.includes('is-correct')&&bh.includes('is-wrong')&&bh.includes('2 von 3 richtig')&&bh.includes('✓ richtig'),'Beamer-HTML: hervorgehoben/abgedunkelt');
  ok(BR.phoneLine(mc,{result:{entries:ents}},'c').includes('du leider nicht')&&BR.phoneLine(mc,{result:{entries:ents}},'a').includes('du auch ✓'),'Handy-Zeile');
  const cons={id:'k',type:'consensus',text:'?',options:[{id:'a',text:'A'},{id:'b',text:'B'}]};ok(BR.model(cons,{result:{noMajority:true,entries:[{playerId:'a',choice:'a'},{playerId:'b',choice:'b'}]}}).headline==='Keine Mehrheit','Dilemma: „Keine Mehrheit“');
  ok(['multiple-choice','true-false','image-quiz','audio-quiz','consensus','survey'].every(t=>BR.supports({type:t}))&&!BR.supports({type:'estimate'})&&!BR.supports({type:'hotspot'}),'große Auflösung genau für die 6 Spielmodi mit Antwortverteilung');

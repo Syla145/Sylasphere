@@ -181,15 +181,18 @@
   // ---------------------------------------------------------------- Zwischenstand (Vorlage Zwischenstand)
   /** „Runde 2 · Bauchgefühl“ – ohne doppeltes „Runde 2 · Runde 2 …“, wenn der Titel schon so beginnt */
   function roundLabel(no, title) { const t = String(title || '').trim(); return !t ? `Runde ${no}` : /^runde\s*\d/i.test(t) ? t : `Runde ${no} · ${t}`; }
-  const TOWER_MAX = 8, TOWER_PX = 330, CHIP_PX = 12;
+  // v55: Chip-Türme nur für Platz 1–3, alle übrigen kompakt darunter (nie „+n weitere“)
+  const TOWER_MAX = 3, TOWER_PX = 330, TOWER_PX_REST = 200, CHIP_PX = 12;
   /** → { roundNo, roundTitle, nextTitle, nextCount, towers[{…, chips, startOrder, order}], more } */
   function towersModel(view, players) {
     if (!view) return null;
     const rows = view.rows.slice(0, TOWER_MAX);
+    const restRows = view.rows.slice(TOWER_MAX);
+    const towerPx = restRows.length ? TOWER_PX_REST : TOWER_PX;
     const lead = Math.max(1, ...view.rows.map(r => Math.max(0, r.score)));
     const prevOrder = rows.slice().sort((a, b) => (a.prevPlace ?? 999) - (b.prevPlace ?? 999) || num(b.prevScore) - num(a.prevScore));
     const towers = rows.map((r, i) => {
-      const px = Math.round(Math.max(0, r.score) / lead * TOWER_PX);
+      const px = Math.round(Math.max(0, r.score) / lead * towerPx);
       return {
         id: r.id, name: r.name, avatar: r.avatar, score: Math.round(r.score), prevScore: Math.round(num(r.prevScore)), place: r.place,
         chip: chipColor(players || view.rows, r.id), chips: r.score > 0 ? Math.max(1, Math.round(px / CHIP_PX)) : 0,
@@ -197,7 +200,9 @@
         order: i, startOrder: view.hasArrows ? prevOrder.indexOf(r) : i
       };
     });
-    return { roundNo: view.roundNo, roundTitle: view.roundTitle, nextTitle: view.nextTitle, nextCount: view.nextCount, towers, more: Math.max(0, view.rows.length - rows.length), swaps: towers.some(t => t.order !== t.startOrder) };
+    return { roundNo: view.roundNo, roundTitle: view.roundTitle, nextTitle: view.nextTitle, nextCount: view.nextCount, towers,
+      rest: restRows.map(r => ({ id: r.id, name: r.name, avatar: r.avatar, score: Math.round(r.score), place: r.place, chip: chipColor(players || view.rows, r.id), move: window.SylasphereStandings?.moveLabel(r) ?? '', moveClass: window.SylasphereStandings?.moveClass(r) ?? 'none' })),
+      more: 0, swaps: towers.some(t => t.order !== t.startOrder) };
   }
   function standingsHTML(state, view) {
     const m = towersModel(view, state?.players);
@@ -207,8 +212,8 @@
     const towers = start.map(t => `<div class="cz-tower${t.lead ? ' is-lead' : ''}" data-pid="${esc(t.id)}" data-morph="p-${esc(t.id)}" data-order="${t.order}"><span class="cz-tower-lead">${t.lead ? 'Führt' : ''}</span><span class="cz-tower-move is-${t.moveClass}">${esc(t.move === '–' ? '' : t.move)}</span><b class="cz-tower-score" data-count-from="${t.prevScore}" data-count-to="${t.score}">${t.score}</b><div class="cz-stack" style="--chip:${t.chip}">${Array.from({ length: t.chips }, (_, k) => `<i style="--k:${k}"></i>`).join('')}</div><span class="cz-jeton cz-jeton--m" style="--chip:${t.chip}">${esc(avatar(t.avatar))}</span><span class="cz-tower-name">${esc(t.name)}</span></div>`).join('');
     const next = m.nextTitle ? `Weiter mit <b>${esc(roundLabel(m.roundNo + 1, m.nextTitle))}</b>${m.nextCount ? ` · ${m.nextCount} ${m.nextCount === 1 ? 'Frage' : 'Fragen'}` : ''}` : '';
     return {
-      key: JSON.stringify([state.standings?.at, m.towers.map(t => [t.id, t.score, t.name, t.avatar])]),
-      html: `<div class="cz-scene cz-standings"><div class="cz-head"><div class="cz-head-title">Zwischenstand nach ${esc(roundLabel(m.roundNo, m.roundTitle))}</div></div><h1 class="cz-standings-title">Die Türme wachsen</h1><div class="cz-towers cz-towers--${Math.min(m.towers.length, TOWER_MAX)}">${towers}</div><div class="cz-standings-foot">${m.more ? `<span>+ ${m.more} weitere am Tisch</span>` : ''}${next ? `<span>${next}</span>` : ''}</div></div>`,
+      key: JSON.stringify([state.standings?.at, m.towers.map(t => [t.id, t.score, t.name, t.avatar]), m.rest.map(r => [r.id, r.score, r.name, r.avatar])]),
+      html: `<div class="cz-scene cz-standings"><div class="cz-head"><div class="cz-head-title">Zwischenstand nach ${esc(roundLabel(m.roundNo, m.roundTitle))}</div></div><h1 class="cz-standings-title">Die Türme wachsen</h1><div class="cz-towers cz-towers--${Math.min(m.towers.length, TOWER_MAX)}">${towers}</div>${m.rest.length ? `<div class="cz-rest" style="--cols:${m.rest.length > 14 ? 3 : m.rest.length > 5 ? 2 : 1}">${m.rest.map(r => `<div class="cz-rest-row" data-pid="${esc(r.id)}"><b>${r.place}</b><span class="cz-rest-move is-${r.moveClass}">${esc(r.move === '–' ? '' : r.move)}</span><span class="cz-jeton cz-jeton--s" style="--chip:${r.chip}">${esc(avatar(r.avatar))}</span><span class="cz-rest-name">${esc(r.name)}</span><b class="cz-rest-score">${r.score}</b></div>`).join('')}</div>` : ''}<div class="cz-standings-foot">${next ? `<span>${next}</span>` : ''}</div></div>`,
       mount: el => {
         window.SylasphereStandings?.animate(el, calm ? 0 : 1400);
         if (calm || !m.swaps) return;

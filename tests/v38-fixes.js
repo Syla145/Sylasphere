@@ -76,7 +76,7 @@ const fl=Q.normalizeQuiz({quiz:{title:'t',rounds:[{questions:[{id:'f',type:'figh
 const sc=(q,n)=>Q.scoreAnswer(q,null,1,{verdicts:{p:n}},'p').points;
 ok(sc(fl,1)===100&&sc(fl,3)===300&&sc(fl,0)===0,'Fight List: 1 Treffer 100, 3 Treffer 300 – das alte Feld „Punkte“ deckelt nicht mehr');
 ok(sc(Object.assign({},fl,{maxPoints:250}),3)===250,'Höchstpunkte nur, wenn ausdrücklich gesetzt');
-ok(Q.scoreAnswer(fl,null,2,{verdicts:{p:2}},'p').points===400,'Runden-Faktor gilt weiter');
+ok(Q.scoreAnswer(fl,null,2,{verdicts:{p:2}},'p').points===200,'v55: kein Runden-Faktor mehr');
 ok(fl.points===500&&Q.pointsLabel(fl)==='100 P je Treffer','Anzeige „100 P je Treffer“, Frage-Punkte = höchstmöglich (Statistik)');
 ok(Q.pointsLabel({type:'multiple-choice',points:80})==='80 Punkte','andere Spielmodi unverändert');
 ok(Q.typeDef('fight-list').pointsField===false&&code('js/editor/editor.js').includes("pointsField !== false"),'Editor: bei Fight List „Punkte je Treffer“ statt „Punkte“');

@@ -148,9 +148,9 @@ html[data-theme="casino"] body.is-staged .presenter .question-title{font-family:
 .cz-podium-place.is-1 .cz-podium-name{font-size:34px}
 .cz-podium-score{font-family:"Teko",sans-serif;font-size:44px;line-height:36px;font-weight:500;color:#f2d488}
 .cz-podium-block{width:100%;height:190px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#1b4a38,#0b1c15);display:grid;place-items:center;font-family:"Teko",sans-serif;font-size:110px;font-weight:500;color:#d9b45a;box-shadow:inset 0 0 0 2px #9c7a2c;transform-origin:bottom;animation:cz-grow .8s cubic-bezier(.2,.8,.2,1) both}
-.cz-podium-place.is-1 .cz-podium-block{height:260px;background:linear-gradient(180deg,#f2d488,#d9b45a);color:#1a1208;animation-delay:.9s}
-.cz-podium-place.is-2 .cz-podium-block{animation-delay:.5s}
-.cz-podium-place.is-3 .cz-podium-block{height:130px;animation-delay:.2s}
+.cz-podium-place.is-1 .cz-podium-block{height:280px;background:linear-gradient(180deg,#f2d488,#d9b45a);color:#1a1208;animation-delay:.9s}
+.cz-podium-place.is-2 .cz-podium-block{height:190px;animation-delay:.5s}
+.cz-podium-place.is-3 .cz-podium-block{height:110px;animation-delay:.2s}
 @keyframes cz-grow{from{transform:scaleY(0)}}
 .cz-podium-place>:not(.cz-podium-block){animation:cz-rise .5s 1.3s both}
 .cz-awards{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
@@ -171,7 +171,7 @@ html[data-theme="casino"] body.is-staged .presenter .question-title{font-family:
 .cz-mini-jackpot b{font-family:"Teko",sans-serif;font-weight:500;font-size:4.2rem;line-height:1;letter-spacing:.12em;color:#f2d488;text-shadow:0 0 24px rgba(242,212,136,.6)}
 
 /* ---------- Handy-Grundrahmen (Vorlagen HandyFrage + HandyErgebnis) ---------- */
-html[data-theme="casino"] .player-topbar{position:sticky;top:6px;margin-top:6px;padding:12px 14px;border-radius:18px;background:rgba(11,28,21,.92);box-shadow:inset 0 0 0 1px #2c5a47,0 10px 24px rgba(0,0,0,.35)}
+html[data-theme="casino"] .player-topbar{position:relative;top:0;margin-top:6px;padding:12px 14px;border-radius:18px;background:rgba(11,28,21,.92);box-shadow:inset 0 0 0 1px #2c5a47,0 10px 24px rgba(0,0,0,.35)}
 html[data-theme="casino"] .player-topbar #player-identity{font-weight:700;font-size:17px;gap:12px;min-width:0}
 html[data-theme="casino"] .player-topbar #player-identity>span:last-child{overflow-wrap:anywhere;min-width:0}
 html[data-theme="casino"] .player-topbar #player-identity .avatar{--s:44px;width:44px;height:44px;border-radius:50%;flex:none;font-size:19px;background:radial-gradient(circle,var(--chip,#c62f36) 52%,transparent 53%),repeating-conic-gradient(#f7f3ea 0 15deg,var(--chip,#c62f36) 15deg 45deg);box-shadow:0 4px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.35)}
@@ -210,3 +210,12 @@ html[data-motion="reduced"][data-theme="casino"] body.is-staged #spectator-live[
 #session-design[hidden]{display:none}
 html[data-brand] .theme-transition--casino{display:none}
 html[data-theme="casino"] .podium-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* v55: Zwischenstand – Top 3 als Chip-Türme, alle übrigen kompakt darunter */
+.cz-standings .cz-towers{flex:none}
+.cz-rest{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:8px 18px;width:min(1600px,100%);margin:14px auto 0}
+.cz-rest-row{display:grid;grid-template-columns:34px 44px 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 14px;border-radius:12px;background:rgba(11,28,21,.85);box-shadow:inset 0 0 0 1px #2c5a47;font-size:22px;color:#f4efe2}
+.cz-rest-row>b:first-child{color:#b8c7bd;text-align:right;font-family:"Teko",sans-serif;font-size:28px;font-weight:500}
+.cz-rest-name{font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+.cz-rest-score{font-family:"Teko",sans-serif;font-size:30px;font-weight:500;color:#f2d488}
+.cz-rest-move{font-size:16px;font-weight:700}
+.cz-rest-move.is-up{color:#5fe39a}.cz-rest-move.is-down{color:#ff6b7a}

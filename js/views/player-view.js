@@ -555,8 +555,8 @@
       renderQuestion(current.question, { currentAnswer: draftAnswer, readOnly: false, reveal: false, result: questionResult, stage, onAnswer: value => { draftAnswer = value; updateSubmit(); if (!manual) scheduleAutoSave(current.question.id); } });
       els['submit-answer'].hidden = !manual; els['submit-answer'].disabled = draftAnswer == null;
       const pct = stages ? stages[Math.min(stages.length - 1, stage)].percent : 100;
-      const mult = Number(current.round?.pointsMultiplier); const onBoard = Quiz.isBoardRound(current.round) || Quiz.isFinalWager(state.quiz, state.currentRoundIndex, state.currentQuestionIndex);
-      const worth = Math.round((Number(current.question.points) || 0) * (Number.isFinite(mult) ? Math.max(0, mult) : 1) * pct / 100);
+      const onBoard = Quiz.isBoardRound(current.round) || Quiz.isFinalWager(state.quiz, state.currentRoundIndex, state.currentQuestionIndex);
+      const worth = Math.round((Number(current.question.points) || 0) * pct / 100);
       els['submit-answer'].textContent = stepStages ? `🔒 Einloggen bei Stufe ${Math.min(stages.length - 1, stage) + 1}${onBoard ? '' : ` (= ${worth} Punkte)`}` : stages ? `Abschicken · ${pct} %` : 'Antwort abschicken';
       els['answer-feedback'].innerHTML = stepStages ? ''
         : manual

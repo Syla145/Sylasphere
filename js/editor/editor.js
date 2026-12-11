@@ -353,7 +353,7 @@
       id: `quiz_${Date.now().toString(36)}`,
       title: 'Mein Sylasphere Quiz', description: '',
       settings: { defaultTimer: 30, defaultPoints: 100, buzzerEnabled: true },
-      rounds: [{ id: App.uid('round'), title: 'Runde 1', pointsMultiplier: 1, questions: [{
+      rounds: [{ id: App.uid('round'), title: 'Runde 1', questions: [{
         id: App.uid('q'), type: 'multiple-choice', category: 'Allgemeinwissen', text: 'Neue Frage', points: 100, timer: 30,
         options: [{id:'a',text:'Antwort A'},{id:'b',text:'Antwort B'},{id:'c',text:'Antwort C'},{id:'d',text:'Antwort D'}], correctAnswer: 'a'
       }] }]
@@ -562,7 +562,6 @@
     state.quiz.rounds.forEach((round, ri) => {
       const isCollapsed = collapsed.has(round.id);
       const meta = [`${round.questions.length} ${round.questions.length === 1 ? 'Frage' : 'Fragen'}`];
-      if (Number(round.pointsMultiplier) !== 1) meta.push(`×${round.pointsMultiplier}`);
       parts.push(`<div class="ed-round${isCollapsed ? ' is-collapsed' : ''}" data-round="${ri}">
         <div class="ed-round-head${sel.kind === 'round' && sel.ri === ri ? ' is-selected' : ''}" data-drop-round="${ri}">
           <span class="ed-grip" data-drag="round" data-ri="${ri}" title="Runde ziehen" aria-hidden="true">⠿</span>
@@ -876,7 +875,7 @@
     const points = input('number', state.quiz.settings.defaultPoints, 'input'); points.min = '0';
     points.addEventListener('input', e => { state.quiz.settings.defaultPoints = nonNegative(e.target.value, 100); queueSave(); });
     grid.append(spanField('Titel', title, 'span-4'), spanField('Beschreibung', description, 'span-4'), spanField('Standard-Timer (s)', timer, 'span-2'), spanField('Standard-Punkte', points, 'span-2'));
-    const stats = div('ed-quiz-stats', `${state.quiz.rounds.length} ${state.quiz.rounds.length === 1 ? 'Runde' : 'Runden'} · ${M.total(state)} Fragen · ${state.quiz.rounds.reduce((s, r) => s + r.questions.reduce((t, q) => t + (Number(q.points) || 0) * (Number(r.pointsMultiplier) || 0), 0), 0)} Punkte möglich`);
+    const stats = div('ed-quiz-stats', `${state.quiz.rounds.length} ${state.quiz.rounds.length === 1 ? 'Runde' : 'Runden'} · ${M.total(state)} Fragen · ${state.quiz.rounds.reduce((s, r) => s + r.questions.reduce((t, q) => t + (Number(q.points) || 0), 0), 0)} Punkte möglich`);
     const design = div('field-group ed-section');
     design.append(div('field-label', 'Design'));
     const themeBox = document.createElement('div'); themeBox.id = 'edit-theme';
@@ -922,10 +921,8 @@
     const grid = div('editor-fields');
     const title = input('text', round.title, 'input');
     title.addEventListener('input', e => { round.title = e.target.value; queueSave(); });
-    const mult = input('number', round.pointsMultiplier, 'input'); mult.min = '0'; mult.step = '0.1';
-    mult.addEventListener('input', e => { round.pointsMultiplier = nonNegative(e.target.value, 1); queueSave(); });
-    // v47: kein Runden-Design mehr – das Design gilt für das ganze Quiz (alte round.theme-Werte werden ignoriert)
-    grid.append(spanField('Rundentitel', title, 'span-6'), spanField('Punkte-Multiplikator', mult, 'span-2'));
+    // v55: kein Punkte-Multiplikator mehr; v47: kein Runden-Design mehr – das Design gilt für das ganze Quiz
+    grid.append(spanField('Rundentitel', title, 'span-6'));
     // v34: Format der Runde – normal oder Themen-Brett
     const format = document.createElement('select'); format.className = 'select';
     format.innerHTML = '<option value="">≡ Normale Runde</option><option value="board">▦ Themen-Brett</option>';

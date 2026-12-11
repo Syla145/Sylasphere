@@ -259,7 +259,10 @@
       else if (/[äöüßÄÖÜ]|[^\x00-\x7f]/.test(name)) out.push({ level: 'warn', text: 'Umlaute/Sonderzeichen im Dateinamen machen oft Ärger – besser nur a–z, 0–9 und Bindestriche.' });
       if (!out.some(item => item.level === 'error') && !/^(\.\/|\.\.\/)?assets\//.test(raw) && !/^\.?\/?data\//.test(raw)) out.push({ level: 'info', text: 'Tipp: Mediendateien gehören in den Ordner assets/, z. B. ./assets/bilder/…' });
     } else if (options.needsCors && !window.SylasphereCloudMedia?.isStorageUrl(raw) && !/^https:\/\/firebasestorage\.googleapis\.com\//i.test(raw)) {
-      out.push({ level: 'warn', text: 'Fremde Links funktionieren bei der Song-Enthüllung meist nicht (der sekundengenaue Ausschnitt braucht eine Freigabe der fremden Seite). Datei lieber ins Repo hochladen.' });
+      // v55: Text passend zur Datei-Art (vorher stand auch bei der Bild-Enthüllung der Song-Hinweis)
+      out.push({ level: 'warn', text: options.corsText || (kind === 'image'
+        ? 'Fremde Bild-Links funktionieren bei der Bild-Enthüllung oft nur eingeschränkt (das stufenweise Zeichnen braucht eine Freigabe der fremden Seite). Bild lieber hochladen.'
+        : 'Fremde Links funktionieren bei der Song-Enthüllung meist nicht (der sekundengenaue Ausschnitt braucht eine Freigabe der fremden Seite). Datei lieber ins Repo hochladen.') });
     }
     return out;
   }
@@ -347,6 +350,16 @@
   /** Avatar-Pin mit kleinem Namen (Name auch als Tooltip) */
   function pinHTML(player, extraClass = '', extra = '') {
     return `<span class="present-pin ${extraClass}" title="${escapeHTML(player.name)}${extra ? ` · ${escapeHTML(extra)}` : ''}"><i>${escapeHTML(player.avatar)}</i><small>${escapeHTML(player.name)}</small></span>`;
+  }
+
+  /** v55: Liste „✓ Getroffen: …“ / „✗ Daneben: …“ mit Avatar, vollem Namen und Punkten (Hotspot, Punktlandung) */
+  function hitListHTML(entries, players, { hit = 'Getroffen', miss = 'Daneben', isHit = e => Boolean(e.correct) } = {}) {
+    const list = (entries || []).filter(e => e && e.mark);
+    if (!list.length) return '';
+    const chip = e => { const p = playerOf(players, e.playerId); return `<span class="hit-chip"><i>${escapeHTML(p.avatar)}</i><b>${escapeHTML(e.name || p.name)}</b><em>${Math.round(Number(e.points) || 0)} P</em></span>`; };
+    const hits = list.filter(isHit).sort((a, b) => (b.points || 0) - (a.points || 0)), misses = list.filter(e => !isHit(e));
+    const row = (cls, label, arr) => `<div class="hit-row ${cls}"><strong>${label} (${arr.length})</strong><div class="hit-chips">${arr.length ? arr.map(chip).join('') : '<span class="hit-none">niemand</span>'}</div></div>`;
+    return `<div class="hit-list">${row('is-hit', `✓ ${hit}`, hits)}${row('is-miss', `✗ ${miss}`, misses)}</div>`;
   }
 
   /** v35: Hinweistext aus der Erklärung des Spielmodus (eine Textquelle: help in types/<typ>.js) */
@@ -573,6 +586,10 @@
    * automatisch, sonst trägt der Moderator ihn ein. Jeder Name nur einmal pro Spiel. Das Moderator-Gerät führt den Stand.
    * cfg(q) liefert: { rounds, mode: 'turns'|'all', distance(picksOfPlayer, q) → Zahl (kleiner = besser) }
    */
+  /** v55: Reihenfolge einer Runde (0-basiert): gerade Runden wie ausgelost, ungerade umgekehrt */
+  const snakeOrder = (order, round) => (Number(round) % 2 ? order.slice().reverse() : order.slice());
+  /** v55: Doppelte Namen verboten „innerhalb einer Runde“ (Standard) oder „im ganzen Spiel“ */
+  const dupScope = q => (q?.dupScope === 'game' ? 'game' : 'round');
   function Picks(cfg) {
     const num = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
     const list = v => (Array.isArray(v) ? v : []);
@@ -580,6 +597,7 @@
       if (!game || typeof game !== 'object') return null;
       const g = JSON.parse(JSON.stringify(game));
       g.order = list(g.order).map(String); g.waiting = list(g.waiting).map(String); g.used = list(g.used).map(String);
+      g.roundOrder = list(g.roundOrder).map(String);
       g.picks = g.picks && typeof g.picks === 'object' ? g.picks : {};
       g.order.forEach(id => { g.picks[id] = list(g.picks[id]).map(p => Object.assign({}, p, { value: p?.value == null || !Number.isFinite(Number(p.value)) ? null : Number(p.value) })); });
       g.round = num(g.round, 0); g.turn = num(g.turn, 1); g.seq = num(g.seq, 1);
@@ -587,11 +605,14 @@
       return g;
     }
     const bump = g => { g.seq = (g.seq || 0) + 1; return g; };
-    const rotated = (order, k) => order.slice(k % order.length).concat(order.slice(0, k % order.length));
     function beginRound(g, q) {
       const c = cfg(q);
       if (g.round >= c.rounds) { g.phase = missing(g) ? 'check' : 'done'; g.active = ''; g.waiting = []; return g; }
-      g.waiting = rotated(g.order, g.round);
+      // v55: Schlangen-Reihenfolge – Runde 1 wie ausgelost, Runde 2 genau umgekehrt, Runde 3 wieder wie Runde 1 …
+      g.roundOrder = snakeOrder(g.order, g.round);
+      g.waiting = g.roundOrder.slice();
+      // v55: „Doppelte Namen verboten innerhalb einer Runde“ (Standard) → Sperrliste zu Beginn jeder Runde leeren
+      if (dupScope(q) === 'round') g.used = [];
       g.active = c.mode === 'all' ? '' : g.waiting[0];
       g.phase = 'play';
       return g;
@@ -717,9 +738,23 @@
     }
     /** Werte sieht nur der Moderator – Spieler und Beamer erst bei der Auflösung */
     const valuesHidden = ctx => !ctx.reveal && ctx.role !== 'moderator';
+    /** v55: Reihenfolge der aktuellen Runde – wer ist dran, wer kommt als Nächstes (nur reihum) */
+    function orderHTML(game, players) {
+      if (!game || game.phase !== 'play' || !game.active) return '';
+      const order = (game.roundOrder && game.roundOrder.length ? game.roundOrder : snakeOrder(game.order || [], game.round)).map(String);
+      const waiting = (game.waiting || []).map(String);
+      const nextId = waiting.find(id => id !== game.active) || '';
+      const items = order.map(id => {
+        const p = nameOf(players, id);
+        const state = id === game.active ? 'is-active' : !waiting.includes(id) ? 'is-done' : id === nextId ? 'is-next' : '';
+        const tag = id === game.active ? '<em>dran</em>' : id === nextId ? '<em>als Nächstes</em>' : !waiting.includes(id) ? '<em>✓</em>' : '';
+        return `<li class="picks-order-item ${state}"><span class="picks-order-avatar">${esc(p.avatar)}</span><span class="picks-order-name">${esc(p.name)}</span>${tag}</li>`;
+      }).join('');
+      return `<div class="picks-order"><span class="picks-order-label">Runde ${Number(game.round) + 1}${Number(game.round) % 2 ? ' · umgekehrt' : ''}</span><ol>${items}</ol></div>`;
+    }
     function status(game, players, reveal) {
       if (!game) return '<div class="notice picks-status">Gleich geht’s los – der Moderator startet das Spiel.</div>';
-      if (game.phase === 'play' && game.active) return `<div class="notice picks-status is-turn">👉 <strong>${esc(nameOf(players, game.active).name)}</strong> ist dran</div>`;
+      if (game.phase === 'play' && game.active) return `<div class="notice picks-status is-turn">👉 <strong>${esc(nameOf(players, game.active).name)}</strong> ist dran</div>${orderHTML(game, players)}`;
       if (game.phase === 'play') return `<div class="notice picks-status is-turn">✍️ Alle nennen gleichzeitig – noch ${game.waiting.length}</div>`;
       if (game.phase === 'check') return '<div class="notice picks-status">⏳ Der Moderator trägt die letzten Werte ein …</div>';
       return `<div class="notice notice--success picks-status">🏁 ${reveal ? 'Auflösung – so sieht’s aus:' : 'Fertig – gleich kommt die Auflösung.'}</div>`;
@@ -732,7 +767,7 @@
     function inputBox(container, q, game, ctx, mode, placeholder) {
       const me = String(ctx.playerId || '');
       const box = el('div', 'picks-input');
-      if (game?.note?.by === me && game.note.reason === 'used') box.append(el('div', 'notice notice--warning', `„${game.note.text}“ wurde schon genannt – nimm einen anderen.`));
+      if (game?.note?.by === me && game.note.reason === 'used') box.append(el('div', 'notice notice--warning', `„${game.note.text}“ wurde ${dupScope(q) === 'round' ? 'in dieser Runde' : 'in diesem Spiel'} schon genannt – nimm einen anderen.`));
       if (!canInput(q, game, me, mode) || ctx.reveal || !ctx.onInput) { container.append(box); return; }
       const row = el('div', 'picks-input-row');
       const input = document.createElement('input'); input.className = 'input'; input.type = 'text'; input.maxLength = 80; input.autocomplete = 'off'; input.placeholder = placeholder; input.setAttribute('aria-label', placeholder);
@@ -761,7 +796,14 @@
       const buttons = `<div class="duel-secondary">${game.phase === 'play' ? '<button type="button" class="btn btn--small" data-duel="skip">⏭ Überspringen</button>' : ''}${game.phase !== 'done' ? '<button type="button" class="btn btn--ghost btn--small" data-duel="stop">🏁 Spiel beenden</button>' : ''}${game.phase === 'check' && !missing ? '<button type="button" class="btn btn--small" data-duel="finish">✓ Fertig</button>' : ''}</div>`;
       return `<div class="duel-control picks-panel">${top}${rows.length ? `<div class="picks-edits">${rows.join('')}</div>` : ''}${buttons}</div>`;
     }
-    return { table, status, inputBox, panel, canInput, valuesHidden };
+    /** v55: Editor-Auswahl „Doppelte Namen verboten: innerhalb einer Runde / im ganzen Spiel“ */
+    function dupField(q, ui) {
+      const sel = document.createElement('select'); sel.className = 'select';
+      sel.innerHTML = '<option value="round">innerhalb einer Runde (Standard)</option><option value="game">im ganzen Spiel</option>';
+      sel.value = dupScope(q); sel.addEventListener('change', e => { q.dupScope = e.target.value; ui.queueSave(); });
+      return ui.labelField('Doppelte Namen verboten', sel);
+    }
+    return { table, status, inputBox, panel, canInput, valuesHidden, orderHTML, dupField };
   })();
 
   // ---------------------------------------------------------------- v53: Bots für den Probelauf
@@ -816,8 +858,8 @@
 
   window.SylasphereTypeKit = {
     Bot,
-    modeText, Stages, Table, PLACE_PERCENTS, placePercent, Picks, fmtNumber, PicksUI,
-    playerOf, pinHTML,
+    modeText, Stages, Table, PLACE_PERCENTS, placePercent, Picks, fmtNumber, PicksUI, snakeOrder, dupScope,
+    playerOf, pinHTML, hitListHTML,
     clone, numberOr, clamp, normalizeTerm, escapeHTML, cleanTerm, matchTerm, editDistance,
     nextOptionId, MEDIA_FORMATS, mediaExt, mediaKindOf, mediaAdvice, validateMedia, mediaField,
     normalizeOptions, optionById, correctOption, defaultOptions, validateOptions, seededShuffle,
