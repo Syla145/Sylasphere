@@ -85,6 +85,12 @@
     els['btn-replay']?.addEventListener('click', () => replay());
     els['btn-pause']?.addEventListener('click', togglePause);
     els['btn-undo']?.addEventListener('click', () => undo());
+    document.getElementById('btn-addtime')?.addEventListener('click', () => addTime()); // v57
+    document.getElementById('btn-remote')?.addEventListener('click', () => openRemoteDialog()); // v57
+    // v57: Soundboard – Leiste + Tasten 1–8 (nur während einer Sitzung)
+    window.SylasphereSoundboard?.mount(document.getElementById('soundboard-bar'));
+    window.SylasphereSoundboard?.bindKeys(() => Boolean(engine && state && !document.querySelector('.remote-modal')));
+    window.SylasphereSoundboard?.onChange(() => publishRemote());
     els['btn-other-quiz']?.addEventListener('click', () => els['btn-new-session'].click());
     document.getElementById('btn-report')?.addEventListener('click', () => window.open(reportURL(), '_blank', 'noopener')); // v46
     // Spieler antippen → Punkte-Knöpfe ein-/ausblenden
@@ -111,6 +117,7 @@
       reviews[question.id] = reviews[question.id] || {};
       reviews[question.id][btn.dataset.reviewPlayer] = Object.assign({}, reviews[question.id][btn.dataset.reviewPlayer], { [btn.dataset.reviewPart || '']: btn.dataset.verdict === 'true' });
       renderQuestion(engine.getCurrent(state));
+      publishRemote(); // v57: Fernbedienung sieht die Prüfung sofort
     });
     // Fight List: Trefferzahl anpassen
     els['answer-status']?.addEventListener('click', event => {
@@ -337,11 +344,14 @@
     badge.dataset.design = calm ? def.id : '';
     App.setText(badge, calm ? `${def.badge || '🎨'} Design: ${def.short || def.name}` : '');
   }
+  let lastSoundDesign = null;
   function renderNow(next) {
     state = next;
     window.SylasphereTopics?.use(state.quiz?.quiz?.categories); // eigene Themen des Quiz
     window.SylasphereThemes?.applyQuiz(state.quiz, state.currentRoundIndex); // Design des Quiz (v29: optional pro Runde)
     syncCalmDesign();
+    const sbDesign = state.quiz?.quiz?.settings?.theme || ''; // v57: Design-Klänge fürs Soundboard (Manifest-Feld „soundboard“)
+    if (window.SylasphereSoundboard && sbDesign !== lastSoundDesign) { lastSoundDesign = sbDesign; window.SylasphereSoundboard.setDesign(sbDesign); }
     window.SylasphereThemes?.observe(state); // v29: Übergang zwischen Fragen (auch auf dem Beamer-Rechner)
     const current = engine.getCurrent(state);
     App.setText(els['session-code'], state.code);
@@ -368,6 +378,7 @@
     hostShow(); // v34: Brett/Finale – Moderator-Rechner führt den Stand
     hostStages(current); // v37: Stufen-Spielmodi – aufgedeckten Stand veröffentlichen, Auto-Weiter
     renderPlayers(); renderQuestion(current); augmentShowResult(current); renderTimer(); renderButtons(current);
+    syncRemote(); // v57: Fernbedienung (Status veröffentlichen, Befehle annehmen)
     if (state.status === 'finished') saveResults(); // v28: XP & Statistiken beim Spielende
     window.SylasphereSfx?.observe(state, { current }); // v27 (auf der Moderator-Seite standardmäßig aus)
     // QR-Code zum Beitreten (nur neu zeichnen, wenn sich Raum oder Modus ändert)
@@ -376,6 +387,139 @@
     if (qrBox) qrBox.hidden = state.status === 'lobby'; // v46: in der Lobby steht der große QR-Code schon in der Mitte
     if (qrBox && qrBox.dataset.key !== qrKey && window.SylasphereJoin) { qrBox.dataset.key = qrKey; qrBox.innerHTML = window.SylasphereJoin.joinCard(state.code, transport, { size: 'small', title: 'QR für Spieler' }); }
   }
+
+  // ---------------------------------------------------------------- v57: Fernbedienung am Handy + Soundboard
+  // Die Fernbedienung schickt nur Befehle (js/core/remote-link.js); hier laufen sie durch dieselben Funktionen wie die
+  // Knöpfe am Laptop. Der Laptop veröffentlicht dafür einen kompakten Status (Frage, Lösung, Timer, Antworten).
+  let remote = null, remoteFor = '', remoteStarting = null;
+  function syncRemote() {
+    if (!engine || !state || !window.SylasphereRemote) return;
+    const id = `${transport}:${state.code}`;
+    if (remoteFor !== id && !remoteStarting) {
+      remote?.stop(); remote = null; remoteFor = id;
+      remoteStarting = window.SylasphereRemote.host({ code: state.code, transport, engine, trial: Boolean(state.trial), onCommand: runRemote })
+        .then(link => { remote = link; publishRemote(); refreshRemoteDialog(); })
+        .catch(error => { console.warn('Fernbedienung nicht verfügbar', error); remoteFor = ''; })
+        .finally(() => { remoteStarting = null; });
+      return;
+    }
+    publishRemote();
+  }
+  function addTime(seconds = 30) {
+    if (!engine?.addTime || !state?.questionOpen) return;
+    safe(() => engine.addTime(seconds));
+  }
+  /** Auflösen von der Fernbedienung (wie der Auflösen-Schritt, auch wenn die Frage noch offen ist) */
+  async function resolveNow() {
+    const current = engine.getCurrent(state);
+    const q = current.question;
+    if (!q || !state.questionStartedAt || state.scoredQuestionIds?.includes(q.id)) return;
+    if (step?.key === 'resolve' || step?.key === 'close' || step?.key === 'stage') {
+      if (state.questionOpen && q.type !== 'buzzer') await engine.lockQuestion();
+      remember('Auflösung', q.type === 'buzzer' ? '' : q.id);
+      await resolveWithShow(q);
+    } else if (step?.key === 'game-start' || state.game) {
+      App.toast('Dieses Spiel wird am Laptop im Spiel-Feld gesteuert.', 'info');
+    }
+  }
+  function runRemote(cmd) {
+    if (!engine || !state) return;
+    const SB = window.SylasphereSoundboard;
+    const q = engine.getCurrent(state).question;
+    switch (cmd.a) {
+      case 'next': doStep(); break;
+      case 'toggle-open':
+        if (state.questionOpen && q?.type !== 'buzzer') safe(() => engine.lockQuestion());
+        else if (step?.key === 'open') doStep();
+        break;
+      case 'resolve': safe(() => resolveNow()); break;
+      case 'add-time': addTime(30); break;
+      case 'pause': togglePause(); break;
+      case 'undo': if (undoStack.length) undo(); break;
+      case 'sound': SB?.play(cmd.args.id); break;
+      case 'sound-mute': SB?.setMuted(Boolean(cmd.args.muted)); break;
+      case 'sound-volume': SB?.setVolume(cmd.args.volume); break;
+      case 'score': remember('Punkte'); safe(() => engine.adjustPlayerScore(String(cmd.args.pid), Math.round(Number(cmd.args.delta)))); break;
+      case 'verdict': {
+        if (!q || state.scoredQuestionIds?.includes(q.id)) break;
+        reviews[q.id] = reviews[q.id] || {};
+        reviews[q.id][String(cmd.args.pid)] = Object.assign({}, reviews[q.id][String(cmd.args.pid)], { [String(cmd.args.part || '')]: cmd.args.value === true });
+        renderQuestion(engine.getCurrent(state)); publishRemote();
+        break;
+      }
+      default: break;
+    }
+  }
+  /** Status für die Fernbedienung (ohne Funktionen, klein halten) */
+  function remoteStatus() {
+    const current = engine.getCurrent(state);
+    const q = current.question;
+    const answers = q ? (state.answers?.[q.id] || {}) : {};
+    const resolved = Boolean(q && state.scoredQuestionIds?.includes(q.id));
+    const offset = transport === 'online' ? (Number(engine.context?.serverOffset) || 0) : 0;
+    const reviewable = Boolean(q && !resolved && Quiz.needsReview?.(q) && Quiz.reviewMode?.(q) !== 'count' && !Quiz.typeDef(q.type)?.reviewPanel);
+    const parts = q ? partsOf(q) : [];
+    const players = App.rankPlayers(state.players || []);
+    const rows = players.map(p => {
+      const a = answers[p.id];
+      const row = { id: p.id, name: p.name, avatar: p.avatar || '🙂', score: Math.round(Number(p.score) || 0), answered: Boolean(a) };
+      if (a && q) {
+        try { row.answer = String(Quiz.answerLabel(q, a.answer) ?? '').slice(0, 140); } catch (_) { row.answer = '…'; }
+        if (resolved) row.points = Math.round(Number(a.awardedPoints) || 0);
+        if (reviewable) row.review = parts.map(part => ({ key: part.key, label: part.label || '', value: verdictFor(q, p.id, a.answer, part.key).value }));
+      }
+      return row;
+    });
+    let solution = '', extra = '';
+    if (q) { try { const s = Quiz.moderatorSolution(q, state.questionResults?.[q.id] || null); solution = String(s.text || ''); extra = String(s.extra || '').replace(/<[^>]+>/g, ' ').trim(); } catch (_) {} }
+    const total = Quiz.allQuestions(state.quiz).length;
+    const sb = window.SylasphereSoundboard?.status() || { enabled: false, muted: false, volume: 0 };
+    return {
+      v: 1, code: state.code, mode: transport, title: state.quiz?.quiz?.title || '', status: state.status,
+      paused: Boolean(state.paused), pausedRemaining: state.paused?.remaining ?? null,
+      step: step ? { label: step.label, disabled: Boolean(step.disabled), key: step.key, hint: step.hint || '' } : null,
+      undo: undoStack.length ? undoStack[undoStack.length - 1].label : '',
+      q: q ? {
+        id: q.id, no: questionGlobalIndex(state) + 1, total, round: current.round?.title || '', text: String(q.text || q.question || '').slice(0, 400),
+        mode: `${Quiz.TYPE_ICONS[q.type] || '•'} ${Quiz.TYPE_LABELS[q.type] || q.type}`, points: Quiz.pointsLabel(q), pts: Math.max(0, Math.round(Number(q.points) || 0)),
+        solution: solution.slice(0, 300), extra: extra.slice(0, 300),
+        started: Boolean(state.questionStartedAt), open: Boolean(state.questionOpen), resolved, buzzer: q.type === 'buzzer',
+        endsAt: state.questionEndsAt ? Number(state.questionEndsAt) + offset : null, duration: Number(q.timer) || 0,
+        canOpen: step?.key === 'open', canResolve: Boolean(state.questionStartedAt && !resolved && ['resolve', 'close', 'stage'].includes(step?.key)), reviewable
+      } : null,
+      answered: Object.keys(answers).length, players: players.length,
+      rows, sound: sb
+    };
+  }
+  function publishRemote() { if (remote && engine && state) { try { remote.publish(remoteStatus()); } catch (error) { console.warn('Fernbedienung-Status', error); } } }
+  // Dialog „📱 Fernbedienung“: QR-Code + Link
+  function remoteDialogHTML() {
+    if (!remote) return '<p class="microcopy">Verbinde …</p>';
+    const url = new URL(remote.url, location.href).href;
+    const local = remote.mode === 'local';
+    const qr = window.SylasphereJoin?.svg ? window.SylasphereJoin.svg(url) : '';
+    return `${local ? '<div class="notice notice--warning"><strong>Lokaler Raum:</strong> Die Fernbedienung funktioniert nur in diesem Browser (z. B. im Probelauf oder in einem zweiten Fenster). Für dein Handy starte einen <b>Online-Raum</b>.</div>' : '<p class="microcopy">Mit dem Handy scannen und mit <b>demselben Moderator-Konto</b> anmelden. Spieler können die Fernbedienung nicht öffnen.</p>'}
+      ${local ? '' : `<div class="remote-qr">${qr}</div>`}
+      <div class="share-row"><input class="input" readonly value="${App.escapeHTML(url)}" aria-label="Link zur Fernbedienung" data-remote-url><button type="button" class="btn btn--small" data-remote-copy>⧉ Kopieren</button></div>
+      <a class="btn ${local ? 'btn--primary' : 'btn--ghost'}" href="${App.escapeHTML(url)}" target="_blank" rel="noopener">${local ? '📱 Fernbedienung in neuem Fenster öffnen ↗' : 'Hier öffnen ↗'}</a>
+      <p class="microcopy">Laptop und Handy bleiben synchron und lassen sich gleichzeitig bedienen. Töne vom Soundboard kommen immer hier am Laptop.</p>`;
+  }
+  function openRemoteDialog() {
+    if (!engine || !state) return;
+    syncRemote();
+    const back = document.createElement('div');
+    back.className = 'remote-modal'; back.setAttribute('role', 'dialog'); back.setAttribute('aria-modal', 'true'); back.setAttribute('aria-label', 'Fernbedienung');
+    back.innerHTML = `<div class="remote-modal-card panel panel-pad"><div class="remote-modal-head"><h2>📱 Fernbedienung</h2><button type="button" class="icon-btn" data-remote-close aria-label="Schließen">✕</button></div><div class="remote-modal-body">${remoteDialogHTML()}</div></div>`;
+    const close = () => { back.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = event => { if (event.key === 'Escape') close(); };
+    back.addEventListener('click', event => {
+      if (event.target === back || event.target.closest('[data-remote-close]')) close();
+      if (event.target.closest('[data-remote-copy]')) { const v = back.querySelector('[data-remote-url]')?.value || ''; navigator.clipboard?.writeText(v).then(() => App.toast('Link kopiert', 'success')).catch(() => back.querySelector('[data-remote-url]')?.select()); }
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.append(back);
+  }
+  function refreshRemoteDialog() { const body = document.querySelector('.remote-modal .remote-modal-body'); if (body) body.innerHTML = remoteDialogHTML(); }
 
   // ---------------------------------------------------------------- v37: Stufen-Spielmodi (Hinweis-Kaskade, Bild-Enthüllung)
   const stageHost = { publishing: '', clockKey: '', elapsed: 0, last: 0, timer: 0 };
@@ -707,6 +851,7 @@
     els['btn-pause'].textContent = state.paused ? '▶ Weiter' : '⏸ Pause';
     els['btn-pause'].classList.toggle('btn--primary', Boolean(state.paused));
     document.body.classList.toggle('is-paused', Boolean(state.paused));
+    const add = document.getElementById('btn-addtime'); if (add) add.disabled = !state.questionOpen || (!state.questionEndsAt && !(state.paused && state.paused.remaining != null)); // v57
   }
   function readyHint() {
     if (state.status !== 'lobby' || !state.players.length) return '';

@@ -234,6 +234,15 @@
         state.paused = null;
       });
     }
+    /** v57: Zeit verlängern (+30 Sek. von der Fernbedienung) – auch während der Pause */
+    addTime(seconds = 30) {
+      const ms = Math.max(0, Number(seconds) || 0) * 1000;
+      this.mutate(state => {
+        if (!state.questionOpen) return;
+        if (state.paused && state.paused.remaining != null) state.paused.remaining = Number(state.paused.remaining) + ms;
+        else if (state.questionEndsAt) state.questionEndsAt = Number(state.questionEndsAt) + ms;
+      });
+    }
     /** Punktestand für „Rückgängig“ merken */
     scoreSnapshot() { const state = this.load(); return { scores: Object.fromEntries(state.players.map(p => [p.id, Number(p.score) || 0])) }; }
     /** Rückgängig: Punkte zurücksetzen; optional die Auflösung einer Frage zurücknehmen */

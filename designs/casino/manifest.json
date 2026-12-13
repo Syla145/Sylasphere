@@ -9,6 +9,11 @@
     "Geist"
   ],
   "sounds": "",
+  "soundboard": {
+    "applaus": "chips",
+    "trommel": "roulette",
+    "fanfare": "jackpot"
+  },
   "tokens": "designs/casino/tokens.css",
   "kulisse": "designs/casino/kulisse.css",
   "scenes": {

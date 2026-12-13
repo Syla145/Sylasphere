@@ -17,3 +17,7 @@ Alle Schriften liegen lokal in `assets/fonts/` (keine externen Ressourcen). Die 
 ## Marke und Vorlagen
 - Sprechblasen-Logo „SY“ und Wortmarke (`assets/brand/mark.svg`, `assets/brand/wordmark.svg`) sowie die Casino-Vorlagen in `design/vorlagen/casino/` stammen aus dem freigegebenen Sylasphere-Design-Canvas (Josef).
 - Keine fremden Logos, Figuren, Schriften oder Sounds. Designs „im Stil von“ nutzen nur Farbwelt, Formen und selbst erzeugte Sounds.
+
+## Soundboard (v57)
+- Alle Soundboard-Klänge (Applaus, Trommelwirbel, Tusch, Falsch, Richtig, Spannung, Lachen, Fanfare sowie Casino: Chips, Roulette, Jackpot) werden im Browser mit Web Audio erzeugt (`js/core/soundboard.js`). Es sind keine Audiodateien enthalten, also keine fremden Rechte.
+- Bringt ein Design später eigene Klang-Dateien mit (Manifest-Feld `soundboard`), müssen sie frei lizenziert sein (z. B. CC0) und hier mit Quelle eingetragen werden.

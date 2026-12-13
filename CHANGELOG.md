@@ -1,5 +1,21 @@
 # Sylasphere – Changelog
 
+## v57 – Moderator-Fernbedienung am Handy + Soundboard
+- **📱 Fernbedienung:** In der Moderator-Ansicht öffnet „📱 Fernbedienung“ einen Dialog mit QR-Code und Link. Am Handy öffnet sich `fernbedienung.html` in der ruhigen Marke Sylasphere (ab 360 px, Tippflächen ≥ 56 px).
+  - **Nur mit demselben Moderator-Konto:** Anmeldung am Handy, dazu ein eigener Raum-Schlüssel im Link. Spieler können die Fernbedienung nicht öffnen (der Firebase-Pfad `rooms/<code>/host` ist nur für das Moderator-Konto lesbar/schreibbar).
+  - **Bedienung:** großer Knopf „Weiter ›“ (= nächster Schritt wie Leertaste, mit Beschriftung des Schritts), darunter Frage öffnen/schließen, Auflösen, +30 Sek., Pause/Weiter, Rückgängig (mit Angabe, was zurückgenommen wird).
+  - **Oben:** Runde und Frage, Fragetext, Spielmodus und Punkte, **Lösung (nur für dich)**, Timer und „5 von 6 haben geantwortet“.
+  - **Antworten:** Liste aller Spieler mit Antwort, Punkten und Knöpfen −10 / +10 / „✓ +Punkte“; bei Fragen mit Moderator-Prüfung ✓/✗ wie am Laptop.
+  - **Synchron:** Die Fernbedienung schickt nur Befehle, der Laptop führt sie mit denselben Funktionen aus wie seine eigenen Knöpfe. Laptop und Handy lassen sich gleichzeitig bedienen. Das Handy-Display bleibt an (Wake Lock, wenn das Gerät es kann).
+  - **Online, Probelauf, lokal:** Online über Firebase (keine Änderung an den Firebase-Regeln). Im Probelauf lässt sich der Handy-Rahmen auf „🎛️ Fernbedienung“ umschalten. Ein lokaler Raum ohne Internet erreicht kein echtes Handy – der Dialog weist darauf hin und bietet „in neuem Fenster öffnen“ an.
+- **+30 Sek.** auch am Laptop (neben Pause/Rückgängig) – funktioniert auch während der Pause.
+- **🎛️ Soundboard:** In der Moderator-Ansicht (Seitenleiste) und auf der Fernbedienung: Applaus, Trommelwirbel, Tusch, Falsch, Richtig, Spannung, Lachen, Fanfare.
+  - Der Ton kommt immer am Laptop (Beamer-Lautsprecher), auch wenn am Handy gedrückt wird. Tastenkürzel 1–8 am Laptop.
+  - Alle Klänge werden im Browser erzeugt (Web Audio) – keine Dateien, keine Lizenzfragen.
+  - Lautstärke-Regler und „Stumm“ in der Leiste (auch von der Fernbedienung aus); in ⚙️ (Moderator-Seite) ganz abschaltbar.
+  - **Design-Klänge:** Das Design-Manifest kann pro Knopf einen eigenen Klang mitbringen (Feld `soundboard`: eingebauter Klang oder Datei im Design-Paket). Casino-Nacht: Chips-Klackern statt Applaus, Roulette-Kugel statt Trommelwirbel, Jackpot-Glöckchen statt Fanfare. Fehlt ein Eintrag, klingt der Standard.
+- Technik: `js/core/remote-link.js` (`SylasphereRemote`: Befehle/Status, online `rooms/<code>/host/remote/{key,status,cmd}`, lokal BroadcastChannel), `js/views/remote-view.js`, `js/core/soundboard.js` (`SylasphereSoundboard`), Engines `addTime(seconds)`, Manifest-Feld `soundboard`. Neuer Test: `tests/v57-fernbedienung-soundboard.js`.
+
 ## v56 – Korrekturen aus der Testrunde (Casino + Spielmodi)
 - **„Neu · so geht's“ am Beamer:** Die Karte sitzt jetzt IN der Intro-Karte oben im freien Bereich über dem Runden-/Fragentitel (Runden-Intro und Fragen-Start, auch im Casino-Spielautomaten bzw. der Kartenszene). Sie verdeckt nichts und verschwindet wie bisher mit Leertaste/Klick bzw. beim Start der Frage.
 - **Wavelength-Auflösung (Casino):** Jede Spieler-Linie läuft vom goldenen Mittelpunkt über den Rahmen hinaus; am Ende sitzt ein Schild mit Chip, Name und Punkten (Treffer grün mit Zone, z. B. „Nah dran +100“, daneben grau „daneben · 0“). Die Linien sind unterschiedlich lang, damit sich die Schilder nie überlappen – bei sehr vielen Zeigern an fast derselben Stelle knickt eine Linie hinter dem Rahmen zum nächsten freien Platz. Der Lösungs-Keil (Zonen) reicht ebenfalls über den Rahmen hinaus, so lässt sich jede Linie farblich einer Zone zuordnen. Darunter Legende und „Geheime Stelle … · … lag am nächsten dran“.

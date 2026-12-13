@@ -45,6 +45,17 @@
         <button type="button" class="btn btn--small" data-sfx-test>▶ Probe</button>
         ${vib}
         <p class="microcopy">Countdown, richtig/falsch, Buzzer und Tusch bei der Auflösung. Auf der Moderator-Seite standardmäßig aus, damit es am Beamer-Rechner nicht doppelt klingt.</p>
+      </section>${soundboardSection(sfx.role())}`;
+  }
+
+  // v57: Soundboard (nur Moderator-Seite) – an/aus + Lautstärke; die Fernbedienung spielt immer hier am Laptop
+  function soundboardSection(role) {
+    const sb = window.SylasphereSoundboard;
+    if (!sb || role !== 'moderator') return '';
+    return `<section class="settings-section"><h3>🎛️ Soundboard</h3>
+        <label class="settings-switch"><input type="checkbox" data-sb-on ${sb.enabled() ? 'checked' : ''}><span>Soundboard-Knöpfe (Applaus, Tusch …) abspielen</span></label>
+        <div class="settings-slider"><span aria-hidden="true">🔈</span><input type="range" min="0" max="100" step="5" value="${sb.volume()}" data-sb-volume aria-label="Lautstärke Soundboard"><span aria-hidden="true">🔊</span><b data-sb-value>${sb.volume()} %</b></div>
+        <p class="microcopy">Der Ton kommt immer aus diesem Gerät (Laptop/Beamer-Lautsprecher) – auch wenn du am Handy auf der Fernbedienung drückst. Tasten 1–8.</p>
       </section>`;
   }
 
@@ -117,6 +128,8 @@
     const sfx = Sfx();
     if (sfx) {
       $('[data-sfx-on]')?.addEventListener('change', e => sfx.setEnabled(e.target.checked));
+      $('[data-sb-on]')?.addEventListener('change', e => window.SylasphereSoundboard?.setEnabled(e.target.checked)); // v57
+      $('[data-sb-volume]')?.addEventListener('input', e => { const n = window.SylasphereSoundboard?.setVolume(e.target.value); const b = $('[data-sb-value]'); if (b) b.textContent = `${n} %`; });
       $('[data-sfx-volume]')?.addEventListener('input', e => { const v = sfx.setVolume(e.target.value); $('[data-sfx-value]').textContent = `${v} %`; });
       $('[data-sfx-volume]')?.addEventListener('change', () => sfx.play('correct'));
       $('[data-sfx-test]')?.addEventListener('click', () => { if (!sfx.enabled()) { sfx.setEnabled(true); $('[data-sfx-on]').checked = true; } setTimeout(() => sfx.play('reveal'), 60); });

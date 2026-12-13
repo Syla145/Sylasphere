@@ -120,6 +120,15 @@
         else App.toast('Das Spiel ist schon zu Ende – „↺ Neu starten“.', 'info');
       } catch (error) { App.toast(error.message, 'error'); }
     });
+    // v57: Handy-Rahmen zeigt wahlweise die Spieler-Ansicht oder die Moderator-Fernbedienung (gleicher lokaler Raum)
+    document.querySelectorAll('[data-phone]').forEach(b => b.addEventListener('click', async () => {
+      document.querySelectorAll('[data-phone]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (b.dataset.phone === 'player') { $('trial-phone').src = `./spieler.html?code=${encodeURIComponent(engine.code)}&mode=local&trial=1`; return; }
+      let key = '';
+      for (let i = 0; i < 50 && !key; i++) { try { key = localStorage.getItem(`sylasphere:remote-key:${engine.code}`) || ''; } catch (_) {} if (!key) await new Promise(r => setTimeout(r, 100)); }
+      if (!key) { App.toast('Die Moderator-Ansicht ist noch nicht bereit – gleich nochmal versuchen.', 'info'); return; }
+      $('trial-phone').src = window.SylasphereRemote.linkURL({ code: engine.code, mode: 'local', key, trial: true });
+    }));
     $('trial-restart').addEventListener('click', () => {
       if (!confirm('Probelauf neu starten? Punkte und Antworten werden gelöscht, die Bots bleiben.')) return;
       driver.reset(); engine.restart(); engine.mutate(s => { s.trial = s.trial || { at: Date.now() }; });

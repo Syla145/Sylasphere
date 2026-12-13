@@ -5,7 +5,7 @@
    * Design-Pakete und Szenen (v47)
    * ------------------------------------------------------------------
    * Jedes Design ist ein Ordner designs/<id>/ mit
-   *   manifest.json  – { id, name, stufe: "frei"|"premium", fonts[], sounds, tokens, kulisse, scenes{}, fest } – v54: fest: true = Show-Design mit eigenen Szenen, gilt auf allen Geräten (THEMES-Eintrag fest: true)
+   *   manifest.json  – { id, name, stufe: "frei"|"premium", fonts[], sounds, tokens, kulisse, scenes{}, fest, soundboard{} } – v54: fest: true = Show-Design mit eigenen Szenen, gilt auf allen Geräten (THEMES-Eintrag fest: true)
    *   scenes/        – optionale Szenen pro Spielmodus (z. B. scenes/multiple-choice.js)
    * Die Liste steht in designs/index.json. Bestehende Designs (Neon, Mario Kart …) sind Pakete ohne eigene
    * Szenen – ihr Aussehen kommt weiter aus css/themes/<id>.css und js/themes/<id>.js.
@@ -138,7 +138,9 @@
       fonts: Array.isArray(m.fonts) ? m.fonts.map(String) : [], sounds: m.sounds ? String(m.sounds) : '',
       tokens: m.tokens ? String(m.tokens) : '', kulisse: m.kulisse ? String(m.kulisse) : '',
       scenes: m.scenes && typeof m.scenes === 'object' ? Object.fromEntries(Object.entries(m.scenes).map(([t, f]) => [String(t), String(f)])) : {},
-      ready: m.ready !== false
+      ready: m.ready !== false,
+      // v57: eigene Soundboard-Klänge pro Knopf (Knopf-ID → eingebauter Klang oder Datei im Paket), siehe js/core/soundboard.js
+      soundboard: m.soundboard && typeof m.soundboard === 'object' ? Object.fromEntries(Object.entries(m.soundboard).filter(([, v]) => typeof v === 'string' && v.trim()).map(([k, v]) => [String(k), String(v).trim()])) : {}
     };
   }
   async function list() {

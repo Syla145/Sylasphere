@@ -39,6 +39,7 @@ Aktuelle Version: siehe `CHANGELOG.md`.
 | `spielmodi.html` | alle | Alle Spielmodi erklärt – So geht's, Punkte, Moderator-Tipps und eine spielbare Demo (ab v35) |
 | `profil.html` | Angemeldete | Stufe, XP, Statistik, Emotes, Bestenliste; für Moderatoren die schwersten Fragen |
 | `admin.html` | Admin | Moderator-Anfragen freischalten, Rechte entziehen, alte Räume aufräumen |
+| `fernbedienung.html` | Moderatoren | 📱 Fernbedienung am Handy (ab v57): Weiter, Frage öffnen/schließen, Auflösen, +30 Sek., Pause, Rückgängig, Soundboard, Antworten werten – nur mit demselben Moderator-Konto, Link/QR über „📱 Fernbedienung“ in der Moderator-Ansicht |
 | `probelauf.html` | Moderatoren | 🧪 Probelauf (ab v53): ein Quiz allein am Laptop testen – Moderator, Beamer-Vorschau und Handy auf einem Bildschirm, dazu 1–16 Bots. Nur lokal: kein Online-Raum, keine XP, keine Statistik. Start über „🧪 Probelauf“ an jeder Quiz-Karte oder im Editor |
 
 ## So läuft ein Quizabend
@@ -357,7 +358,7 @@ Alles läuft **kostenlos**:
 ## Projektstruktur
 
 ```
-index.html · spieler.html · moderator.html · zuschauer.html · editor.html · admin.html · profil.html · vorschau.html · spielmodi.html
+index.html · spieler.html · moderator.html · fernbedienung.html · zuschauer.html · editor.html · admin.html · profil.html · vorschau.html · spielmodi.html
 css/main.css                    Gestaltung aller Seiten und die 4 ersten Designs
 css/ui.css                      Oberfläche ab v36: gemeinsame Bausteine (Schrift, Knöpfe, Felder, Kacheln …)
 css/themes/                     Designs ab v29 (eine Datei pro Design, Liste in index.css)

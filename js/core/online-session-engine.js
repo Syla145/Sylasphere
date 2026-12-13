@@ -565,6 +565,15 @@
       const now = Firebase.serverNow(this.context);
       await this.patchPublic(Object.assign({ paused: null }, state.paused.remaining != null && state.questionOpen ? { questionEndsAt: now + Number(state.paused.remaining) } : {}));
     }
+    /** v57: Zeit verlängern (+30 Sek. von der Fernbedienung) – auch während der Pause */
+    async addTime(seconds = 30) {
+      const state = this.load();
+      const ms = Math.max(0, Number(seconds) || 0) * 1000;
+      if (!state?.questionOpen || !ms) return;
+      if (state.paused && state.paused.remaining != null) { await this.patchPublic({ paused: Object.assign({}, state.paused, { remaining: Number(state.paused.remaining) + ms }) }); return; }
+      const ends = Number(this.raw.public?.questionEndsAt);
+      if (Number.isFinite(ends) && ends > 0) await this.patchPublic({ questionEndsAt: ends + ms });
+    }
     scoreSnapshot() { return { scores: Object.fromEntries(Object.keys(this.raw.profiles || {}).map(uid => [uid, Math.round(Number(this.raw.scores?.[uid]) || 0)])) }; }
     async restoreScores(snapshot, options = {}) {
       this.assertModerator();
