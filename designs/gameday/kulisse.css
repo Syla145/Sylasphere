@@ -1,0 +1,7 @@
+/* Gameday – gemeinsame Kulisse (v58): Flutlicht-Nacht über gestreiftem Rasen (Vorlage Main/RundenIntro).
+   Als Hintergrund der Beamer-Bühne bzw. <div class="gameday-kulisse">. Ohne Bewegung. */
+.gameday-kulisse,html[data-theme="gameday"] body.is-staged .beamer-stage{background:
+  radial-gradient(ellipse 55% 40% at 50% -6%,rgba(255,244,207,.25),transparent 70%),
+  linear-gradient(180deg,#060b16 0,#0e1726 150px,rgba(14,23,38,.55) 230px,rgba(14,23,38,.15) 420px,transparent 600px),
+  repeating-linear-gradient(90deg,#1d5a33 0 160px,#226a3c 160px 320px);color:#f4f6ef;font-family:"Geist",system-ui,sans-serif}
+.gameday-kulisse{position:absolute;inset:0}

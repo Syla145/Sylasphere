@@ -171,7 +171,40 @@
     // Casino: Jackpot-Glöckchen (statt Fanfare)
     jackpot: c => { for (let i = 0; i < 14; i++) tone(c, { f: [1568, 2093, 2637][i % 3], at: i * 0.09, d: 0.35, type: 'sine', v: 0.25, attack: 0.004 }); },
     // Casino: Roulette-Kugel klackert aus (statt Trommelwirbel)
-    roulette: c => { let t = 0; for (let i = 0; i < 24; i++) { t += 0.04 + i * 0.006; hit(c, { at: t, d: 0.03, v: 0.8, f: 3000, q: 8 }); } tone(c, { f: 1800, at: t + 0.05, d: 0.25, type: 'sine', v: 0.35 }); }
+    roulette: c => { let t = 0; for (let i = 0; i < 24; i++) { t += 0.04 + i * 0.006; hit(c, { at: t, d: 0.03, v: 0.8, f: 3000, q: 8 }); } tone(c, { f: 1800, at: t + 0.05, d: 0.25, type: 'sine', v: 0.35 }); },
+    // v58 Gameday: Jubel der Menge – breites Rauschen schwillt an, dazu verstreute „Hey!“-Rufe und Klatscher (~3 s)
+    menge: c => {
+      hit(c, { at: 0, d: 3, v: 0.32, type: 'bandpass', f: 700, q: 0.4, decay: 'lin' });
+      hit(c, { at: 0.15, d: 2.6, v: 0.22, type: 'bandpass', f: 1600, q: 0.6, decay: 'lin' });
+      for (let i = 0; i < 14; i++) { const at = rand(0.1, 1.8); const f = rand(260, 520); tone(c, { f, at, d: rand(0.25, 0.5), type: 'sawtooth', v: 0.05, to: f * rand(1.1, 1.35), attack: 0.04 }); }
+      for (let i = 0; i < 70; i++) hit(c, { at: Math.pow(Math.random(), 1.3) * 2.4, d: rand(0.03, 0.06), v: rand(0.3, 0.7), f: rand(1000, 2400), q: rand(0.8, 2) });
+    },
+    // v58 Gameday: Trommelwirbel einer Marching-Band (Snare + große Trommel) mit Schlag am Ende
+    drumline: c => {
+      for (let i = 0; i < 40; i++) hit(c, { at: i * 0.045, d: 0.05, v: 0.1 + (i / 40) * 0.35, type: 'highpass', f: 2000, q: 0.7 });
+      [0, 0.45, 0.9, 1.35].forEach(at => tone(c, { f: 90, at, d: 0.22, type: 'sine', v: 0.45, to: 50 }));
+      tone(c, { f: 100, at: 1.85, d: 0.4, type: 'sine', v: 0.7, to: 45 });
+      hit(c, { at: 1.85, d: 1.2, v: 0.4, type: 'highpass', f: 5000, q: 0.4 });
+    },
+    // v58 Gameday: Air-Horn – drei Stöße aus verstimmten Sägezähnen
+    airhorn: c => {
+      [[0, 0.32], [0.4, 0.32], [0.8, 0.9]].forEach(([at, d]) => [466, 470, 233, 699].forEach((f, k) => tone(c, { f, at, d, type: 'sawtooth', v: k === 2 ? 0.14 : 0.1, attack: 0.015, release: 0.05, vib: k === 1 ? 3 : 0 })));
+    },
+    // v58 Gameday: Schiri-Pfiff (kurz-kurz-lang) mit Triller
+    pfiff: c => {
+      [[0, 0.14], [0.22, 0.14], [0.44, 0.75]].forEach(([at, d]) => { tone(c, { f: 2900, at, d, type: 'sine', v: 0.28, vib: 140, vibRate: 28, attack: 0.008, release: 0.03 }); tone(c, { f: 2965, at, d, type: 'sine', v: 0.16, vib: 120, vibRate: 31, attack: 0.008, release: 0.03 }); hit(c, { at, d, v: 0.12, f: 3000, q: 4, decay: 'lin' }); });
+    },
+    // v58 Gameday: Stadion-Orgel – aufsteigender Lauf zum Anfeuern (eigene Tonfolge)
+    stadionorgel: c => {
+      [[392, 0, 0.16], [494, 0.18, 0.16], [587, 0.36, 0.16], [784, 0.54, 0.34], [587, 0.95, 0.14], [784, 1.12, 0.6]].forEach(([f, at, d]) => { tone(c, { f, at, d, type: 'square', v: 0.07, attack: 0.01 }); tone(c, { f: f * 2, at, d, type: 'sine', v: 0.08, attack: 0.01 }); tone(c, { f: f / 2, at, d, type: 'triangle', v: 0.1, attack: 0.01 }); });
+    },
+    // v58 Gameday: Marsch-Fanfare mit großer Trommel und Becken
+    marschfanfare: c => {
+      const notes = [[392, 0, 0.12], [523, 0.14, 0.12], [659, 0.28, 0.12], [784, 0.42, 0.36], [659, 0.82, 0.12], [784, 0.96, 0.9]];
+      notes.forEach(([f, at, d]) => { tone(c, { f, at, d, type: 'sawtooth', v: 0.15, attack: 0.02 }); tone(c, { f: f * 1.5, at, d, type: 'square', v: 0.04, attack: 0.02 }); });
+      [0, 0.42, 0.96].forEach(at => tone(c, { f: 85, at, d: 0.25, type: 'sine', v: 0.5, to: 50 }));
+      hit(c, { at: 0.96, d: 1.2, v: 0.25, type: 'highpass', f: 5000, q: 0.4 });
+    }
   };
 
   // ---------------------------------------------------------------- Design-Klänge

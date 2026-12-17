@@ -281,7 +281,7 @@
     }
     // v56: in der Intro-Karte oben im freien Bereich über dem Runden-/Fragentitel (im Fluss, verdeckt nichts)
     const shownEl = els['spectator-question'];
-    const host = shownEl.querySelector('.round-intro, .cz-intro, .cz-deal') || shownEl;
+    const host = shownEl.querySelector('.round-intro, .cz-intro, .cz-deal, [data-mode-host]') || shownEl;
     if (box.parentElement !== host) { host.prepend(box); scheduleFit(); }
     if (box.dataset.mode !== id) { box.dataset.mode = id; box.innerHTML = `${Modes.cardHTML(id, { variant: 'beamer' })}<small class="mode-card-hint">Leertaste oder Klick: ausblenden</small>`; }
   }

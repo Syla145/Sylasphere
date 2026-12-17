@@ -1,11 +1,15 @@
 /* v29: Themes mit eigener Datei. Neues Theme: Datei css/themes/<id>.css anlegen und hier eintragen
    (dazu Eintrag in THEMES in js/core/themes.js und optional js/themes/<id>.js). */
-@import url("kart.css?v=57");
-@import url("legends.css?v=57");
-@import url("geo.css?v=57");
-@import url("tactical.css?v=57");
-@import url("casino.css?v=57");
-@import url("../../designs/casino/tokens.css?v=57");
-@import url("../../designs/casino/scenes/casino.css?v=57");
-@import url("../../designs/casino/scenes/modes.css?v=57");
-@import url("../../designs/casino/scenes/modes2.css?v=57");
+@import url("kart.css?v=58");
+@import url("legends.css?v=58");
+@import url("geo.css?v=58");
+@import url("tactical.css?v=58");
+@import url("casino.css?v=58");
+@import url("../../designs/casino/tokens.css?v=58");
+@import url("../../designs/casino/scenes/casino.css?v=58");
+@import url("../../designs/casino/scenes/modes.css?v=58");
+@import url("../../designs/casino/scenes/modes2.css?v=58");
+@import url("gameday.css?v=58");
+@import url("../../designs/gameday/tokens.css?v=58");
+@import url("../../designs/gameday/kulisse.css?v=58");
+@import url("../../designs/gameday/scenes/gameday.css?v=58");

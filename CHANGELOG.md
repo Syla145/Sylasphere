@@ -1,5 +1,13 @@
 # Sylasphere – Changelog
 
+## v58 – Show-Design „Gameday“ (Paket 1)
+- **Neues festes Show-Design „Gameday“** (`designs/gameday/`, id `gameday`): Flutlicht-Nacht über gestreiftem Rasen, LED-Anzeigetafel in Amber, Trikot-Plaketten und Helme A–D (Blau, Rot-Orange, Gelb, Violett, Buchstabe im weißen Kreis). Gilt wie Casino auf allen Geräten; der Moderator bleibt in der ruhigen Marke mit Hinweis „🏈 Design: Gameday“.
+- **Bildschirme:** Lobby als Spielfeld mit Endzonen „SYLA/SPHERE“, Yard-Linien und Raumcode-Tafel; Runden-Intro „Kickoff“ (Ball fliegt im Bogen, Spielzug-Tafel, „2. Quarter“); nächste Frage als „Nächster Spielzug“; Spielerleiste (bis 6 einzeilig, 7–12 zweizeilig, ab 13 Top 11 + „+n weitere“, grüner Punkt = geantwortet); Zwischenstand „Halbzeit-Tabelle“ (Top 3 auf dem Podest, alle anderen als Bahnen mit Ball); Siegerehrung mit Pokal, Konfetti, Podest 2–1–3 in echten Stufenhöhen und Auszeichnungen aus den Spieldaten (MVP, Schnellster Snap, Punktlandung, Nächste Saison …); Handy-Ergebnis „TOUCHDOWN +100“ mit Helm der Lösung und Platz.
+- **Handy:** Antworten als Helm-Kacheln, Amber-Timerleiste und Amber-Hauptknopf, Kopfzeile scrollt normal mit.
+- **Soundboard:** Gameday bringt eigene Klänge mit (Jubel der Menge, Trommelwirbel der Marching-Band, Air-Horn, Schiri-Pfiff, Stadion-Orgel, Marsch-Fanfare – alles im Browser erzeugt); Richtig und Lachen bleiben Standard.
+- **Schrift:** Graduate (SIL OFL) lokal in `assets/fonts/`, dazu Teko und Geist.
+- Keine echten Ligen, Teams, Logos oder Maskottchen; alle Animationen mit ruhiger Variante. Test `tests/v58-gameday.js`.
+
 ## v57 – Moderator-Fernbedienung am Handy + Soundboard
 - **📱 Fernbedienung:** In der Moderator-Ansicht öffnet „📱 Fernbedienung“ einen Dialog mit QR-Code und Link. Am Handy öffnet sich `fernbedienung.html` in der ruhigen Marke Sylasphere (ab 360 px, Tippflächen ≥ 56 px).
   - **Nur mit demselben Moderator-Konto:** Anmeldung am Handy, dazu ein eigener Raum-Schlüssel im Link. Spieler können die Fernbedienung nicht öffnen (der Firebase-Pfad `rooms/<code>/host` ist nur für das Moderator-Konto lesbar/schreibbar).

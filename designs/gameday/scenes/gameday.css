@@ -1,0 +1,265 @@
+/* =====================================================================
+   Gameday – Szenen Paket 1 (v58): Beamer-Bühne, Lobby-Feld, Kickoff, Spielerleiste, Halbzeit-Tabelle,
+   Siegerehrung, Handy-Rahmen. Maße 1:1 aus design/vorlagen/gameday/html/ (Bühne 1920×1080).
+   Ruhige Variante: html[data-motion="reduced"] (folgt auch prefers-reduced-motion) → keine Bewegung.
+   ===================================================================== */
+
+/* ---------- Trikot-Plakette, Ball, Anzeigetafel ---------- */
+.gd-plaque{--s:84px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:grid;place-items:center;font-size:calc(var(--s) * .45);line-height:1;color:#f4f6ef;font-weight:800;font-family:"Teko","Geist",sans-serif;
+  background:linear-gradient(180deg,var(--jersey,#2f6fe0) 0 36%,#f4f6ef 36% 42%,var(--jersey,#2f6fe0) 42% 58%,#f4f6ef 58% 64%,var(--jersey,#2f6fe0) 64%);
+  box-shadow:0 0 0 3px #f4f6ef,0 8px 16px rgba(0,0,0,.45)}
+.gd-plaque--xs{--s:44px;box-shadow:0 0 0 2px #f4f6ef,0 8px 16px rgba(0,0,0,.45)}
+.gd-plaque--s{--s:42px;box-shadow:0 0 0 2px #f4f6ef,0 8px 16px rgba(0,0,0,.45)}
+.gd-plaque--m{--s:80px}.gd-plaque--l{--s:96px;box-shadow:0 0 0 4px #f4f6ef,0 8px 16px rgba(0,0,0,.45)}.gd-plaque--xl{--s:104px;box-shadow:0 0 0 4px #f4f6ef,0 8px 16px rgba(0,0,0,.45)}
+.gd-ball{--w:84px;display:block;width:var(--w);height:calc(var(--w) * .6);border-radius:50%;background:#7a3b1c;box-shadow:inset 0 0 0 2px #4d230f;position:relative;flex:none}
+.gd-ball i{position:absolute;left:28%;right:28%;top:44%;height:3px;background:#f4f6ef}
+.gd-ball--s{--w:46px}.gd-ball--l{--w:84px}
+.gd-board{background:#0b1422;border-radius:10px;box-shadow:inset 0 0 0 3px #22344f,0 16px 34px rgba(0,0,0,.5);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px);background-size:6px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gd-board-label{font-family:"Graduate",Georgia,serif;font-size:24px;letter-spacing:.3em;color:#aab7c9;text-transform:uppercase;text-align:center}
+.gd-board-label.is-small{font-size:22px;letter-spacing:.2em}
+.gd-board-line{height:3px;width:100%;background:#22344f}
+.gd-led{font-family:"Teko",sans-serif;font-weight:500;letter-spacing:.06em;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+.gd-kicker{font-family:"Graduate",Georgia,serif;font-size:30px;letter-spacing:.4em;color:#ffd166;text-transform:uppercase;text-align:center}
+
+/* ---------- Beamer-Rahmen im Gameday-Design (nur auf der Bühne; Hintergrund in designs/gameday/kulisse.css) ---------- */
+html[data-theme="gameday"] body.is-staged .beamer-stage>main{margin:0}
+html[data-theme="gameday"] body.is-staged .beamer{gap:0;padding:0}
+html[data-theme="gameday"] body.is-staged .beamer-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;gap:0}
+html[data-theme="gameday"] body.is-staged .presenter-main{background:none;border:0;box-shadow:none;padding:12px 96px 16px;min-height:0;display:flex;flex-direction:column}
+html[data-theme="gameday"] body.is-staged .presenter-main:has(>#spectator-question[data-screen]){padding:0}
+html[data-theme="gameday"] body.is-staged #spectator-question[data-screen]{flex:1;min-height:0;display:flex;flex-direction:column}
+html[data-theme="gameday"] body.is-staged #spectator-question[data-screen]~#spectator-stats:empty{display:none}
+html[data-theme="gameday"] body.is-staged .presenter-side{background:none;border:0;box-shadow:none;padding:0 96px 24px}
+html[data-theme="gameday"] body.is-staged .presenter-side>.eyebrow,html[data-theme="gameday"] body.is-staged .presenter-side>h2{display:none}
+html[data-theme="gameday"] body.is-staged .presenter-side .leaderboard{display:block}
+/* Kopfzeile: Fortschritt in Graduate, „CODE“ als LED-Tafel oben rechts, Timer in Amber */
+html[data-theme="gameday"] body.is-staged .beamer-stage>.app-header{position:absolute;top:40px;right:96px;z-index:6;margin:0;padding:0;width:auto}
+html[data-theme="gameday"] body.is-staged .beamer-stage>.app-header .brand,html[data-theme="gameday"] body.is-staged #spectator-status,html[data-theme="gameday"] body.is-staged #spectator-mode:not(.is-offline){display:none}
+html[data-theme="gameday"] body.is-staged .beamer-stage:has(#spectator-live[data-phase="lobby"])>.app-header,html[data-theme="gameday"] body.is-staged .beamer-stage:has(#spectator-live[data-phase="finished"])>.app-header{display:none}
+html[data-theme="gameday"] body.is-staged #spectator-code{display:inline-flex;align-items:center;gap:16px;padding:6px 18px;border-radius:10px;border:0;background:#0b1422;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px);background-size:6px 6px;box-shadow:inset 0 0 0 3px #22344f,0 16px 34px rgba(0,0,0,.5);font-family:"Teko",sans-serif;font-size:46px;line-height:41px;font-weight:500;letter-spacing:.06em;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+html[data-theme="gameday"] body.is-staged #spectator-code::before{content:"CODE";font-family:"Graduate",serif;font-size:18px;letter-spacing:.16em;color:#aab7c9;text-shadow:none}
+html[data-theme="gameday"] body.is-staged .beamer-top{min-height:72px;padding:40px 420px 0 96px;box-sizing:border-box}
+html[data-theme="gameday"] body.is-staged #spectator-live[data-phase="intro"] .beamer-top{display:none}
+html[data-theme="gameday"] body.is-staged #spectator-progress{font-family:"Graduate",serif;font-weight:400;font-size:24px;letter-spacing:.06em;color:#f4f6ef;text-transform:uppercase}
+html[data-theme="gameday"] body.is-staged #beamer-count{font-size:22px;color:#aab7c9;font-weight:500}
+html[data-theme="gameday"] .beamer-timer .timer-fill{stroke:#ffb21f}
+html[data-theme="gameday"] .beamer-timer{filter:drop-shadow(0 0 12px rgba(255,178,31,.35))}
+html[data-theme="gameday"] .beamer-timer .timer-number{font-family:"Teko",sans-serif;font-weight:500;color:#ffb21f}
+html[data-theme="gameday"] body.is-staged .presenter .question-title{font-family:"Geist",sans-serif;font-weight:800;line-height:1.18;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+/* Beamer: Helm-Kacheln wie Vorlage Leiste12 (Helm über dem Text) */
+html[data-theme="gameday"] body.is-staged .presenter .answer-btn{min-height:200px;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 2px #22344f}
+html[data-theme="gameday"] body.is-staged .presenter .answer-btn .answer-index{width:140px;height:110px;min-width:140px;padding:0 10px 26px 0;font-size:26px}
+html[data-theme="gameday"] body.is-staged .presenter .answer-btn .answer-copy b{font-size:34px;line-height:40px;font-weight:700}
+/* Der Kickoff ist am Beamer der Übergang – keine zusätzliche Einblendung darüber */
+.beamer-page .theme-transition--gameday{display:none}
+
+/* ---------- Szenen-Grundlage ---------- */
+.gd-scene{position:relative;flex:1;min-height:0;box-sizing:border-box;color:#f4f6ef;font-family:"Geist",system-ui,sans-serif}
+.gd-head{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;flex:none}
+.gd-head-title{font-family:"Graduate",Georgia,serif;font-size:24px;letter-spacing:.06em;color:#f4f6ef;text-transform:uppercase;overflow-wrap:anywhere}
+.gd-head-count{font-size:26px;color:#aab7c9;white-space:nowrap}
+
+/* ---------- Lobby: Spielfeld mit Endzonen (Vorlage Main) ---------- */
+.gd-lobby{display:flex;flex-direction:column;gap:22px;padding:40px 96px}
+.gd-lobby-code{display:flex;justify-content:center;flex:none}
+.gd-lobby-code .gd-board{padding:16px 64px;gap:4px}
+.gd-led--code{font-size:150px;line-height:135px;animation:gd-flicker 7s ease-in-out infinite}
+@keyframes gd-flicker{0%,100%{opacity:1}48%{opacity:1}49%{opacity:.8}50%{opacity:1}}
+.gd-lobby-main{flex:1;min-height:0;display:flex;gap:48px;align-items:stretch}
+.gd-field{flex:1;position:relative;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(90deg,#1d5a33 0 10%,#226a3c 10% 20%);box-shadow:inset 0 0 0 4px #f4f6ef,0 24px 50px rgba(0,0,0,.5)}
+.gd-endzone{position:absolute;top:0;bottom:0;width:8%;display:grid;place-items:center}
+.gd-endzone.is-left{left:0;background:#2f6fe0}.gd-endzone.is-right{right:0;background:#e2482f}
+.gd-endzone span{font-family:"Graduate",Georgia,serif;font-size:26px;color:#fff;writing-mode:vertical-rl;letter-spacing:.2em}
+.gd-endzone.is-left span{transform:rotate(180deg)}
+.gd-yard{position:absolute;top:0;bottom:0;width:3px;background:rgba(244,246,239,.75)}
+.gd-yard-num{position:absolute;bottom:12px;transform:translateX(-50%);font-family:"Graduate",Georgia,serif;font-weight:400;font-size:24px;color:rgba(244,246,239,.8)}
+.gd-spot{position:absolute;transform:translate(-50%,-50%);width:190px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:1}
+.gd-spot strong{font-size:23px;font-weight:700;line-height:27px;overflow-wrap:anywhere;text-shadow:0 2px 6px rgba(0,0,0,.7);padding:2px 10px;border-radius:10px;background:rgba(6,11,22,.62)}
+.gd-size-l .gd-spot .gd-plaque{--s:84px}
+.gd-size-m .gd-spot{width:170px}.gd-size-m .gd-spot .gd-plaque{--s:68px}.gd-size-m .gd-spot strong{font-size:21px;line-height:24px}
+.gd-size-s .gd-spot{width:150px;gap:6px}.gd-size-s .gd-spot .gd-plaque{--s:54px}.gd-size-s .gd-spot strong{font-size:19px;line-height:22px}
+.gd-spot.is-away{opacity:.5}
+.gd-spot.is-new .gd-plaque{animation:gd-snapin .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes gd-snapin{0%{transform:translateY(-90px) scale(.6);opacity:0}70%{opacity:1}100%{transform:none}}
+.gd-spot--free{opacity:.8}.gd-spot--free strong{font-size:20px;font-weight:500}
+.gd-free{width:var(--s,84px);height:var(--s,84px);border-radius:50%;box-sizing:border-box;border:3px dashed rgba(244,246,239,.6);box-shadow:inset 0 0 0 3px rgba(244,246,239,.35)}
+.gd-free.gd-plaque--l{--s:84px}.gd-free.gd-plaque--m{--s:68px}.gd-free.gd-plaque--s{--s:54px}
+.gd-spot--more strong{color:#dfe5ec}
+.gd-field-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,.7);text-align:center}
+.gd-qr{width:360px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+.gd-qr-box{width:280px;height:280px;box-sizing:border-box;padding:20px;border-radius:16px;background:#f4f6ef;box-shadow:0 0 0 6px #ffb21f;display:grid;place-items:center}
+.gd-qr-box svg,.gd-qr-box img{width:100%;height:100%;display:block}
+.gd-qr-title{font-family:"Graduate",Georgia,serif;font-size:28px;letter-spacing:.06em;text-transform:uppercase}
+.gd-qr-alt{font-size:24px;line-height:32px;color:#aab7c9}.gd-qr-alt b{color:#f4f6ef;overflow-wrap:anywhere}
+.gd-today{min-height:30px;font-size:23px;color:#aab7c9;text-align:center;flex:none}.gd-today b{color:#f4f6ef;font-weight:500}
+
+/* ---------- Runden-Intro: Kickoff + Spielzug-Tafel + LED-Tafel (Vorlage RundenIntro) ---------- */
+.gd-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:48px 96px;overflow:hidden}
+.gd-kick{position:absolute;left:260px;top:120px;width:1400px;height:220px;pointer-events:none}
+.gd-arc{position:absolute;inset:0;overflow:visible}
+.gd-arc path{stroke:#ffd166;stroke-width:4;stroke-dasharray:4 14;fill:none;opacity:.7}
+.gd-kick-ball{position:absolute;left:0;top:0;offset-path:path("M40 200 Q 700 -120 1360 200");offset-rotate:auto;offset-distance:50%;animation:gd-kickoff 1.2s cubic-bezier(.15,.6,.25,1) both}
+.gd-kick-ball .gd-ball{transform:rotate(-20deg)}
+@keyframes gd-kickoff{from{offset-distance:0%}to{offset-distance:50%}}
+.gd-intro>.gd-kicker{position:relative;z-index:1;margin-top:120px}
+/* Neu-Karte oben in der Intro: Bogen weg, damit nichts darunter verschwindet */
+.gd-intro:has(>.beamer-mode-card) .gd-kick{display:none}
+.gd-intro:has(>.beamer-mode-card)>.gd-kicker{margin-top:0}
+.gd-intro-main{display:flex;align-items:center;gap:56px;position:relative;z-index:1}
+.gd-chalk{border-radius:18px;padding:18px;background:#6b4a2b;box-shadow:0 30px 60px rgba(0,0,0,.6);flex:none}
+.gd-chalk-in{border-radius:10px;background:#0f2a1b;padding:10px}
+.gd-play{display:block}
+.gd-play .gd-route{stroke-dasharray:240;stroke-dashoffset:0;animation:gd-draw 1.4s .5s ease-out both}
+@keyframes gd-draw{from{stroke-dashoffset:240}}
+.gd-intro-board{padding:28px 48px;gap:10px;width:560px;box-sizing:border-box;animation:gd-board-in .7s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gd-board-in{from{transform:translateY(24px);opacity:0}}
+.gd-led--quarter{font-size:120px;line-height:108px;text-transform:uppercase;white-space:nowrap}
+.gd-led--title{color:#ffd166;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+.gd-led--l{font-size:64px;line-height:57px}.gd-led--m{font-size:52px;line-height:48px}.gd-led--s{font-size:42px;line-height:40px}.gd-led--xs{font-size:34px;line-height:34px}
+.gd-intro-modes{position:relative;z-index:1;font-size:28px;color:#f4f6ef;text-shadow:0 2px 8px rgba(0,0,0,.6);text-align:center}
+/* Nächste Frage im Quarter: neuer Spielzug auf der Tafel */
+.gd-snap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:48px 96px}
+.gd-snap-board{width:900px;max-width:100%;box-sizing:border-box;padding:40px 64px;gap:14px;animation:gd-board-in .6s cubic-bezier(.3,1.4,.5,1) both}
+.gd-snap-title{margin:0;font-family:"Graduate",Georgia,serif;font-weight:400;font-size:72px;line-height:1.1;text-align:center;overflow-wrap:anywhere;color:#f4f6ef}
+.gd-snap-mode{font-size:30px;color:#ffd166;text-align:center}
+.gd-snap-round{font-family:"Graduate",Georgia,serif;font-size:26px;letter-spacing:.12em;color:#f4f6ef;text-transform:uppercase;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+html[data-theme="gameday"] body.is-staged #spectator-live[data-phase="intro"] .beamer-mode-card{animation:gd-board-in .5s 1.2s both}
+
+/* ---------- Spielerleiste (Vorlage Leiste12) ---------- */
+.gd-bar{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,300px));justify-content:center;gap:14px 24px;padding:16px 28px;border-radius:18px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f}
+.gd-bar-item{display:flex;align-items:center;gap:10px;min-width:0}
+.gd-bar-text{display:flex;flex-direction:column;min-width:0}
+.gd-bar-name{font-size:20px;font-weight:700;line-height:23px;overflow-wrap:anywhere}
+.gd-bar-score{display:flex;gap:8px;align-items:center}
+.gd-bar-score b{font-family:"Teko",sans-serif;font-size:28px;line-height:25px;font-weight:500;letter-spacing:.06em;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+.gd-bar-score em{font-style:normal;font-family:"Teko",sans-serif;font-size:24px;line-height:22px;color:#5fe39a}
+.gd-dot{width:12px;height:12px;border-radius:50%;flex:none;background:rgba(244,246,239,.25)}
+.gd-dot.is-on{background:#5fe39a;box-shadow:0 0 8px rgba(95,227,154,.6);animation:gd-dot .4s ease-out}
+@keyframes gd-dot{from{transform:scale(2.2)}}
+.gd-bar--rows1 .gd-plaque{--s:56px}.gd-bar--rows1 .gd-bar-name{font-size:24px;line-height:28px}.gd-bar--rows1 .gd-bar-score b{font-size:34px;line-height:30px}
+.gd-bar-more .gd-bar-name{color:#aab7c9}
+
+/* ---------- Zwischenstand „Halbzeit-Tabelle“: Podest + Bahnen mit Ball (Vorlage Zwischenstand) ---------- */
+.gd-standings{display:flex;flex-direction:column;gap:18px;padding:40px 96px 28px}
+.gd-standings .gd-head{padding-right:340px}
+.gd-standings-title{margin:0;text-align:center;font-family:"Graduate",Georgia,serif;font-weight:400;font-size:64px;line-height:1.1;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.gd-podium{display:flex;justify-content:center;align-items:flex-end;gap:36px;flex:none}
+.gd-pod{display:flex;flex-direction:column;align-items:center;gap:10px;width:300px}
+.gd-pod-name{font-size:26px;font-weight:800;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.gd-pod.is-1 .gd-pod-name{font-size:30px}
+.gd-pod-score{font-size:52px;line-height:46px}
+.gd-pod-block{width:100%;height:120px;border-radius:12px 12px 0 0;background:#0b1422;box-shadow:inset 0 0 0 3px #22344f;display:grid;place-items:center;font-family:"Graduate",Georgia,serif;font-size:64px;color:#ffd166;transform-origin:bottom;animation:gd-grow .7s cubic-bezier(.2,.8,.2,1) both}
+.gd-pod.is-1 .gd-pod-block{height:170px;background:#ffb21f;box-shadow:inset 0 0 0 3px #ffb21f;color:#1a1100;animation-delay:.6s}
+.gd-pod.is-2 .gd-pod-block{height:120px;animation-delay:.35s}
+.gd-pod.is-3 .gd-pod-block{height:90px;animation-delay:.1s}
+@keyframes gd-grow{from{transform:scaleY(0)}}
+.gd-move{min-height:22px;font-size:20px;font-weight:700;color:#aab7c9;font-style:normal}
+.gd-move.is-up{color:#5fe39a}.gd-move.is-down{color:#ff6b6b}.gd-move.is-new{color:#9dbdff}
+.gd-lanes{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:12px 28px;padding:20px 28px;border-radius:18px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f}
+.gd-lane-row{display:grid;grid-template-columns:56px minmax(0,300px) minmax(120px,1fr) 90px;align-items:center;gap:16px}
+.gd-lane-place{font-family:"Graduate",Georgia,serif;font-size:28px;color:#aab7c9;text-align:right}
+.gd-lane-who{display:flex;align-items:center;gap:12px;min-width:0}
+.gd-lane-name{font-size:24px;font-weight:700;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.gd-lane-name .gd-move{min-height:0;font-size:18px;margin-left:8px;white-space:nowrap}
+.gd-lane{height:34px;border-radius:8px;position:relative;background:repeating-linear-gradient(90deg,#1d5a33 0 10%,#226a3c 10% 20%);box-shadow:inset 0 0 0 2px rgba(244,246,239,.5)}
+.gd-lane-ball{position:absolute;top:4px;left:calc(var(--to) * 1% - 23px);animation:gd-roll 1.2s .3s cubic-bezier(.15,.6,.25,1) both}
+@keyframes gd-roll{from{left:calc(var(--from) * 1% - 23px)}}
+.gd-lane-score{text-align:right;font-size:40px;line-height:36px}
+.gd-standings-foot{text-align:center;font-size:24px;color:#f4f6ef;text-shadow:0 2px 8px rgba(0,0,0,.6)}.gd-standings-foot b{font-weight:700}
+/* Viele Spieler: kompakteres Podest und Bahnen, damit nichts scrollt */
+.gd-standings.is-compact{gap:12px;padding-top:32px}
+.gd-standings.is-compact .gd-standings-title{font-size:52px}
+.gd-standings.is-compact .gd-pod{gap:6px;width:280px}
+.gd-standings.is-compact .gd-pod .gd-plaque{--s:64px}
+.gd-standings.is-compact .gd-pod-score{font-size:42px;line-height:38px}
+.gd-standings.is-compact .gd-pod-block{height:80px;font-size:48px}
+.gd-standings.is-compact .gd-pod.is-1 .gd-pod-block{height:110px}
+.gd-standings.is-compact .gd-pod.is-3 .gd-pod-block{height:60px}
+.gd-standings.is-compact .gd-lanes{gap:8px 28px;padding:14px 24px}
+.gd-standings.is-compact .gd-lane-row{grid-template-columns:40px minmax(0,220px) minmax(100px,1fr) 70px;gap:12px}
+.gd-standings.is-compact .gd-lane-place{font-size:24px}
+.gd-standings.is-compact .gd-lane-name{font-size:21px}
+.gd-standings.is-compact .gd-lane-score{font-size:34px}
+
+/* ---------- Siegerehrung: Pokal, Konfetti, Podest 2–1–3 (Vorlage Siegerehrung) ---------- */
+.gd-ceremony{display:flex;flex-direction:column;align-items:center;gap:18px;padding:40px 96px;overflow:hidden}
+.gd-confetti{position:absolute;inset:0;pointer-events:none}
+.gd-confetti i{position:absolute;width:14px;height:24px;border-radius:3px;background:var(--c);transform:rotate(var(--r));opacity:.85;animation:gd-fall 2.4s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+@keyframes gd-fall{from{transform:translateY(-460px) rotate(calc(var(--r) - 260deg));opacity:0}20%{opacity:.85}}
+.gd-champ{display:flex;align-items:center;gap:40px;position:relative;max-width:1260px}
+.gd-trophy{flex:none;animation:gd-trophy .8s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes gd-trophy{from{transform:translateY(40px) scale(.7);opacity:0}}
+.gd-champ-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.gd-champ-label{font-family:"Graduate",Georgia,serif;font-size:28px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gd-winner{margin:0;font-family:"Graduate",Georgia,serif;font-weight:400;font-size:80px;line-height:84px;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 4px 16px rgba(0,0,0,.6);animation:gd-board-in .6s 1.4s both}
+.gd-winner--m{font-size:62px;line-height:66px}.gd-winner--s{font-size:48px;line-height:54px}
+.gd-podium--final{flex:1;min-height:0;gap:28px;position:relative}
+.gd-podium--final .gd-pod-name{font-size:26px}
+.gd-podium--final .gd-pod.is-1 .gd-pod-name{font-size:32px}
+.gd-podium--final .gd-pod-score{font-size:44px;line-height:39px}
+.gd-podium--final .gd-pod-block{font-size:90px;height:170px}
+.gd-podium--final .gd-pod.is-1 .gd-pod-block{height:250px;animation-delay:.9s}
+.gd-podium--final .gd-pod.is-2 .gd-pod-block{height:170px;animation-delay:.5s}
+.gd-podium--final .gd-pod.is-3 .gd-pod-block{height:120px;animation-delay:.2s}
+.gd-podium--final .gd-pod>:not(.gd-pod-block){animation:gd-board-in .5s 1.2s both}
+.gd-awards{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;position:relative}
+.gd-award{width:300px;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f;display:flex;flex-direction:column;gap:2px;animation:gd-board-in .5s both;animation-delay:calc(1.8s + var(--i) * .15s)}
+.gd-award small{font-family:"Graduate",Georgia,serif;font-size:17px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gd-award strong{font-size:25px;font-weight:800;overflow-wrap:anywhere}
+.gd-award span{font-size:19px;color:#aab7c9;overflow-wrap:anywhere}
+
+/* ---------- Übergang (Handy/Moderator): Ball fliegt in einer Kurve ---------- */
+.theme-transition--gameday{background:rgba(6,11,22,.55)}
+.gd-tt{display:grid;justify-items:center;gap:8px;padding:22px 34px 20px;border-radius:16px;background:rgba(11,20,34,.97);box-shadow:inset 0 0 0 3px #22344f,0 20px 50px rgba(0,0,0,.5);max-width:min(560px,100%);text-align:center;animation:tt-pop var(--tt-duration) ease both;color:#f4f6ef}
+.gd-tt-ball{width:56px;height:34px;border-radius:50%;background:#7a3b1c;box-shadow:inset 0 0 0 2px #4d230f;position:relative;animation:gd-tt-kick .8s cubic-bezier(.15,.6,.25,1) both}
+.gd-tt-ball::after{content:"";position:absolute;left:28%;right:28%;top:44%;height:3px;background:#f4f6ef}
+@keyframes gd-tt-kick{0%{transform:translate(-140px,60px) rotate(-60deg);opacity:0}60%{transform:translate(-20px,-30px) rotate(-10deg);opacity:1}100%{transform:none}}
+.gd-tt small{font-family:"Graduate",serif;color:#ffd166;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem}
+.gd-tt strong{font-family:"Graduate",serif;font-weight:400;font-size:clamp(1.6rem,calc(6*var(--vw,1vw)),2.6rem);line-height:1.1;overflow-wrap:anywhere}
+.gd-tt span{color:#aab7c9}
+.gd-mini-trophy{display:grid;justify-items:center;margin:4px 0}
+.gd-mini-trophy small{font-family:"Graduate",serif;letter-spacing:.2em;color:#ffd166;text-transform:uppercase;font-size:.85rem}
+.gd-mini-trophy svg{width:96px;height:auto}
+
+/* ---------- Handy-Grundrahmen (Vorlagen HandyFrage + HandyErgebnis) ---------- */
+html[data-theme="gameday"] .player-topbar{position:relative;top:0;margin-top:6px;padding:12px 14px;border-radius:16px;background:rgba(11,20,34,.92);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+html[data-theme="gameday"] .player-topbar #player-identity{font-weight:800;font-size:17px;gap:12px;min-width:0}
+html[data-theme="gameday"] .player-topbar #player-identity>span:last-child{overflow-wrap:anywhere;min-width:0}
+html[data-theme="gameday"] .player-topbar #player-identity .avatar{width:42px;height:42px;border-radius:50%;flex:none;font-size:19px;background:linear-gradient(180deg,var(--jersey,#2f6fe0) 0 36%,#f4f6ef 36% 42%,var(--jersey,#2f6fe0) 42% 58%,#f4f6ef 58% 64%,var(--jersey,#2f6fe0) 64%);box-shadow:0 0 0 2px #f4f6ef,0 8px 16px rgba(0,0,0,.45)}
+html[data-theme="gameday"] #player-score{font-family:"Teko",sans-serif;font-size:32px;line-height:28px;font-weight:500;letter-spacing:.06em;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+html[data-theme="gameday"] #player-progress{color:#aab7c9}
+html[data-theme="gameday"] .player-progress-track #player-progress-bar{background:#ffb21f}
+html[data-theme="gameday"] .player-timebar-track{background:rgba(255,178,31,.18)}
+html[data-theme="gameday"] #player-timebar-fill{background:#ffb21f;box-shadow:0 0 10px #ffb21f}
+html[data-theme="gameday"] #player-timer{font-family:"Teko",sans-serif;font-size:28px;line-height:25px;font-weight:500;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9)}
+html[data-theme="gameday"] body:not(.beamer-page) .answer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-theme="gameday"] body:not(.beamer-page) .answer-btn{min-height:150px;padding:10px;border-radius:16px}
+html[data-theme="gameday"] body:not(.beamer-page) .answer-btn .answer-copy b{font-size:18px}
+/* Ergebnis-Karte „TOUCHDOWN +100“ mit Helm und Platz */
+.gd-result{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px;padding:26px 16px;border-radius:22px;background:rgba(11,20,34,.92);text-align:center;color:#f4f6ef;animation:gd-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.gd-result.is-win{box-shadow:0 0 0 3px #ffb21f,0 0 40px rgba(255,178,31,.25)}
+@keyframes gd-pop{from{transform:scale(.85);opacity:0}}
+.gd-result-verdict{font-family:"Graduate",Georgia,serif;font-size:16px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gd-result-points{font-family:"Teko",sans-serif;font-size:96px;line-height:86px;font-weight:500;letter-spacing:.06em;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+.gd-result:not(.is-win) .gd-result-points{color:#aab7c9;text-shadow:none}
+.gd-result-solution{font-size:15px;color:#aab7c9;overflow-wrap:anywhere}
+.gd-result small{font-size:13px;color:#aab7c9;overflow-wrap:anywhere}
+.gd-result-helmet{display:flex;justify-content:center;margin-top:12px}
+.gd-result-helmet svg{width:170px;height:auto;animation:gd-snapin .6s .2s cubic-bezier(.3,1.4,.5,1) both}
+.gd-place{margin-top:12px;padding:16px 18px;border-radius:16px;background:rgba(11,20,34,.92);color:#f4f6ef;display:grid;gap:4px}
+.gd-place>span{font-size:13px;font-weight:700;letter-spacing:.06em;color:#aab7c9;text-transform:uppercase}
+.gd-place strong{font-size:22px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.gd-place em{font-style:normal;font-size:14px;color:#aab7c9}.gd-place em.is-up{color:#5fe39a}.gd-place em.is-down{color:#ff6b6b}
+.gd-next-play{margin:14px 0 0;text-align:center;font-size:13px;line-height:18px;color:#f4f6ef;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+
+/* ---------- Ruhige Variante: keine Bewegung, Endzustand sofort ---------- */
+html[data-motion="reduced"] .gd-led--code,html[data-motion="reduced"] .gd-spot.is-new .gd-plaque,html[data-motion="reduced"] .gd-kick-ball,html[data-motion="reduced"] .gd-play .gd-route,
+html[data-motion="reduced"] .gd-intro-board,html[data-motion="reduced"] .gd-snap-board,html[data-motion="reduced"] .gd-dot.is-on,html[data-motion="reduced"] .gd-pod-block,
+html[data-motion="reduced"] .gd-lane-ball,html[data-motion="reduced"] .gd-confetti i,html[data-motion="reduced"] .gd-trophy,html[data-motion="reduced"] .gd-winner,
+html[data-motion="reduced"] .gd-podium--final .gd-pod>*,html[data-motion="reduced"] .gd-award,html[data-motion="reduced"] .gd-tt,html[data-motion="reduced"] .gd-tt-ball,
+html[data-motion="reduced"] .gd-result,html[data-motion="reduced"] .gd-result-helmet svg{animation:none!important}
+html[data-motion="reduced"][data-theme="gameday"] body.is-staged #spectator-live[data-phase="intro"] .beamer-mode-card{animation:none}
+/* Moderator (ruhige Marke): kleiner Hinweis „🏈 Design: Gameday“ (Vorlage Ablauf-Moderator) */
+#session-design[data-design="gameday"]{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:0;background:#1d5a33;color:#ffd166;font-size:12px;font-weight:600}
+html[data-brand] .theme-transition--gameday{display:none}
+html[data-theme="gameday"] .podium-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}

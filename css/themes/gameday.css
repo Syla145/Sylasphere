@@ -1,0 +1,58 @@
+/* =====================================================================
+   Design „Gameday“ (id: gameday) – v58
+   Flutlicht-Nacht über gestreiftem Rasen, LED-Anzeigetafel in Amber, Helme A–D als Antworten.
+   Grundfarben/Schriften für alle Seiten im Gameday-Design. Die Bildschirme (Lobby-Feld, Kickoff,
+   Halbzeit-Tabelle, Siegerehrung, Spielerleiste, Handy-Ergebnis) stehen in designs/gameday/scenes/gameday.css.
+   Farben aus design/vorlagen/gameday/tokens-gameday.json; eigene Zeichnungen – keine Ligen, Teams, Logos.
+   Schriften: Graduate + Teko (SIL OFL 1.1), Geist (OFL) – lokal in assets/fonts/.
+   ===================================================================== */
+@font-face{font-family:"Graduate";src:url("../../assets/fonts/graduate-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Teko";src:url("../../assets/fonts/teko-variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+
+html[data-theme="gameday"]{
+  --bg:#0e1726;--bg-deep:#060b16;--bg2:#13203a;--panel:#0b1422;--panel2:#111d31;--surface:#0f1a2c;--surface-hi:#18263e;--input-bg:#060b16;
+  --text:#f4f6ef;--text-soft:#dfe5ec;--muted:#aab7c9;--line:rgba(244,246,239,.14);
+  --accent:#ffb21f;--accent-hi:#ffd166;--accent-soft:#ffd166;--accent-text:#ffd166;--accent-grad-end:#b87400;
+  --accent2:#2f6fe0;--accent2-text:#9dbdff;
+  --success:#5fe39a;--success-text:#a9f0c6;--warning:#ffd166;--warning-text:#ffd166;--danger:#ff6b6b;--danger-text:#ffb0b0;
+  --on-accent:#1a1100;--on-success:#06200f;--cat-text-l:86%;
+  --accent-rgb:255,178,31;--accent-soft-rgb:255,209,102;--accent2-rgb:47,111,224;--success-rgb:95,227,154;--danger-rgb:255,107,107;--warning-rgb:255,209,102;
+  --overlay-rgb:244,246,239;--shadow-rgb:0,0,0;--bg-rgb:14,23,38;--surface-rgb:15,26,44;
+  --shadow:0 20px 55px rgba(0,0,0,.5);
+  --page-bg:linear-gradient(180deg,#060b16 0,#0e1726 120px,rgba(14,23,38,.7) 220px,rgba(14,23,38,.35) 100%),repeating-linear-gradient(90deg,#1d5a33 0 64px,#226a3c 64px 128px);
+  --font-body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Graduate",Georgia,serif;--font-title:"Graduate",Georgia,serif;--display-spacing:.04em;
+  --radius:16px;--radius-sm:10px;
+}
+html[data-theme="gameday"] h1,html[data-theme="gameday"] h2{font-family:var(--font-display);font-weight:400;letter-spacing:.03em}
+html[data-theme="gameday"] .question-title{font-family:"Geist",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em}
+html[data-theme="gameday"] .eyebrow{font-family:"Graduate",Georgia,serif;color:#ffd166;letter-spacing:.14em}
+/* Hauptknopf: Amber-Pille (Vorlage HandyFrage „Snap auf B“) */
+html[data-theme="gameday"] .btn--primary{background:#ffb21f;color:#1a1100;border-radius:999px;font-weight:900;letter-spacing:.04em;box-shadow:0 4px 0 #b87400,0 10px 20px rgba(0,0,0,.35)}
+html[data-theme="gameday"] .btn--primary:hover:not(:disabled){background:#ffd166}
+html[data-theme="gameday"] .panel{background:rgba(11,20,34,.92);border-color:#22344f}
+
+/* ---------- Antworten als Helme A–D (Buchstabe im weißen Kreis + Farbe – nie nur Farbe) ---------- */
+html[data-theme="gameday"] .answer-btn{background:#0b1422;color:#f4f6ef;border-color:transparent;box-shadow:inset 0 0 0 2px #22344f,0 6px 14px rgba(0,0,0,.4);flex-direction:column;justify-content:center;text-align:center;gap:6px}
+html[data-theme="gameday"] .answer-btn:hover:not(:disabled){background:#111d31;box-shadow:inset 0 0 0 2px #6f86a6,0 6px 14px rgba(0,0,0,.4)}
+html[data-theme="gameday"] .answer-btn.is-selected{background:#0b1422;border-color:transparent;box-shadow:0 0 0 3px #ffb21f,0 10px 22px rgba(0,0,0,.45);transform:translateY(-4px)}
+html[data-theme="gameday"] .answer-btn .answer-index{width:92px;height:72px;min-width:92px;flex:none;box-sizing:border-box;padding:0 7px 17px 0;border:0;border-radius:0;box-shadow:none!important;display:grid;place-items:center;background:var(--helm) center/contain no-repeat!important;font-family:"Graduate",Georgia,serif;font-size:17px;line-height:1;font-weight:400;color:var(--helm-ink,#2f6fe0)}
+html[data-theme="gameday"] .answer-grid>:nth-child(4n+1){--helm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath d='M23 66 C19 34 39 8 65 8 C89 8 103 28 103 52 C103 62 99 68 93 68 L83 68 L79 82 L53 90 C37 94 25 84 23 66 Z' fill='%232f6fe0'/%3E%3Cpath d='M35 24 C49 10 81 10 97 32' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M27 74 C33 86 43 90 53 88' stroke='%23000' stroke-opacity='.25' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='64' r='6' fill='%23000' fill-opacity='.35'/%3E%3Cpath d='M93 54 H117 M89 70 H117 M117 48 V82 M105 54 V82' stroke='%23d7dde6' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='65' cy='42' r='17' fill='%23fff'/%3E%3C/svg%3E");--helm-ink:#2f6fe0}
+html[data-theme="gameday"] .answer-grid>:nth-child(4n+2){--helm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath d='M23 66 C19 34 39 8 65 8 C89 8 103 28 103 52 C103 62 99 68 93 68 L83 68 L79 82 L53 90 C37 94 25 84 23 66 Z' fill='%23e2482f'/%3E%3Cpath d='M35 24 C49 10 81 10 97 32' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M27 74 C33 86 43 90 53 88' stroke='%23000' stroke-opacity='.25' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='64' r='6' fill='%23000' fill-opacity='.35'/%3E%3Cpath d='M93 54 H117 M89 70 H117 M117 48 V82 M105 54 V82' stroke='%23d7dde6' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='65' cy='42' r='17' fill='%23fff'/%3E%3C/svg%3E");--helm-ink:#e2482f}
+html[data-theme="gameday"] .answer-grid>:nth-child(4n+3){--helm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath d='M23 66 C19 34 39 8 65 8 C89 8 103 28 103 52 C103 62 99 68 93 68 L83 68 L79 82 L53 90 C37 94 25 84 23 66 Z' fill='%23f2c21b'/%3E%3Cpath d='M35 24 C49 10 81 10 97 32' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M27 74 C33 86 43 90 53 88' stroke='%23000' stroke-opacity='.25' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='64' r='6' fill='%23000' fill-opacity='.35'/%3E%3Cpath d='M93 54 H117 M89 70 H117 M117 48 V82 M105 54 V82' stroke='%23d7dde6' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='65' cy='42' r='17' fill='%23fff'/%3E%3C/svg%3E");--helm-ink:#1a1100}
+html[data-theme="gameday"] .answer-grid>:nth-child(4n+4){--helm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath d='M23 66 C19 34 39 8 65 8 C89 8 103 28 103 52 C103 62 99 68 93 68 L83 68 L79 82 L53 90 C37 94 25 84 23 66 Z' fill='%237a4fd6'/%3E%3Cpath d='M35 24 C49 10 81 10 97 32' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M27 74 C33 86 43 90 53 88' stroke='%23000' stroke-opacity='.25' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='64' r='6' fill='%23000' fill-opacity='.35'/%3E%3Cpath d='M93 54 H117 M89 70 H117 M117 48 V82 M105 54 V82' stroke='%23d7dde6' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='65' cy='42' r='17' fill='%23fff'/%3E%3C/svg%3E");--helm-ink:#7a4fd6}
+html[data-theme="gameday"] .answer-btn .answer-copy{align-items:center;text-align:center}
+html[data-theme="gameday"] .answer-btn .answer-copy,html[data-theme="gameday"] .answer-btn .answer-copy b{color:#f4f6ef;font-weight:800}
+html[data-theme="gameday"] .answer-btn .answer-copy small,html[data-theme="gameday"] .answer-btn .answer-copy span{color:#aab7c9}
+html[data-theme="gameday"] .answer-btn.is-correct{background:#0b1422;border-color:transparent;box-shadow:0 0 0 3px #ffb21f,0 0 36px rgba(255,209,102,.55)}
+html[data-theme="gameday"] .answer-btn.is-wrong{background:#0b1422;border-color:transparent;box-shadow:inset 0 0 0 2px #ff6b6b;opacity:.75}
+html[data-theme="gameday"] .answer-btn:disabled{opacity:1}
+html[data-theme="gameday"] .answer-btn.is-wrong:disabled{opacity:.75}
+/* „Neu: Spielmodus“-Karte deckend auf dem Rasen */
+html[data-theme="gameday"] .beamer-mode-card{background:#0b1422;border-color:#22344f;box-shadow:inset 0 0 0 3px #22344f,0 24px 60px rgba(0,0,0,.6)}
+/* Trikot-Farbe pro Spieler (Reihenfolge des Beitritts, siehe player-view data-chip) */
+html[data-theme="gameday"] [data-chip="0"]{--jersey:#2f6fe0}html[data-theme="gameday"] [data-chip="1"]{--jersey:#e2482f}html[data-theme="gameday"] [data-chip="2"]{--jersey:#0f8a6a}html[data-theme="gameday"] [data-chip="3"]{--jersey:#7a4fd6}html[data-theme="gameday"] [data-chip="4"]{--jersey:#c2185b}html[data-theme="gameday"] [data-chip="5"]{--jersey:#2f6fe0}html[data-theme="gameday"] [data-chip="6"]{--jersey:#e2482f}html[data-theme="gameday"] [data-chip="7"]{--jersey:#0f8a6a}
+/* Handy: gewählter Helm bleibt dunkel mit Amber-Rahmen (Vorlage HandyFrage), statt der Standard-Akzentfläche */
+html[data-theme="gameday"] #game-question .answer-btn.is-selected:not(.is-correct):not(.is-wrong){background:#0b1422;border-color:transparent;color:#f4f6ef;box-shadow:0 0 0 3px #ffb21f,0 10px 22px rgba(0,0,0,.45)}
+html[data-theme="gameday"] #game-question .answer-btn.is-selected .answer-index{color:var(--helm-ink)}
+html[data-theme="gameday"] #game-question .answer-btn.is-selected:not(.is-correct):not(.is-wrong) .answer-copy b{color:#f4f6ef}

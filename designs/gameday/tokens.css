@@ -1,0 +1,74 @@
+/* =====================================================================
+   Gameday (v58) – Tokens aus design/vorlagen/gameday/tokens-gameday.json (automatisch übernommen).
+   Gilt unter html[data-theme="gameday"] bzw. .gameday-scope.
+   ===================================================================== */
+@font-face{font-family:"Graduate";src:url("../../assets/fonts/graduate-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Teko";src:url("../../assets/fonts/teko-variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Geist";src:url("../../assets/fonts/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+html[data-theme="gameday"],.gameday-scope{
+  --gd-night:#060b16;
+  --gd-stand:#0e1726;
+  --gd-turf:#1d5a33;
+  --gd-turf-stripe:#226a3c;
+  --gd-turf-light:#2f8550;
+  --gd-chalk:#f4f6ef;
+  --gd-panel:#0b1422;
+  --gd-panel-line:#22344f;
+  --gd-control-border:#6f86a6;
+  --gd-ink:#f4f6ef;
+  --gd-ink-muted:#aab7c9;
+  --gd-amber:#ffb21f;
+  --gd-amber-bright:#ffd166;
+  --gd-amber-deep:#b87400;
+  --gd-on-amber:#1a1100;
+  --gd-floodlight:#fff4cf;
+  --gd-leather:#7a3b1c;
+  --gd-flag:#ffd400;
+  --gd-helmet-a:#2f6fe0;
+  --gd-helmet-b:#e2482f;
+  --gd-helmet-c:#f2c21b;
+  --gd-helmet-d:#7a4fd6;
+  --gd-jersey-1:#2f6fe0;
+  --gd-jersey-2:#e2482f;
+  --gd-jersey-3:#0f8a6a;
+  --gd-jersey-4:#7a4fd6;
+  --gd-jersey-5:#c2185b;
+  --gd-success:#5fe39a;
+  --gd-danger:#ff6b6b;
+  --gd-space-1:4px;
+  --gd-space-2:8px;
+  --gd-space-3:12px;
+  --gd-space-4:16px;
+  --gd-space-5:24px;
+  --gd-space-6:32px;
+  --gd-space-7:48px;
+  --gd-space-8:64px;
+  --gd-space-9:96px;
+  --gd-radius-tile:16px;
+  --gd-radius-board:10px;
+  --gd-radius-pill:999px;
+  --gd-shadow-tile:0 2px 0 rgba(0,0,0,0.3), 0 14px 30px rgba(0,0,0,0.45);
+  --gd-shadow-lift:0 6px 0 rgba(0,0,0,0.25), 0 26px 50px rgba(0,0,0,0.55);
+  --gd-glow-amber:0 0 0 3px #ffb21f, 0 0 36px rgba(255,209,102,0.55);
+  --gd-glow-led:0 0 6px rgba(255,178,31,0.9), 0 0 22px rgba(255,178,31,0.5);
+  --gd-glow-flood:0 0 120px 40px rgba(255,244,207,0.18);
+  --gd-duration-fast:160ms;
+  --gd-duration-base:320ms;
+  --gd-duration-flip:500ms;
+  --gd-duration-kick:1200ms;
+  --gd-duration-scene:900ms;
+  --gd-ease-out:cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gd-ease-snap:cubic-bezier(0.3, 1.4, 0.5, 1);
+  --gd-ease-kick:cubic-bezier(0.15, 0.6, 0.25, 1);
+  --gd-font-display:"Graduate", "Teko", Georgia, serif;
+  --gd-font-numbers:"Teko", "Geist", sans-serif;
+  --gd-font-sans:"Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --gd-title-size:80px;--gd-title-line:84px;--gd-title-weight:400;--gd-title-spacing:0.02em;
+  --gd-label-size:26px;--gd-label-line:32px;--gd-label-weight:400;--gd-label-spacing:0.08em;
+  --gd-scoreboard-size:140px;--gd-scoreboard-line:120px;--gd-scoreboard-weight:600;--gd-scoreboard-spacing:0.06em;
+  --gd-score-size:48px;--gd-score-line:44px;--gd-score-weight:500;
+  --gd-question-size:56px;--gd-question-line:66px;--gd-question-weight:750;--gd-question-spacing:-0.01em;
+  --gd-answer-size:34px;--gd-answer-line:40px;--gd-answer-weight:700;
+  --gd-body-size:17px;--gd-body-line:26px;--gd-body-weight:450;
+  --gd-small-size:13px;--gd-small-line:18px;--gd-small-weight:650;--gd-small-spacing:0.05em;
+}

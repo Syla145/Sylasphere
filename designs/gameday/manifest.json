@@ -1,0 +1,31 @@
+{
+  "id": "gameday",
+  "name": "Gameday",
+  "stufe": "premium",
+  "fest": true,
+  "fonts": [
+    "Graduate",
+    "Teko",
+    "Geist"
+  ],
+  "sounds": "",
+  "soundboard": {
+    "applaus": "menge",
+    "trommel": "drumline",
+    "tusch": "airhorn",
+    "falsch": "pfiff",
+    "spannung": "stadionorgel",
+    "fanfare": "marschfanfare"
+  },
+  "tokens": "designs/gameday/tokens.css",
+  "kulisse": "designs/gameday/kulisse.css",
+  "scenes": {
+    "bildschirme": "scenes/gameday.js"
+  },
+  "ready": true,
+  "vorlage": "design/vorlagen/gameday (Bilder, HTML, tokens-gameday.json)",
+  "hinweis": "Paket 1 (v58): Lobby, Runden-Intro (Kickoff), Spielerleiste, Halbzeit-Tabelle, Siegerehrung, Handy-Ergebnis „Touchdown“. Spielmodus-Szenen folgen.",
+  "styles": [
+    "designs/gameday/scenes/gameday.css"
+  ]
+}

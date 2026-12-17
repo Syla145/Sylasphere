@@ -1,0 +1,418 @@
+{
+ "name": "Gameday",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "gameday",
+    "name": "Gameday – Flutlicht-Nacht"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "night",
+    "value": "#060b16",
+    "usage": "Nachthimmel über dem Stadion: Seitenhintergrund, Vignette."
+   },
+   {
+    "name": "stand",
+    "value": "#0e1726",
+    "usage": "Tribüne/Dunkelzone zwischen Himmel und Feld."
+   },
+   {
+    "name": "turf",
+    "value": "#1d5a33",
+    "usage": "Rasen: Grundfläche aller Szenen. chalk, ink, amber sind darauf lesbar."
+   },
+   {
+    "name": "turf-stripe",
+    "value": "#226a3c",
+    "usage": "Zweite Rasenbahn (gemähte Streifen) im Wechsel mit turf."
+   },
+   {
+    "name": "turf-light",
+    "value": "#2f8550",
+    "usage": "Rasen im Flutlichtkegel, hervorgehobene Felder."
+   },
+   {
+    "name": "chalk",
+    "value": "#f4f6ef",
+    "usage": "Kreide: Yard-Linien, Zahlen auf dem Rasen, Rahmen."
+   },
+   {
+    "name": "panel",
+    "value": "#0b1422",
+    "usage": "Anzeigetafel und Infokästen (dunkles Blau-Schwarz)."
+   },
+   {
+    "name": "panel-line",
+    "value": "#22344f",
+    "usage": "Rahmen und Trennlinien auf panel."
+   },
+   {
+    "name": "control-border",
+    "value": "#6f86a6",
+    "usage": "Ränder von Eingabefeldern auf panel (3:1)."
+   },
+   {
+    "name": "ink",
+    "value": "#f4f6ef",
+    "usage": "Text auf turf, panel, night."
+   },
+   {
+    "name": "ink-muted",
+    "value": "#aab7c9",
+    "usage": "Nebentext auf panel und night (≥ 7:1)."
+   },
+   {
+    "name": "amber",
+    "value": "#ffb21f",
+    "usage": "LED-Ziffern der Anzeigetafel: Punkte, Timer, Raumcode; Hauptaktion. Text darauf: on-amber."
+   },
+   {
+    "name": "amber-bright",
+    "value": "#ffd166",
+    "usage": "LED-Glanzlicht, Hover, Gewinner-Zahl."
+   },
+   {
+    "name": "amber-deep",
+    "value": "#b87400",
+    "usage": "Amber im Schatten: gedrückter Knopf, Ränder."
+   },
+   {
+    "name": "on-amber",
+    "value": "#1a1100",
+    "usage": "Text und Symbole auf amber."
+   },
+   {
+    "name": "floodlight",
+    "value": "#fff4cf",
+    "usage": "Flutlicht-Schein (nur als Glow/Kegel, nie Fläche für Text)."
+   },
+   {
+    "name": "leather",
+    "value": "#7a3b1c",
+    "usage": "Football-Leder."
+   },
+   {
+    "name": "flag",
+    "value": "#ffd400",
+    "usage": "Schiri-Flagge (gelb) – Hinweise, Strafe, „daneben“-Markierung."
+   },
+   {
+    "name": "helmet-a",
+    "value": "#2f6fe0",
+    "usage": "Helm A (Blau). Buchstabe weiß."
+   },
+   {
+    "name": "helmet-b",
+    "value": "#e2482f",
+    "usage": "Helm B (Rot-Orange). Buchstabe weiß."
+   },
+   {
+    "name": "helmet-c",
+    "value": "#f2c21b",
+    "usage": "Helm C (Gelb). Buchstabe on-amber."
+   },
+   {
+    "name": "helmet-d",
+    "value": "#7a4fd6",
+    "usage": "Helm D (Violett). Buchstabe weiß."
+   },
+   {
+    "name": "jersey-1",
+    "value": "#2f6fe0",
+    "usage": "Trikotfarbe Spieler 1, 5, 9 … (Plakette)."
+   },
+   {
+    "name": "jersey-2",
+    "value": "#e2482f",
+    "usage": "Trikotfarbe Spieler 2, 6, 10 …"
+   },
+   {
+    "name": "jersey-3",
+    "value": "#0f8a6a",
+    "usage": "Trikotfarbe Spieler 3, 7, 11 …"
+   },
+   {
+    "name": "jersey-4",
+    "value": "#7a4fd6",
+    "usage": "Trikotfarbe Spieler 4, 8, 12 …"
+   },
+   {
+    "name": "jersey-5",
+    "value": "#c2185b",
+    "usage": "Trikotfarbe Spieler 13+ (Wechsel)."
+   },
+   {
+    "name": "success",
+    "value": "#5fe39a",
+    "usage": "Richtig, Touchdown auf turf und panel."
+   },
+   {
+    "name": "danger",
+    "value": "#ff6b6b",
+    "usage": "Falsch, Fehler auf turf und panel."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Graduate",
+    "file": "fonts/Graduate-Regular.woff2",
+    "weight": "400"
+   },
+   {
+    "family": "Teko",
+    "file": "fonts/Teko-Variable.woff2",
+    "weight": "300 700"
+   },
+   {
+    "family": "Geist",
+    "file": "fonts/Geist-Variable.woff2",
+    "weight": "100 900"
+   }
+  ],
+  "families": {
+   "display": "\"Graduate\", \"Teko\", Georgia, serif",
+   "numbers": "\"Teko\", \"Geist\", sans-serif",
+   "sans": "\"Geist\", -apple-system, \"Segoe UI\", system-ui, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Stadion",
+    "family": "display",
+    "styles": [
+     {
+      "name": "gd-title",
+      "fontSize": "80px",
+      "lineHeight": "84px",
+      "fontWeight": 400,
+      "letterSpacing": "0.02em",
+      "usage": "Runden-Intro, Siegerehrung (Beamer). Großbuchstaben, Varsity-Stil.",
+      "sample": "2. QUARTER"
+     },
+     {
+      "name": "gd-label",
+      "fontSize": "26px",
+      "lineHeight": "32px",
+      "fontWeight": 400,
+      "letterSpacing": "0.08em",
+      "usage": "Tafel-Beschriftungen, Rundenzeile (kleinste Beamer-Schrift).",
+      "sample": "FRAGE 4 / 12"
+     }
+    ]
+   },
+   {
+    "name": "Anzeigetafel",
+    "family": "numbers",
+    "styles": [
+     {
+      "name": "scoreboard",
+      "fontSize": "140px",
+      "lineHeight": "120px",
+      "fontWeight": 600,
+      "letterSpacing": "0.06em",
+      "usage": "Große LED-Ziffern: Raumcode, Endstand.",
+      "sample": "YP5323"
+     },
+     {
+      "name": "score",
+      "fontSize": "48px",
+      "lineHeight": "44px",
+      "fontWeight": 500,
+      "usage": "Punkte und Timer auf dem Beamer.",
+      "sample": "12 450"
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "gd-question",
+      "fontSize": "56px",
+      "lineHeight": "66px",
+      "fontWeight": 750,
+      "letterSpacing": "-0.01em",
+      "usage": "Frage auf dem Beamer (Geist, gut lesbar).",
+      "sample": "Wie viele Knochen hat ein Mensch?"
+     },
+     {
+      "name": "answer",
+      "fontSize": "34px",
+      "lineHeight": "40px",
+      "fontWeight": 700,
+      "usage": "Antworttext neben dem Helm (Beamer).",
+      "sample": "Canberra"
+     },
+     {
+      "name": "body",
+      "fontSize": "17px",
+      "lineHeight": "26px",
+      "fontWeight": 450,
+      "usage": "Fließtext am Handy.",
+      "sample": "Tippe auf deinen Helm."
+     },
+     {
+      "name": "small",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 650,
+      "letterSpacing": "0.05em",
+      "usage": "Beschriftungen am Handy.",
+      "sample": "DU BIST AUF PLATZ 2"
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Haarabstand."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Eng."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Felder innen."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Handy-Rand."
+   },
+   {
+    "name": "space-5",
+    "value": "24px",
+    "usage": "Karten innen."
+   },
+   {
+    "name": "space-6",
+    "value": "32px",
+    "usage": "Abstand zwischen Helmen (Beamer)."
+   },
+   {
+    "name": "space-7",
+    "value": "48px",
+    "usage": "Szenen-Ränder."
+   },
+   {
+    "name": "space-8",
+    "value": "64px",
+    "usage": "Große Abstände."
+   },
+   {
+    "name": "space-9",
+    "value": "96px",
+    "usage": "Bühnenränder auf dem Beamer."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-tile",
+    "value": "16px",
+    "usage": "Antwort-Kacheln, Tafeln am Handy."
+   },
+   {
+    "name": "radius-board",
+    "value": "10px",
+    "usage": "Anzeigetafel (eckig, technisch)."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Knöpfe, Plaketten."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-tile",
+    "value": "0 2px 0 rgba(0,0,0,0.3), 0 14px 30px rgba(0,0,0,0.45)",
+    "usage": "Kachel/Helm auf dem Rasen."
+   },
+   {
+    "name": "shadow-lift",
+    "value": "0 6px 0 rgba(0,0,0,0.25), 0 26px 50px rgba(0,0,0,0.55)",
+    "usage": "Gewählte/aufgelöste Antwort (angehoben)."
+   },
+   {
+    "name": "glow-amber",
+    "value": "0 0 0 3px #ffb21f, 0 0 36px rgba(255,209,102,0.55)",
+    "usage": "Richtige Antwort, Gewinner."
+   },
+   {
+    "name": "glow-led",
+    "value": "0 0 6px rgba(255,178,31,0.9), 0 0 22px rgba(255,178,31,0.5)",
+    "usage": "LED-Ziffern (als text-shadow)."
+   },
+   {
+    "name": "glow-flood",
+    "value": "0 0 120px 40px rgba(255,244,207,0.18)",
+    "usage": "Flutlicht-Kegel hinter der Szene."
+   }
+  ]
+ },
+ "duration": {
+  "note": "Wie Marke Sylasphere; Gameday nutzt Szenenzeit für Kickoff und Spielzüge.",
+  "tokens": [
+   {
+    "name": "duration-fast",
+    "value": "160ms",
+    "usage": "Helm antippen, Knopf."
+   },
+   {
+    "name": "duration-base",
+    "value": "320ms",
+    "usage": "Kachel anheben, Ball bewegen."
+   },
+   {
+    "name": "duration-flip",
+    "value": "500ms",
+    "usage": "Anzeigetafel-Ziffern blättern."
+   },
+   {
+    "name": "duration-kick",
+    "value": "1200ms",
+    "usage": "Kickoff: Ball fliegt (Runden-Intro, nur Beamer)."
+   },
+   {
+    "name": "duration-scene",
+    "value": "900ms",
+    "usage": "Szenenwechsel auf dem Beamer."
+   }
+  ]
+ },
+ "easing": {
+  "tokens": [
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "usage": "Standard."
+   },
+   {
+    "name": "ease-snap",
+    "value": "cubic-bezier(0.3, 1.4, 0.5, 1)",
+    "usage": "Helm/Plakette rastet ein (Snap)."
+   },
+   {
+    "name": "ease-kick",
+    "value": "cubic-bezier(0.15, 0.6, 0.25, 1)",
+    "usage": "Flugbahn des Balls."
+   }
+  ]
+ }
+}

@@ -39,7 +39,9 @@
     { id: 'geo', name: 'GeoGuessr', description: 'Landkarte mit Höhenlinien, Nadeln und Kompass.', meta: '#160f33', swatch: ['#1c1440', '#7ee36b', '#ffd23f', '#f4f1ff'], fx: true },
     { id: 'tactical', name: 'Valorant', description: 'Taktik-Shooter: Signalrot, Creme, kantige Formen.', meta: '#0f1419', swatch: ['#111820', '#ff4655', '#ece8e1', '#1f2933'], fx: true },
     // v48: erstes Premium-Design mit eigenen Szenen (designs/casino/) – Moderator bleibt in der ruhigen Marke (calmModerator)
-    { id: 'casino', fest: true, name: 'Casino-Nacht', description: 'Spieltisch-Filz, Jetons, Spielautomat und Neon.', meta: '#072319', swatch: ['#0d3a2b', '#d9b45a', '#ff4fb0', '#f4efe2'], fx: true, calmModerator: true, badge: '♠', short: 'Casino' }
+    { id: 'casino', fest: true, name: 'Casino-Nacht', description: 'Spieltisch-Filz, Jetons, Spielautomat und Neon.', meta: '#072319', swatch: ['#0d3a2b', '#d9b45a', '#ff4fb0', '#f4efe2'], fx: true, calmModerator: true, badge: '♠', short: 'Casino' },
+    // v58: zweites Show-Design (designs/gameday/) – Flutlicht-Stadion, eigene Bildschirme, Moderator in der Marke
+    { id: 'gameday', fest: true, name: 'Gameday', description: 'Flutlicht, Rasen mit Yard-Linien, LED-Anzeigetafel und Helme.', meta: '#060b16', swatch: ['#1d5a33', '#ffb21f', '#2f6fe0', '#f4f6ef'], fx: true, calmModerator: true, badge: '🏈', short: 'Gameday' }
   ];
   const DEFAULT = 'neon';
   const LAST_KEY = 'sylasphere:last-theme';

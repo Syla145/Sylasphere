@@ -8,7 +8,8 @@
     "legends",
     "geo",
     "tactical",
-    "casino"
+    "casino",
+    "gameday"
   ],
   "hinweis": "Liste der Design-Pakete (v47). Neues Design: Ordner designs/<id>/ mit manifest.json + scenes/, hier eintragen. v54: Designs mit eigenen Szenen sind „fest“ (manifest \"fest\": true, in THEMES fest: true) – Anleitung: .claude/skills/neues-design/SKILL.md."
 }
