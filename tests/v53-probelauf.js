@@ -57,7 +57,7 @@ eng.startGame();eng.startQuestion();st=eng.load();
 ok(st.questionEndsAt-st.questionStartedAt<=Math.ceil(25000/4)+1600,'Geschwindigkeit 4×: Timer verkürzt');
 timers.splice(0).forEach(fn=>fn());st=eng.load();const q0=eng.getCurrent(st).question;
 ok(Object.keys(st.answers[q0.id]||{}).length===5,'alle Bots haben (verzögert) geantwortet');
-eng.lockQuestion();eng.resolveQuestion();ok(eng.load().players.some(p=>p.score>0),'Wertung wie bei echten Spielern');
+eng.lockQuestion();eng.resolveQuestion();{const s2=eng.load();const recs=Object.values(s2.answers[q0.id]||{});ok(recs.length===5&&recs.every(a=>Number.isFinite(Number(a.awardedPoints)))&&s2.scoredQuestionIds.includes(q0.id),'Wertung wie bei echten Spielern');} // v59: deterministisch (vorher Zufall: alle Bots falsch = kein Punkt)
 eng.move(1);eng.startQuestion();d.pause(true);timers.splice(0).forEach(fn=>fn());st=eng.load();const q1=eng.getCurrent(st).question;
 ok(!Object.keys(st.answers[q1.id]||{}).length,'Bots pausiert: keine Antworten');
 d.pause(false);const n=d.answerNow();ok(n===5&&Object.keys(eng.load().answers[q1.id]||{}).length===5,'„Bots antworten jetzt“');
