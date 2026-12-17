@@ -1,0 +1,288 @@
+/* =====================================================================
+   Gameday – Szenen Paket 2 (v59): Spielmodi am Beamer (Bühne 1920×1080) und Handy.
+   Maße nach design/vorlagen/gameday/html/ (FrageMC, AufloesungMC, Modus-*, Buzzer, Schaetzfrage, Handy-*).
+   Ruhige Variante: html[data-motion="reduced"] → keine Bewegung (Balken stehen, Equalizer still, Ball liegt).
+   ===================================================================== */
+
+/* ---------- Grundgerüst ---------- */
+html[data-theme="gameday"] body.is-staged #spectator-question:has(>.gdm){flex:1;min-height:0;display:flex;flex-direction:column}
+.gdm{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:24px;color:#f4f6ef;font-family:"Geist",system-ui,sans-serif}
+.gdm-head{display:flex;justify-content:center;text-align:center;flex:none}
+html[data-theme="gameday"] .gdm .gdm-q{margin:0;text-transform:none;font-variant:normal;max-width:1640px;font-family:"Geist",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:64px;letter-spacing:-.01em;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.gdm-eyebrow{font-family:"Graduate",Georgia,serif;font-size:26px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gdm-info{width:340px;flex:none;box-sizing:border-box;padding:22px 24px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f;display:flex;flex-direction:column;gap:8px}
+.gdm-info small{font-family:"Graduate",Georgia,serif;font-size:20px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gdm-info p{margin:0;font-size:23px;line-height:1.38}
+.gdm-info.is-tie{box-shadow:inset 0 0 0 3px #ff6b6b}
+.gdm-rate b{font-size:96px;line-height:84px}
+.gdm-rate span{font-size:26px}
+.gdm-rate em{font-style:normal;font-size:20px;color:#aab7c9}
+.gdm-none{font-size:18px!important;color:#aab7c9;overflow-wrap:anywhere}
+.gdm-led{padding:10px 22px}
+.gdm-t-l{font-size:34px}.gdm-t-m{font-size:30px}.gdm-t-s{font-size:25px}.gdm-t-xs{font-size:21px}
+
+/* ---------- Multiple Choice: Helm-Kacheln (Vorlagen FrageMC + AufloesungMC) ---------- */
+.gdm-mc-row{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:56px;padding-bottom:12px}
+.gdm-mc:not(.is-reveal) .gdm-mc-row{align-items:center}
+.gdm-mc.is-reveal .gdm-mc-row{align-items:center}
+.gdm-tiles{display:flex;align-items:flex-end;justify-content:center;gap:40px}
+.gdm-col{display:flex;flex-direction:column;align-items:center;gap:14px;width:270px}
+.gdm-n5 .gdm-col,.gdm-n6 .gdm-col{width:230px}
+.gdm-n5 .gdm-tiles,.gdm-n6 .gdm-tiles{gap:24px}
+.gdm-tile{width:100%;height:330px;box-sizing:border-box;border-radius:18px;background:#0b1422;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 2px #22344f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}
+.gdm-tile-text{font-weight:750;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.gdm-col.is-win .gdm-tile{box-shadow:0 0 0 4px #ffb21f,0 0 46px rgba(255,209,102,.55),0 26px 50px rgba(0,0,0,.55);transform:translateY(-10px)}
+.gdm-col.is-lose .gdm-tile{background:rgba(29,90,51,.55);box-shadow:inset 0 0 0 2px rgba(244,246,239,.12)}
+.gdm-col.is-lose .gdm-tile>*{opacity:.5}
+.gdm-col.is-lose .gd-helmet{filter:grayscale(.75) brightness(.8)}
+.gdm-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:40px;justify-content:flex-end}
+.gdm-voters{display:flex;gap:2px;font-size:28px;line-height:1;min-height:30px}
+.gdm-voters small{font-size:18px;color:#aab7c9;align-self:center;margin-left:4px}
+.gdm-bar{width:120px;height:var(--h,0px);min-height:46px;box-sizing:border-box;border-radius:4px 4px 0 0;background:#3a4b66;display:flex;justify-content:center;padding-top:8px;transform-origin:bottom;animation:gdm-grow .8s .2s cubic-bezier(.2,.8,.2,1) both}
+.gdm-bar b{font-family:"Teko",sans-serif;font-weight:500;font-size:44px;line-height:38px;color:#f4f6ef}
+.gdm-col.is-win .gdm-bar{background:#ffb21f;box-shadow:0 0 30px rgba(255,178,31,.4)}
+.gdm-col.is-win .gdm-bar b{color:#1a1100}
+@keyframes gdm-grow{from{transform:scaleY(0)}}
+
+/* ---------- Bilderquiz / Audio-Quiz: Jumbotron + Helm-Kacheln quer ---------- */
+.gdm-media-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.gdm-media-left{display:flex;flex-direction:column;gap:8px;flex:none}
+.gdm-jumbo{width:760px;height:430px;box-sizing:border-box;padding:14px;border-radius:16px;background:#060b16;box-shadow:inset 0 0 0 4px #22344f,0 24px 50px rgba(0,0,0,.55);display:grid;place-items:center;overflow:hidden}
+.gdm-jumbo img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;display:block}
+.gdm-noimg,.gdm-noaudio{font-size:22px;color:#aab7c9}
+.gdm-jumbo--audio{height:340px;place-items:end center;padding:30px 36px}
+.gdm-eq{display:flex;align-items:flex-end;justify-content:center;gap:9px;width:100%;height:100%}
+.gdm-eq i{flex:1;max-width:20px;height:var(--h);border-radius:2px;background:#ffb21f;box-shadow:0 0 10px rgba(255,178,31,.45);opacity:.35;transform-origin:bottom;transform:scaleY(.35)}
+.gdm-media.is-playing .gdm-eq i{opacity:1;animation:gdm-eq .9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -73ms)}
+@keyframes gdm-eq{0%{transform:scaleY(.25)}50%{transform:scaleY(1)}100%{transform:scaleY(.5)}}
+.gdm-eq-time{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.gdm-eq-time b{font-size:40px;line-height:36px}
+.gdm-eq-time span{font-family:"Graduate",Georgia,serif;font-size:20px;letter-spacing:.18em;text-transform:uppercase}
+.gdm-audio{width:100%;height:44px;margin-top:4px;accent-color:#ffb21f}
+.gdm-media-right{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.gdm-wtiles{display:grid;grid-template-columns:repeat(2,minmax(0,326px));gap:24px}
+.gdm-wtile{position:relative;min-height:128px;box-sizing:border-box;padding:14px 22px;border-radius:14px;background:#0b1422;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 2px #22344f;display:flex;align-items:center;gap:16px;transition:transform .32s}
+.gdm-wtile .gd-helmet{flex:none}
+.gdm-wtile-text{font-size:28px;font-weight:750;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.gdm-wtile-votes{position:absolute;top:-16px;right:14px;display:flex;align-items:center;gap:2px;padding:2px 10px;border-radius:999px;background:#0b1422;box-shadow:inset 0 0 0 2px #22344f;font-size:20px}
+.gdm-wtile-votes b{font-family:"Teko",sans-serif;font-weight:500;font-size:28px;line-height:26px;color:#ffb21f;margin-right:4px}
+.gdm-wtile-votes small{color:#aab7c9}
+.gdm-wtile.is-win{box-shadow:0 0 0 4px #ffb21f,0 0 40px rgba(255,209,102,.5),0 20px 40px rgba(0,0,0,.5);transform:translateY(-6px)}
+.gdm-wtile.is-lose{background:rgba(29,90,51,.55);box-shadow:inset 0 0 0 2px rgba(244,246,239,.12)}
+.gdm-wtile.is-lose>:not(.gdm-wtile-votes){opacity:.5}
+.gdm-wtile.is-lose .gd-helmet{filter:grayscale(.75) brightness(.8)}
+.gdm-media-right .gdm-rate{width:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.gdm-media-right .gdm-rate small{width:100%}
+.gdm-media-right .gdm-rate b{font-size:64px;line-height:56px}
+
+/* ---------- Dilemma: „VS“ ---------- */
+.gdm-dl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.gdm-dl-cards{display:flex;align-items:flex-end;gap:28px}
+.gdm-dl{width:540px}
+.gdm-n3 .gdm-dl,.gdm-n4 .gdm-dl{width:270px}
+.gdm-n3 .gdm-dl-cards,.gdm-n4 .gdm-dl-cards{gap:16px}
+.gdm-n3 .gdm-vs,.gdm-n4 .gdm-vs{font-size:30px}
+.gdm-n3 .gdm-dl-row,.gdm-n4 .gdm-dl-row{gap:32px}
+.gdm-dl .gdm-tile{height:300px}
+.gdm-dl .gdm-tile-text{font-size:42px}
+.gdm-n3 .gdm-dl .gdm-tile-text,.gdm-n4 .gdm-dl .gdm-tile-text{font-size:30px}
+.gdm-vs{align-self:center;font-family:"Graduate",Georgia,serif;font-size:44px;color:#ffd166;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.gdm-dilemma.is-reveal .gdm-vs{align-self:flex-end;margin-bottom:130px}
+.gdm-dilemma.is-tie .gdm-col.is-lose .gdm-tile{background:#0b1422}
+.gdm-dilemma.is-tie .gdm-col .gdm-tile>*{opacity:1}
+.gdm-dilemma.is-tie .gd-helmet{filter:none}
+
+/* ---------- Wahr/Falsch: zwei Endzonen ---------- */
+.gdm-ez-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.gdm-ez{width:640px;height:440px;box-sizing:border-box;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;box-shadow:0 0 0 5px #f4f6ef,0 24px 50px rgba(0,0,0,.5);transition:opacity .32s,transform .32s}
+.gdm-ez--blue{background:repeating-linear-gradient(135deg,#2f6fe0 0 40px,#3b7ae6 40px 80px)}
+.gdm-ez--red{background:repeating-linear-gradient(135deg,#e2482f 0 40px,#e65640 40px 80px)}
+.gdm-ez-word{font-family:"Graduate",Georgia,serif;font-weight:400;font-size:120px;line-height:1;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 4px 12px rgba(0,0,0,.35);text-align:center;overflow-wrap:anywhere}
+.gdm-ez-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px}
+.gdm-ez-dots small{font-size:22px;align-self:center}
+.gdm-ez-count{font-size:28px}
+.gdm-ez.is-win{box-shadow:0 0 0 6px #ffb21f,0 0 60px rgba(255,209,102,.6),0 24px 50px rgba(0,0,0,.5);transform:scale(1.02)}
+.gdm-ez.is-lose{opacity:.45}
+.gdm-ez-mid{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:24px}
+.gdm-ez-count-board b{font-size:64px;line-height:58px}
+.gdm-truefalse .gdm-rate{width:300px}
+
+/* ---------- Publikums-Duell: LED-Tafel ---------- */
+.gdm-sv-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.gdm-sv-board{padding:20px;align-items:stretch}
+.gdm-sv-grid{display:grid;grid-template-columns:minmax(0,460px);gap:16px}
+.gdm-sv-grid.is-two{grid-template-columns:repeat(2,minmax(0,460px))}
+.gdm-sv{min-height:82px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:10px 22px;border-radius:8px;box-shadow:inset 0 0 0 2px #22344f;background:radial-gradient(rgba(170,183,201,.12) 1px,transparent 1.5px) 0 0/8px 8px,#08101c}
+.gdm-sv-rank{font-family:"Teko",sans-serif;font-weight:500;font-size:46px;line-height:40px;color:#aab7c9;width:30px}
+.gdm-sv em{font-style:normal;font-size:24px;color:#aab7c9}
+.gdm-sv.is-open{background:#13203a;animation:gdm-flip .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .15s)}
+.gdm-sv.is-open b{flex:1;min-width:0;font-size:30px;font-weight:800;overflow-wrap:anywhere}
+.gdm-sv.is-top{box-shadow:inset 0 0 0 3px #ffb21f,0 0 24px rgba(255,178,31,.3)}
+.gdm-sv-picks{font-size:22px}.gdm-sv-picks small{font-size:16px;color:#aab7c9}
+.gdm-sv-val{font-size:52px;line-height:44px}
+@keyframes gdm-flip{from{transform:rotateX(90deg);opacity:0}}
+
+/* ---------- Buzzer „SNAP!“ ---------- */
+.gdm-bz-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:120px}
+.gdm-snap{position:relative;width:340px;height:340px;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 32%,#ffd166,#ffb21f 55%,#e09a10);box-shadow:0 0 0 16px #0b1422,0 12px 0 16px #6b4d10,0 40px 60px rgba(0,0,0,.55)}
+.gdm-snap .gd-ball{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);--w:90px}
+.gdm-snap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:40px;font-family:"Graduate",Georgia,serif;font-size:72px;letter-spacing:.06em;color:#1a1100}
+.gdm-buzzer.is-open .gdm-snap{animation:gdm-pulse 1.4s ease-in-out infinite}
+@keyframes gdm-pulse{50%{box-shadow:0 0 0 16px #0b1422,0 12px 0 16px #6b4d10,0 0 70px 20px rgba(255,178,31,.45)}}
+.gdm-bz-side{width:620px;display:flex;flex-direction:column;gap:18px}
+.gdm-bz-who{display:flex;align-items:center;gap:26px}
+.gdm-bz-who .gd-plaque{--s:150px;font-size:66px}
+.gdm-bz-who b{display:block;font-family:"Graduate",Georgia,serif;font-weight:400;font-size:64px;line-height:1.05;overflow-wrap:anywhere}
+.gdm-bz-who em{font-style:normal;font-size:48px;line-height:44px}
+.gdm-bz-hint{margin:0;font-size:30px;line-height:1.35}
+.gdm-bz-sol{padding:16px 22px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f}
+.gdm-bz-sol small{display:block;font-family:"Graduate",Georgia,serif;font-size:18px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gdm-bz-sol b{font-size:34px;overflow-wrap:anywhere}
+.gdm-bz-list{display:flex;flex-direction:column;gap:10px;padding:16px 22px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f}
+.gdm-bz-list div{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700}
+.gdm-bz-list span{min-width:0;overflow-wrap:anywhere}
+.gdm-bz-list em{margin-left:auto;font-style:normal;font-weight:500;font-size:20px;color:#aab7c9;white-space:nowrap}
+.gdm-bz-list .is-out em{color:#ff6b6b}
+.gdm-bz-list small{font-size:18px;color:#aab7c9}
+
+/* ---------- Schätzfrage: Yard-Skala ---------- */
+.gdm-est-top{display:flex;align-items:center;justify-content:center;gap:28px;flex:none;min-height:110px;flex-wrap:wrap}
+.gdm-est-board{padding:4px 26px}
+.gdm-est-val{font-size:120px;line-height:100px}
+.gdm-est-unit{font-size:34px;font-weight:700}
+.gdm-est-range{margin:0;font-size:32px}
+.gdm-best{display:flex;align-items:center;gap:16px;padding:14px 22px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f}
+.gdm-best b{display:block;font-size:26px;overflow-wrap:anywhere}
+.gdm-best span{font-size:20px;color:#aab7c9}
+.gdm-yard-wrap{position:relative;width:1500px;margin:auto auto 0;padding-top:calc(var(--lanes) * 50px + 14px)}
+.gdm-pins{position:absolute;left:0;right:0;top:0;height:calc(var(--lanes) * 50px + 14px)}
+.gdm-pin{position:absolute;bottom:calc(var(--lane) * 50px + 14px);width:44px;margin-left:-22px;height:44px;animation:gdm-drop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--lane) * .1s)}
+.gdm-pin .gd-plaque{position:relative;z-index:1}
+.gdm-pin-label{position:absolute;z-index:2;left:48px;top:50%;transform:translateY(-50%);max-width:var(--lw);width:max-content;box-sizing:border-box;padding:2px 8px;border-radius:8px;background:rgba(11,20,34,.88);font-size:18px;line-height:1.15;overflow-wrap:break-word}
+.gdm-pin.is-flip .gdm-pin-label{left:auto;right:48px;text-align:right}
+.gdm-pin-label b{font-weight:800}
+.gdm-pin-stem{position:absolute;z-index:0;left:21px;top:44px;width:3px;height:calc(var(--lane) * 50px + 14px);background:#f4f6ef;opacity:.85}
+.gdm-pin.is-hit .gd-plaque{box-shadow:0 0 0 3px #ffb21f,0 0 20px rgba(255,178,31,.6)}
+@keyframes gdm-drop{from{transform:translateY(-40px);opacity:0}}
+.gdm-yard{position:relative;height:150px;border-radius:10px;background:repeating-linear-gradient(90deg,#1d5a33 0 10%,#226a3c 10% 20%);box-shadow:inset 0 0 0 4px #f4f6ef,0 20px 40px rgba(0,0,0,.4)}
+.gdm-yl{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(244,246,239,.75)}
+.gdm-yard-nums{position:relative;height:44px;margin-top:14px}
+.gdm-yn{position:absolute;transform:translateX(-50%);font-family:"Teko",sans-serif;font-size:32px;line-height:32px;color:#f4f6ef;letter-spacing:.04em;white-space:nowrap}
+.gdm-marker{position:absolute;top:-24px;bottom:-24px;width:10px;margin-left:-5px;border-radius:5px;background:#ffb21f;box-shadow:0 0 24px rgba(255,178,31,.8);display:grid;place-items:center;animation:gdm-mark .9s cubic-bezier(.15,.6,.25,1) both}
+.gdm-marker .gd-ball{--w:74px}
+@keyframes gdm-mark{from{transform:translateY(-120px);opacity:0}}
+
+/* ---------- Wavelength: Tafel-Halbkreis, Zonen über den Rand, Linien mit Plakette ---------- */
+.gdm-wl-row{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:40px}
+.gdm-wl-stage{position:relative;width:var(--w);height:var(--h);flex:none;margin:0 90px 44px}
+.gdm-wl-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gdm-wl-seg.is-a{fill:#0b1422}.gdm-wl-seg.is-b{fill:#1c2b46}
+.gdm-wl-seg{stroke:#aab7c9;stroke-width:2;stroke-opacity:.5}
+.gdm-wl-rim{fill:#f4f6ef}
+.gdm-wl-hub{fill:#ffb21f;stroke:#b87400;stroke-width:6}
+.gdm-wl-zone--4{fill:#ffb21f;opacity:.78}.gdm-wl-zone--3{fill:#c9a24e;opacity:.6}.gdm-wl-zone--2{fill:#7d6a3c;opacity:.55}
+.gdm-wl-line{stroke-width:5;stroke-linecap:round;opacity:.95}
+.gdm-wl-needle{stroke:#fff4cf;stroke-width:4;stroke-dasharray:10 8}
+.gdm-wl-tag{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;width:190px;min-height:52px;box-sizing:border-box;padding:4px 8px 4px 5px;border-radius:12px;background:rgba(11,20,34,.94);box-shadow:inset 0 0 0 2px #22344f,0 8px 18px rgba(0,0,0,.45);animation:gdm-tag .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.3s + var(--i) * .08s)}
+.gdm-wl-tag.is-hit{box-shadow:inset 0 0 0 3px #ffb21f,0 8px 18px rgba(0,0,0,.45)}
+.gdm-wl-tag span{display:grid;min-width:0;line-height:1.1}
+.gdm-wl-tag b{font-size:17px;overflow-wrap:anywhere}
+.gdm-wl-tag em{font-style:normal;font-size:15px;font-weight:700;color:#aab7c9;white-space:nowrap}
+.gdm-wl-tag.is-hit em{color:#5fe39a}
+@keyframes gdm-tag{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+.gdm-wl-poles{position:absolute;left:0;right:0;bottom:-44px;display:flex;justify-content:space-between;padding:0 220px;font-size:26px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.gdm-wl-poles span{max-width:40%;overflow-wrap:anywhere}
+.gdm-wavelength:not(.is-reveal) .gdm-wl-row{align-items:center}
+.gdm-wl-row .gdm-info{align-self:center;width:300px}
+.gdm-wl-row{gap:0}
+.gdm-clue{font-size:34px!important;font-weight:800}
+.gdm-wl-keys{display:flex;flex-direction:column;gap:4px}
+.gdm-wl-keys span{display:flex;align-items:center;gap:10px}
+.gdm-wl-keys i{width:18px;height:18px;border-radius:3px}
+.gdm-wl-keys .is-4{background:#ffb21f}.gdm-wl-keys .is-3{background:#c9a24e}.gdm-wl-keys .is-2{background:#7d6a3c}
+
+/* ---------- Zeitduell ---------- */
+html[data-theme="gameday"] .duel.gdm-duel{display:grid;grid-template-columns:400px minmax(0,600px) 400px;grid-template-areas:"now stage next" ". foot ." "turn turn turn";justify-content:center;gap:16px 44px;align-items:center}
+html[data-theme="gameday"] .duel.gdm-duel .duel-stage{grid-area:stage;border-radius:16px;padding:14px;background:#060b16;box-shadow:inset 0 0 0 4px #22344f,0 24px 50px rgba(0,0,0,.55)}
+html[data-theme="gameday"] .duel.gdm-duel .duel-image{border-radius:8px;overflow:hidden}
+html[data-theme="gameday"] .duel.gdm-duel .duel-turn{grid-area:turn;text-align:center;font-size:24px;color:#aab7c9}
+html[data-theme="gameday"] body.is-staged .duel.gdm-duel .duel-clocks{display:none}
+html[data-theme="gameday"] body.is-staged .duel.gdm-duel{flex:1}
+html[data-theme="gameday"] body.is-staged .question-type-time-duel>.question-meta{display:none}
+html[data-theme="gameday"] body.is-staged .question-type-time-duel>.question-title{text-align:center;font-size:54px}
+.gdm-duel-now{grid-area:now}.gdm-duel-next{grid-area:next}
+.gdm-duel-foot{grid-area:foot;margin:0;text-align:center;font-size:24px;overflow-wrap:anywhere}
+.gdm-duel-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 20px;border-radius:16px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f;text-align:center;min-height:380px;box-sizing:border-box;justify-content:center}
+.gdm-duel-now{box-shadow:0 0 0 5px #ffb21f,0 0 40px rgba(255,178,31,.35)}
+.gdm-duel-next .gdm-eyebrow{color:#aab7c9}
+.gdm-duel-name{font-size:36px;font-weight:800;overflow-wrap:anywhere}
+.gdm-duel-clock{font-size:120px;line-height:.95;font-variant-numeric:tabular-nums}
+.gdm-duel-clock.is-wait{color:#cfd6df;text-shadow:none;font-size:104px}
+.gdm-duel-clock.is-critical{color:#ff6b6b;text-shadow:0 0 18px rgba(255,107,107,.6)}
+.gdm-duel-sub{font-size:22px;color:#aab7c9}
+.gdm-duel-places{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;max-height:420px;overflow:hidden}
+.gdm-duel-places div{display:flex;align-items:center;gap:10px;font-size:21px}
+.gdm-duel-places b{width:34px;font-family:"Teko",sans-serif;font-weight:500;font-size:30px;color:#ffd166}
+.gdm-duel-places span{min-width:0;overflow-wrap:anywhere}
+.gdm-duel-places em{margin-left:auto;font-style:normal;font-family:"Teko",sans-serif;font-size:28px;color:#aab7c9}
+.gdm-duel-places .is-out{opacity:.55}
+.gdm-duel.is-reveal .duel-turn{display:none}
+
+/* ---------- Fight List ---------- */
+.gdm-fl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:64px}
+.gdm-fl-main{flex:1;max-width:1000px;display:flex;flex-direction:column;gap:24px}
+.gdm-fl-count{display:flex;align-items:center;gap:22px;font-size:28px}
+.gdm-fl-board{padding:2px 20px}
+.gdm-fl-board b{font-size:88px;line-height:80px}
+.gdm-fl-chips{display:flex;flex-wrap:wrap;gap:14px}
+.gdm-fl-chip{padding:10px 22px;border-radius:999px;background:#0b1422;box-shadow:inset 0 0 0 2px #22344f;font-size:28px;font-weight:800;overflow-wrap:anywhere;animation:gdm-tag .4s both}
+.gdm-fl-chip.is-miss{background:transparent;box-shadow:inset 0 0 0 2px rgba(244,246,239,.35);color:#aab7c9;font-weight:600}
+.gdm-fl-chip.is-ghost{background:transparent;box-shadow:inset 0 0 0 2px #ffb21f;color:#ffd166;font-weight:500;animation:none}
+.gdm-fl-side{width:430px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:18px 22px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f}
+.gdm-fl-p{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.gdm-fl-p span{min-width:0;overflow-wrap:break-word;hyphens:manual}
+.gdm-fl-p b{margin-left:auto;font-weight:500;font-size:19px;color:#aab7c9;white-space:nowrap}
+.gdm-fl-p.is-done b{color:#5fe39a}
+.gdm-fight.is-reveal .gdm-fl-p.is-done b{color:#aab7c9}
+.gdm-fl-n9,.gdm-fl-n10,.gdm-fl-n11,.gdm-fl-n12,.gdm-fl-n13{width:720px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+
+/* ---------- Spielerleiste unter den Szenen + Wartehinweis ---------- */
+html[data-theme="gameday"] body.is-staged #spectator-question:has(>.gdm)~#spectator-stats{display:flex;justify-content:center}
+html[data-theme="gameday"] body.is-staged #spectator-question:has(>.gdm)~#spectator-stats .reveal-wait{display:inline-flex;gap:12px;align-items:center;margin:0 auto;padding:10px 20px;border-radius:999px;background:rgba(11,20,34,.92);border:2px solid #ffb21f;font-size:20px}
+
+/* ---------- Handy ---------- */
+/* Buzzer: großer Amber-Knopf „SNAP!“ mit Ball, Text exakt mittig */
+html[data-theme="gameday"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden]){position:relative;display:block;width:min(300px,calc(78*var(--vw,1vw)));height:min(300px,calc(78*var(--vw,1vw)));aspect-ratio:1;line-height:0;color:transparent;overflow:hidden;margin:18px auto;border-radius:50%;padding:0;border:0;font-size:0;background:radial-gradient(circle at 40% 32%,#ffd166,#ffb21f 55%,#e09a10);box-shadow:0 0 0 12px #0b1422,0 10px 0 12px #6b4d10,0 26px 40px rgba(0,0,0,.5)}
+html[data-theme="gameday"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::before{content:"";position:absolute;left:50%;top:22%;width:24%;height:14%;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#f4f6ef,#f4f6ef) center/42% 3px no-repeat,#7a3b1c;box-shadow:inset 0 0 0 2px #4d230f}
+html[data-theme="gameday"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::after{content:"SNAP!";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:.06em;line-height:1;font-family:"Graduate",Georgia,serif;font-weight:400;font-size:clamp(40px,calc(14*var(--vw,1vw)),56px);letter-spacing:.04em;color:#1a1100}
+html[data-theme="gameday"] #game-panel[data-type="buzzer"] #submit-answer:disabled{filter:grayscale(.8);opacity:.6}
+html[data-theme="gameday"] #game-panel[data-type="buzzer"] #submit-answer:active:not(:disabled){transform:translateY(6px);box-shadow:0 0 0 12px #0b1422,0 4px 0 12px #6b4d10}
+/* Wahr/Falsch: zwei Endzonen Blau/Rot statt Helmen */
+html[data-theme="gameday"] .question-type-true-false .answer-grid>:nth-child(1){background:repeating-linear-gradient(135deg,#2f6fe0 0 22px,#3b7ae6 22px 44px)}
+html[data-theme="gameday"] .question-type-true-false .answer-grid>:nth-child(2){background:repeating-linear-gradient(135deg,#e2482f 0 22px,#e65640 22px 44px)}
+html[data-theme="gameday"] .question-type-true-false .answer-grid>* .answer-index{display:none}
+html[data-theme="gameday"] .question-type-true-false .answer-grid>* .answer-copy b{color:#fff!important;font-family:"Graduate",Georgia,serif;font-weight:400;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+html[data-theme="gameday"] #game-question .question-type-true-false .answer-btn.is-selected:not(.is-correct):not(.is-wrong){box-shadow:0 0 0 4px #ffb21f,0 10px 22px rgba(0,0,0,.45)}
+html[data-theme="gameday"] #game-question .question-type-true-false .answer-grid>:nth-child(1).is-selected:not(.is-correct):not(.is-wrong){background:repeating-linear-gradient(135deg,#2f6fe0 0 22px,#3b7ae6 22px 44px)}
+html[data-theme="gameday"] #game-question .question-type-true-false .answer-grid>:nth-child(2).is-selected:not(.is-correct):not(.is-wrong){background:repeating-linear-gradient(135deg,#e2482f 0 22px,#e65640 22px 44px)}
+/* Schätzen: LED-Zahl im Panel, Feinknöpfe */
+html[data-theme="gameday"] .gdm-phone-est .estimate-value{overflow-wrap:anywhere}
+html[data-theme="gameday"] .gdm-phone-est .estimate-block{padding:20px 16px;border-radius:16px;background:rgba(11,20,34,.92)}
+html[data-theme="gameday"] .gdm-phone-est .estimate-value{font-family:"Teko",sans-serif;font-weight:500;font-size:clamp(44px,calc(16*var(--vw,1vw)),64px);line-height:1.05;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+html[data-theme="gameday"] .gdm-phone-est .estimate-range{accent-color:#ffb21f}
+.gdm-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.gdm-nudge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+html[data-theme="gameday"] .gdm-step{min-height:48px;border-radius:12px;background:#0b1422;box-shadow:inset 0 0 0 2px #6f86a6;color:#f4f6ef;font-weight:800;font-size:17px}
+/* Wavelength: dunkle Tafel-Keile, Amber-Zeiger */
+.gdm-wl-wedges .is-a{fill:#0b1422}.gdm-wl-wedges .is-b{fill:#1c2b46}
+.gdm-wl-wedges path{stroke:#aab7c9;stroke-opacity:.35;stroke-width:.6}
+html[data-theme="gameday"] .gdm-phone-wl .wl-face{fill:#f4f6ef}
+html[data-theme="gameday"] .gdm-phone-wl .wl-needle{stroke:#ffb21f}
+html[data-theme="gameday"] .gdm-phone-wl .wl-hub{fill:#ffb21f}
+html[data-theme="gameday"] .gdm-phone-wl .wl-pole{font-weight:800}
+
+/* ---------- Ruhige Variante: keine Bewegung ---------- */
+html[data-motion="reduced"] .gdm-bar,html[data-motion="reduced"] .gdm-media.is-playing .gdm-eq i,html[data-motion="reduced"] .gdm-sv.is-open,html[data-motion="reduced"] .gdm-buzzer.is-open .gdm-snap,
+html[data-motion="reduced"] .gdm-pin,html[data-motion="reduced"] .gdm-marker,html[data-motion="reduced"] .gdm-wl-tag,html[data-motion="reduced"] .gdm-fl-chip{animation:none!important}
+html[data-motion="reduced"] .gdm-media.is-playing .gdm-eq i{transform:scaleY(.8)}
+html[data-motion="reduced"] .gdm-tile,html[data-motion="reduced"] .gdm-wtile,html[data-motion="reduced"] .gdm-ez{transition:none}

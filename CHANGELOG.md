@@ -1,5 +1,16 @@
 # Sylasphere – Changelog
 
+## v59 – Gameday Paket 2: Spielmodi im Stadion
+- **Eigene Gameday-Szenen** (`designs/gameday/scenes/modes.js` + `modes.css`) für Multiple Choice, Bilderquiz, Audio-Quiz, Dilemma, Wahr oder falsch, Publikums-Duell, Buzzer, Schätzfrage, Wavelength, Zeitduell und Fight-List – am Beamer jeweils Frage **und** Auflösung.
+- **Multiple Choice:** Helm-Kacheln A–D; bei der Auflösung hebt sich die richtige Kachel mit Amber-Glow, darüber Balken mit Anzahl und Avataren, rechts die Trefferquote (ohne Antwort zählt als falsch).
+- **Bilderquiz/Audio-Quiz:** Jumbotron mit Bild bzw. LED-Equalizer, der nur läuft, solange Audio spielt; Helm-Kacheln quer daneben.
+- **Dilemma:** große Kacheln mit „VS“, die Mehrheit leuchtet, bei Gleichstand bekommt niemand Punkte. **Wahr oder falsch:** zwei Endzonen WAHR (blau) / FALSCH (rot). **Publikums-Duell:** LED-Anzeigetafel, Felder „noch dunkel“ bis zur Auflösung.
+- **Buzzer:** großer Amber-Knopf „SNAP!“ mit Ball, der Schnellste groß mit Zeit, dahinter die Reihenfolge; am Handy derselbe Knopf, Text exakt mittig.
+- **Schätzfrage:** Yard-Skala mit Lösung als Amber-Marker mit Ball, Tipps als Plaketten mit Namensschild – in Bahnen, damit sich nie etwas überlappt. Handy: LED-Zahl und Feinknöpfe −10/−1/+1/+10.
+- **Wavelength:** Halbkreis in dunklen Tafel-Tönen, Lösungszonen reichen über den Rand, jede Spieler-Linie (in Trikotfarbe) läuft hinaus bis zum Schild mit Plakette, Name und Punkten. Handy: dunkle Keile, Amber-Zeiger, „etwas links/rechts“.
+- **Zeitduell:** „Am Zug“ mit Uhr, Bild im Jumbotron, „Als Nächstes“ mit Restzeit und „danach: …“ – für beliebig viele Spieler. **Fight-List:** Begriffe als Chips, Spielerliste (bei vielen Spielern mit kurzem Status).
+- Die Datenmodelle (Stimmen, Tipps, Zonen, Duell-Reihenfolge) teilt Gameday mit Casino – beide rechnen gleich. Alle Animationen mit ruhiger Variante. Test `tests/v59-gameday-spielmodi.js`.
+
 ## v58 – Show-Design „Gameday“ (Paket 1)
 - **Neues festes Show-Design „Gameday“** (`designs/gameday/`, id `gameday`): Flutlicht-Nacht über gestreiftem Rasen, LED-Anzeigetafel in Amber, Trikot-Plaketten und Helme A–D (Blau, Rot-Orange, Gelb, Violett, Buchstabe im weißen Kreis). Gilt wie Casino auf allen Geräten; der Moderator bleibt in der ruhigen Marke mit Hinweis „🏈 Design: Gameday“.
 - **Bildschirme:** Lobby als Spielfeld mit Endzonen „SYLA/SPHERE“, Yard-Linien und Raumcode-Tafel; Runden-Intro „Kickoff“ (Ball fliegt im Bogen, Spielzug-Tafel, „2. Quarter“); nächste Frage als „Nächster Spielzug“; Spielerleiste (bis 6 einzeilig, 7–12 zweizeilig, ab 13 Top 11 + „+n weitere“, grüner Punkt = geantwortet); Zwischenstand „Halbzeit-Tabelle“ (Top 3 auf dem Podest, alle anderen als Bahnen mit Ball); Siegerehrung mit Pokal, Konfetti, Podest 2–1–3 in echten Stufenhöhen und Auszeichnungen aus den Spieldaten (MVP, Schnellster Snap, Punktlandung, Nächste Saison …); Handy-Ergebnis „TOUCHDOWN +100“ mit Helm der Lösung und Platz.

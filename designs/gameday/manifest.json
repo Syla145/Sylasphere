@@ -20,12 +20,14 @@
   "tokens": "designs/gameday/tokens.css",
   "kulisse": "designs/gameday/kulisse.css",
   "scenes": {
-    "bildschirme": "scenes/gameday.js"
+    "bildschirme": "scenes/gameday.js",
+    "spielmodi": "scenes/modes.js"
   },
   "ready": true,
   "vorlage": "design/vorlagen/gameday (Bilder, HTML, tokens-gameday.json)",
-  "hinweis": "Paket 1 (v58): Lobby, Runden-Intro (Kickoff), Spielerleiste, Halbzeit-Tabelle, Siegerehrung, Handy-Ergebnis „Touchdown“. Spielmodus-Szenen folgen.",
+  "hinweis": "Paket 2 (v59): Spielmodus-Szenen für Auswählen-, Tempo- und Schätz-Modi (MC, Bild, Audio, Dilemma, Wahr/Falsch, Publikums-Duell, Buzzer, Schätzen, Wavelength, Zeitduell, Fight-List).",
   "styles": [
-    "designs/gameday/scenes/gameday.css"
+    "designs/gameday/scenes/gameday.css",
+    "designs/gameday/scenes/modes.css"
   ]
 }
