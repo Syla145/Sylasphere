@@ -1600,6 +1600,8 @@ button.show-cell:hover{border-color:var(--accent);transform:translateY(-1px)}
 .show-board.is-compact .show-topic{font-size:.7rem;padding:8px 3px;letter-spacing:0;text-transform:none;line-height:1.15}
 .show-board.is-compact .show-cell{min-height:52px;font-size:1.05rem}
 .show-board.is-compact .show-who{font-size:.6rem;bottom:2px}
+/* v60: kompaktes Brett am Handy – in den kleinen Feldern nur der Avatar (Namen stehen in der Karte darüber und am Beamer), sonst bricht der Name Buchstabe für Buchstabe um */
+.show-board.is-compact .show-who span{display:none}
 .show-turn{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .show-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--overlay-rgb),.05);font-weight:800;max-width:100%;overflow-wrap:anywhere}
 .show-chip.is-now{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}

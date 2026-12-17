@@ -52,5 +52,5 @@ const Q=ctx.SchmobinQuiz,Kit=ctx.SylasphereTypeKit,CM=ctx.SylasphereCasinoModes;
  const pv=read('js/views/player-view.js');ok(pv.includes('function watchingOnly')&&pv.includes('ist dran – schau zu')&&/if \(watchingOnly\(current\.question\)\) return; \/\/ v56: beim Themen-Brett/.test(pv),'Handy: „… ist dran – schau zu“, keine Eingabe/kein Speichern');}
 // ---------- 7. Neu-Karte in der Intro-Karte
 {const sv=read('js/views/spectator-view.js');ok(sv.includes("querySelector('.round-intro, .cz-intro, .cz-deal")&&sv.includes('host.prepend(box)'),'Neu-Karte sitzt oben in der Intro-Karte');}
-ok(/APP_VERSION = 'v5[6-9]'/.test(read('js/core/app.js')),'Version ab v56');
+ok(/APP_VERSION = 'v(5[6-9]|[6-9]\d)'/.test(read('js/core/app.js')),'Version ab v56');
 console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);

@@ -21,13 +21,15 @@
   "kulisse": "designs/gameday/kulisse.css",
   "scenes": {
     "bildschirme": "scenes/gameday.js",
-    "spielmodi": "scenes/modes.js"
+    "spielmodi": "scenes/modes.js",
+    "spielmodi3": "scenes/modes3.js"
   },
   "ready": true,
   "vorlage": "design/vorlagen/gameday (Bilder, HTML, tokens-gameday.json)",
-  "hinweis": "Paket 2 (v59): Spielmodus-Szenen für Auswählen-, Tempo- und Schätz-Modi (MC, Bild, Audio, Dilemma, Wahr/Falsch, Publikums-Duell, Buzzer, Schätzen, Wavelength, Zeitduell, Fight-List).",
+  "hinweis": "Paket 3 (v60): alle Spielmodi, Themen-Brett und Einsatz-Finale „Hail Mary“ im Gameday-Design.",
   "styles": [
     "designs/gameday/scenes/gameday.css",
-    "designs/gameday/scenes/modes.css"
+    "designs/gameday/scenes/modes.css",
+    "designs/gameday/scenes/modes3.css"
   ]
 }

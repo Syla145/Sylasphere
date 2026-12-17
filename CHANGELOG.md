@@ -1,5 +1,14 @@
 # Sylasphere – Changelog
 
+## v60 – Gameday Paket 3: alle Spielmodi, Themen-Brett und „Hail Mary“
+- **Gameday ist komplett:** jeder Spielmodus hat jetzt eine Gameday-Szene (`designs/gameday/scenes/modes3.js` + `modes3.css`).
+- **Eigene Szenen:** Higher/Lower mit Stat-Karten und HÖHER/TIEFER samt Abstimmung, Sortieren mit Yard-Markern (10 YD … 50 YD) über den Karten, Zuordnen mit Amber-Linien und Liste „Richtig zugeordnet“.
+- **Stadion-Gewand** für Punktlandung und Hotspot (Liste **Getroffen / Daneben**), Bild-Enthüllung (LED-Raster als Abdeckung, Punkte-Leiter „1. Down … Letzte Chance“), Song-Enthüllung (Equalizer), Hinweis-Kaskade (**Lösungstafel oben**, verdeckt bis zur Auflösung), Einordnen (Karten auf dem Rasen), Zielsumme/Knapp daneben (LED-Ziel, Auflösung vom größten zum kleinsten Abstand), Grid (pro Feld genau die Punkte), Lückentext (Lösung in der Lücke), ScrabbleLight.
+- **Themen-Brett** als LED-Tafel, „Am Zug“-Karte: nur wer am Zug ist, antwortet. **Einsatz-Finale „Hail Mary“** mit LED-Tafel und Bällen; Auflösung „Touchdown! +x“ / „Incomplete – x“ vom Letzten zum Ersten.
+- **Handy:** Punktlandung mit „Kleiner / Größer / Neu“ (plus Zoom-Knöpfe), Zuordnen als Sortierliste neben der festen linken Spalte, Höher/Tiefer als große Knöpfe, Texteingaben im Gameday-Rahmen. Kompaktes Brett am Handy zeigt in den kleinen Feldern nur noch den Avatar (lange Namen brachen dort Buchstabe für Buchstabe um).
+- Datenmodelle wie bei Casino (`SylasphereCasinoModes2`), Casino-Korrekturen per Skript übernommen und in Gameday-Farben übersetzt.
+- Skill `neues-design` um den Ablauf in drei Paketen, wiederverwendbare Modelle, Stolperfallen und das Prüf-Skript ergänzt. Test `tests/v60-gameday-paket3.js`.
+
 ## v59 – Gameday Paket 2: Spielmodi im Stadion
 - **Eigene Gameday-Szenen** (`designs/gameday/scenes/modes.js` + `modes.css`) für Multiple Choice, Bilderquiz, Audio-Quiz, Dilemma, Wahr oder falsch, Publikums-Duell, Buzzer, Schätzfrage, Wavelength, Zeitduell und Fight-List – am Beamer jeweils Frage **und** Auflösung.
 - **Multiple Choice:** Helm-Kacheln A–D; bei der Auflösung hebt sich die richtige Kachel mit Amber-Glow, darüber Balken mit Anzahl und Avataren, rechts die Trefferquote (ohne Antwort zählt als falsch).

@@ -29,3 +29,31 @@ Wirkung: Läuft ein Quiz mit festem Design, gilt es auf **allen** Geräten (Spie
 - Deko nur am Rand/unten, nie unter freiem Text; Namen nie verdeckt oder abgeschnitten.
 - Beamer-Bühne 1920×1080, in CSS kein `vh`/`vw` direkt (`var(--vh)`/`var(--vw)`), jede Animation mit ruhiger Variante (`html[data-motion="reduced"]`).
 - Mit dem Probelauf (`probelauf.html`, 5 und 13 Bots) alle Spielmodi, Zwischenstand und Siegerehrung durchspielen.
+
+## Ablauf in drei Paketen (bewährt bei Casino v48–v50 und Gameday v58–v60)
+1. **Paket 1 – Grundlage + Bildschirme:** Vorlage nach `design/vorlagen/<id>/` entpacken (Zip löschen, README = Artboard → Spielmodus), Schriften (OFL, `assets/fonts/` + Lizenz + `CREDITS.md`), `designs/<id>/manifest.json` (`fest`, `fonts`, `soundboard`, `scenes`, `styles`), `tokens.css` (per Skript aus `tokens-<id>.json` erzeugen), `kulisse.css`, THEMES-Eintrag (`fest`, `fx`, `calmModerator`, `badge`, `short`), `css/themes/<id>.css` (alle Variablen, Antwort-Kacheln), `js/themes/<id>.js` (Übergang, Siegerehrung, Klänge), `scenes/<id>.js` mit `lobby`, `round-intro`, `player-bar`, `standings`, `ceremony`, `phone-result`.
+2. **Paket 2 – Auswählen/Tempo/Schätzen:** `scenes/modes.js` für multiple-choice, image-/audio-quiz, consensus, true-false, survey, buzzer, estimate, wavelength, time-duel, fight-list (Beamer zeigt Frage **und** Auflösung).
+3. **Paket 3 – Rest + Show-Formate:** eigene Szenen für higher-lower, sort, matching; alle anderen Modi „einkleiden“ (`registerScene(…, { reveal: false })`, bisherige Darstellung + Rahmen + Seitentafel); Bildschirme `show-board`, `final-wager`, `final-reveal`.
+
+## Datenmodelle wiederverwenden – nicht neu rechnen
+- Die Modelle ohne DOM aus `SylasphereCasinoModes` (choiceModel, dilemmaModel, estimateModel, wavelengthModel, **wavelengthLayout(marks, geo)** mit eigener Geometrie, duelModel, fightModel, fmtClock) und `SylasphereCasinoModes2` (hlModel, sortModel, matchModel, pinpointModel, hotspotModel, stagesModel, boardModel) benutzen. So rechnen alle Designs gleich („ohne Antwort zählt als falsch“, „Dilemma-Gleichstand = niemand“, Auflösung vom Letzten zum Ersten …) und erben jede Korrektur.
+- Dafür müssen die Casino-Szenen-Skripte in `zuschauer.html`, `spieler.html`, `moderator.html` **vor** den Skripten des neuen Designs stehen (Test prüft die Reihenfolge).
+- Das Casino-CSS für eingekleidete Modi (`designs/casino/scenes/modes2.css`) enthält viele harte Korrekturen (Stufen-Pins, Lückentext, Nenn-Tabellen, Antwortliste unter der Szene). Für ein neues Design per Skript übernehmen: Selektoren umbenennen (`.czm-` → eigenes Präfix, `html[data-theme="casino"]` → eigenes Design), Farben über eine Zuordnungstabelle tauschen, danach jede Restfarbe/Kommentar mit Casino-Bezug (`grep`) von Hand nachziehen.
+
+## Stolperfallen (bei Gameday gefunden)
+- **Globale Überschriften-Regel:** `html[data-theme="<id>"] h1 { font-family: Anzeigeschrift }` trifft auch Fragetitel in Szenen. Fragetitel immer mit höherer Spezifität setzen (z. B. `html[data-theme="<id>"] .szene .titel`). Versal-Schriften (Graduate) nur für Labels, nie für Fragen/Namen.
+- **Ausgewählte Antwort am Handy:** `#game-question .answer-btn.is-selected` (main.css) schlägt Design-Regeln ohne `#game-question` → eigene Regel mit `#game-question` schreiben.
+- **SVG als data-URI in CSS:** Anführungszeichen im SVG als `'`, `#` als `%23` – sonst bricht `url("…")`.
+- **Neu-Karte in oft neu gezeichneten Bildschirmen:** Die Karte wird bei jedem Neuzeichnen neu eingehängt (`data-mode-host`). Eine Einblend-Animation mit Verzögerung (`animation: … 1.2s both`) startet dann immer wieder von vorn → Karte unsichtbar, schiebt aber den Inhalt weg (Hail Mary, während Bots Einsätze setzen). In solchen Bildschirmen `animation: none` für `.beamer-mode-card`.
+- **Neu-Karte:** landet in Elementen mit `[data-mode-host]` (spectator-view). Jede Intro-/Finale-Szene, in der die Karte erscheinen kann, mit `data-mode-host` markieren und per `:has(>.beamer-mode-card)` Deko ausblenden, damit nichts aus der Bühne rutscht.
+- **Konfetti/Deko** nur in Randstreifen links/rechts (feste x-Bereiche), nie über Titel/Namen.
+- **Highlights** stehen lokal (Probelauf) erst nach dem Online-Speichern in `state.highlights` – Auszeichnungen bei Bedarf mit `SylasphereHighlights.compute(state)` selbst berechnen.
+- **Schilder auf Skalen (Schätzen):** Überlappung als Intervalle in Pixeln prüfen (Plakette + Schildbreite aus Textlänge), Bahnen greedy vergeben; Schild mit dunklem Hintergrund über den Linien anderer Bahnen.
+- **Lange Namen** in engen Listen: bei vielen Spielern Status kurz halten („✓“ statt „✓ abgegeben“), `overflow-wrap:break-word` statt `anywhere` (sonst Bruch mitten im Wort).
+- **Viele Linien (Wavelength):** Bühne + Seitentafel müssen in 1728 px (1920 − 2×96) passen; Geometrie `w`/`cx` verkleinern und der Bühne seitlich 90 px Rand geben (Schilder dürfen bis 90 px über den Rand).
+
+## Prüfen (Skript-Vorlage im Probelauf)
+- Probelauf per Playwright: `localStorage sylasphere:trialQuiz = { data, source }` mit `settings.theme = '<id>'`, eigener Spieler am Handy-iframe beitreten lassen (Name eintragen, `#join-btn`), Handy-iframe auf 360 × 780 setzen und als Element fotografieren, Beamer-URL zusätzlich in 1920×1080 und 1280×720 öffnen.
+- Pro Spielmodus Frage + Auflösung fotografieren (Beamer + Handy), beim Buzzer vorher `#trial-pause` (Bots pausieren), sonst ist ein Bot schneller; Themen-Brett: am Handy Feld wählen (`button.show-cell[data-qid]` → `[data-pick-send]`), Einsätze (`[data-stake-send]`, `[data-wager-send]`).
+- Prüfen: Beamer scrollt nie, Handy nicht breiter als 360 px, keine JS-Fehler, `data-scene` beginnt mit `<id>:`.
+- Zufallsabhängige Node-Tests (Bots) deterministisch formulieren (z. B. „jede Antwort wurde gewertet“ statt „jemand hat Punkte“).

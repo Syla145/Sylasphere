@@ -1,0 +1,399 @@
+/* Gameday – Szenen Paket 3 (v60): abgeleitet vom Casino-Gerüst (designs/casino/scenes/modes2.css, alle v55/v56-Korrekturen),
+   übersetzt in die Gameday-Optik (Farben, Graduate/Teko, Plaketten). Eigene Ergänzungen am Ende der Datei. */
+
+/* ---------- Stadion-Gewand um die bisherige Darstellung (Beamer) ---------- */
+html[data-theme="gameday"] body.is-staged #spectator-question:has(>.gdx-dress),html[data-theme="gameday"] body.is-staged #spectator-question:has(>.question-shell>.gdx-dress){flex:1;min-height:0;display:flex;flex-direction:column}
+html[data-theme="gameday"] body.is-staged .gdx-dress{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;color:#f4f6ef}
+html[data-theme="gameday"] body.is-staged .gdx-dress.has-side{grid-template-columns:minmax(0,1fr) 400px;column-gap:56px}
+html[data-theme="gameday"] body.is-staged .gdx-dress>.question-meta{display:none}
+html[data-theme="gameday"] body.is-staged .gdx-dress>.question-title{grid-column:1/-1;margin:0;text-align:center;font-family:"Geist",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:1.18;letter-spacing:-.01em;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="gameday"] body.is-staged .gdx-dress>*:not(.question-title):not(.gdx-dress-side){grid-column:1;min-width:0}
+html[data-theme="gameday"] body.is-staged .gdx-dress>.gdx-dress-side{grid-column:2;grid-row:2/span 4;align-self:center}
+html[data-theme="gameday"] body.is-staged .gdx-dress .present-note,html[data-theme="gameday"] body.is-staged .gdx-dress>.question-hint{justify-self:center;margin:0;padding:10px 22px;border-radius:999px;background:rgba(11,20,34,.88);border:1px solid #22344f;color:#aab7c9;font-size:22px}
+.gdx-dress-side .gdx-best-row{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.gdx-dress-side .gdx-best-row b{display:block;font-size:30px;overflow-wrap:anywhere}
+.gdx-dress-side .gdx-best-row span{font-size:20px;color:#aab7c9}
+.gdx-muted{color:#aab7c9;font-size:20px!important;margin-top:8px!important}
+.gdx-match-p{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;margin:6px 0}
+.gdx-match-p span{min-width:0;overflow-wrap:anywhere}
+.gdx-match-p b{margin-left:auto;flex:none;font-weight:500;font-size:20px;color:#aab7c9}
+
+/* Bilder im Goldrahmen (Punktlandung, Hotspot, Bild-Enthüllung) */
+html[data-theme="gameday"] body.is-staged .gdx-dress .hotspot-stage,html[data-theme="gameday"] body.is-staged .gdx-dress .reveal-figure{justify-self:center;max-height:520px;width:auto;max-width:100%;padding:14px;border-radius:16px;background:#060b16;box-shadow:inset 0 0 0 4px #22344f,0 24px 50px rgba(0,0,0,.55);box-sizing:border-box}
+html[data-theme="gameday"] body.is-staged .gdx-dress .hotspot-stage img,html[data-theme="gameday"] body.is-staged .gdx-dress .reveal-figure img{max-height:496px;border-radius:8px;display:block}
+html[data-theme="gameday"] .gdx-dress .hotspot-target,html[data-theme="gameday"] .gdx-dress .pinpoint-target{box-shadow:0 0 0 4px #ffd166,0 0 30px rgba(255,209,102,.7)}
+
+/* Stufen-Leiste als Punkte-Leiter „Downs“ (Bild-/Song-Enthüllung, Hinweis-Kaskade) */
+html[data-theme="gameday"] body.is-staged .gdx-dress .stage-layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center}
+html[data-theme="gameday"] body.is-staged .gdx-dress .stage-side-title{font-family:"Graduate",Georgia,serif;font-size:20px;letter-spacing:.25em;color:#ffb21f;text-transform:uppercase;margin-bottom:10px}
+html[data-theme="gameday"] .gdx-dress .stage-rail{display:flex;flex-direction:column;gap:10px}
+html[data-theme="gameday"] .gdx-dress .stage-chip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 20px;border-radius:14px;background:rgba(29,90,51,.45);border:0;color:#dfe5ec;font-size:22px}
+html[data-theme="gameday"] .gdx-dress .stage-chip b{font-weight:600}
+html[data-theme="gameday"] .gdx-dress .stage-chip small{font-family:"Teko",sans-serif;font-size:34px;line-height:1;color:#ffd166}
+html[data-theme="gameday"] .gdx-dress .stage-chip.is-past{background:transparent;color:#aab7c9}
+html[data-theme="gameday"] .gdx-dress .stage-chip.is-current{background:#ffb21f;color:#1a1100;box-shadow:0 0 30px rgba(255,209,102,.3)}
+html[data-theme="gameday"] .gdx-dress .stage-chip.is-current small{color:#1a1100}
+html[data-theme="gameday"] .gdx-dress .stage-pins{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px}
+html[data-theme="gameday"] .gdx-dress .stage-pins .present-pin{font-size:18px}
+/* Bild-Enthüllung: Kacheln als LED-Raster (dunkle Tafel mit Punkten) */
+html[data-theme="gameday"] .gdx-dress .reveal-tiles>*,html[data-theme="gameday"] .gdx-dress .tiles>*{background:radial-gradient(rgba(170,183,201,.28) 1.2px,transparent 1.8px) 0 0/10px 10px,#08101c;box-shadow:inset 0 0 0 1px #22344f}
+/* Hinweis-Kaskade: aufgedeckte Hinweise als Karten, verdeckte rot schraffiert */
+html[data-theme="gameday"] .gdx-dress .clue-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+html[data-theme="gameday"] .gdx-dress .clue-item{display:flex;align-items:center;gap:18px;min-height:76px;padding:12px 26px;border-radius:14px;background:#0b1422;color:#f4f6ef;border:0;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:28px;font-weight:650}
+html[data-theme="gameday"] .gdx-dress .clue-item .clue-no{background:none;color:#b87400;font-family:"Teko",sans-serif;font-size:44px;width:auto}
+html[data-theme="gameday"] .gdx-dress .clue-item.is-hidden{background:radial-gradient(rgba(170,183,201,.14) 1px,transparent 1.5px) 0 0/8px 8px,#08101c;box-shadow:inset 0 0 0 2px #22344f;color:#aab7c9;font-weight:500}
+html[data-theme="gameday"] .gdx-dress .clue-item.is-hidden .clue-text{font-size:0}
+html[data-theme="gameday"] .gdx-dress .clue-item.is-hidden .clue-text::after{content:"Hinweis noch verdeckt";font-size:24px}
+html[data-theme="gameday"] .gdx-dress .clue-item.is-hidden .clue-no{color:#ffb21f}
+/* Song-Enthüllung: LED-Equalizer links */
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal{grid-template-columns:400px minmax(0,1fr);column-gap:48px}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal>.gdx-song-wheel{grid-column:1;grid-row:2/span 3;align-self:center}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal>*:not(.question-title):not(.gdx-song-wheel){grid-column:2}
+html[data-theme="gameday"] .gdx-song-wheel .gdx-roulette{width:380px}
+
+/* Einordnen: Karten auf dem Rasen */
+html[data-theme="gameday"] .gdx-dress .rank-line{padding:18px;border-radius:24px;background:#13203a;box-shadow:inset 0 0 0 5px #b87400,0 20px 40px rgba(0,0,0,.45)}
+html[data-theme="gameday"] .gdx-dress .rank-card{background:#0b1422;color:#f4f6ef;border:0;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+html[data-theme="gameday"] .gdx-dress .rank-card .rank-name{color:#f4f6ef;font-weight:700}
+html[data-theme="gameday"] .gdx-dress .rank-card .rank-value{font-family:"Teko",sans-serif;font-weight:500;font-size:1.6em;color:#ffb21f}
+html[data-theme="gameday"] .gdx-dress .rank-banner{background:rgba(11,20,34,.9);border:1px solid #ffb21f;border-radius:16px;color:#f4f6ef}
+html[data-theme="gameday"] .gdx-dress .rank-scale-title{font-family:"Graduate",Georgia,serif;color:#ffb21f}
+
+/* Zielsumme / Knapp daneben: Tabelle als Spieltisch, Nennungen als Karten */
+html[data-theme="gameday"] .gdx-dress .picks-target{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+html[data-theme="gameday"] .gdx-dress .picks-target .eyebrow{font-family:"Graduate",Georgia,serif;letter-spacing:.4em;color:#ffb21f}
+html[data-theme="gameday"] .gdx-dress .picks-target strong{font-family:"Teko",sans-serif;font-weight:500;font-size:72px;line-height:1;color:#ffd166;text-shadow:0 0 30px rgba(255,209,102,.35)}
+html[data-theme="gameday"] .gdx-dress--near-miss .picks-target strong{font-family:"Geist",sans-serif;font-weight:650;font-size:34px;color:#f4f6ef;text-shadow:none}
+html[data-theme="gameday"] .gdx-dress .picks-status{justify-self:center;border-radius:999px;background:rgba(11,20,34,.9);border:1px solid #ffb21f;color:#f4f6ef}
+html[data-theme="gameday"] .gdx-dress .picks-table-wrap{border-radius:20px;background:rgba(11,20,34,.88);box-shadow:inset 0 0 0 1px #22344f;padding:12px}
+html[data-theme="gameday"] .gdx-dress .picks-table{border-collapse:separate;border-spacing:10px 8px}
+html[data-theme="gameday"] .gdx-dress .picks-table th{color:#f4f6ef;font-weight:650;background:none;border:0}
+html[data-theme="gameday"] .gdx-dress .picks-table th.is-active{color:#ffb21f}
+html[data-theme="gameday"] .gdx-dress .picks-table td{background:#0b1422;color:#f4f6ef;border:0;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);font-weight:650}
+html[data-theme="gameday"] .gdx-dress .picks-table tr:nth-child(odd) td{transform:rotate(-1deg)}
+html[data-theme="gameday"] .gdx-dress .picks-table tr:nth-child(even) td{transform:rotate(1deg)}
+html[data-theme="gameday"] .gdx-dress .picks-table td.is-empty{background:transparent;box-shadow:inset 0 0 0 2px #22344f;color:#aab7c9;transform:none}
+html[data-theme="gameday"] .gdx-dress .picks-table td b,html[data-theme="gameday"] .gdx-dress .picks-table td em{font-family:"Teko",sans-serif;font-style:normal;color:#ffb21f}
+
+/* 3×3-Grid: Spielfeld-Raster */
+html[data-theme="gameday"] .gdx-dress .grid9-board{padding:26px;border-radius:28px;background:#13203a;box-shadow:inset 0 0 0 6px #b87400,0 24px 50px rgba(0,0,0,.5);gap:14px}
+html[data-theme="gameday"] .grid9-head span{font-family:"Graduate",Georgia,serif;font-weight:700;color:#ffb21f;text-transform:uppercase;letter-spacing:.03em}
+html[data-theme="gameday"] .grid9-cell{background:transparent;border:2px solid #b87400;border-radius:14px;color:#aab7c9}
+html[data-theme="gameday"] .grid9-cell:not(:empty):has(.grid9-text:not(:empty)),html[data-theme="gameday"] .grid9-cell.is-filled,html[data-theme="gameday"] .grid9-cell.is-right{background:#0b1422;color:#f4f6ef;border-color:transparent;font-weight:700}
+html[data-theme="gameday"] .grid9-cell.is-active{border-color:#ffb21f;box-shadow:0 0 0 3px rgba(255,178,31,.35);color:#ffb21f}
+html[data-theme="gameday"] .grid9-cell.is-wrong{background:rgba(122,20,38,.85);color:#0b1422}
+
+/* Lückentext: Satz auf einer Karte, Lücke rot mit Goldrand */
+html[data-theme="gameday"] body.is-staged .gdx-dress--gap-text>.question-title{grid-column:1;justify-self:center;max-width:1300px;padding:48px 56px;border-radius:28px;background:#0b1422;color:#f4f6ef;box-shadow:0 24px 60px rgba(0,0,0,.5);line-height:1.5}
+html[data-theme="gameday"] .question-type-gap-text .gap-blank{display:inline-block;min-width:5em;height:1.05em;vertical-align:middle;border-radius:10px;background:radial-gradient(rgba(170,183,201,.2) 1px,transparent 1.5px) 0 0/8px 8px,#08101c;box-shadow:0 0 0 3px #ffb21f;color:transparent}
+/* v56: Auflösung – Lösung golden IN der Lücke (kein roter Rest), Inhalt oben statt mittig */
+html[data-theme="gameday"] .question-type-gap-text .gap-blank.is-solution{height:auto;min-width:0;padding:.02em .4em .06em;line-height:1.2;vertical-align:baseline;background:linear-gradient(180deg,#ffd166,#ffb21f);box-shadow:0 0 0 3px #b87400,0 6px 18px rgba(156,122,44,.45);color:#1a1100;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+html[data-theme="gameday"] body.is-staged .gdx-dress--gap-text:has(.gap-blank.is-solution){align-content:start}
+
+/* ScrabbleLight: Buchstaben-Kacheln (aufgedeckt creme, offen rot) */
+html[data-theme="gameday"] .gdx-dress .letters-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+html[data-theme="gameday"] .gdx-dress .letter-tile{width:170px;min-height:190px;border-radius:10px;background:radial-gradient(rgba(170,183,201,.14) 1px,transparent 1.5px) 0 0/8px 8px,#0b1422;box-shadow:inset 0 0 0 3px #22344f,0 10px 24px rgba(0,0,0,.45);border:0;color:#ffb21f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
+html[data-theme="gameday"] .gdx-dress .letter-tile b{font-family:"Teko",sans-serif;font-weight:500;font-size:130px;line-height:1;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+html[data-theme="gameday"] .gdx-dress .letter-tile.is-done,html[data-theme="gameday"] .gdx-dress .letter-tile.is-right,html[data-theme="gameday"] .gdx-dress .letter-tile.is-solved{background:#0b1422;color:#f4f6ef;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html[data-theme="gameday"] .gdx-dress .letter-tile.is-active,html[data-theme="gameday"] .gdx-dress .letter-tile.is-current{background:#0b1422;color:#f4f6ef;box-shadow:0 0 0 5px #ffb21f,0 0 40px rgba(255,178,31,.4)}
+html[data-theme="gameday"] .gdx-dress .letter-tile .letter-q,html[data-theme="gameday"] .gdx-dress .letter-tile span{font-size:22px;font-weight:600;color:inherit;overflow-wrap:anywhere;text-align:center}
+
+/* ---------- Eigene Szenen: Higher/Lower, Sortieren, Zuordnen ---------- */
+.gdx-hl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:28px}
+.gdx-hl-card{width:300px;min-height:360px;box-sizing:border-box;border-radius:22px;background:#0b1422;color:#f4f6ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 20px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);animation:gd-rise .5s both;animation-delay:calc(var(--i) * 120ms)}
+.gdx-hl-n4 .gdx-hl-card,.gdx-hl-n5 .gdx-hl-card{width:230px;min-height:300px}
+.gdx-hl-label{font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.gdx-hl-n4 .gdx-hl-label,.gdx-hl-n5 .gdx-hl-label{font-size:26px}
+.gdx-hl-value{font-family:"Teko",sans-serif;font-weight:500;font-size:110px;line-height:.9;color:#ffb21f}
+.gdx-hl-n4 .gdx-hl-value,.gdx-hl-n5 .gdx-hl-value{font-size:84px}
+.gdx-hl-card small{font-size:24px;color:#aab7c9}
+.gdx-hl-q{font-family:"Teko",sans-serif;font-size:120px;line-height:.9;color:#b87400}
+.gdx-hl-step{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:190px}
+.gdx-hl-btn{padding:14px 26px;border-radius:999px;font-family:"Graduate",Georgia,serif;font-weight:700;font-size:26px;text-transform:uppercase;color:#0b1422;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.gdx-hl-btn.is-up{background:#0f8a6a}.gdx-hl-btn.is-down{background:#e2482f}
+.gdx-hl-btn.is-right{box-shadow:0 0 0 4px #ffd166,0 0 30px rgba(255,209,102,.6)}
+.gdx-hl-btn.is-off{opacity:.4}
+.gdx-hl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px;max-width:220px}
+.gdx-hl-chips small{align-self:center;color:#aab7c9;font-size:18px}
+.gdx-sort-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:24px}
+.gdx-sort-card{position:relative;width:270px;min-height:300px;box-sizing:border-box;border-radius:22px;background:#0b1422;color:#f4f6ef;display:flex;align-items:center;justify-content:center;padding:28px 18px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);animation:gd-rise .5s both;animation-delay:calc(var(--i) * 110ms)}
+.gdx-sort-n6 .gdx-sort-card,.gdx-sort-n7 .gdx-sort-card,.gdx-sort-n8 .gdx-sort-card{width:200px;min-height:240px}
+.gdx-sort-card b{font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.gdx-sort-no{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#ffb21f;color:#1a1100;display:grid;place-items:center;font-family:"Teko",sans-serif;font-size:40px;box-shadow:0 4px 0 #b87400}
+.gdx-sort.is-reveal .gdx-sort-row{padding-top:30px}
+.gdx-sort-hint{text-align:center;color:#aab7c9;font-size:24px;margin:0}
+.gdx-sort-res{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin:0;font-size:26px;color:#aab7c9}
+.gdx-sort-res b{color:#ffd166}
+.gdx-match-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.gdx-match-board{display:grid;grid-template-columns:400px 260px 400px;align-items:center}
+.gdx-match-col{display:flex;flex-direction:column;gap:22px}
+.gdx-match-l,.gdx-match-r{height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 26px;border-radius:16px;font-size:30px;font-weight:700;overflow-wrap:anywhere;line-height:1.1;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.gdx-match-l{background:#0b1422;color:#f4f6ef}
+.gdx-match-r{background:#0b1422;color:#f4f6ef;box-shadow:inset 0 0 0 3px #ffb21f,0 8px 20px rgba(0,0,0,.35)}
+.gdx-match-lines{width:260px;height:100%;overflow:visible}
+.gdx-match-lines path{fill:none;stroke:#ffb21f;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:gdx-draw 1s ease-out forwards}
+@keyframes gdx-draw{to{stroke-dashoffset:0}}
+.gdx-match-side{width:400px}
+
+/* ---------- Handy: Punktlandung, Sortieren/Einordnen/Zuordnen, Higher/Lower, Texteingabe, Grid ---------- */
+html[data-theme="gameday"] .gdx-phone-pin .hotspot-stage{border-radius:18px;box-shadow:0 0 0 3px #ffb21f}
+html[data-theme="gameday"] .gdx-phone-pin .pinpoint-circle.is-mine{border-color:#ffb21f;background:rgba(255,178,31,.18)}
+.gdx-pin-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+html[data-theme="gameday"] .sort-item{min-height:60px;background:#0b1422;color:#f4f6ef;border:0;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.35);font-weight:650}
+html[data-theme="gameday"] .sort-item::before{background:none;color:#b87400;font-family:"Teko",sans-serif;font-size:30px;font-weight:500}
+html[data-theme="gameday"] .sort-item .icon-btn{width:44px;height:44px;border:0;background:transparent;color:#aab7c9;font-size:22px}
+html[data-theme="gameday"] .sort-item .sort-handle{color:#b87400;font-size:22px}
+html[data-theme="gameday"] .sort-item.is-dragging{box-shadow:0 0 0 3px #ffb21f,0 16px 30px rgba(0,0,0,.45);opacity:1}
+html[data-theme="gameday"] .sort-item.is-correct{box-shadow:0 0 0 3px #5fe39a}
+html[data-theme="gameday"] .sort-item.is-wrong{box-shadow:0 0 0 3px #ff6b6b}
+.gdx-match-phone{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:start}
+.gdx-match-lefts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.gdx-match-lefts li{min-height:60px;box-sizing:border-box;display:flex;align-items:center;padding:6px 10px;border-radius:14px;background:#0b1422;color:#f4f6ef;font-weight:650;box-shadow:inset 0 0 0 2px #ffb21f;overflow-wrap:anywhere;font-size:.95rem}
+.gdx-match-phone .sort-list{counter-reset:none}
+.gdx-match-phone .sort-item::before{display:none}
+html[data-theme="gameday"] .question-type-higher-lower .hl-card{background:#0b1422;color:#f4f6ef;border:0;text-align:center}
+html[data-theme="gameday"] .question-type-higher-lower .hl-card span{font-family:"Teko",sans-serif;font-size:2.4rem;line-height:1;color:#ffb21f}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn{min-height:56px;font-family:"Graduate",Georgia,serif;font-weight:700;font-size:1.05rem;border:0;color:#0b1422;border-radius:16px}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn:first-child{background:#0f8a6a}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn:last-child{background:#e2482f}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn:first-child::before{content:"▲ "}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn:last-child::before{content:"▼ "}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn.is-selected{box-shadow:0 0 0 3px #ffd166,0 0 20px rgba(255,209,102,.5)}
+html[data-theme="gameday"] .stage-login .input,html[data-theme="gameday"] .gap-input,html[data-theme="gameday"] .picks-input .input,html[data-theme="gameday"] .grid9-input .input{min-height:56px;border-radius:14px;background:#0b1422;border:2px solid #ffb21f;color:#f4f6ef;font-size:1.1rem;font-weight:650}
+html[data-theme="gameday"] .stage-login .btn--primary{min-height:56px}
+html[data-theme="gameday"] .stage-rail:not(.is-vertical) .stage-chip{background:rgba(11,20,34,.88);border-color:#22344f}
+html[data-theme="gameday"] .stage-rail:not(.is-vertical) .stage-chip.is-current{background:#ffb21f;color:#1a1100;border-color:#ffb21f}
+html[data-theme="gameday"] .reveal-figure{border-radius:18px;box-shadow:0 0 0 3px #ffb21f}
+html[data-theme="gameday"] .grid9-cell{min-height:56px}
+
+/* ---------- Themen-Brett (Ablauf-ThemenBrett) ---------- */
+.gdx-board{display:flex;flex-direction:column;gap:20px}
+.gdx-board-row{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.gdx-board-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:18px}
+.gdx-board-topic{min-height:96px;box-sizing:border-box;display:grid;place-items:center;padding:10px;border-radius:14px;background:#13203a;box-shadow:inset 0 0 0 3px #b87400;font-family:"Graduate",Georgia,serif;font-weight:700;font-size:26px;color:#ffb21f;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;line-height:1.1}
+.gdx-board-cell{position:relative;min-height:120px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#13203a,#1d5a33);box-shadow:inset 0 0 0 3px #b87400,0 10px 22px rgba(0,0,0,.35);font-family:"Teko",sans-serif;font-weight:500;font-size:68px;color:#ffd166}
+.gdx-board-cell.is-used{background:transparent;box-shadow:inset 0 0 0 2px rgba(44,90,71,.7);color:transparent;font-size:0}
+.gdx-board-cell.is-used .gdx-board-by{position:absolute;inset:auto 0 10px;display:flex;justify-content:center;align-items:center;gap:6px;font-family:"Geist",sans-serif;font-size:18px;color:#aab7c9}
+.gdx-board-cell.is-used.is-right .gdx-board-by{color:#5fe39a}
+.gdx-board-cell.is-picked{background:#0b1422;color:#ffb21f;box-shadow:0 0 0 5px #ffb21f,0 0 40px rgba(255,178,31,.45);transform:scale(1.05)}
+.gdx-board-cell .gdx-board-double{position:absolute;top:6px;right:10px;font-size:22px}
+.gdx-board-double-banner{justify-self:center;padding:10px 26px;border-radius:999px;background:#ffb21f;box-shadow:inset 0 0 0 2px #ffb21f;font-family:"Graduate",Georgia,serif;font-size:26px;color:#ffd166;text-transform:uppercase;letter-spacing:.1em}
+.gdx-board .gdx-info b{color:#ffd166}
+
+/* ---------- Einsatz-Finale: Setzen (Ablauf-Finale) und Auflösung (Ablauf-FinaleAufloesung) ---------- */
+.gdx-final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px 96px 40px;text-align:center}
+.gdx-final-kicker{font-family:"Graduate",Georgia,serif;font-size:30px;letter-spacing:.4em;color:#ffb21f;text-shadow:0 0 10px rgba(255,178,31,.7);text-transform:uppercase}
+.gdx-allin{display:flex;align-items:center;gap:56px}
+.gdx-allin .gd-plaque{--s:200px;font-size:0}
+.gdx-allin b{font-family:"Teko",sans-serif;font-weight:600;font-size:200px;line-height:.85;letter-spacing:.02em;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.5);animation:gd-flicker 7s ease-in-out infinite}
+.gdx-final h1{margin:0;font-family:"Graduate",Georgia,serif;font-weight:700;font-size:72px;letter-spacing:.06em;text-transform:uppercase}
+.gdx-final-rules{margin:0;font-size:28px;line-height:1.45;color:#aab7c9}
+.gdx-final-rules .is-plus{color:#5fe39a;font-weight:700}.gdx-final-rules .is-minus{color:#ff6b6b;font-weight:700}
+.gdx-final-players{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:20px;width:100%;margin-top:8px}
+.gdx-final-p{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px;border-radius:18px;background:rgba(11,20,34,.88);box-shadow:inset 0 0 0 1px #22344f}
+.gdx-final-p strong{font-size:26px;overflow-wrap:anywhere;line-height:1.15}
+.gdx-final-p b{font-family:"Teko",sans-serif;font-weight:500;font-size:36px;color:#ffd166}
+.gdx-final-p em{font-style:normal;font-size:20px;color:#aab7c9}
+.gdx-final-p.is-set em{color:#5fe39a;font-weight:600}
+.gdx-finrev{display:flex;flex-direction:column;gap:20px}
+.gdx-finrev-sol{text-align:center}
+.gdx-finrev-sol small{display:block;font-size:24px;color:#aab7c9}
+.gdx-finrev-sol b{font-family:"Graduate",Georgia,serif;font-weight:700;font-size:56px;line-height:1.15;overflow-wrap:anywhere}
+.gdx-finrev-row{flex:1;min-height:0;display:grid;grid-template-columns:460px minmax(0,1fr) 460px;gap:40px;align-items:center}
+.gdx-finrev-col{display:flex;flex-direction:column;gap:12px}
+.gdx-finrev-col>small{font-family:"Graduate",Georgia,serif;font-size:22px;letter-spacing:.3em;color:#ffb21f;text-transform:uppercase}
+.gdx-finrev-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(11,20,34,.9);font-size:24px;font-weight:650}
+.gdx-finrev-item span{min-width:0;overflow-wrap:anywhere}
+.gdx-finrev-item em{margin-left:auto;font-style:normal;font-size:22px}
+.gdx-finrev-item em.is-up{color:#5fe39a}.gdx-finrev-item em.is-down{color:#ff6b6b}
+.gdx-finrev-item b{font-family:"Teko",sans-serif;font-weight:500;font-size:36px;color:#ffd166;min-width:70px;text-align:right}
+.gdx-finrev-item.is-hidden{background:radial-gradient(rgba(170,183,201,.14) 1px,transparent 1.5px) 0 0/8px 8px,#08101c;box-shadow:inset 0 0 0 2px #ffb21f}
+.gdx-finrev-item.is-hidden em{color:#aab7c9;font-size:20px;font-style:normal}
+.gdx-finrev-now{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gdx-finrev-now>small{font-family:"Graduate",Georgia,serif;font-size:24px;letter-spacing:.3em;color:#ffb21f;text-transform:uppercase}
+.gdx-finrev-card{width:100%;max-width:560px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 28px;border-radius:24px;background:#0b1422;color:#f4f6ef;box-shadow:0 0 0 5px #ffb21f,0 24px 60px rgba(0,0,0,.5);animation:gd-pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.gdx-finrev-card strong{font-size:36px;overflow-wrap:anywhere;line-height:1.15}
+.gdx-finrev-card .gdx-finrev-ans{font-size:24px;color:#aab7c9;overflow-wrap:anywhere}
+.gdx-finrev-stake{display:flex;align-items:baseline;gap:16px;font-size:24px;color:#aab7c9}
+.gdx-finrev-stake b{font-family:"Teko",sans-serif;font-weight:500;font-size:96px;line-height:.9;color:#ffb21f}
+.gdx-finrev-verdict{padding:8px 22px;border-radius:999px;font-weight:700;font-size:24px;color:#0b1422}
+.gdx-finrev-verdict.is-right{background:#0f8a6a}.gdx-finrev-verdict.is-wrong{background:#e2482f}
+.gdx-finrev-score{font-family:"Teko",sans-serif;font-weight:500;font-size:64px;line-height:1;color:#ffd166}
+.gdx-finrev-score em{font-family:"Geist",sans-serif;font-style:normal;font-size:24px;color:#5fe39a;margin-left:10px}
+.gdx-finrev-note{font-size:20px;color:#aab7c9;margin:4px 0 0}
+/* Handy: Einsatz mit 0 / ¼ / ½ / All-in */
+.stake-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0}
+.stake-quick .btn{min-height:48px;justify-content:center}
+html[data-theme="gameday"] .show-stake{background:rgba(11,20,34,.9);border:2px solid #ffb21f;border-radius:20px}
+html[data-theme="gameday"] .show-stake .estimate-value{font-family:"Teko",sans-serif;font-weight:500;font-size:84px;line-height:1;color:#ffd166}
+html[data-theme="gameday"] .stake-quick .btn{background:rgba(11,20,34,.88);border:1px solid #6f86a6;color:#f4f6ef;border-radius:14px}
+html[data-theme="gameday"] .show-stake input[type=range]{accent-color:#ffb21f}
+
+/* ---------- Ruhige Variante ---------- */
+html[data-motion="reduced"] .gdx-hl-card,html[data-motion="reduced"] .gdx-sort-card,html[data-motion="reduced"] .gdx-match-lines path,html[data-motion="reduced"] .gdx-allin b,html[data-motion="reduced"] .gdx-finrev-card{animation:none!important}
+html[data-motion="reduced"] .gdx-match-lines path{stroke-dashoffset:0}
+html[data-motion="reduced"] .gdx-board-cell.is-picked{transform:none}
+
+/* ---------- Nachbesserungen nach dem ersten Durchlauf ---------- */
+/* Lösung + Antworten unter den Szenen (Beamer): kompakt, zweispaltig, Gameday-Farben */
+html[data-theme="gameday"] body.is-staged #spectator-question:has(>.question-shell>.gdx-dress)~#spectator-stats,html[data-theme="gameday"] body.is-staged #spectator-question:has(>.gdx-dress)~#spectator-stats{display:flex;flex-direction:column;gap:10px}
+html[data-theme="gameday"] body.is-staged #spectator-stats .reveal-box{align-self:center;margin:0;padding:10px 28px;border-radius:999px;background:rgba(11,20,34,.92);border:2px solid #ffb21f;flex-direction:row;align-items:baseline;gap:16px;display:flex}
+html[data-theme="gameday"] body.is-staged #spectator-stats .reveal-box span{font-family:"Graduate",Georgia,serif;color:#ffb21f;letter-spacing:.2em;font-size:18px}
+html[data-theme="gameday"] body.is-staged #spectator-stats .reveal-box strong{font-size:30px;color:#f4f6ef}
+html[data-theme="gameday"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="gameday"] body.is-staged #spectator-stats .all-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+html[data-theme="gameday"] body.is-staged #spectator-stats .all-answers-title{grid-column:1/-1}
+html[data-theme="gameday"] body.is-staged #spectator-stats .stage-result-row,html[data-theme="gameday"] body.is-staged #spectator-stats .all-answers-row{padding:6px 12px;font-size:18px;border-radius:10px;background:rgba(11,20,34,.85)}
+html[data-theme="gameday"] body.is-staged .gdx-dress .stage-result{display:none}
+/* Song-Enthüllung: Stufen untereinander wie in der Vorlage */
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal .stage-rail{flex-direction:column;display:flex}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal .stage-chip{width:auto;min-height:0;text-align:left}
+/* Zielsumme / Knapp daneben: Ziel kompakt in der Mitte */
+html[data-theme="gameday"] body.is-staged .gdx-dress .picks-target{justify-self:center;background:none;border:0;box-shadow:none;padding:0}
+/* Zuordnen am Handy: beide Spalten gleich hoch, nichts ragt heraus */
+.gdx-match-phone>*{min-width:0}
+.gdx-match-phone .sort-list{gap:9px}
+.gdx-match-phone .sort-item{min-height:64px;box-sizing:border-box;gap:2px;padding:4px 4px 4px 8px}
+.gdx-match-phone .sort-label{min-width:0;overflow-wrap:anywhere;font-size:.95rem}
+.gdx-match-phone .sort-handle{display:none}
+.gdx-match-lefts li{min-height:64px}
+.gdx-match-phone .sort-controls{flex:none;display:flex}
+
+/* Brett + Finale: Abstand zum Bühnenrand wie Kopfzeile */
+.gdx-board,.gdx-finrev{padding-inline:96px;box-sizing:border-box}
+.gdx-finrev-row{gap:40px}
+body:not(.is-staged) .gdx-board,body:not(.is-staged) .gdx-finrev{padding-inline:calc(3*var(--vw,1vw))}
+/* Antwortliste unter Szenen ohne eigene Auflösung: breit, mehrspaltig, niedrig */
+html[data-theme="gameday"] body.is-staged #spectator-stats>*{width:100%;box-sizing:border-box}
+html[data-theme="gameday"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="gameday"] body.is-staged #spectator-stats .all-answers{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));width:100%}
+/* Punktlandung/Hotspot-Bild etwas niedriger (Timer-Kopf braucht Platz) */
+html[data-theme="gameday"] body.is-staged .gdx-dress .hotspot-stage,html[data-theme="gameday"] body.is-staged .gdx-dress .reveal-figure{max-height:480px}
+html[data-theme="gameday"] body.is-staged .gdx-dress .hotspot-stage img,html[data-theme="gameday"] body.is-staged .gdx-dress .reveal-figure img{max-height:456px}
+/* Eingeloggt-Leiste: Namen vollständig (nie abgeschnitten), Plakette + Name nebeneinander */
+html[data-theme="gameday"] .gdx-dress .stage-pins{justify-content:flex-start;gap:6px 14px}
+html[data-theme="gameday"] .gdx-dress .stage-pins .present-pin,html[data-theme="gameday"] .gdx-dress .song-stage-pins .present-pin{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+html[data-theme="gameday"] .gdx-dress .stage-pins .present-pin i,html[data-theme="gameday"] .gdx-dress .song-stage-pins .present-pin i{width:30px;height:30px;font-size:18px}
+html[data-theme="gameday"] .gdx-dress .stage-pins .present-pin small,html[data-theme="gameday"] .gdx-dress .song-stage-pins .present-pin small{max-width:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;font-size:16px;text-align:left;background:transparent;padding:0;color:inherit}
+/* Antwortliste: 5 Spalten bei vielen Spielern */
+html[data-theme="gameday"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="gameday"] body.is-staged #spectator-stats .all-answers{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html[data-theme="gameday"] body.is-staged #spectator-stats .all-answers-row{font-size:16px;padding:4px 10px;gap:2px 8px}
+/* Song-Enthüllung: Auflösungskarte flacher */
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal .song-reveal-card{grid-template-columns:96px 1fr;padding:10px 14px}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal .stage-pins{gap:2px 12px}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal .stage-pins .present-pin i{width:24px;height:24px;font-size:14px}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal .stage-pins .present-pin small{font-size:14px}
+/* Lückentext: Satzkarte etwas kompakter (viele Spieler = lange Antwortliste) */
+html[data-theme="gameday"] body.is-staged .gdx-dress--gap-text>.question-title{padding:32px 48px;line-height:1.35}
+/* Punktlandung/Hotspot nach der Auflösung etwas niedriger (Platz für die Spielerleiste mit 2 Zeilen) */
+html[data-theme="gameday"] body.is-staged #spectator-live[data-phase="resolved"] .gdx-dress .hotspot-stage{max-height:440px}
+html[data-theme="gameday"] body.is-staged #spectator-live[data-phase="resolved"] .gdx-dress .hotspot-stage img{max-height:416px}
+/* v56: Lückentext-Auflösung – Satzkarte oben, Lösung + Antworten rücken direkt darunter (kein leerer Bereich) */
+html[data-theme="gameday"] body.is-staged #spectator-question:has(.gdx-dress--gap-text .gap-blank.is-solution){flex:none}
+html[data-theme="gameday"] body.is-staged #spectator-question:has(.gdx-dress--gap-text .gap-blank.is-solution)>.question-shell,html[data-theme="gameday"] body.is-staged .gdx-dress--gap-text:has(.gap-blank.is-solution){flex:none}
+/* v56: Hinweis-Kaskade – Lösung als aufgedeckte Karte + wer bei welchem Hinweis richtig/falsch lag */
+html[data-theme="gameday"] body.is-staged .gdx-dress--clue-cascade .stage-result{display:grid;gap:14px;grid-column:1/-1}
+html[data-theme="gameday"] .gdx-dress .stage-solution{justify-self:center;display:flex;align-items:center;gap:26px;padding:18px 44px;border-radius:22px;background:#0b1422;color:#f4f6ef;border:0;box-shadow:0 0 0 4px #ffb21f,0 24px 60px rgba(0,0,0,.5);animation:gdx-flip .6s ease both}
+html[data-theme="gameday"] .gdx-dress .stage-solution .eyebrow{font-family:"Graduate",Georgia,serif;letter-spacing:.25em;color:#b87400;font-size:22px;text-transform:uppercase}
+html[data-theme="gameday"] .gdx-dress .stage-solution strong{font-family:"Graduate",Georgia,serif;font-size:56px;line-height:1.05;color:#f4f6ef}
+html[data-theme="gameday"] .gdx-dress .stage-result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px 16px}
+html[data-theme="gameday"] .gdx-dress .stage-result-row{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto;padding:8px 14px;border-radius:12px;background:rgba(11,20,34,.88);border-left:4px solid #22344f;color:#dfe5ec;font-size:20px}
+html[data-theme="gameday"] .gdx-dress .stage-result-row.is-right{border-left-color:#5fe39a}
+html[data-theme="gameday"] .gdx-dress .stage-result-row.is-wrong{border-left-color:#ff6b6b}
+html[data-theme="gameday"] .gdx-dress .stage-result-row b{font-family:"Teko",sans-serif;font-size:28px;color:#ffd166}
+html[data-theme="gameday"] .gdx-dress .stage-who{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-theme="gameday"] .gdx-dress .stage-who strong{overflow-wrap:anywhere}
+@keyframes gdx-flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+html[data-motion="reduced"] .gdx-dress .stage-solution{animation:none}
+
+/* =====================================================================
+   Gameday-Ergänzungen (v60)
+   ===================================================================== */
+html[data-theme="gameday"] body.is-staged #spectator-question:has(>.gdx){flex:1;min-height:0;display:flex;flex-direction:column}
+.gdx{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;color:#f4f6ef;font-family:"Geist",system-ui,sans-serif}
+.gdx-head{display:flex;justify-content:center;text-align:center;flex:none}
+html[data-theme="gameday"] .gdx .gdx-q{margin:0;max-width:1640px;font-family:"Geist",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:64px;letter-spacing:-.01em;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.gdx-info{width:360px;flex:none;box-sizing:border-box;padding:20px 24px;border-radius:14px;background:rgba(11,20,34,.92);box-shadow:inset 0 0 0 2px #22344f;display:flex;flex-direction:column;gap:8px}
+.gdx-info small{font-family:"Graduate",Georgia,serif;font-size:20px;letter-spacing:.14em;color:#ffd166;text-transform:uppercase}
+.gdx-info small.is-hit{color:#5fe39a}.gdx-info small.is-miss{color:#ff6b6b;margin-top:8px}
+.gdx-info p{margin:0;font-size:22px;line-height:1.4}
+.gdx-row{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.gdx-row span{min-width:0;overflow-wrap:break-word}
+.gdx-row b{margin-left:auto;font-weight:500;font-size:20px;color:#aab7c9;white-space:nowrap}
+.gdx-row b.is-up{color:#5fe39a}
+.gdx-best-row{display:flex;align-items:center;gap:16px}
+.gdx-best-row b{display:block;font-size:30px;overflow-wrap:anywhere}
+.gdx-best-row span{font-size:20px;color:#aab7c9}
+.gdx-stat{font-family:"Graduate",Georgia,serif;font-size:16px;letter-spacing:.16em;color:#aab7c9;text-transform:uppercase}
+/* Higher/Lower: Stat-Karten, Knöpfe Grün/Rot */
+.gdx-hl-card{box-shadow:inset 0 0 0 2px #22344f,0 14px 30px rgba(0,0,0,.45)}
+.gdx-hl-value{font-size:110px!important;line-height:.95!important}
+.gdx-hl-q{font-family:"Teko",sans-serif;font-size:130px;line-height:1;color:#ffd166}
+.gdx-hl-btn{font-family:"Graduate",Georgia,serif!important;letter-spacing:.04em}
+.gdx-hl-btn.is-right{box-shadow:0 0 0 4px #ffb21f,0 0 30px rgba(255,178,31,.5)!important}
+/* Sortieren: Yard-Marker über den Stat-Karten */
+.gdx-sort-slot{display:flex;flex-direction:column;align-items:center;gap:14px}
+.gdx-yard{display:inline-block;padding:2px 14px;border-radius:8px;background:#0b1422;box-shadow:inset 0 0 0 2px #22344f;font-size:40px;line-height:44px;white-space:nowrap}
+.gdx-sort-card{flex-direction:column;gap:12px;box-shadow:inset 0 0 0 2px #22344f,0 14px 30px rgba(0,0,0,.45)}
+.gdx-sort.is-reveal .gdx-sort-card b{color:#f4f6ef}
+/* Zuordnen: Amber-Linien, rechte Spalte mit Amber-Rand */
+.gdx-match-lines path{stroke:#ffb21f!important}
+.gdx-match.is-reveal .gdx-match-r{box-shadow:inset 0 0 0 3px #ffb21f}
+/* Themen-Brett: LED-Tafel 5×3 */
+.gdx-board-grid.gd-board{display:grid;padding:20px;align-items:stretch}
+.gdx-board-topic{background:#0b1422;box-shadow:inset 0 0 0 2px #22344f;color:#ffd166;font-weight:400}
+.gdx-board-cell{background:#0b1422;box-shadow:inset 0 0 0 2px #22344f;font-size:0}
+.gdx-board-cell b{font-family:"Teko",sans-serif;font-weight:500;font-size:68px;line-height:1;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+.gdx-board-cell.is-used{background:radial-gradient(rgba(170,183,201,.12) 1px,transparent 1.5px) 0 0/8px 8px,#08101c}
+.gdx-board-cell.is-used b{color:#3a4b66;text-shadow:none;font-size:40px}
+.gdx-board-cell.is-picked{background:#13203a;box-shadow:0 0 0 4px #ffb21f,0 0 36px rgba(255,209,102,.55)}
+.gdx-board-by{font-size:16px}
+/* Einsatz-Finale „Hail Mary“ */
+.gdx-hail{display:flex;align-items:center;gap:56px}
+.gdx-hail .gd-ball{--w:170px}
+.gdx-hail-board{padding:10px 46px}
+.gdx-hail-board b{font-size:180px;line-height:.9;letter-spacing:.04em;text-transform:uppercase;animation:gd-flicker 7s ease-in-out infinite}
+.gdx-final h1{font-weight:400}
+.gdx-final-rules{color:#f4f6ef}
+.gdx-final-p{box-shadow:inset 0 0 0 2px #22344f;background:#0b1422}
+.gdx-final-p b.gd-led{font-size:38px;color:#ffb21f}
+.gdx-finrev-card{border-radius:16px}
+.gdx-finrev-stake b.gd-led{font-size:110px;line-height:.9}
+.gdx-finrev-score b.gd-led{font-size:64px}
+.gdx-finrev-item b.gd-led{font-size:36px}
+.gdx-finrev-item.is-hidden{box-shadow:inset 0 0 0 2px #ffb21f}
+.gdx-finrev-verdict.is-right{background:#0f8a6a}
+/* Hinweis-Kaskade: Lösungstafel oben */
+.gdx-solboard{flex-direction:row;justify-content:flex-start;gap:24px;padding:14px 28px;max-width:1200px;justify-self:center;width:100%;box-sizing:border-box}
+.gdx-solboard b{font-size:72px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.gdx-solboard:not(.is-open) b{color:#3a4b66;text-shadow:none;letter-spacing:.2em}
+html[data-theme="gameday"] body.is-staged .gdx-dress>.gdx-solboard{grid-column:1/-1}
+/* Punkte-Leiter „Downs“ */
+html[data-theme="gameday"] .gdx-dress .stage-chip>small::after{content:" P"}
+/* Song-Enthüllung: Equalizer links */
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal{grid-template-columns:420px minmax(0,1fr);column-gap:48px}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal>.gdx-song-eq{grid-column:1;grid-row:2/span 3;align-self:center}
+html[data-theme="gameday"] body.is-staged .gdx-dress--song-reveal>*:not(.question-title):not(.gdx-song-eq){grid-column:2}
+.gdx-song-eq .gdm-jumbo{width:420px;height:300px}
+/* Zielsumme / Knapp daneben: LED-Ziel */
+html[data-theme="gameday"] .gdx-dress .picks-target strong{font-family:"Teko",sans-serif;font-weight:500;color:#ffb21f;text-shadow:0 0 6px rgba(255,178,31,.9),0 0 22px rgba(255,178,31,.45)}
+/* Handy: Punktlandung-Knöpfe, Zuordnen, Höher/Tiefer, Texteingabe, Grid, Einsatz */
+.gdx-pin-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.gdx-match-phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:start}
+.gdx-match-lefts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.gdx-match-lefts li{min-height:52px;box-sizing:border-box;display:flex;align-items:center;padding:8px 12px;border-radius:12px;background:#0b1422;box-shadow:inset 0 0 0 2px #22344f;font-weight:700;overflow-wrap:anywhere}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn{min-height:64px;font-family:"Graduate",Georgia,serif;font-size:20px;border-radius:999px}
+html[data-theme="gameday"] .question-type-higher-lower .hl-compare .btn:last-child{background:#e2482f;color:#fff}
+html[data-theme="gameday"] #game-question .question-shell input[type="text"],html[data-theme="gameday"] #game-question .question-shell textarea{background:#060b16;border:2px solid #6f86a6;border-radius:12px;color:#f4f6ef;font-size:18px}
+html[data-theme="gameday"] #game-question .question-shell input[type="text"]:focus,html[data-theme="gameday"] #game-question .question-shell textarea:focus{border-color:#ffb21f;outline:none;box-shadow:0 0 0 3px rgba(255,178,31,.3)}
+html[data-motion="reduced"] .gdx-hail-board b{animation:none!important}
+.gdx-board{padding-top:34px}
+.gdx-board .gdx-head{padding:0 380px}
+/* Neu-Karte im Finale: oben in der Szene, Bälle weg, Tafel kleiner – nichts rutscht aus dem Bild */
+.gdx-final:has(>.beamer-mode-card){justify-content:flex-start;gap:12px}
+.gdx-final:has(>.beamer-mode-card) .gdx-hail .gd-ball{display:none}
+.gdx-final:has(>.beamer-mode-card) .gdx-hail-board b{font-size:110px}
+.gdx-final:has(>.beamer-mode-card) h1{font-size:52px}
+/* Bild-Enthüllung: Jumbotron bleibt sichtbar, auch solange das Bild noch nicht geladen ist (LED-Raster) */
+html[data-theme="gameday"] body.is-staged .gdx-dress--image-reveal .reveal-figure{min-width:640px;min-height:400px;background:radial-gradient(rgba(170,183,201,.18) 1.2px,transparent 1.8px) 0 0/10px 10px,#060b16}
+/* Hail Mary: der Bildschirm wird bei jedem gesetzten Einsatz neu gezeichnet und die Neu-Karte neu eingehängt –
+   ohne Einblend-Verzögerung, sonst startet die Animation immer wieder und die Karte bleibt unsichtbar */
+html[data-theme="gameday"] body.is-staged #spectator-live[data-phase] .gdx-final>.beamer-mode-card{animation:none}
