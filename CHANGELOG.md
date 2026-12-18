@@ -1,5 +1,10 @@
 # Sylasphere – Changelog
 
+## v63 – Vorschaubilder für die Design-Beispiele
+
+- **Vorschaubilder:** Die drei Karten unter „🎨 Designs“ zeigen eigene Bilder aus den Beispielquizzen – Sonnensystem (Normal), Roulette-Tableau (Casino), Spielfeld (Gameday). Neues Feld `"cover"` in `data/quiz-list.json` (hat Vorrang vor `settings.cover` der Quizdatei; die Quizdateien bleiben unverändert). Nur eigene bzw. frei lizenzierte Bilder aus `assets/`, keine Links auf fremde Fotos.
+- **Badge „❓ Normal“** für das normale Beispielquiz; Casino behält ♠.
+
 ## v62 – Bibliothek neu gegliedert
 
 - **Reiter:** „Alle“ entfällt. Es bleiben „📁 Beispiele“ · „☁️ Meine Quizze“ · „📄 Meine Spiele“. Über „Moderieren“ landet man immer auf „Beispiele“; der Editor startet bei „Meine Quizze“ (dort liegt „Neues Quiz“). Die Suche durchsucht den aktiven Reiter.

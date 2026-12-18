@@ -79,7 +79,8 @@
     const e = quizData ? estimate(quizData) : { questions: 0, minutes: 0, modes: [] };
     return {
       key, file, source: 'example', title: String(listEntry.title || quizData?.quiz?.title || file), description: String(listEntry.description || quizData?.quiz?.description || ''),
-      questions: e.questions, minutes: e.minutes, modes: e.modes, cover: String(quizData?.quiz?.settings?.cover || ''), theme: String(listEntry.theme || quizData?.quiz?.settings?.theme || ''),
+      questions: e.questions, minutes: e.minutes, modes: e.modes, cover: String(listEntry.cover || quizData?.quiz?.settings?.cover || ''), theme: String(listEntry.theme || quizData?.quiz?.settings?.theme || ''),
+      // v63: cover in quiz-list.json (Vorschaubild) hat Vorrang vor settings.cover der Quizdatei
       // v61: Abschnitt unter „📁 Beispiele“: 'normal' | '<design-id>' | 'demos' (ohne Angabe = Weitere Demos)
       group: String(listEntry.group || 'demos').trim() || 'demos', order: num(order),
       updatedAt: 0, playedAt: num(played[key])
@@ -107,10 +108,10 @@
     ].filter(sec => sec.items.length);
   }
 
-  /** v62: Badge einer Design-Beispielkarte: „Normal“ bzw. Design-Symbol + Name (z. B. „🏈 Gameday“) */
+  /** v62: Badge einer Design-Beispielkarte: „❓ Normal“ (v63) bzw. Design-Symbol + Name (z. B. „🏈 Gameday“) */
   function designLabel(group, catalog) {
     if (!group || group === 'demos') return '';
-    if (group === 'normal') return 'Normal';
+    if (group === 'normal') return '❓ Normal'; // v63
     const t = themeCatalog(catalog).find(x => x.id === group) || window.SylasphereThemes?.get?.(group) || null;
     return `${t?.badge ? `${t.badge} ` : ''}${t?.name || group}`;
   }
@@ -162,7 +163,8 @@
     const sw = theme?.swatch || ['#0c1327', '#7c5cff', '#28d7d0'];
     const gradient = `linear-gradient(135deg, ${sw[0]}, ${sw[1]} 60%, ${sw[2]})`;
     const url = item.cover && App()?.sanitizeURL ? App().sanitizeURL(item.cover) : '';
-    return url ? `background:${gradient};background-image:url("${String(url).replace(/"/g, '%22')}"), ${gradient};background-size:cover;background-position:center` : `background:${gradient}`;
+    // v63: dunkler Verlauf oben/unten, damit Badge und Spielmodus-Symbole auf bunten Bildern lesbar bleiben
+    return url ? `background:${gradient};background-image:linear-gradient(to bottom, rgba(0,0,0,.35), transparent 35%, transparent 50%, rgba(0,0,0,.6)), url("${String(url).replace(/"/g, '%22')}"), ${gradient};background-size:cover;background-position:center` : `background:${gradient}`;
   }
 
   /** Karten-HTML. primary: 'start' (Moderator) oder 'edit' (Editor) */

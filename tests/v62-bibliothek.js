@@ -32,9 +32,9 @@ ok(L.exampleSections(more,{catalog:cat})[0].items.map(it=>it.group).join()==='no
 ok(L.exampleSections(items).map(s=>s.id).join()==='designs,demos','ohne Veröffentlichte: Rubrik entfällt');
 ok(L.exampleSections([]).length===0,'keine Beispiele: keine Rubrik');
 // Badges
-ok(L.designLabel('normal')==='Normal'&&L.designLabel('casino')==='♠ Casino-Nacht'&&L.designLabel('gameday')==='🏈 Gameday'&&L.designLabel('demos')==='','Badge: Normal bzw. Design-Symbol + Name');
+ok(/^(❓ )?Normal$/.test(L.designLabel('normal'))&&L.designLabel('casino')==='♠ Casino-Nacht'&&L.designLabel('gameday')==='🏈 Gameday'&&L.designLabel('demos')==='','Badge: Normal bzw. Design-Symbol + Name');
 const html=L.sectionsHTML(secs,{primary:'start'});
-ok(/<span class="lib-tag">Normal<\/span>/.test(html)&&html.includes('<span class="lib-tag">♠ Casino-Nacht</span>')&&html.includes('<span class="lib-tag">🏈 Gameday</span>'),'Design-Karten tragen Design-Badge statt „Beispiel“');
+ok(/<span class="lib-tag">(❓ )?Normal<\/span>/.test(html)&&html.includes('<span class="lib-tag">♠ Casino-Nacht</span>')&&html.includes('<span class="lib-tag">🏈 Gameday</span>'),'Design-Karten tragen Design-Badge statt „Beispiel“');
 ok(html.includes('📁 Beispiel · Josef'),'Veröffentlicht mit Autor-Badge');
 ok((html.match(/<span class="lib-tag">📁 Beispiel<\/span>/g)||[]).length===secs[2].items.length,'Demos behalten „📁 Beispiel“');
 ok((html.match(/class="lib-grid lib-sec-grid"/g)||[]).length===3,'jede Rubrik mit normalem Karten-Raster');

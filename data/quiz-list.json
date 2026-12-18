@@ -3,21 +3,24 @@
     "title": "Beispielquiz – Alle Spielmodi",
     "description": "Das Standard-Beispiel: jeder Spielmodus mit 3 Fragen, ein Themen-Brett und ein Einsatz-Finale – Allgemeinwissen für jeden Spieleabend.",
     "file": "beispiel-normal.json",
-    "group": "normal"
+    "group": "normal",
+    "cover": "./assets/beispiele/normal/bilder/sonnensystem.svg"
   },
   {
     "title": "Beispielquiz – Casino-Nacht",
     "description": "Alle Spielmodi im Casino-Design: Karten, Roulette, Würfel, Bond und Las Vegas – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
     "file": "beispiel-casino.json",
     "group": "casino",
-    "theme": "casino"
+    "theme": "casino",
+    "cover": "./assets/beispiele/casino/bilder/roulette-tableau.svg"
   },
   {
     "title": "Beispielquiz – Gameday",
     "description": "Alle Spielmodi im Gameday-Design: Regeln, Positionen, Stadion-Sound und USA – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
     "file": "beispiel-gameday.json",
     "group": "gameday",
-    "theme": "gameday"
+    "theme": "gameday",
+    "cover": "./assets/beispiele/gameday/bilder/spielfeld.svg"
   },
   {
     "title": "Show-Abend",
