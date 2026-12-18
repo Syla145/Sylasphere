@@ -354,6 +354,8 @@
         state.questionOpen = false; state.questionEndsAt = null;
         const answers = state.answers[question.id] || {};
         const multiplier = 1; // v55: Runden-Multiplikator abgeschafft
+        const practice = Quiz.isPractice(question, state.quiz); // v65: Probefrage – gewertet und angezeigt, aber nicht gutgeschrieben
+        const credit = points => practice ? 0 : points;
         // Typen wie „Gleich gedacht“ berechnen ihr Ergebnis erst aus allen Antworten
         const names = Object.fromEntries(state.players.map(player => [player.id, player.name]));
         let typeResult = Quiz.isBuzzer(question) ? null : Quiz.resolveResult(question, answers, Object.assign({ game: state.game || null, names }, options));
@@ -371,7 +373,7 @@
             submission.awardedPoints = points;
             submission.scoreDetail = player.id === winnerId ? 'Schnellste richtige Antwort' : 'Nicht gewertet';
             submission.scoredAt = Date.now();
-            player.score = Math.round((Number(player.score) || 0) + points);
+            player.score = Math.round((Number(player.score) || 0) + credit(points));
           });
           result.status = 'resolved';
           result.winnerId = winnerId;
@@ -389,11 +391,11 @@
             submission.awardedPoints = result.points;
             submission.scoreDetail = result.detail;
             submission.scoredAt = Date.now();
-            player.score = Math.round((Number(player.score) || 0) + result.points);
+            player.score = Math.round((Number(player.score) || 0) + credit(result.points));
           });
           if (Quiz.publishesAnswers(question)) {
             const names = new Map(state.players.map(player => [player.id, player.name]));
-            state.questionResults[question.id] = Object.assign({}, typeResult || {}, { entries: Quiz.answerEntries(question, answers, id => names.get(id)) });
+            state.questionResults[question.id] = Object.assign({}, typeResult || {}, { entries: Quiz.answerEntries(question, answers, id => names.get(id), practice) });
           }
         }
         if (Quiz.revealsMedia(question)) state.media = this.mediaCommand(state, question, 'reveal');
@@ -450,7 +452,7 @@
         if (!result.eliminatedIds.includes(result.contenderId)) result.eliminatedIds.push(result.contenderId);
         const wrongPlayerId = result.contenderId;
         const penalty = Math.max(0, Number(question.penalty) || 0);
-        if (penalty > 0) {
+        if (penalty > 0 && !Quiz.isPractice(question, state.quiz)) { // v65: Probefrage ohne Abzug
           const wrongPlayer = state.players.find(player => player.id === wrongPlayerId);
           if (wrongPlayer) wrongPlayer.score = Math.round((Number(wrongPlayer.score) || 0) - penalty);
         }

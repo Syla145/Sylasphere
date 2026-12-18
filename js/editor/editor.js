@@ -585,7 +585,7 @@
         const selected = sel.kind === 'question' && sel.ri === ri && sel.qi === qi;
         parts.push(`<div class="ed-q${selected ? ' is-selected' : ''}" data-ri="${ri}" data-qi="${qi}">
           <span class="ed-grip" data-drag="question" data-ri="${ri}" data-qi="${qi}" title="Frage ziehen" aria-hidden="true">⠿</span>
-          <button type="button" class="ed-q-main" data-sel="question" data-ri="${ri}" data-qi="${qi}" title="${esc(Quiz.TYPE_LABELS[q.type] || q.type)}: ${esc(q.text || '')}"><span class="ed-q-icon">${esc(Quiz.TYPE_ICONS[q.type] || '•')}</span><span class="ed-q-num">${n}</span><span class="ed-q-text">${esc(M.preview(q.text))}</span></button>
+          <button type="button" class="ed-q-main" data-sel="question" data-ri="${ri}" data-qi="${qi}" title="${esc(Quiz.TYPE_LABELS[q.type] || q.type)}: ${esc(q.text || '')}"><span class="ed-q-icon">${esc(Quiz.TYPE_ICONS[q.type] || '•')}</span><span class="ed-q-num">${n}</span><span class="ed-q-text">${esc(M.preview(q.text))}</span></button>${q.practice === true && Quiz.practiceAllowed(state.quiz, ri, qi) ? '<span class="ed-q-practice" title="Probefrage – zählt nicht">🧪</span>' : ''}
           <span class="ed-q-points">${esc(Math.round(Number(q.points) || 0))} P</span>${issueBadge(issueMap.questions.get(`${ri}:${qi}`))}
         </div>`);
       });
@@ -1065,6 +1065,16 @@
     timer.addEventListener('input', e => { q.timer = nonNegative(e.target.value, 0); queueSave(); });
     // Typen ohne gemeinsamen Timer (Buzzer, Zeitduell) blenden das Feld aus
     if (Quiz.hasTimer(q)) fields.append(spanField('Timer (s)', timer, ''));
+    // v65: Probefrage – läuft ganz normal, zählt aber nicht (nicht im Themen-Brett und nicht beim Einsatz-Finale)
+    if (Quiz.practiceAllowed(state.quiz, ri, qi)) {
+      const practiceBox = div('field-group span-4 ed-practice');
+      const practiceLabel = document.createElement('label'); practiceLabel.className = 'ed-check';
+      const practiceCheck = document.createElement('input'); practiceCheck.type = 'checkbox'; practiceCheck.checked = q.practice === true; practiceCheck.id = 'ed-practice';
+      practiceCheck.addEventListener('change', e => { if (e.target.checked) q.practice = true; else delete q.practice; refreshValidation(); queueSave(); renderOutline(); });
+      practiceLabel.append(practiceCheck, document.createTextNode(' 🧪 Probefrage – zählt nicht'));
+      practiceBox.append(practiceLabel, div('microcopy', 'Zum Aufwärmen: läuft ganz normal mit Antworten, Timer und Auflösung, aber niemand bekommt Punkte, XP oder Statistik.'));
+      fields.append(practiceBox);
+    }
     fields.append(renderDynamic(q));
     const problems = issueMap.questions.get(`${ri}:${qi}`);
     if (problems?.length) {

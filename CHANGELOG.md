@@ -1,5 +1,16 @@
 # Sylasphere – Changelog
 
+## v65 – Probelauf beenden + Probefrage
+
+- **Probelauf beenden:** In der Steuerleiste von `probelauf.html` gibt es „✕ Probelauf beenden“ (immer sichtbar, am Handy ganz oben in voller Breite, ≥ 44 px; Umschalt+Esc). Nach der Rückfrage „Probelauf beenden? Der Testlauf wird verworfen.“ werden Bots, Timer, eingebettete Seiten (Moderator, Beamer, Handy – damit auch deren Töne) und ein geöffnetes Beamer-Fenster beendet, alle Spuren des Probelauf-Raums aus localStorage/sessionStorage gelöscht (Raum, Fernbedienungs-Schlüssel, Probelauf-Quiz; die Bot-Einstellungen bleiben) und es geht zurück auf die Moderieren-Seite (Bibliothek, Reiter „Beispiele“). Der Probelauf nutzt weiterhin kein Firebase.
+- **Probefrage (`"practice": true` pro Frage):** Im Editor bei jeder Frage der Schalter „🧪 Probefrage – zählt nicht“ (nicht im Themen-Brett und nicht bei der Finale-Frage; dort warnt der Validator). Die Frage läuft ganz normal (Antworten, Timer, Buzzer, Auflösung, Wertung wird berechnet und angezeigt), aber nichts wird gutgeschrieben: kein Spielstand, Zwischenstand, keine Siegerehrung/Auszeichnungen, keine XP, keine Statistik/Bestenliste, kein Spielbericht, beim Buzzer auch kein Abzug. Beide Engines; online keine Regeländerung.
+  - Beamer: Hinweis „🧪 PROBEFRAGE – zählt nicht“ im Kopfbereich (neutral bzw. im Stil von Casino, Gameday, Winterzauber), Spielerleiste zeigt „+100 (Probe)“.
+  - Handy: Hinweis oben, Ergebnis „Richtig! Du hättest +100 bekommen“ (auch in den Design-Ergebniskarten).
+  - Moderator: „🧪 Probefrage – zählt nicht“ an der Frage, „Frage 3 / 12“ zählt Probefragen mit, Spielerliste „+100 P (Probe)“, Quiz-Übersicht „🧪 n Probefragen“; Editor-Gliederung mit 🧪.
+  - Probelauf-Bots spielen Probefragen normal mit.
+  - Logik zentral in `quiz-utils.js`: `Quiz.isPractice`, `practiceAllowed`, `practiceIds`, `countedIds` (gewertete Fragen ohne Probefragen – für XP, Statistik, Bericht, Auszeichnungen), `gainLabel`.
+- Test `tests/v65-probefrage.js`.
+
 ## v64 – Show-Design „Winterzauber“, Paket 1: Kaminstube, Lobby, Adventstürchen, Geschenke-Podest
 
 - **Neues festes Show-Design „Winterzauber“ (🎄)** nach der Vorlage `design/vorlagen/winterzauber/` (Zip entpackt und gelöscht): Paket `designs/winterzauber/` (Manifest mit `fest`, Tokens per Skript aus `tokens-winterzauber.json`, Kulisse), Katalog-Eintrag (fest, fx, ruhiger Moderator), `css/themes/winterzauber.css` (alle Farb-Variablen, Kontrast-Test grün), Effekte `js/themes/winterzauber.js`.

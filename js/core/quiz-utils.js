@@ -45,6 +45,7 @@
     q.text = String(q.text || q.question || '');
     q.points = numberOr(q.points, numberOr(settings.defaultPoints, 100));
     q.timer = numberOr(q.timer, numberOr(settings.defaultTimer, 30));
+    if (q.practice === true) q.practice = true; else delete q.practice; // v65: Probefrage – zählt nicht
 
     typeDef(q.type)?.normalize(q, settings);
     return q;
@@ -166,7 +167,7 @@
   function gameOf(question) { return typeDef(question?.type)?.game || null; }
   /** Punkte für alle Spieler vergeben, auch ohne eigene Antwort */
   function scoresAllPlayers(question) { return Boolean(typeDef(question?.type)?.scoresAllPlayers); }
-  function answerEntries(question, answers, nameOf) {
+  function answerEntries(question, answers, nameOf, practice = false) {
     const markOf = typeDef(question?.type)?.mark;
     return Object.entries(answers || {}).map(([playerId, record]) => {
       const entry = {
@@ -175,6 +176,7 @@
         points: Math.round(Number(record?.awardedPoints) || 0),
         correct: Number(record?.awardedPoints) > 0
       };
+      if (practice) entry.practice = true; // v65: Probefrage – Anzeige „+100 (Probe)“
       if (typeDef(question?.type)?.bigReveal && record?.answer != null) entry.choice = String(record.answer); // v45: gewählte Option (Avatare an den Balken)
       const mark = markOf ? markOf(question, record?.answer) : null; // v32: z. B. Schätzwert oder Klickpunkt für die Anzeige
       if (mark != null) entry.mark = mark;
@@ -250,7 +252,50 @@
     return ri === last && qi === quiz.rounds[last].questions.length - 1 && !isBoardRound(quiz.rounds[last]);
   }
 
+  /*
+   * v65: Probefrage (question.practice === true) – läuft ganz normal, wird gewertet und angezeigt,
+   * aber nichts wird gutgeschrieben (Spielstand, Zwischenstand, Siegerehrung, Auszeichnungen, XP, Statistik).
+   * Im Themen-Brett und beim Einsatz-Finale gibt es keine Probefrage (dort wird das Feld ignoriert).
+   * quizInput (optional) = normalisiertes Quiz bzw. state.quiz – nötig, um die Finale-Frage zu erkennen.
+   */
+  function practiceAllowed(quizInput, ri, qi) {
+    const quiz = quizInput?.quiz || quizInput;
+    const round = quiz?.rounds?.[ri];
+    return Boolean(round) && !isBoardRound(round) && !isFinalWager(quizInput, ri, qi);
+  }
+  function isPractice(question, quizInput = null) {
+    if (!question || question.practice !== true || question.cell) return false;
+    const quiz = quizInput?.quiz || quizInput;
+    if (!quiz?.rounds) return true;
+    for (let ri = 0; ri < quiz.rounds.length; ri++) {
+      const qi = (quiz.rounds[ri].questions || []).findIndex(q => q && q.id === question.id);
+      if (qi >= 0) return practiceAllowed(quizInput, ri, qi);
+    }
+    return true;
+  }
+  /** Ids aller Probefragen eines Quiz (state.quiz oder normalisiertes Quiz) */
+  function practiceIds(quizInput) {
+    const quiz = quizInput?.quiz || quizInput;
+    const out = new Set();
+    (quiz?.rounds || []).forEach((round, ri) => (round.questions || []).forEach((q, qi) => { if (q?.practice === true && !q.cell && practiceAllowed(quizInput, ri, qi)) out.add(q.id); }));
+    return out;
+  }
+  /** Gewertete Fragen OHNE Probefragen – für Statistik, XP, Spielbericht, Auszeichnungen */
+  function countedIds(state) {
+    const skip = practiceIds(state?.quiz);
+    return new Set((Array.isArray(state?.scoredQuestionIds) ? state.scoredQuestionIds : []).filter(id => !skip.has(id)));
+  }
+  /** Ist die laufende Frage eine Probefrage? */
+  function currentIsPractice(state, question) { return isPractice(question, state?.quiz); }
+  /** „+100 (Probe)“ bzw. „+100“ */
+  function gainLabel(points, practice) {
+    const p = Math.round(Number(points) || 0);
+    const text = `${p > 0 ? '+' : ''}${p}`;
+    return practice ? `${text} (Probe)` : text;
+  }
+
   const api = {
+    practiceAllowed, isPractice, practiceIds, countedIds, currentIsPractice, gainLabel,
     BOARD_TYPES, isBoardRound, judge, isFinalWager, normalizeBoard,
     clone, numberOr, categoryKey, cleanCategory, slug,
     normalizeQuiz, extractCategories, allQuestions, categoryHue, topic, scoreAnswer, correctAnswerText, answerLabel, normalizeTerm,

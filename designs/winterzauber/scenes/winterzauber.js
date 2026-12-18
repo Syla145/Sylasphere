@@ -38,6 +38,8 @@
   const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const reduced = () => Boolean(window.SylasphereThemes?.reducedMotion?.());
   const list = v => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : []);
+  /** v65: gewertete Fragen ohne Probefragen */
+  const countedList = state => (window.SchmobinQuiz?.countedIds ? [...window.SchmobinQuiz.countedIds(state)] : list(state?.scoredQuestionIds));
 
   // ---------------------------------------------------------------- Bausteine
   /** Feste Plätzchen-Farbe pro Spieler: Reihenfolge des Beitritts (bleibt das ganze Spiel gleich) */
@@ -305,13 +307,14 @@
     const resolved = Boolean(qid && list(state?.scoredQuestionIds).includes(qid));
     return {
       layout, started, resolved,
-      items: ranked.slice(0, layout.shown).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: Math.round(num(p.score)), place: p.place, wool: woolColor(players, p.id), answered: Boolean(answers[p.id]), gain: resolved ? Math.round(num(answers[p.id]?.awardedPoints)) : 0 }))
+      items: ranked.slice(0, layout.shown).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: Math.round(num(p.score)), place: p.place, wool: woolColor(players, p.id), answered: Boolean(answers[p.id]), gain: resolved ? Math.round(num(answers[p.id]?.awardedPoints)) : 0 })),
+      practice: Boolean(Quiz()?.currentIsPractice?.(state, current?.question)) // v65: Probefrage – Zuwachs nur „(Probe)“
     };
   }
   function barHTML(state, current) {
     const m = barModel(state, current);
     if (!m.items.length) return '';
-    const items = m.items.map(p => `<div class="wz-bar-item" data-pid="${esc(p.id)}" data-morph="p-${esc(p.id)}">${cookie(p.wool, avatar(p.avatar), 's')}<div class="wz-bar-text"><span class="wz-bar-name">${esc(p.name)}</span><span class="wz-bar-score"><b>${p.score}</b>${m.started ? `<i class="wz-dot${p.answered ? ' is-on' : ''}" title="${p.answered ? 'hat geantwortet' : 'noch keine Antwort'}"></i>` : ''}${p.gain > 0 ? `<em>+${p.gain}</em>` : ''}</span></div></div>`).join('');
+    const items = m.items.map(p => `<div class="wz-bar-item" data-pid="${esc(p.id)}" data-morph="p-${esc(p.id)}">${cookie(p.wool, avatar(p.avatar), 's')}<div class="wz-bar-text"><span class="wz-bar-name">${esc(p.name)}</span><span class="wz-bar-score"><b>${p.score}</b>${m.started ? `<i class="wz-dot${p.answered ? ' is-on' : ''}" title="${p.answered ? 'hat geantwortet' : 'noch keine Antwort'}"></i>` : ''}${p.gain > 0 ? (m.practice ? `<em class="is-practice">+${p.gain} (Probe)</em>` : `<em>+${p.gain}</em>`) : ''}</span></div></div>`).join('');
     const more = m.layout.more ? `<div class="wz-bar-item wz-bar-more">${cookie('#a8701a', `+${m.layout.more}`, 's')}<span class="wz-bar-name">+${m.layout.more} weitere</span></div>` : '';
     return `<div class="wz-bar wz-bar--rows${m.layout.rows}" style="--cols:${m.layout.cols}">${items}${more}</div>`;
   }
@@ -362,7 +365,7 @@
     const seen = new Set();
     const add = a => { if (out.length < max && a && a.names.length && !seen.has(a.title)) { seen.add(a.title); out.push(a); } };
     const names = Object.fromEntries(list(state?.players).map(p => [p.id, p.name]));
-    const scored = list(state?.scoredQuestionIds);
+    const scored = countedList(state); // v65: ohne Probefragen
     const hits = {};
     scored.forEach(qid => Object.entries(state.answers?.[qid] || {}).forEach(([pid, rec]) => { if (names[pid] && num(rec?.awardedPoints) > 0) hits[pid] = (hits[pid] || 0) + 1; }));
     const best = Math.max(0, ...Object.values(hits));
@@ -414,8 +417,9 @@
     const S = window.SylasphereStandings;
     const t = S && state ? S.phoneText(S.view(state), playerId) : null;
     const kugel = solutionKugel(current?.question, solution);
+    const practice = Boolean(Quiz()?.currentIsPractice?.(state, current?.question)); // v65: Probefrage – zählt nicht
     return {
-      verdict: !record ? 'Keine Kugel' : points > 0 ? 'Volltreffer' : 'Daneben', points, hasRecord: Boolean(record),
+      verdict: practice && record && points > 0 ? 'Richtig!' : !record ? 'Keine Kugel' : points > 0 ? 'Volltreffer' : 'Daneben', practice, points, hasRecord: Boolean(record),
       solution: solution || '', kugel, letter: kugel >= 0 ? String.fromCharCode(65 + kugel) : '',
       detail: record?.scoreDetail || '',
       place: t ? { place: t.place, gapText: t.gapText, moveText: t.moveText, moveClass: t.moveClass } : null
@@ -423,9 +427,10 @@
   }
   function phoneResultHTML(ctx) {
     const m = phoneResultModel(ctx);
-    const gain = m.points > 0 ? `+${m.points}` : m.hasRecord ? '±0' : '–';
+    const gain = m.practice && m.points > 0 ? `Du hättest +${m.points} bekommen` : m.points > 0 ? `+${m.points}` : m.hasRecord ? '±0' : '–';
+    const probe = m.practice ? `<span class="wz-result-practice">🧪 Probefrage – zählt nicht</span>` : '';
     const sol = m.solution ? `<span class="wz-result-solution">${m.letter ? `${esc(m.letter)} · ` : 'Lösung · '}${esc(m.solution)}</span>` : '';
-    return `<div class="wz-result${m.points > 0 ? ' is-win' : ''}"><span class="wz-result-verdict">${esc(m.verdict)}</span><b class="wz-result-points">${gain}</b>${sol}${m.detail ? `<small>${esc(m.detail)}</small>` : ''}</div>${m.kugel >= 0 ? `<div class="wz-result-kugel">${kugelSVG(m.kugel, m.letter, 110)}</div>` : ''}${m.place ? `<div class="wz-place"><span>Dein Platz</span><strong>${esc(m.place.gapText)}</strong>${m.place.moveText ? `<em class="is-${m.place.moveClass}">${esc(m.place.moveText)}</em>` : ''}</div>` : ''}<p class="wz-next-q">Gleich kommt die nächste Frage.</p>`;
+    return `<div class="wz-result${m.points > 0 ? ' is-win' : ''}"><span class="wz-result-verdict">${esc(m.verdict)}</span><b class="wz-result-points${m.practice && m.points > 0 ? ' is-practice' : ''}">${gain}</b>${probe}${sol}${m.detail ? `<small>${esc(m.detail)}</small>` : ''}</div>${m.kugel >= 0 ? `<div class="wz-result-kugel">${kugelSVG(m.kugel, m.letter, 110)}</div>` : ''}${m.place ? `<div class="wz-place"><span>Dein Platz</span><strong>${esc(m.place.gapText)}</strong>${m.place.moveText ? `<em class="is-${m.place.moveClass}">${esc(m.place.moveText)}</em>` : ''}</div>` : ''}<p class="wz-next-q">Gleich kommt die nächste Frage.</p>`;
   }
 
   // ---------------------------------------------------------------- Registrieren

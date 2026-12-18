@@ -33,6 +33,8 @@
   const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const reduced = () => Boolean(window.SylasphereThemes?.reducedMotion?.());
   const list = v => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : []);
+  /** v65: gewertete Fragen ohne Probefragen */
+  const countedList = state => (window.SchmobinQuiz?.countedIds ? [...window.SchmobinQuiz.countedIds(state)] : list(state?.scoredQuestionIds));
 
   // ---------------------------------------------------------------- Bausteine
   /** Feste Trikot-Farbe pro Spieler: Reihenfolge des Beitritts (bleibt das ganze Spiel gleich) */
@@ -202,13 +204,14 @@
     const resolved = Boolean(qid && list(state?.scoredQuestionIds).includes(qid));
     return {
       layout, started, resolved,
-      items: ranked.slice(0, layout.shown).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: Math.round(num(p.score)), place: p.place, jersey: jerseyColor(players, p.id), answered: Boolean(answers[p.id]), gain: resolved ? Math.round(num(answers[p.id]?.awardedPoints)) : 0 }))
+      items: ranked.slice(0, layout.shown).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: Math.round(num(p.score)), place: p.place, jersey: jerseyColor(players, p.id), answered: Boolean(answers[p.id]), gain: resolved ? Math.round(num(answers[p.id]?.awardedPoints)) : 0 })),
+      practice: Boolean(Quiz()?.currentIsPractice?.(state, current?.question)) // v65: Probefrage – Zuwachs nur „(Probe)“
     };
   }
   function barHTML(state, current) {
     const m = barModel(state, current);
     if (!m.items.length) return '';
-    const items = m.items.map(p => `<div class="gd-bar-item" data-pid="${esc(p.id)}" data-morph="p-${esc(p.id)}">${plaque(p.jersey, avatar(p.avatar), 's')}<div class="gd-bar-text"><span class="gd-bar-name">${esc(p.name)}</span><span class="gd-bar-score"><b>${p.score}</b>${m.started ? `<i class="gd-dot${p.answered ? ' is-on' : ''}" title="${p.answered ? 'hat geantwortet' : 'noch keine Antwort'}"></i>` : ''}${p.gain > 0 ? `<em>+${p.gain}</em>` : ''}</span></div></div>`).join('');
+    const items = m.items.map(p => `<div class="gd-bar-item" data-pid="${esc(p.id)}" data-morph="p-${esc(p.id)}">${plaque(p.jersey, avatar(p.avatar), 's')}<div class="gd-bar-text"><span class="gd-bar-name">${esc(p.name)}</span><span class="gd-bar-score"><b>${p.score}</b>${m.started ? `<i class="gd-dot${p.answered ? ' is-on' : ''}" title="${p.answered ? 'hat geantwortet' : 'noch keine Antwort'}"></i>` : ''}${p.gain > 0 ? (m.practice ? `<em class="is-practice">+${p.gain} (Probe)</em>` : `<em>+${p.gain}</em>`) : ''}</span></div></div>`).join('');
     const more = m.layout.more ? `<div class="gd-bar-item gd-bar-more">${plaque('#b87400', `+${m.layout.more}`, 's')}<span class="gd-bar-name">+${m.layout.more} weitere</span></div>` : '';
     return `<div class="gd-bar gd-bar--rows${m.layout.rows}" style="--cols:${m.layout.cols}">${items}${more}</div>`;
   }
@@ -257,7 +260,7 @@
     const seen = new Set();
     const add = a => { if (out.length < max && a && a.names.length && !seen.has(a.title)) { seen.add(a.title); out.push(a); } };
     const names = Object.fromEntries(list(state?.players).map(p => [p.id, p.name]));
-    const scored = list(state?.scoredQuestionIds);
+    const scored = countedList(state); // v65: ohne Probefragen
     // MVP immer zuerst, wenn jemand gepunktet hat
     const hits = {};
     scored.forEach(qid => Object.entries(state.answers?.[qid] || {}).forEach(([pid, rec]) => { if (names[pid] && num(rec?.awardedPoints) > 0) hits[pid] = (hits[pid] || 0) + 1; }));
@@ -307,8 +310,9 @@
     const S = window.SylasphereStandings;
     const t = S && state ? S.phoneText(S.view(state), playerId) : null;
     const helmet = solutionHelmet(current?.question, solution);
+    const practice = Boolean(Quiz()?.currentIsPractice?.(state, current?.question)); // v65: Probefrage – zählt nicht
     return {
-      verdict: !record ? 'Kein Spielzug' : points > 0 ? 'Touchdown' : 'Incomplete', points, hasRecord: Boolean(record),
+      verdict: practice && record && points > 0 ? 'Richtig!' : !record ? 'Kein Spielzug' : points > 0 ? 'Touchdown' : 'Incomplete', practice, points, hasRecord: Boolean(record),
       solution: solution || '', helmet, letter: helmet >= 0 ? String.fromCharCode(65 + helmet) : '',
       detail: record?.scoreDetail || '',
       place: t ? { place: t.place, gapText: footballText(t.gapText), moveText: footballText(t.moveText), moveClass: t.moveClass } : null
@@ -316,9 +320,10 @@
   }
   function phoneResultHTML(ctx) {
     const m = phoneResultModel(ctx);
-    const gain = m.points > 0 ? `+${m.points}` : m.hasRecord ? '±0' : '–';
+    const gain = m.practice && m.points > 0 ? `Du hättest +${m.points} bekommen` : m.points > 0 ? `+${m.points}` : m.hasRecord ? '±0' : '–';
+    const probe = m.practice ? `<span class="gd-result-practice">🧪 Probefrage – zählt nicht</span>` : '';
     const sol = m.solution ? `<span class="gd-result-solution">${m.letter ? `${esc(m.letter)} · ` : 'Lösung · '}${esc(m.solution)}</span>` : '';
-    return `<div class="gd-result${m.points > 0 ? ' is-win' : ''}"><span class="gd-result-verdict">${esc(m.verdict)}</span><b class="gd-result-points">${gain}</b>${sol}${m.detail ? `<small>${esc(m.detail)}</small>` : ''}</div>${m.helmet >= 0 ? `<div class="gd-result-helmet">${helmetSVG(m.helmet, m.letter, 170)}</div>` : ''}${m.place ? `<div class="gd-place"><span>Dein Platz</span><strong>${esc(m.place.gapText)}</strong>${m.place.moveText ? `<em class="is-${m.place.moveClass}">${esc(m.place.moveText)}</em>` : ''}</div>` : ''}<p class="gd-next-play">Gleich kommt der nächste Spielzug.</p>`;
+    return `<div class="gd-result${m.points > 0 ? ' is-win' : ''}"><span class="gd-result-verdict">${esc(m.verdict)}</span><b class="gd-result-points${m.practice && m.points > 0 ? ' is-practice' : ''}">${gain}</b>${probe}${sol}${m.detail ? `<small>${esc(m.detail)}</small>` : ''}</div>${m.helmet >= 0 ? `<div class="gd-result-helmet">${helmetSVG(m.helmet, m.letter, 170)}</div>` : ''}${m.place ? `<div class="gd-place"><span>Dein Platz</span><strong>${esc(m.place.gapText)}</strong>${m.place.moveText ? `<em class="is-${m.place.moveClass}">${esc(m.place.moveText)}</em>` : ''}</div>` : ''}<p class="gd-next-play">Gleich kommt der nächste Spielzug.</p>`;
   }
 
   // ---------------------------------------------------------------- Registrieren

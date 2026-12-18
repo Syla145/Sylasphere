@@ -19,7 +19,7 @@
   const LAST_SESSION_KEY = 'schmobin:last-session';
   const STAGE_W = 1920, STAGE_H = 1080, PHONE_W = 390, PHONE_H = 800;
   const $ = id => document.getElementById(id);
-  let engine = null, driver = null;
+  let engine = null, driver = null, beamerWindow = null, ended = false;
 
   const prefs = (() => { try { return Object.assign({ count: 5, skill: 60, speed: 1 }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (_) { return { count: 5, skill: 60, speed: 1 }; } })();
   const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (_) {} };
@@ -79,6 +79,7 @@
     if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(fit); document.querySelectorAll('.trial-stage-wrap,.trial-phone-wrap').forEach(el => ro.observe(el)); }
     window.addEventListener('resize', fit);
     window.addEventListener('pagehide', () => driver?.stop());
+    window.addEventListener('keydown', event => { if (event.key === 'Escape' && event.shiftKey) end(); }); // Umschalt+Esc = beenden
   }
 
   /** Beamer: 1920×1080 gleichmäßig verkleinert · Handy: 390 px breit, notfalls verkleinert */
@@ -129,6 +130,13 @@
       if (!key) { App.toast('Die Moderator-Ansicht ist noch nicht bereit – gleich nochmal versuchen.', 'info'); return; }
       $('trial-phone').src = window.SylasphereRemote.linkURL({ code: engine.code, mode: 'local', key, trial: true });
     }));
+    $('trial-end').addEventListener('click', () => end());
+    // Beamer „in neuem Fenster“ selbst öffnen, damit „Probelauf beenden“ das Fenster wieder schließen kann
+    $('trial-beamer-open').addEventListener('click', event => {
+      event.preventDefault(); event.stopPropagation();
+      try { if (beamerWindow && !beamerWindow.closed) { beamerWindow.focus(); return; } } catch (_) {}
+      beamerWindow = window.open($('trial-beamer-open').href, 'sylasphere-trial-beamer');
+    });
     $('trial-restart').addEventListener('click', () => {
       if (!confirm('Probelauf neu starten? Punkte und Antworten werden gelöscht, die Bots bleiben.')) return;
       driver.reset(); engine.restart(); engine.mutate(s => { s.trial = s.trial || { at: Date.now() }; });
@@ -136,5 +144,43 @@
     });
   }
 
-  window.SylasphereTrial = { fit, get engine() { return engine; }, get driver() { return driver; } };
+  /*
+   * v65: Probelauf beenden – Testlauf verwerfen und zurück zur Bibliothek (Reiter „Beispiele“).
+   * Bots + Timer stoppen, eingebettete Seiten leeren (beendet deren Timer, Töne und Kanäle), Beamer-Fenster schließen,
+   * alle Spuren dieses Raums aus localStorage entfernen. Der Probelauf ist rein lokal – in Firebase landet nichts.
+   */
+  /** Schlüssel, die zu diesem Probelauf gehören (ohne DOM; prefs „sylasphere:trial“ = Geräte-Einstellung bleibt) */
+  function trialKeys(keys, code) {
+    const c = String(code || '').toUpperCase();
+    return (keys || []).filter(k => k === QUIZ_KEY || k === ROOM_KEY || (c && String(k).toUpperCase().endsWith(`:${c}`)));
+  }
+  function cleanup() {
+    const code = engine?.code || (() => { try { return localStorage.getItem(ROOM_KEY) || ''; } catch (_) { return ''; } })();
+    try { driver?.stop(); } catch (_) {}
+    try { engine?.destroy?.(); } catch (_) {}
+    ['trial-mod', 'trial-beamer', 'trial-phone'].forEach(id => { const f = $(id); if (f) { try { f.src = 'about:blank'; } catch (_) {} f.removeAttribute('src'); } });
+    try { if (beamerWindow && !beamerWindow.closed) beamerWindow.close(); } catch (_) {}
+    purge(code);
+    engine = null; driver = null;
+    return code;
+  }
+  function purge(code) {
+    try {
+      const keys = []; for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      trialKeys(keys, code).forEach(k => localStorage.removeItem(k));
+      if (code && localStorage.getItem(LAST_SESSION_KEY) === code) localStorage.removeItem(LAST_SESSION_KEY);
+    } catch (_) {}
+    try { const keys = []; for (let i = 0; i < sessionStorage.length; i++) keys.push(sessionStorage.key(i)); trialKeys(keys, code).forEach(k => sessionStorage.removeItem(k)); } catch (_) {}
+  }
+  function end(options = {}) {
+    if (ended) return false;
+    if (!options.force && !confirm('Probelauf beenden? Der Testlauf wird verworfen.')) return false;
+    ended = true;
+    const code = cleanup();
+    // eingebettete Seiten schließen asynchron – danach noch einmal aufräumen, dann zur Bibliothek („Beispiele“)
+    setTimeout(() => { purge(code); if (options.navigate !== false) location.href = './moderator.html'; }, 250);
+    return true;
+  }
+
+  window.SylasphereTrial = { fit, end, cleanup, trialKeys, get engine() { return engine; }, get driver() { return driver; } };
 })();

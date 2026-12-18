@@ -25,7 +25,8 @@
       type: String(question.type),
       category: String(question.category || ''),
       points: Number(question.points) || 0,
-      timer: Number(question.timer) || 0
+      timer: Number(question.timer) || 0,
+      ...(question.practice === true ? { practice: true } : {}) // v65: Probefrage
     };
   }
 
@@ -744,6 +745,7 @@
         const answers = allAnswers[question.id] || {};
         const scores = scoresSnap.val() || {};
         const multiplier = 1; // v55: Runden-Multiplikator abgeschafft
+        const practice = Quiz.isPractice(question, state.quiz); // v65: Probefrage – gewertet und angezeigt, aber nicht gutgeschrieben
         // Typen wie „Gleich gedacht“ berechnen ihr Ergebnis erst aus allen Antworten
         const names = Object.fromEntries(Object.entries(this.raw.profiles || {}).map(([uid, profile]) => [uid, String(profile?.name || 'Spieler')]));
         let typeResult = Quiz.isBuzzer(question) ? null : Quiz.resolveResult(question, answers, Object.assign({ game: state.game || null, names }, options));
@@ -776,7 +778,7 @@
               updates[`answers/${uid}/${question.id}/scoreDetail`] = scoreDetail;
               updates[`answers/${uid}/${question.id}/scoredAt`] = now;
             }
-            updates[`scores/${uid}`] = Math.round((Number(scores[uid]) || 0) + points);
+            if (!practice) updates[`scores/${uid}`] = Math.round((Number(scores[uid]) || 0) + points);
           });
           buzzerResult.status = 'resolved';
           buzzerResult.winnerId = winnerId;
@@ -798,12 +800,12 @@
               updates[`answers/${uid}/${question.id}/scoreDetail`] = String(result.detail || '');
               updates[`answers/${uid}/${question.id}/scoredAt`] = now;
             }
-            updates[`scores/${uid}`] = Math.round((Number(scores[uid]) || 0) + deltas[uid]);
+            if (!practice) updates[`scores/${uid}`] = Math.round((Number(scores[uid]) || 0) + deltas[uid]);
           });
           if (Quiz.publishesAnswers(question)) {
             // Antworten aller Spieler nach der Auflösung veröffentlichen (Spieler dürfen fremde Antworten sonst nicht lesen)
             const scored = Object.fromEntries(Object.entries(answers).map(([uid, record]) => [uid, Object.assign({}, record, { awardedPoints: deltas[uid] || 0 })]));
-            typeResult = Object.assign({}, typeResult || {}, { entries: Quiz.answerEntries(question, scored, uid => profiles[uid]?.name) });
+            typeResult = Object.assign({}, typeResult || {}, { entries: Quiz.answerEntries(question, scored, uid => profiles[uid]?.name, practice) });
           }
         }
 
@@ -900,7 +902,7 @@
         'public/updatedAt': now
       };
       const penalty = Math.max(0, Number(question.penalty) || 0);
-      if (penalty > 0) {
+      if (penalty > 0 && !Quiz.isPractice(question, state.quiz)) { // v65: Probefrage ohne Abzug
         const scoreRef = this.modules.database.ref(this.db, `rooms/${this.code}/scores/${contenderId}`);
         await this.modules.database.runTransaction(scoreRef, current => Math.round((Number(current) || 0) - penalty), { applyLocally: true });
       }

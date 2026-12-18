@@ -331,3 +331,10 @@ html[data-motion="reduced"][data-theme="winterzauber"] body.is-staged #spectator
 #session-design[data-design="winterzauber"]{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:0;background:#4a2316;color:#f4b942;font-size:12px;font-weight:600}
 html[data-brand] .theme-transition--winterzauber{display:none}
 html[data-theme="winterzauber"] .podium-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* v65: Probefrage – kleines Holzschild mit Cremeschrift */
+html[data-theme="winterzauber"] .practice-badge{border:2px solid #f4b942;background:linear-gradient(180deg,#6b4029,#4a2316);color:#fdf4e3;border-radius:12px;font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+html[data-theme="winterzauber"] .practice-badge b{color:#f4b942}
+html[data-theme="winterzauber"] .practice-badge span{color:#f3e2c4}
+html[data-theme="winterzauber"] .practice-note{border:2px solid #f4b942;background:#4a2316;color:#fdf4e3}
+html[data-theme="winterzauber"] .practice-note b{color:#f4b942}
+html[data-theme="winterzauber"] .practice-note span{color:#f3e2c4}

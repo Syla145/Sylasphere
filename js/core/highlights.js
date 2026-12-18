@@ -38,7 +38,7 @@
     if (!state) return [];
     const names = Object.fromEntries((state.players || []).map(p => [p.id, p.name]));
     const questions = questionsOf(state);
-    const scored = new Set(state.scoredQuestionIds || []);
+    const scored = window.SchmobinQuiz?.countedIds ? window.SchmobinQuiz.countedIds(state) : new Set(state.scoredQuestionIds || []); // v65: ohne Probefragen
     const hits = {}, zeros = {}, buzzer = {};
     let rocket = null, closest = null;
     questions.forEach(q => {

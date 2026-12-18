@@ -49,6 +49,9 @@
         if (!Number.isFinite(Number(q.timer)) || Number(q.timer) < 0) errors.push({ path: `${p}.timer`, message: 'Timer muss eine Zahl ≥ 0 sein.' });
         if (!Number.isFinite(Number(q.points)) || Number(q.points) < 0) errors.push({ path: `${p}.points`, message: 'Punkte müssen eine Zahl ≥ 0 sein.' });
 
+        // v65: Probefrage – nicht im Themen-Brett und nicht beim Einsatz-Finale
+        if (q.practice === true && !Quiz.practiceAllowed(normalized, ri, qi)) warnings.push({ path: `${p}.practice`, message: Quiz.isBoardRound(round) ? 'Probefrage im Themen-Brett geht nicht – die Frage zählt ganz normal.' : 'Die Finale-Frage kann keine Probefrage sein – sie zählt ganz normal.' });
+
         // Typ-spezifische Prüfung aus dem Fragetyp-Modul
         Quiz.typeDef(q.type)?.validate(q, {
           error: (field, message) => errors.push({ path: `${p}.${field}`, message }),

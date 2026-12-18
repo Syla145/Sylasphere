@@ -443,3 +443,25 @@ html[data-motion="reduced"] .sb-btn.is-playing{animation:none;outline:2px solid 
 .trial-phone-switch [aria-pressed="true"]{border-color:var(--accent);background:rgba(var(--accent-rgb),.18)}
 .remote-page .sb-mute{min-height:56px}
 .sb-volume b{white-space:nowrap}
+
+/* v65: Probefrage – neutraler Hinweis (Designs überschreiben das Aussehen), Zuwachs „+100 (Probe)“ */
+.practice-badge{display:inline-flex;align-items:center;gap:.55em;flex:none;padding:.4em 1em;border-radius:999px;border:2px dashed var(--warning);background:rgba(var(--warning-rgb),.16);color:var(--text);font-weight:800;line-height:1.2;white-space:nowrap}
+.practice-badge[hidden],.practice-note[hidden]{display:none}
+.practice-badge::before{content:"🧪"}
+.practice-badge b{text-transform:uppercase;letter-spacing:.08em}
+.practice-badge span{font-weight:600;color:var(--text-soft)}
+.practice-badge span::before{content:"– "}
+.beamer-top .practice-badge{margin-right:auto}
+body.is-staged .beamer-top .practice-badge{font-size:28px}
+.practice-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:0 0 12px;padding:10px 14px;min-height:44px;box-sizing:border-box;border-radius:10px;border:2px dashed var(--warning);background:rgba(var(--warning-rgb),.14);color:var(--text);text-align:center}
+.practice-note b{text-transform:uppercase;letter-spacing:.06em}
+.practice-note span{color:var(--text-soft);font-weight:600}
+em.is-practice{font-style:italic;opacity:.8;white-space:nowrap}
+.points-earned.is-practice{border-style:dashed;border-color:var(--warning);grid-template-columns:1fr;gap:4px;text-align:center}
+.points-earned.is-practice strong{font-size:1.15rem;overflow-wrap:anywhere}
+.cz-result-points.is-practice,.gd-result-points.is-practice,.wz-result-points.is-practice{font-size:40px!important;line-height:1.1!important;letter-spacing:0!important;overflow-wrap:anywhere;text-align:center}
+[class$="-result-practice"]{display:block;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.mod-practice{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px dashed var(--warning);background:rgba(var(--warning-rgb),.14);font-weight:700;font-size:.85rem}
+.ed-q-practice{flex:none;font-size:.85rem;line-height:1}
+.trial-bar .trial-end{margin-left:auto;min-height:44px}
+@media(max-width:700px){.trial-bar .trial-end{order:-1;width:100%;margin-left:0}}

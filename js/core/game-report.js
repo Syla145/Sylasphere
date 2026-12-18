@@ -21,7 +21,7 @@
   function build(state, { at = Date.now(), mode = '' } = {}) {
     const quiz = state?.quiz?.quiz || {};
     const all = Quiz()?.allQuestions ? Quiz().allQuestions(state.quiz) : (quiz.rounds || []).flatMap(r => (r.questions || []).map(question => ({ question, round: r })));
-    const scored = new Set(state?.scoredQuestionIds || []);
+    const scored = Quiz()?.countedIds ? Quiz().countedIds(state) : new Set(state?.scoredQuestionIds || []); // v65: ohne Probefragen
     const played = all.map(x => x.question || x).filter(q => q && scored.has(q.id));
     const ranked = window.SchmobinApp?.rankPlayers ? window.SchmobinApp.rankPlayers(state.players || []) : (state.players || []).slice().sort((a, b) => num(b.score) - num(a.score)).map((p, i) => Object.assign({}, p, { place: i + 1 }));
     const questions = played.map(q => {

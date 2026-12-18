@@ -75,6 +75,12 @@
     const quiz = state?.quiz?.quiz || state?.quiz || {};
     return (quiz.rounds || []).flatMap(round => round.questions || []);
   }
+  /** v65: gewertete Fragen ohne Probefragen (zählen nicht für XP/Statistik) */
+  function countedIds(state) {
+    if (window.SchmobinQuiz?.countedIds) return window.SchmobinQuiz.countedIds(state);
+    const skip = new Set(questionsOf(state).filter(q => q?.practice === true && !q.cell).map(q => q.id));
+    return new Set((state?.scoredQuestionIds || []).filter(id => !skip.has(id)));
+  }
   function highlightIds(cards) {
     const counts = {};
     const list = Array.isArray(cards) ? cards : (cards && typeof cards === 'object' ? Object.values(cards) : []);
@@ -92,7 +98,7 @@
    */
   function gameResults(state, options = {}) {
     const players = (state?.players || []).filter(p => p && p.id !== options.ownerUid);
-    const scored = new Set(state?.scoredQuestionIds || []);
+    const scored = countedIds(state); // v65: ohne Probefragen
     const questions = questionsOf(state).filter(q => scored.has(q.id));
     const eligible = players.length >= RULES.MIN_PLAYERS && questions.length >= RULES.MIN_QUESTIONS;
     const reason = eligible ? '' : players.length < RULES.MIN_PLAYERS
@@ -166,7 +172,7 @@
 
   /** Moderator-Statistik: pro Frage { n: beantwortet, c: richtig, t: Text, type } */
   function questionStats(state, options = {}) {
-    const scored = new Set(state?.scoredQuestionIds || []);
+    const scored = countedIds(state); // v65: ohne Probefragen
     const ids = new Set((state?.players || []).filter(p => p.id !== options.ownerUid).map(p => p.id));
     const out = {};
     questionsOf(state).filter(q => scored.has(q.id)).forEach(q => {

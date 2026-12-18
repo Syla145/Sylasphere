@@ -26,6 +26,8 @@
   const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
   const reduced = () => Boolean(window.SylasphereThemes?.reducedMotion?.());
   const list = v => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : []);
+  /** v65: gewertete Fragen ohne Probefragen */
+  const countedList = state => (window.SchmobinQuiz?.countedIds ? [...window.SchmobinQuiz.countedIds(state)] : list(state?.scoredQuestionIds));
 
   // ---------------------------------------------------------------- Jetons
   /** Feste Jeton-Farbe pro Spieler: Reihenfolge des Beitritts (bleibt das ganze Spiel gleich) */
@@ -167,13 +169,14 @@
     const resolved = Boolean(qid && list(state?.scoredQuestionIds).includes(qid));
     return {
       layout, started, resolved,
-      items: ranked.slice(0, layout.shown).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: Math.round(num(p.score)), place: p.place, chip: chipColor(players, p.id), answered: Boolean(answers[p.id]), gain: resolved ? Math.round(num(answers[p.id]?.awardedPoints)) : 0 }))
+      items: ranked.slice(0, layout.shown).map(p => ({ id: p.id, name: p.name, avatar: p.avatar, score: Math.round(num(p.score)), place: p.place, chip: chipColor(players, p.id), answered: Boolean(answers[p.id]), gain: resolved ? Math.round(num(answers[p.id]?.awardedPoints)) : 0 })),
+      practice: Boolean(Quiz()?.currentIsPractice?.(state, current?.question)) // v65: Probefrage – Zuwachs nur „(Probe)“
     };
   }
   function barHTML(state, current) {
     const m = barModel(state, current);
     if (!m.items.length) return '';
-    const items = m.items.map(p => `<div class="cz-bar-item" data-pid="${esc(p.id)}" data-morph="p-${esc(p.id)}"><span class="cz-jeton cz-jeton--s" style="--chip:${p.chip}">${esc(avatar(p.avatar))}</span><div class="cz-bar-text"><span class="cz-bar-name">${esc(p.name)}</span><span class="cz-bar-score"><b>${p.score}</b>${m.started ? `<i class="cz-dot${p.answered ? ' is-on' : ''}" title="${p.answered ? 'hat geantwortet' : 'noch keine Antwort'}"></i>` : ''}${p.gain > 0 ? `<em>+${p.gain}</em>` : ''}</span></div></div>`).join('');
+    const items = m.items.map(p => `<div class="cz-bar-item" data-pid="${esc(p.id)}" data-morph="p-${esc(p.id)}"><span class="cz-jeton cz-jeton--s" style="--chip:${p.chip}">${esc(avatar(p.avatar))}</span><div class="cz-bar-text"><span class="cz-bar-name">${esc(p.name)}</span><span class="cz-bar-score"><b>${p.score}</b>${m.started ? `<i class="cz-dot${p.answered ? ' is-on' : ''}" title="${p.answered ? 'hat geantwortet' : 'noch keine Antwort'}"></i>` : ''}${p.gain > 0 ? (m.practice ? `<em class="is-practice">+${p.gain} (Probe)</em>` : `<em>+${p.gain}</em>`) : ''}</span></div></div>`).join('');
     const more = m.layout.more ? `<div class="cz-bar-item cz-bar-more"><span class="cz-jeton cz-jeton--s" style="--chip:#9c7a2c">+${m.layout.more}</span><span class="cz-bar-name">+${m.layout.more} weitere</span></div>` : '';
     return `<div class="cz-bar cz-bar--rows${m.layout.rows}" style="--cols:${m.layout.cols + (m.layout.more && m.layout.cols * m.layout.rows <= m.layout.shown ? 1 : 0)}">${items}${more}</div>`;
   }
@@ -241,7 +244,7 @@
   function streaks(state) {
     const Q = Quiz();
     const qs = Q?.allQuestions ? Q.allQuestions(state.quiz) : list(state?.quiz?.quiz?.rounds).flatMap(r => list(r.questions));
-    const scored = new Set(list(state?.scoredQuestionIds));
+    const scored = new Set(countedList(state)); // v65: ohne Probefragen
     const best = {}, cur = {};
     qs.filter(q => scored.has(q.id)).forEach(q => {
       list(state.players).forEach(p => {
@@ -265,7 +268,7 @@
     }
     if (out.length < max) {
       const counts = {};
-      list(state?.scoredQuestionIds).forEach(qid => Object.keys(state.answers?.[qid] || {}).forEach(pid => { if (names[pid]) counts[pid] = (counts[pid] || 0) + 1; }));
+      countedList(state).forEach(qid => Object.keys(state.answers?.[qid] || {}).forEach(pid => { if (names[pid]) counts[pid] = (counts[pid] || 0) + 1; }));
       const top = Math.max(0, ...Object.values(counts));
       if (top > 0) { const ids = Object.keys(counts).filter(id => counts[id] === top); out.push({ title: 'Stammgast', names: ids.slice(0, 2).map(id => names[id]), detail: `${top} ${top === 1 ? 'Antwort' : 'Antworten'} abgegeben` }); }
     }
@@ -297,20 +300,22 @@
 
   // ---------------------------------------------------------------- Handy-Ergebnis (Vorlage HandyErgebnis)
   function phoneResultModel(ctx) {
-    const { state, playerId, record, solution } = ctx || {};
+    const { state, playerId, record, solution, current } = ctx || {};
     const points = Math.round(num(record?.awardedPoints));
     const S = window.SylasphereStandings;
     const t = S && state ? S.phoneText(S.view(state), playerId) : null;
+    const practice = Boolean(Quiz()?.currentIsPractice?.(state, current?.question)); // v65: Probefrage – zählt nicht
     return {
-      verdict: !record ? 'Keine Antwort' : points > 0 ? 'Richtig' : 'Daneben', points, hasRecord: Boolean(record), solution: solution || '',
+      verdict: practice && record && points > 0 ? 'Richtig!' : !record ? 'Keine Antwort' : points > 0 ? 'Richtig' : 'Daneben', practice, points, hasRecord: Boolean(record), solution: solution || '',
       detail: record?.scoreDetail || '',
       place: t ? { place: t.place, gapText: t.gapText, moveText: t.moveText, moveClass: t.moveClass } : null
     };
   }
   function phoneResultHTML(ctx) {
     const m = phoneResultModel(ctx);
-    const gain = m.points > 0 ? `+${m.points}` : m.hasRecord ? '±0' : '–';
-    return `<div class="cz-result${m.points > 0 ? ' is-win' : ''}"><span class="cz-result-verdict">${esc(m.verdict)}</span><b class="cz-result-points">${gain}</b>${m.solution ? `<span class="cz-result-solution">Lösung · ${esc(m.solution)}</span>` : ''}${m.detail ? `<small>${esc(m.detail)}</small>` : ''}</div>${m.place ? `<div class="cz-place"><span>Dein Platz</span><strong>${esc(m.place.gapText)}</strong>${m.place.moveText ? `<em class="is-${m.place.moveClass}">${esc(m.place.moveText)}</em>` : ''}</div>` : ''}`;
+    const gain = m.practice && m.points > 0 ? `Du hättest +${m.points} bekommen` : m.points > 0 ? `+${m.points}` : m.hasRecord ? '±0' : '–';
+    const probe = m.practice ? `<span class="cz-result-practice">🧪 Probefrage – zählt nicht</span>` : '';
+    return `<div class="cz-result${m.points > 0 ? ' is-win' : ''}"><span class="cz-result-verdict">${esc(m.verdict)}</span><b class="cz-result-points${m.practice && m.points > 0 ? ' is-practice' : ''}">${gain}</b>${probe}${m.solution ? `<span class="cz-result-solution">Lösung · ${esc(m.solution)}</span>` : ''}${m.detail ? `<small>${esc(m.detail)}</small>` : ''}</div>${m.place ? `<div class="cz-place"><span>Dein Platz</span><strong>${esc(m.place.gapText)}</strong>${m.place.moveText ? `<em class="is-${m.place.moveClass}">${esc(m.place.moveText)}</em>` : ''}</div>` : ''}`;
   }
 
   // ---------------------------------------------------------------- Registrieren

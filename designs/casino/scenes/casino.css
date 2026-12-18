@@ -219,3 +219,8 @@ html[data-theme="casino"] .podium-name{white-space:normal;overflow:visible;text-
 .cz-rest-score{font-family:"Teko",sans-serif;font-size:30px;font-weight:500;color:#f2d488}
 .cz-rest-move{font-size:16px;font-weight:700}
 .cz-rest-move.is-up{color:#5fe39a}.cz-rest-move.is-down{color:#ff6b7a}
+/* v65: Probefrage – Hinweis wie ein Tischschild (Gold auf Filz) */
+html[data-theme="casino"] .practice-badge{border:2px solid var(--casino-gold,#d9b45a);background:linear-gradient(180deg,#0d3a28,#072319);color:#f2d488;border-radius:8px;font-family:"Cinzel",serif;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+html[data-theme="casino"] .practice-badge span{color:#d8e2db;font-family:"Geist",system-ui,sans-serif}
+html[data-theme="casino"] .practice-note{border:2px solid var(--casino-gold,#d9b45a);background:#0d3a28;color:#f2d488}
+html[data-theme="casino"] .practice-note span{color:#d8e2db}

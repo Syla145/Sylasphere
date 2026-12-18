@@ -299,6 +299,7 @@
     { const order = state.players.slice().sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0) || String(a.id).localeCompare(String(b.id))); els['player-topbar'].dataset.chip = String(Math.max(0, order.findIndex(p => p.id === playerId)) % 8); } // v48: feste Jeton-Farbe (Reihenfolge des Beitritts) für Designs wie Casino
     els['game-panel'].dataset.type = state.status === 'playing' ? (current.question?.type || '') : ''; // v49: Spielmodus für Design-Regeln (z. B. Casino-Buzzer)
     renderLeaderboard(); renderStatus(current); augmentShow(current); renderModeHelp(current); renderTimer(current);
+    { const note = document.getElementById('practice-note'); if (note) note.hidden = !(state.status === 'playing' && state.questionStartedAt && Quiz.isPractice(current?.question, state.quiz)); } // v65: Probefrage
     if (state.paused && state.status === 'playing') App.setText(els['game-status'], 'Pause'); // v33
     window.SylasphereSfx?.observe(state, { current, playerId }); // v27: Soundeffekte + Vibration
   }
@@ -589,7 +590,7 @@
       const designResult = window.SylasphereDesigns?.screen('phone-result', { state, current, playerId, record: answerRecord || null, solution: correct || '' }); // v48: Ergebnis-Karte des Designs (Casino „+100“ mit Platz)
       if (designResult) { const html = `<div data-design-result>${designResult.html}</div>${rateLine}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`; if (els['answer-feedback'].dataset.designHtml !== html || !els['answer-feedback'].querySelector('[data-design-result]')) { els['answer-feedback'].innerHTML = html; els['answer-feedback'].dataset.designHtml = html; } return; }
       delete els['answer-feedback'].dataset.designHtml;
-      els['answer-feedback'].innerHTML = `${rateLine}<div class="reveal-box"><span>${label}</span><strong>${App.escapeHTML(correct || '–')}</strong></div>${answerRecord ? `<div class="points-earned ${points > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${Math.round(points || 0)} P</strong><small>${App.escapeHTML(answerRecord.scoreDetail || '')}</small></div>` : '<div class="notice">Keine Antwort abgegeben.</div>'}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`;
+      els['answer-feedback'].innerHTML = `${rateLine}<div class="reveal-box"><span>${label}</span><strong>${App.escapeHTML(correct || '–')}</strong></div>${answerRecord ? pointsBox(points, answerRecord.scoreDetail) : '<div class="notice">Keine Antwort abgegeben.</div>'}${Renderers.answerEntriesHTML(questionResult?.entries, playerId)}`;
     }
   }
 
@@ -647,7 +648,15 @@
     }
     App.setText(els['game-status'], 'Auflösung');
     const points = answerRecord?.awardedPoints;
-    els['answer-feedback'].innerHTML = `<div class="reveal-box"><span>Ergebnis</span><strong>${App.escapeHTML(Quiz.correctAnswerText(q, questionResult) || '–')}</strong></div>${answerRecord ? `<div class="points-earned ${points > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${Math.round(points || 0)} P</strong><small>${App.escapeHTML(answerRecord.scoreDetail || '')}</small></div>` : ''}`;
+    els['answer-feedback'].innerHTML = `<div class="reveal-box"><span>Ergebnis</span><strong>${App.escapeHTML(Quiz.correctAnswerText(q, questionResult) || '–')}</strong></div>${answerRecord ? pointsBox(points, answerRecord.scoreDetail) : ''}`;
+  }
+
+  /** v65: Punkte-Karte am Handy – bei einer Probefrage „Richtig! Du hättest +100 bekommen“ */
+  function pointsBox(points, detail) {
+    const p = Math.round(Number(points) || 0);
+    const practice = Quiz.isPractice(engine?.getCurrent(state)?.question, state?.quiz);
+    if (practice) return `<div class="points-earned is-practice ${p > 0 ? 'is-positive' : ''}"><span>🧪 Probefrage – zählt nicht</span><strong>${p > 0 ? `Richtig! Du hättest +${p} bekommen` : 'Daneben – macht nichts, das war nur zum Üben.'}</strong><small>${App.escapeHTML(detail || '')}</small></div>`;
+    return `<div class="points-earned ${p > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${p} P</strong><small>${App.escapeHTML(detail || '')}</small></div>`;
   }
 
   function renderBuzzer(current, answerRecord, questionResult, resolved) {
@@ -663,7 +672,7 @@
       const points = answerRecord?.awardedPoints || 0;
       const winnerText = result.winnerId ? `${result.winnerName || 'Spieler'} gewinnt den Buzzer` : 'Keine Wertung';
       const solution = Quiz.correctAnswerText(current.question, result) || '–';
-      els['answer-feedback'].innerHTML = `<div class="reveal-box"><span>Buzzer-Ergebnis</span><strong>${App.escapeHTML(winnerText)}</strong></div><div class="reveal-box"><span>Lösung</span><strong>${App.escapeHTML(solution)}</strong></div>${answerRecord ? `<div class="points-earned ${points > 0 ? 'is-positive' : ''}"><span>Deine Punkte</span><strong>+${Math.round(points)} P</strong><small>${App.escapeHTML(answerRecord.scoreDetail || '')}</small></div>` : ''}`;
+      els['answer-feedback'].innerHTML = `<div class="reveal-box"><span>Buzzer-Ergebnis</span><strong>${App.escapeHTML(winnerText)}</strong></div><div class="reveal-box"><span>Lösung</span><strong>${App.escapeHTML(solution)}</strong></div>${answerRecord ? pointsBox(points, answerRecord.scoreDetail) : ''}`;
       return;
     }
 
@@ -763,9 +772,10 @@
     const current = engine?.getCurrent(state);
     const resolved = Boolean(current?.question && state.scoredQuestionIds?.includes(current.question.id));
     const gains = resolved ? (state.answers[current.question.id] || {}) : {};
+    const practice = resolved && Quiz.isPractice(current.question, state.quiz); // v65: Probefrage – „+100 (Probe)“
     App.renderRanking(els['leaderboard'], ranked.map((p, i) => {
       const gain = Number(gains[p.id]?.awardedPoints) || 0;
-      return `<div class="leader-row ${p.id === playerId ? 'is-me' : ''}" data-pid="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar small">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? `<em>+${Math.round(gain)}</em>` : ''}<b>${Math.round(p.score)} P</b></span></div>`;
+      return `<div class="leader-row ${p.id === playerId ? 'is-me' : ''}" data-pid="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar small">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? (practice ? `<em class="is-practice">+${Math.round(gain)} (Probe)</em>` : `<em>+${Math.round(gain)}</em>`) : ''}<b>${Math.round(p.score)} P</b></span></div>`;
     }).join(''));
   }
 

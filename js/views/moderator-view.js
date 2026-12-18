@@ -288,7 +288,7 @@
     els['quiz-summary'].innerHTML = `
       <div class="quiz-summary-head"><div><span class="eyebrow">${App.escapeHTML(source || 'Quiz')}</span><h2>${App.escapeHTML(q.title)}</h2><p>${App.escapeHTML(q.description)}</p></div><div class="stat-badge"><strong>${questionCount}</strong><span>Fragen</span></div></div>
       <div class="chip-row">${categories.map(c => { const t = Quiz.topic(c, q.categories); return `<span class="chip topic-chip" style="--cat-hue:${t.hue}">${t.icon} ${App.escapeHTML(c)}</span>`; }).join('')}</div>
-      <div class="microcopy">${q.rounds.length} Runde${q.rounds.length === 1 ? '' : 'n'} · ${validation.errors.length} Fehler · ${validation.warnings.length} Hinweise</div>`;
+      <div class="microcopy">${q.rounds.length} Runde${q.rounds.length === 1 ? '' : 'n'}${(() => { const n = Quiz.practiceIds(activeQuiz).size; return n ? ` · 🧪 ${n} Probefrage${n === 1 ? '' : 'n'} (zählt nicht)` : ''; })()} · ${validation.errors.length} Fehler · ${validation.warnings.length} Hinweise</div>`;
     // Design: Vorgabe aus dem Quiz, für diese Sitzung änderbar (wird an alle Geräte übertragen)
     window.SylasphereThemes?.applyQuiz(activeQuiz);
     const themeBox = document.getElementById('session-theme');
@@ -481,7 +481,7 @@
       undo: undoStack.length ? undoStack[undoStack.length - 1].label : '',
       q: q ? {
         id: q.id, no: questionGlobalIndex(state) + 1, total, round: current.round?.title || '', text: String(q.text || q.question || '').slice(0, 400),
-        mode: `${Quiz.TYPE_ICONS[q.type] || '•'} ${Quiz.TYPE_LABELS[q.type] || q.type}`, points: Quiz.pointsLabel(q), pts: Math.max(0, Math.round(Number(q.points) || 0)),
+        mode: `${Quiz.TYPE_ICONS[q.type] || '•'} ${Quiz.TYPE_LABELS[q.type] || q.type}${Quiz.isPractice(q, state.quiz) ? ' · 🧪 Probe' : ''}`, practice: Quiz.isPractice(q, state.quiz), points: Quiz.pointsLabel(q), pts: Math.max(0, Math.round(Number(q.points) || 0)),
         solution: solution.slice(0, 300), extra: extra.slice(0, 300),
         started: Boolean(state.questionStartedAt), open: Boolean(state.questionOpen), resolved, buzzer: q.type === 'buzzer',
         endsAt: state.questionEndsAt ? Number(state.questionEndsAt) + offset : null, duration: Number(q.timer) || 0,
@@ -596,7 +596,7 @@
       if (!record) return '<span class="mod-pstatus is-none">— keine Antwort</span>';
       if (/^Mitgeraten/.test(String(record.scoreDetail || ''))) return `<span class="mod-pstatus is-none">👀 mitgeraten ${/hätte gestimmt/.test(record.scoreDetail) ? '✓' : '✗'}</span>`; // v34
       const pts = Math.round(Number(record.awardedPoints) || 0);
-      return `<span class="mod-pstatus ${pts > 0 ? 'is-plus' : 'is-zero'}">${pts < 0 ? '−' : '+'}${Math.abs(pts)} P</span>`;
+      return `<span class="mod-pstatus ${pts > 0 ? 'is-plus' : 'is-zero'}">${pts < 0 ? '−' : '+'}${Math.abs(pts)} P${Quiz.isPractice(q, state.quiz) ? ' (Probe)' : ''}</span>`;
     }
     if (q.type === 'buzzer') return record ? '<span class="mod-pstatus is-done">⚡ gebuzzert</span>' : '';
     return record ? '<span class="mod-pstatus is-done">✓ geantwortet</span>' : '<span class="mod-pstatus is-wait">⏳ wartet</span>';
@@ -909,7 +909,7 @@
     if (!show) return;
     const board = boardActive() && state.show?.kind === 'board' ? state.show : null; // v34
     const onCell = board && board.current?.qid === current.question.id;
-    App.setText(els['mod-qbar-label'], board ? ShowUI().progressText(current.round, board) : `${current.round?.title || ''} · Frage ${index + 1} / ${total}`);
+    App.setText(els['mod-qbar-label'], board ? ShowUI().progressText(current.round, board) : `${current.round?.title || ''} · Frage ${index + 1} / ${total}${Quiz.isPractice(current.question, state.quiz) ? ' · 🧪 Probefrage – zählt nicht' : ''}`); // v65: Probefragen zählen im Zähler mit
     const answers = Object.keys(state.answers[current.question.id] || {}).length;
     const text = board && !onCell ? (board.phase === 'done' ? '✓ Alle Felder gespielt' : board.phase === 'shared' ? '👥 Restliche Felder für alle' : `🎯 ${nameOf(board.active)} wählt ein Feld`)
       : !state.questionStartedAt ? `${Quiz.topic(current.question.category).icon} ${current.question.category || 'Ohne Thema'} · ${Quiz.TYPE_LABELS[current.question.type] || ''}${onCell ? ` · Feld ${board.current.value}${board.current.double ? ' 💎' : ''}` : ''}`
@@ -943,7 +943,7 @@
     delete els['question-area'].dataset.standings;
     if (renderShowPanel(current)) return; // v34: Brett / Einsatz-Finale
     if (!state.questionStartedAt) {
-      els['question-area'].innerHTML = `<div class="round-intro moderator-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}${current.question.type === 'buzzer' ? ' · ohne Zeitlimit' : ` · ${current.question.timer || 0}s`}</p></div>`;
+      els['question-area'].innerHTML = `<div class="round-intro moderator-intro"><span class="eyebrow">${App.escapeHTML(current.round?.title || 'Nächste Runde')}</span><div class="round-intro-icon">${Quiz.topic(current.question.category).icon}</div><h2>${App.escapeHTML(current.question.category || 'Ohne Thema')}</h2><p>${Quiz.TYPE_ICONS[current.question.type] || '•'} ${Quiz.TYPE_LABELS[current.question.type] || current.question.type} · ${App.escapeHTML(Quiz.pointsLabel(current.question))}${current.question.type === 'buzzer' ? ' · ohne Zeitlimit' : ` · ${current.question.timer || 0}s`}</p>${Quiz.isPractice(current.question, state.quiz) ? '<p><span class="mod-practice">🧪 Probefrage – zählt nicht</span></p>' : ''}</div>`;
       els['answer-status'].innerHTML = `${modeNoticeHTML(current)}<div class="notice">Die Frage wird den Spielern erst beim Öffnen angezeigt.</div>${moderatorSolution(current.question, null, true)}`; return;
     }
 

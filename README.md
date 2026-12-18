@@ -40,7 +40,7 @@ Aktuelle Version: siehe `CHANGELOG.md`.
 | `profil.html` | Angemeldete | Stufe, XP, Statistik, Emotes, Bestenliste; für Moderatoren die schwersten Fragen |
 | `admin.html` | Admin | Moderator-Anfragen freischalten, Rechte entziehen, alte Räume aufräumen |
 | `fernbedienung.html` | Moderatoren | 📱 Fernbedienung am Handy (ab v57): Weiter, Frage öffnen/schließen, Auflösen, +30 Sek., Pause, Rückgängig, Soundboard, Antworten werten – nur mit demselben Moderator-Konto, Link/QR über „📱 Fernbedienung“ in der Moderator-Ansicht |
-| `probelauf.html` | Moderatoren | 🧪 Probelauf (ab v53): ein Quiz allein am Laptop testen – Moderator, Beamer-Vorschau und Handy auf einem Bildschirm, dazu 1–16 Bots. Nur lokal: kein Online-Raum, keine XP, keine Statistik. Start über „🧪 Probelauf“ an jeder Quiz-Karte oder im Editor |
+| `probelauf.html` | Moderatoren | 🧪 Probelauf (ab v53): ein Quiz allein am Laptop testen – Moderator, Beamer-Vorschau und Handy auf einem Bildschirm, dazu 1–16 Bots. Nur lokal: kein Online-Raum, keine XP, keine Statistik. Start über „🧪 Probelauf“ an jeder Quiz-Karte oder im Editor; „✕ Probelauf beenden“ (ab v65) verwirft den Testlauf und führt zurück zur Bibliothek |
 
 ## So läuft ein Quizabend
 
@@ -323,6 +323,8 @@ Seit v48 gibt es das erste Design mit eigenen Szenen: **Casino-Nacht** (♠) –
 **Gameday (ab v58, 🏈):** zweites Show-Design – Lobby als Spielfeld mit Endzonen und LED-Raumcode, „Kickoff“ als Runden-Intro („2. Quarter“), Halbzeit-Tabelle mit Podest und Ball-Bahnen, Siegerehrung mit Pokal und Konfetti, Handy mit Helm-Antworten A–D und „TOUCHDOWN +100“. Eigene Soundboard-Klänge (Schiri-Pfiff, Jubel, Air-Horn …). Seit v59 haben auch Multiple Choice, Bild-/Audio-Quiz, Dilemma, Wahr/Falsch, Publikums-Duell, Buzzer („SNAP!“), Schätzfrage (Yard-Skala), Wavelength, Zeitduell und Fight-List eigene Gameday-Szenen; seit v60 auch alle übrigen Spielmodi, das Themen-Brett (LED-Tafel) und das Einsatz-Finale „Hail Mary“.
 
 **Winterzauber (ab v64, 🎄):** drittes Show-Design – gemütliche Kaminstube mit Tannengirlande, Sockelleiste mit Kirchenmaus (sitzt in jeder Szene woanders – „Finde die Maus“) und leisem Schneefall. Lobby am Kamin mit einem Strumpf pro Spieler, Adventstürchen als Runden-Intro, Zwischenstand „Wer hat die meisten Geschenke?“, Siegerehrung mit goldenem Stern und Geschenke-Podest, Handy mit Christbaumkugeln A–D und „VOLLTREFFER +100“. Eigene Soundboard-Klänge (Schlittenglöckchen, Kaminknistern, „Ho-ho“, Glockenschlag, Spieluhr). Die Spielmodus-Szenen folgen in den nächsten Paketen.
+
+**Probefrage (ab v65):** Im Editor kann jede Frage (außer im Themen-Brett und beim Einsatz-Finale) mit „🧪 Probefrage – zählt nicht“ markiert werden. Sie läuft ganz normal und zeigt die Wertung („+100 (Probe)“, am Handy „Richtig! Du hättest +100 bekommen“), aber niemand bekommt Punkte, XP oder Statistik. Beamer und Handy zeigen gut sichtbar „PROBEFRAGE – zählt nicht“.
 
 **Feste Show-Designs (ab v54):** Designs mit eigenen Szenen (Casino-Nacht, künftig z. B. NFL, Weihnachten, Silvester, TV-Show, Krimi) sind *fest*: Läuft ein Quiz damit, sehen alle Geräte genau dieses Design. Ein eigenes Design aus ⚙️ und `?theme=…` werden dann ignoriert (die eigene Wahl gilt wieder bei Quizzen ohne festes Design); in ⚙️ ist die Auswahl ausgegraut mit Hinweis. Animationen reduzieren, Ton und Vibration bleiben einstellbar. Ausnahmen: Editor-Vorschau und Probelauf.
 

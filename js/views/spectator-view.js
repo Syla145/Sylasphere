@@ -108,6 +108,8 @@
     if (showState.finalHidden) els['beamer-side'].hidden = true; // Finale: Rangliste erst nach der Auflösung
     const standingsUp = state.status === 'playing' && Boolean(window.SylasphereStandings?.roundInfo(state).shown); // v45
     if (standingsUp) { App.setText(els['spectator-status'], 'Zwischenstand'); els['beamer-top'].hidden = true; els['beamer-side'].hidden = true; els['spectator-live'].dataset.phase = 'standings'; }
+    // v65: Probefrage – gut sichtbarer Hinweis im Kopfbereich (Aussehen kommt aus dem Design)
+    { const badge = document.getElementById('beamer-practice'); if (badge) { const on = playing && !standingsUp && Quiz.isPractice(current.question, state.quiz); badge.hidden = !on; els['spectator-live'].classList.toggle('is-practice', on); } }
     renderQuestion(current); renderLeaderboard(); renderTimer(); renderPause(); renderModeCard(current);
     scheduleFit();
     window.SylasphereSfx?.observe(state, { current }); // v27
@@ -379,9 +381,10 @@
     delete els['spectator-leaderboard'].dataset.screen;
     const resolved = Boolean(current?.question && state.scoredQuestionIds?.includes(current.question.id));
     const gains = resolved ? (state.answers[current.question.id] || {}) : {};
+    const practice = resolved && Quiz.isPractice(current.question, state.quiz); // v65: Probefrage – „+100 (Probe)“
     App.renderRanking(els['spectator-leaderboard'], ranked.map((p, i) => {
       const gain = Number(gains[p.id]?.awardedPoints) || 0;
-      return `<div class="leader-row presenter-row" data-pid="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? `<em>+${Math.round(gain)}</em>` : ''}<b>${Math.round(p.score)} P</b></span></div>`;
+      return `<div class="leader-row presenter-row" data-pid="${App.escapeHTML(p.id)}" data-morph="p-${App.escapeHTML(p.id)}" data-rank="${i + 1}"><span>${p.place}</span><span class="avatar">${App.escapeHTML(App.avatar(p.avatar))}</span><strong>${App.escapeHTML(p.name)}${window.SylasphereProgress?.badge(p) || ''}</strong><span class="leader-score">${gain > 0 ? (practice ? `<em class="is-practice">+${Math.round(gain)} (Probe)</em>` : `<em>+${Math.round(gain)}</em>`) : ''}<b>${Math.round(p.score)} P</b></span></div>`;
     }).join(''));
   }
 

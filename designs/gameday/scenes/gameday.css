@@ -263,3 +263,10 @@ html[data-motion="reduced"][data-theme="gameday"] body.is-staged #spectator-live
 #session-design[data-design="gameday"]{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;border:0;background:#1d5a33;color:#ffd166;font-size:12px;font-weight:600}
 html[data-brand] .theme-transition--gameday{display:none}
 html[data-theme="gameday"] .podium-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* v65: Probefrage – gelbe Flagge („zählt nicht“) */
+html[data-theme="gameday"] .practice-badge{border:0;border-radius:4px;background:var(--gd-flag,#ffd400);color:#111;font-family:"Teko",sans-serif;font-weight:600;letter-spacing:.06em;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+html[data-theme="gameday"] body.is-staged .beamer-top .practice-badge{font-size:34px;padding:.15em .8em}
+html[data-theme="gameday"] .practice-badge::before{content:"🚩"}
+html[data-theme="gameday"] .practice-badge span{color:#222}
+html[data-theme="gameday"] .practice-note{border:0;border-radius:6px;background:var(--gd-flag,#ffd400);color:#111}
+html[data-theme="gameday"] .practice-note span{color:#222}
