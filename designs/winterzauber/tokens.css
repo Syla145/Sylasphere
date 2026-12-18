@@ -1,0 +1,78 @@
+/* =====================================================================
+   Winterzauber (v64) – Tokens aus design/vorlagen/winterzauber/tokens-winterzauber.json (per Skript erzeugt).
+   Gilt unter html[data-theme="winterzauber"] bzw. .winterzauber-scope.
+   ===================================================================== */
+@font-face{font-family:"Fraunces";src:url("../../assets/fonts/fraunces-variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("../../assets/fonts/fraunces-italic-variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Geist";src:url("../../assets/fonts/geist-variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+html[data-theme="winterzauber"],.winterzauber-scope{
+  --wz-room:#170d0a;
+  --wz-wall:#2b1813;
+  --wz-wall-plank:#311c16;
+  --wz-wood:#5b3621;
+  --wz-wood-dark:#3a2016;
+  --wz-wood-light:#8a5a36;
+  --wz-panel:#21120d;
+  --wz-panel-line:#4d2f22;
+  --wz-control-border:#a07a5a;
+  --wz-ink:#fdf4e3;
+  --wz-ink-muted:#dcc6a8;
+  --wz-gold:#f4b942;
+  --wz-gold-bright:#ffd98a;
+  --wz-gold-deep:#a8701a;
+  --wz-on-gold:#2b1700;
+  --wz-ember:#ff7b2c;
+  --wz-pine:#1e4a37;
+  --wz-pine-light:#2d6a4f;
+  --wz-berry:#b8323a;
+  --wz-snow:#f3f7fa;
+  --wz-kugel-a:#c8303c;
+  --wz-kugel-b:#1f7a55;
+  --wz-kugel-c:#e2a72e;
+  --wz-kugel-d:#3c68c9;
+  --wz-wool-1:#c8303c;
+  --wz-wool-2:#1f7a55;
+  --wz-wool-3:#3c68c9;
+  --wz-wool-4:#8b4fc4;
+  --wz-wool-5:#b8561c;
+  --wz-success:#86e3a8;
+  --wz-danger:#ff8f80;
+  --wz-font-display:"Fraunces", Georgia, serif;
+  --wz-font-numbers:"Fraunces", Georgia, serif;
+  --wz-font-sans:"Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --wz-soft:"SOFT" 100,"opsz" 144;
+  --wz-type-title:650 80px/88px "Fraunces", Georgia, serif;
+  --wz-type-label:650 26px/32px "Fraunces", Georgia, serif;
+  --wz-type-script:500 34px/40px "Fraunces", Georgia, serif;
+  --wz-type-candle:700 140px/130px "Fraunces", Georgia, serif;
+  --wz-type-score:650 48px/46px "Fraunces", Georgia, serif;
+  --wz-type-question:750 56px/66px "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --wz-type-answer:700 34px/40px "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --wz-type-body:450 17px/26px "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --wz-type-small:650 13px/18px "Geist", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --wz-space-1:4px;
+  --wz-space-2:8px;
+  --wz-space-3:12px;
+  --wz-space-4:16px;
+  --wz-space-5:24px;
+  --wz-space-6:32px;
+  --wz-space-7:48px;
+  --wz-space-8:64px;
+  --wz-space-9:96px;
+  --wz-radius-tile:20px;
+  --wz-radius-sign:14px;
+  --wz-radius-pill:999px;
+  --wz-shadow-tile:0 2px 0 rgba(0,0,0,0.3), 0 14px 30px rgba(0,0,0,0.5);
+  --wz-shadow-lift:0 6px 0 rgba(0,0,0,0.25), 0 26px 50px rgba(0,0,0,0.55);
+  --wz-glow-gold:0 0 0 3px #f4b942, 0 0 40px rgba(255,217,138,0.5);
+  --wz-glow-candle:0 0 18px rgba(244,185,66,0.55);
+  --wz-glow-ember:0 0 160px 60px rgba(255,123,44,0.22);
+  --wz-duration-fast:160ms;
+  --wz-duration-base:320ms;
+  --wz-duration-door:900ms;
+  --wz-duration-swing:1400ms;
+  --wz-duration-scene:900ms;
+  --wz-ease-out:cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wz-ease-swing:cubic-bezier(0.35, 1.6, 0.5, 1);
+  --wz-ease-door:cubic-bezier(0.6, 0, 0.2, 1);
+}

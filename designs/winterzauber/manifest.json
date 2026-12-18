@@ -1,0 +1,29 @@
+{
+  "id": "winterzauber",
+  "name": "Winterzauber",
+  "stufe": "premium",
+  "fest": true,
+  "fonts": [
+    "Fraunces",
+    "Geist"
+  ],
+  "sounds": "",
+  "soundboard": {
+    "trommel": "schlittenglocken",
+    "spannung": "kaminknistern",
+    "lachen": "hoho",
+    "richtig": "glockenschlag",
+    "fanfare": "spieluhr"
+  },
+  "tokens": "designs/winterzauber/tokens.css",
+  "kulisse": "designs/winterzauber/kulisse.css",
+  "scenes": {
+    "bildschirme": "scenes/winterzauber.js"
+  },
+  "ready": true,
+  "vorlage": "design/vorlagen/winterzauber (Bilder, HTML, tokens-winterzauber.json, beispiel/ für Paket 3)",
+  "hinweis": "Paket 1 (v64): Kaminstube mit Girlande, Sockelleiste + Kirchenmaus, leiser Schneefall; Bildschirme Lobby, Runden-Intro (Adventstürchen), Spielerleiste, Zwischenstand, Siegerehrung, Handy-Ergebnis. Spielmodus-Szenen folgen in Paket 2 und 3.",
+  "styles": [
+    "designs/winterzauber/scenes/winterzauber.css"
+  ]
+}

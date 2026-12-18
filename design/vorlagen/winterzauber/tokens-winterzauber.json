@@ -1,0 +1,437 @@
+{
+ "name": "Winterzauber",
+ "version": 1,
+ "color": {
+  "themes": [
+   {
+    "id": "winterzauber",
+    "name": "Winterzauber – Kaminstube"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "room",
+    "value": "#170d0a",
+    "usage": "Dunkle Stube: Seitenhintergrund, Vignette."
+   },
+   {
+    "name": "wall",
+    "value": "#2b1813",
+    "usage": "Holzvertäfelung der Wand (Bühne)."
+   },
+   {
+    "name": "wall-plank",
+    "value": "#311c16",
+    "usage": "Zweite Holzbohle im Wechsel mit wall."
+   },
+   {
+    "name": "wood",
+    "value": "#5b3621",
+    "usage": "Holz: Schilder, Kaminsims, Rahmen."
+   },
+   {
+    "name": "wood-dark",
+    "value": "#3a2016",
+    "usage": "Holz im Schatten, Kanten."
+   },
+   {
+    "name": "wood-light",
+    "value": "#8a5a36",
+    "usage": "Holz-Glanzlicht."
+   },
+   {
+    "name": "panel",
+    "value": "#21120d",
+    "usage": "Kacheln und Infokästen (dunkles Nussholz). ink, ink-muted, gold sind darauf lesbar."
+   },
+   {
+    "name": "panel-line",
+    "value": "#4d2f22",
+    "usage": "Rahmen und Trennlinien auf panel."
+   },
+   {
+    "name": "control-border",
+    "value": "#a07a5a",
+    "usage": "Ränder von Eingabefeldern auf panel (3:1)."
+   },
+   {
+    "name": "ink",
+    "value": "#fdf4e3",
+    "usage": "Text (Cremeweiß) auf room, wall, panel, wood."
+   },
+   {
+    "name": "ink-muted",
+    "value": "#dcc6a8",
+    "usage": "Nebentext auf panel und room (≥ 7:1)."
+   },
+   {
+    "name": "gold",
+    "value": "#f4b942",
+    "usage": "Kerzengold: Punkte, Timer, Raumcode, Hauptaktion. Text darauf: on-gold."
+   },
+   {
+    "name": "gold-bright",
+    "value": "#ffd98a",
+    "usage": "Glanzlicht, Hover, Gewinner-Zahl."
+   },
+   {
+    "name": "gold-deep",
+    "value": "#a8701a",
+    "usage": "Gold im Schatten: gedrückter Knopf, Ränder."
+   },
+   {
+    "name": "on-gold",
+    "value": "#2b1700",
+    "usage": "Text und Symbole auf gold."
+   },
+   {
+    "name": "ember",
+    "value": "#ff7b2c",
+    "usage": "Kaminglut (nur als Glow/Schein, nie Fläche für Text)."
+   },
+   {
+    "name": "pine",
+    "value": "#1e4a37",
+    "usage": "Tannengrün: Girlanden, Kranz, Felder."
+   },
+   {
+    "name": "pine-light",
+    "value": "#2d6a4f",
+    "usage": "Tannengrün hell, zweite Bahn."
+   },
+   {
+    "name": "berry",
+    "value": "#b8323a",
+    "usage": "Beerenrot: Schleifen, „falsch“-Seite."
+   },
+   {
+    "name": "snow",
+    "value": "#f3f7fa",
+    "usage": "Schnee und Sterne (Deko)."
+   },
+   {
+    "name": "kugel-a",
+    "value": "#c8303c",
+    "usage": "Kugel A (Rot). Buchstabe auf Cremekreis in kugel-a."
+   },
+   {
+    "name": "kugel-b",
+    "value": "#1f7a55",
+    "usage": "Kugel B (Tannengrün)."
+   },
+   {
+    "name": "kugel-c",
+    "value": "#e2a72e",
+    "usage": "Kugel C (Gold). Buchstabe on-gold."
+   },
+   {
+    "name": "kugel-d",
+    "value": "#3c68c9",
+    "usage": "Kugel D (Blau)."
+   },
+   {
+    "name": "wool-1",
+    "value": "#c8303c",
+    "usage": "Spielerfarbe 1, 6, 11 … (Plätzchen-Avatar)."
+   },
+   {
+    "name": "wool-2",
+    "value": "#1f7a55",
+    "usage": "Spielerfarbe 2, 7, 12 …"
+   },
+   {
+    "name": "wool-3",
+    "value": "#3c68c9",
+    "usage": "Spielerfarbe 3, 8 …"
+   },
+   {
+    "name": "wool-4",
+    "value": "#8b4fc4",
+    "usage": "Spielerfarbe 4, 9 …"
+   },
+   {
+    "name": "wool-5",
+    "value": "#b8561c",
+    "usage": "Spielerfarbe 5, 10 …"
+   },
+   {
+    "name": "success",
+    "value": "#86e3a8",
+    "usage": "Richtig auf panel und wall."
+   },
+   {
+    "name": "danger",
+    "value": "#ff8f80",
+    "usage": "Falsch, Fehler auf panel und wall."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Fraunces",
+    "file": "fonts/Fraunces-Variable.woff2",
+    "weight": "100 900"
+   },
+   {
+    "family": "Fraunces",
+    "file": "fonts/Fraunces-Variable-Italic.woff2",
+    "weight": "100 900",
+    "style": "italic"
+   },
+   {
+    "family": "Geist",
+    "file": "fonts/Geist-Variable.woff2",
+    "weight": "100 900"
+   }
+  ],
+  "families": {
+   "display": "\"Fraunces\", Georgia, serif",
+   "numbers": "\"Fraunces\", Georgia, serif",
+   "sans": "\"Geist\", -apple-system, \"Segoe UI\", system-ui, sans-serif"
+  },
+  "groups": [
+   {
+    "name": "Stube",
+    "family": "display",
+    "styles": [
+     {
+      "name": "wz-title",
+      "fontSize": "80px",
+      "lineHeight": "88px",
+      "fontWeight": 650,
+      "letterSpacing": "0.01em",
+      "usage": "Runden-Intro, Siegerehrung (Beamer). Fraunces weich (SOFT 100, opsz 144).",
+      "sample": "Türchen 2"
+     },
+     {
+      "name": "wz-label",
+      "fontSize": "26px",
+      "lineHeight": "32px",
+      "fontWeight": 650,
+      "letterSpacing": "0.14em",
+      "usage": "Schild-Beschriftungen, Rundenzeile in Großbuchstaben (kleinste Beamer-Schrift).",
+      "sample": "FRAGE 4 / 12"
+     },
+     {
+      "name": "wz-script",
+      "fontSize": "34px",
+      "lineHeight": "40px",
+      "fontWeight": 500,
+      "usage": "Kursive Zierzeile (Fraunces Italic): Untertitel, „Frohe Runde!“.",
+      "sample": "Musik & Klänge"
+     }
+    ]
+   },
+   {
+    "name": "Zahlen",
+    "family": "numbers",
+    "styles": [
+     {
+      "name": "candle",
+      "fontSize": "140px",
+      "lineHeight": "130px",
+      "fontWeight": 700,
+      "letterSpacing": "0.04em",
+      "usage": "Große Kerzengold-Ziffern: Raumcode, Endstand.",
+      "sample": "YP5323"
+     },
+     {
+      "name": "score",
+      "fontSize": "48px",
+      "lineHeight": "46px",
+      "fontWeight": 650,
+      "usage": "Punkte und Timer auf dem Beamer (tabellarische Ziffern).",
+      "sample": "12 450"
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "wz-question",
+      "fontSize": "56px",
+      "lineHeight": "66px",
+      "fontWeight": 750,
+      "letterSpacing": "-0.01em",
+      "usage": "Frage auf dem Beamer (Geist).",
+      "sample": "Wie viele Türchen hat ein Adventskalender?"
+     },
+     {
+      "name": "answer",
+      "fontSize": "34px",
+      "lineHeight": "40px",
+      "fontWeight": 700,
+      "usage": "Antworttext unter der Kugel (Beamer).",
+      "sample": "Finnland"
+     },
+     {
+      "name": "body",
+      "fontSize": "17px",
+      "lineHeight": "26px",
+      "fontWeight": 450,
+      "usage": "Fließtext am Handy.",
+      "sample": "Tippe auf deine Kugel."
+     },
+     {
+      "name": "small",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 650,
+      "letterSpacing": "0.05em",
+      "usage": "Beschriftungen am Handy.",
+      "sample": "DU BIST AUF PLATZ 2"
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Haarabstand."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Eng."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Felder innen."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Handy-Rand."
+   },
+   {
+    "name": "space-5",
+    "value": "24px",
+    "usage": "Karten innen."
+   },
+   {
+    "name": "space-6",
+    "value": "32px",
+    "usage": "Abstand zwischen Kugeln (Beamer)."
+   },
+   {
+    "name": "space-7",
+    "value": "48px",
+    "usage": "Szenen-Ränder."
+   },
+   {
+    "name": "space-8",
+    "value": "64px",
+    "usage": "Große Abstände."
+   },
+   {
+    "name": "space-9",
+    "value": "96px",
+    "usage": "Bühnenränder auf dem Beamer."
+   }
+  ]
+ },
+ "radius": {
+  "tokens": [
+   {
+    "name": "radius-tile",
+    "value": "20px",
+    "usage": "Antwort-Kacheln, Karten (weich, gemütlich)."
+   },
+   {
+    "name": "radius-sign",
+    "value": "14px",
+    "usage": "Holzschilder."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Knöpfe, Plätzchen."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-tile",
+    "value": "0 2px 0 rgba(0,0,0,0.3), 0 14px 30px rgba(0,0,0,0.5)",
+    "usage": "Kachel in der Stube."
+   },
+   {
+    "name": "shadow-lift",
+    "value": "0 6px 0 rgba(0,0,0,0.25), 0 26px 50px rgba(0,0,0,0.55)",
+    "usage": "Gewählte/aufgelöste Antwort (angehoben)."
+   },
+   {
+    "name": "glow-gold",
+    "value": "0 0 0 3px #f4b942, 0 0 40px rgba(255,217,138,0.5)",
+    "usage": "Richtige Antwort, Gewinner."
+   },
+   {
+    "name": "glow-candle",
+    "value": "0 0 18px rgba(244,185,66,0.55)",
+    "usage": "Kerzengold-Ziffern (als text-shadow)."
+   },
+   {
+    "name": "glow-ember",
+    "value": "0 0 160px 60px rgba(255,123,44,0.22)",
+    "usage": "Kaminschein unten in der Bühne."
+   }
+  ]
+ },
+ "duration": {
+  "note": "Wie Marke Sylasphere; Winterzauber nutzt Szenenzeit für Türchen und Schneefall.",
+  "tokens": [
+   {
+    "name": "duration-fast",
+    "value": "160ms",
+    "usage": "Kugel antippen, Knopf."
+   },
+   {
+    "name": "duration-base",
+    "value": "320ms",
+    "usage": "Kachel anheben, Kugel schwingt."
+   },
+   {
+    "name": "duration-door",
+    "value": "900ms",
+    "usage": "Türchen öffnet sich (Runden-Intro, nur Beamer)."
+   },
+   {
+    "name": "duration-swing",
+    "value": "1400ms",
+    "usage": "Kugel pendelt nach dem Einloggen aus."
+   },
+   {
+    "name": "duration-scene",
+    "value": "900ms",
+    "usage": "Szenenwechsel auf dem Beamer."
+   }
+  ]
+ },
+ "easing": {
+  "tokens": [
+   {
+    "name": "ease-out",
+    "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "usage": "Standard."
+   },
+   {
+    "name": "ease-swing",
+    "value": "cubic-bezier(0.35, 1.6, 0.5, 1)",
+    "usage": "Kugel pendelt ein."
+   },
+   {
+    "name": "ease-door",
+    "value": "cubic-bezier(0.6, 0, 0.2, 1)",
+    "usage": "Türchen schwingt auf."
+   }
+  ]
+ }
+}

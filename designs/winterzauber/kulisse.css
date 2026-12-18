@@ -1,0 +1,35 @@
+/* Winterzauber – gemeinsame Kulisse (v64): Kaminstube aus Holzbohlen (#2b1813/#311c16), Kaminglut als Schein von unten,
+   warmes Licht von oben (Vorlage Main/RundenIntro). Als Hintergrund der Beamer-Bühne bzw. <div class="winterzauber-kulisse">. */
+.winterzauber-kulisse,html[data-theme="winterzauber"] body.is-staged .beamer-stage{background:
+  radial-gradient(ellipse 60% 38% at 50% 112%,rgba(255,123,44,.38),transparent 70%),
+  radial-gradient(ellipse 80% 50% at 50% -10%,rgba(255,217,138,.10),transparent 70%),
+  linear-gradient(180deg,rgba(23,13,10,.55) 0,transparent 260px),
+  repeating-linear-gradient(90deg,#2b1813 0 160px,#311c16 160px 320px);color:#fdf4e3;font-family:"Geist",system-ui,sans-serif}
+.winterzauber-kulisse{position:absolute;inset:0}
+
+/* ---------- Deko-Schicht (README „Deko & Easter Eggs“) ----------
+   Eigene Ebene ganz hinten in der Beamer-Bühne (designs/winterzauber/scenes/winterzauber.js → mountDeco):
+   Tannengirlande oben, Sockelleiste mit Kirchenmaus unten, leiser Schneefall. Alles aria-hidden, keine Klickziele,
+   liegt UNTER allen Inhalten (Text, Namen, Spielerleiste) – kann nichts verdecken. Moderator: keine Deko. */
+.wz-deco{display:none}
+html[data-theme="winterzauber"] body.is-staged .wz-deco{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html[data-theme="winterzauber"] body.is-staged .beamer-stage>main{position:relative;z-index:1}
+.wz-garland{position:absolute;left:0;top:0;display:block}
+.wz-garland .wz-bulb{animation:wz-twinkle 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
+@keyframes wz-twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+.wz-sockel{position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(180deg,#5b3621,#3a2016);box-shadow:0 -3px 0 #8a5a36}
+.wz-hole{position:absolute;bottom:18px;width:28px;height:22px;border-radius:14px 14px 0 0;background:#0e0705}
+.wz-mouse{position:absolute;bottom:12px;display:block}
+.wz-mouse.is-flip svg{transform:scaleX(-1)}
+.wz-snow{position:absolute;inset:0}
+.wz-snow i{position:absolute;top:-12px;border-radius:50%;background:#f3f7fa;animation:wz-fall var(--t,18s) linear infinite;animation-delay:var(--d,0s)}
+@keyframes wz-fall{from{transform:translate(0,0)}to{transform:translate(var(--x,30px),1110px)}}
+/* Handy: sparsamer Schnee als Hintergrund-Deko (js/themes/winterzauber.js → decor „snow“) */
+.theme-deco--snow{position:absolute;inset:-40px 0 0;background:
+  radial-gradient(circle,rgba(243,247,250,.22) 0 2px,transparent 3px) 0 0/97px 131px,
+  radial-gradient(circle,rgba(243,247,250,.14) 0 1.5px,transparent 2.5px) 40px 60px/71px 89px;
+  animation:wz-phone-snow 22s linear infinite}
+@keyframes wz-phone-snow{from{background-position:0 0,40px 60px}to{background-position:30px 524px,10px 416px}}
+/* Ruhige Variante: kein Schneefall, keine Bewegung */
+html[data-motion="reduced"] .wz-snow,html[data-motion="reduced"] .theme-deco--snow{display:none}
+html[data-motion="reduced"] .wz-garland .wz-bulb{animation:none}

@@ -204,6 +204,38 @@
       notes.forEach(([f, at, d]) => { tone(c, { f, at, d, type: 'sawtooth', v: 0.15, attack: 0.02 }); tone(c, { f: f * 1.5, at, d, type: 'square', v: 0.04, attack: 0.02 }); });
       [0, 0.42, 0.96].forEach(at => tone(c, { f: 85, at, d: 0.25, type: 'sine', v: 0.5, to: 50 }));
       hit(c, { at: 0.96, d: 1.2, v: 0.25, type: 'highpass', f: 5000, q: 0.4 });
+    },
+    // v64 Winterzauber: Schlittenglöckchen – helle, verstimmte Glöckchen im Galopp-Rhythmus, lauter werdend (~2 s)
+    schlittenglocken: c => {
+      for (let i = 0; i < 24; i++) {
+        const at = i * 0.085 + (i % 2 ? 0.02 : 0); const v = 0.05 + (i / 24) * 0.12;
+        [2637, 3136, 3520].forEach((f, k) => tone(c, { f: f * rand(0.99, 1.01), at: at + k * 0.006, d: 0.18, type: 'sine', v: v * (k ? 0.5 : 1), attack: 0.002 }));
+        hit(c, { at, d: 0.05, v: v * 1.6, type: 'highpass', f: 6000, q: 0.6 });
+      }
+      [2093, 2637, 3136].forEach(f => tone(c, { f, at: 2.05, d: 1.1, type: 'sine', v: 0.14, attack: 0.003, release: 1 }));
+    },
+    // v64 Winterzauber: Kaminknistern – tiefes Feuerrauschen mit unregelmäßigen Knackern (~3 s)
+    kaminknistern: c => {
+      hit(c, { at: 0, d: 3, v: 0.16, type: 'lowpass', f: 500, q: 0.5, decay: 'lin' });
+      let at = 0.05;
+      while (at < 2.9) { hit(c, { at, d: rand(0.01, 0.03), v: rand(0.5, 1.2), type: 'bandpass', f: rand(1800, 5200), q: rand(3, 9) }); at += Math.pow(Math.random(), 2) * 0.35 + 0.02; }
+    },
+    // v64 Winterzauber: „Ho-ho“ – zwei tiefe, weiche Akkordstöße (ohne Stimme)
+    hoho: c => {
+      [[0, 0.32], [0.42, 0.6]].forEach(([at, d]) => [98, 123.5, 147, 196].forEach((f, k) => tone(c, { f, at, d, type: k ? 'triangle' : 'sawtooth', v: k ? 0.16 : 0.08, attack: 0.03, release: 0.15, to: f * 0.97 })));
+    },
+    // v64 Winterzauber: Glockenschlag – große Kirchenglocke mit langem Nachklang
+    glockenschlag: c => {
+      [[392, 0.4], [784, 0.18], [1083, 0.12], [1568, 0.07], [196, 0.22]].forEach(([f, v]) => tone(c, { f, d: 3, type: 'sine', v, attack: 0.004, release: 2.9 }));
+      hit(c, { d: 0.08, v: 0.25, type: 'bandpass', f: 1200, q: 2 });
+    },
+    // v64 Winterzauber: Spieluhr-Fanfare – eigene, helle Tonfolge (keine Melodie eines bekannten Liedes)
+    spieluhr: c => {
+      [[784, 0], [988, 0.16], [1175, 0.32], [1568, 0.48], [1318, 0.72], [1175, 0.88], [1568, 1.04], [1976, 1.3]].forEach(([f, at], i) => {
+        tone(c, { f, at, d: i === 7 ? 1.3 : 0.5, type: 'triangle', v: 0.2, attack: 0.003, release: i === 7 ? 1.25 : 0.45 });
+        tone(c, { f: f * 2, at, d: 0.3, type: 'sine', v: 0.06, attack: 0.003 });
+      });
+      [392, 494, 587].forEach(f => tone(c, { f, at: 1.3, d: 1.3, type: 'sine', v: 0.08, attack: 0.01, release: 1.2 }));
     }
   };
 

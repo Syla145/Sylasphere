@@ -60,3 +60,12 @@ Wirkung: Läuft ein Quiz mit festem Design, gilt es auf **allen** Geräten (Spie
 - Pro Spielmodus Frage + Auflösung fotografieren (Beamer + Handy), beim Buzzer vorher `#trial-pause` (Bots pausieren), sonst ist ein Bot schneller; Themen-Brett: am Handy Feld wählen (`button.show-cell[data-qid]` → `[data-pick-send]`), Einsätze (`[data-stake-send]`, `[data-wager-send]`).
 - Prüfen: Beamer scrollt nie, Handy nicht breiter als 360 px, keine JS-Fehler, `data-scene` beginnt mit `<id>:`.
 - Zufallsabhängige Node-Tests (Bots) deterministisch formulieren (z. B. „jede Antwort wurde gewertet“ statt „jemand hat Punkte“).
+
+## Gelernt bei Winterzauber (v64)
+- **Deko als eigene Schicht statt in jeder Szene:** Girlande, Sockelleiste, Maus, Schnee in einem `<div class="<präfix>-deco" aria-hidden>` als erstes Kind von `#beamer-stage` (`mountDeco()` im Szenen-Skript, MutationObserver auf `data-theme`, `data-screen`, `data-phase`), `z-index:0` + `.beamer-stage>main{position:relative;z-index:1}` → Deko liegt immer HINTER Text und Namen. Moderator/Handy haben kein `#beamer-stage` → automatisch ohne diese Deko. Handy-Deko über `decor: ['…']` in `js/themes/<id>.js` (`.theme-deco--…`).
+- **Girlande/Deko oben vs. Kopfzeile:** Hängende Teile reichen bis ~60 px. Kopfzeile der Fragen (`.beamer-top`) erst ab ~70 px beginnen lassen, sonst steht eine Kugel im Text.
+- **Platzhalter pro Spieler (Strümpfe, Plätze):** mit langen Namen (3 Zeilen) und 16/30 Spielern im Browser messen (Name nie auf Leiste/Kamin/anderen Namen). Mehrere Reihen brauchen feste Zeilenhöhen; Deko (Kamin) bei vielen Gästen kleiner.
+- **Runden-Intro mit Neu-Karte:** Karte schmaler (`width:min(1040px,100%)`), damit sie nicht unter Zahnrad + Code-Schild oben rechts reicht; seitliche Deko (Baum, Kerzen) an den Rand (96 px), weil unten die Spielerleiste Platz braucht.
+- **Schrift aus Google Fonts (OFL):** `raw.githubusercontent.com/google/fonts/main/ofl/<name>/…` laden, mit fontTools auf Latein reduzieren (`flavor='woff2'`, Achsen bleiben erhalten), `OFL.txt` als `LICENSE-<name>.txt`.
+- **Multiple Choice speichert automatisch** (kein Abschicken-Knopf) – ein Knopftext wie „Kugel A einhängen“ wirkt nur bei Modi mit Abschicken; der Gold-Hauptknopf ist trotzdem überall gleich gestaltet.
+

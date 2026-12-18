@@ -1,5 +1,16 @@
 # Sylasphere – Changelog
 
+## v64 – Show-Design „Winterzauber“, Paket 1: Kaminstube, Lobby, Adventstürchen, Geschenke-Podest
+
+- **Neues festes Show-Design „Winterzauber“ (🎄)** nach der Vorlage `design/vorlagen/winterzauber/` (Zip entpackt und gelöscht): Paket `designs/winterzauber/` (Manifest mit `fest`, Tokens per Skript aus `tokens-winterzauber.json`, Kulisse), Katalog-Eintrag (fest, fx, ruhiger Moderator), `css/themes/winterzauber.css` (alle Farb-Variablen, Kontrast-Test grün), Effekte `js/themes/winterzauber.js`.
+- **Schriften:** Fraunces (normal + kursiv, variabel, weich mit `"SOFT" 100, "opsz" 144`) neu in `assets/fonts/` mit OFL-Lizenz und CREDITS; Geist war schon da.
+- **Antworten = Christbaumkugeln A–D** (Rot, Tannengrün, Gold, Blau; goldene Kappe mit Öse, Buchstabe groß im Cremekreis, bei Gold dunkel) am Handy und Beamer; die gewählte Kugel pendelt kurz.
+- **Deko als eigene Schicht** hinter allen Inhalten (aria-hidden, keine Klickziele): Tannengirlande mit Lichterkette, Schleifen und kleinen Kugeln, Sockelleiste mit Kirchenmaus (wechselt pro Szene Platz und Gegenstand: Käse, Keks, Geschenk, Stern), leiser Schneefall, Stechpalme am Raumcode-Schild. Keine Schneehauben. Moderator ohne Deko.
+- **Bildschirme:** Lobby am Kamin (ein Strumpf pro Spieler mit Name, „freier Haken“, bei vielen Gästen 2–3 Reihen, ab 25 „+n weitere“; Kerzen, Plätzchenteller mit Milch, schlafende Katze), Runden-Intro als Adventskalender (das Türchen der Rundennummer schwingt auf, Mond mit Schlitten-Silhouette, Kerzen, Baum), Spielerleiste mit Plätzchen-Avataren, Zwischenstand „Wer hat die meisten Geschenke?“ (Geschenke-Podest, Rest auf Kaminsims-Regalen), Siegerehrung (goldener Stern, Baum, Podest 2–1–3 mit echten Höhen, Schneeflocken am Rand, Auszeichnungen aus den Spieldaten), Handy-Ergebnis „VOLLTREFFER +100“.
+- **Soundboard:** eigene, im Browser erzeugte Klänge – Schlittenglöckchen, Kaminknistern, „Ho-ho“ (tiefer Akkord ohne Stimme), Glockenschlag, Spieluhr-Fanfare; Applaus, Tusch und Falsch bleiben Standard.
+- Alle Animationen (Türchen, Kugel, Schneefall, Lichter, Kerzen) mit ruhiger Variante; bei reduzierter Bewegung kein Schneefall.
+- Test `tests/v64-winterzauber.js`.
+
 ## v63 – Vorschaubilder für die Design-Beispiele
 
 - **Vorschaubilder:** Die drei Karten unter „🎨 Designs“ zeigen eigene Bilder aus den Beispielquizzen – Sonnensystem (Normal), Roulette-Tableau (Casino), Spielfeld (Gameday). Neues Feld `"cover"` in `data/quiz-list.json` (hat Vorrang vor `settings.cover` der Quizdatei; die Quizdateien bleiben unverändert). Nur eigene bzw. frei lizenzierte Bilder aus `assets/`, keine Links auf fremde Fotos.

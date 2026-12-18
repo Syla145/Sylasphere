@@ -1,0 +1,3160 @@
+{
+ "quiz": {
+  "id": "beispiel_winterzauber",
+  "title": "Beispielquiz – Winterzauber",
+  "description": "Alle Spielmodi im Winterzauber-Design: Advent, Plätzchen, Lieder, Filme und Bräuche – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
+  "settings": {
+   "defaultTimer": 20,
+   "defaultPoints": 100,
+   "buzzerEnabled": true,
+   "theme": "winterzauber",
+   "finalWager": true
+  },
+  "categories": [
+   "Advent",
+   "Bräuche",
+   "Deko",
+   "Dilemma",
+   "Farben",
+   "Filme",
+   "Finale",
+   "Gefühl",
+   "Geografie",
+   "Klänge",
+   "Lieder",
+   "Literatur",
+   "Musik",
+   "Märkte",
+   "Plätzchen",
+   "Umfrage",
+   "Weihnachten",
+   "Winter"
+  ],
+  "rounds": [
+   {
+    "id": "beispiel_winterzauber_r1",
+    "title": "Runde 1 · Multiple Choice",
+    "questions": [
+     {
+      "id": "w_mc_1",
+      "type": "multiple-choice",
+      "category": "Advent",
+      "text": "Wie viele Türchen hat ein klassischer Adventskalender?",
+      "options": [
+       {
+        "id": "a",
+        "text": "20"
+       },
+       {
+        "id": "b",
+        "text": "24"
+       },
+       {
+        "id": "c",
+        "text": "25"
+       },
+       {
+        "id": "d",
+        "text": "31"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "w_mc_2",
+      "type": "multiple-choice",
+      "category": "Bräuche",
+      "text": "Aus welchem Land stammt der Brauch des Adventskranzes?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Deutschland"
+       },
+       {
+        "id": "b",
+        "text": "Schweden"
+       },
+       {
+        "id": "c",
+        "text": "Italien"
+       },
+       {
+        "id": "d",
+        "text": "Frankreich"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "w_mc_3",
+      "type": "multiple-choice",
+      "category": "Bräuche",
+      "text": "Wie heißt die Hexe, die in Italien die Geschenke bringt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Befana"
+       },
+       {
+        "id": "b",
+        "text": "Sinterklaas"
+       },
+       {
+        "id": "c",
+        "text": "Lucia"
+       },
+       {
+        "id": "d",
+        "text": "Babuschka"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r2",
+    "title": "Runde 2 · Bilderquiz",
+    "questions": [
+     {
+      "id": "w_img_4",
+      "type": "image-quiz",
+      "category": "Winter",
+      "text": "In welchem Land stehen diese roten Holzhäuser typischerweise im Schnee?",
+      "image": "./assets/beispiele/winterzauber/medien/bild-01.svg",
+      "imageAlt": "Rote Holzhäuser im Schnee unter Polarlicht",
+      "options": [
+       {
+        "id": "a",
+        "text": "Schweden"
+       },
+       {
+        "id": "b",
+        "text": "Spanien"
+       },
+       {
+        "id": "c",
+        "text": "Griechenland"
+       },
+       {
+        "id": "d",
+        "text": "Portugal"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "w_img_5",
+      "type": "image-quiz",
+      "category": "Advent",
+      "text": "Der wievielte Advent ist auf diesem Bild?",
+      "image": "./assets/beispiele/winterzauber/medien/bild-02.svg",
+      "imageAlt": "Adventskranz mit brennenden Kerzen",
+      "options": [
+       {
+        "id": "a",
+        "text": "1. Advent"
+       },
+       {
+        "id": "b",
+        "text": "2. Advent"
+       },
+       {
+        "id": "c",
+        "text": "3. Advent"
+       },
+       {
+        "id": "d",
+        "text": "4. Advent"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "w_img_6",
+      "type": "image-quiz",
+      "category": "Winter",
+      "text": "Wie viele Arme hat diese Schneeflocke?",
+      "image": "./assets/beispiele/winterzauber/medien/bild-03.svg",
+      "imageAlt": "Schneeflocke",
+      "options": [
+       {
+        "id": "a",
+        "text": "4"
+       },
+       {
+        "id": "b",
+        "text": "5"
+       },
+       {
+        "id": "c",
+        "text": "6"
+       },
+       {
+        "id": "d",
+        "text": "8"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r3",
+    "title": "Runde 3 · Audio-Quiz",
+    "questions": [
+     {
+      "id": "w_aud_7",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Wie oft läutet das Glöckchen?",
+      "audio": "./assets/beispiele/winterzauber/medien/ton-01.mp3",
+      "audioLabel": "Glöckchen",
+      "options": [
+       {
+        "id": "a",
+        "text": "4"
+       },
+       {
+        "id": "b",
+        "text": "5"
+       },
+       {
+        "id": "c",
+        "text": "6"
+       },
+       {
+        "id": "d",
+        "text": "7"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "w_aud_8",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Was passiert mit den Schlittenglocken?",
+      "audio": "./assets/beispiele/winterzauber/medien/ton-02.mp3",
+      "audioLabel": "Schlittenglocken",
+      "options": [
+       {
+        "id": "a",
+        "text": "Sie werden schneller"
+       },
+       {
+        "id": "b",
+        "text": "Sie werden langsamer"
+       },
+       {
+        "id": "c",
+        "text": "Sie bleiben gleich"
+       },
+       {
+        "id": "d",
+        "text": "Sie hören plötzlich auf"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "w_aud_9",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Wie bewegt sich die Melodie der Spieluhr?",
+      "audio": "./assets/beispiele/winterzauber/medien/ton-03.mp3",
+      "audioLabel": "Spieluhr",
+      "options": [
+       {
+        "id": "a",
+        "text": "Sie fällt ab"
+       },
+       {
+        "id": "b",
+        "text": "Sie steigt an"
+       },
+       {
+        "id": "c",
+        "text": "Alle Töne gleich"
+       },
+       {
+        "id": "d",
+        "text": "Erst hoch, dann runter"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r4",
+    "title": "Runde 4 · Dilemma",
+    "questions": [
+     {
+      "id": "w_cons_10",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Lieber echter oder künstlicher Weihnachtsbaum?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Echter Baum"
+       },
+       {
+        "id": "b",
+        "text": "Künstlicher Baum"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "w_cons_11",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Geschenke lieber am 24. abends oder am 25. morgens?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Am 24. abends"
+       },
+       {
+        "id": "b",
+        "text": "Am 25. morgens"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "w_cons_12",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Was gehört an Heiligabend auf den Tisch? Denk wie die Gruppe!",
+      "options": [
+       {
+        "id": "a",
+        "text": "Kartoffelsalat mit Würstchen"
+       },
+       {
+        "id": "b",
+        "text": "Gans"
+       },
+       {
+        "id": "c",
+        "text": "Raclette"
+       },
+       {
+        "id": "d",
+        "text": "Fondue"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r5",
+    "title": "Runde 5 · Wahr oder falsch",
+    "questions": [
+     {
+      "id": "w_tf_13",
+      "type": "true-false",
+      "category": "Winter",
+      "text": "In Australien fällt Weihnachten in den Sommer.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "w_tf_14",
+      "type": "true-false",
+      "category": "Deko",
+      "text": "Lametta wurde ursprünglich aus echtem Silber hergestellt.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "w_tf_15",
+      "type": "true-false",
+      "category": "Lieder",
+      "text": "„Stille Nacht“ wurde zum ersten Mal in Wien gesungen.",
+      "correctAnswer": "false",
+      "points": 100,
+      "timer": 15
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r6",
+    "title": "Runde 6 · Publikums-Duell",
+    "questions": [
+     {
+      "id": "w_sv_16",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Welches Plätzchen ist am beliebtesten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Vanillekipferl",
+        "value": 36
+       },
+       {
+        "id": "b",
+        "text": "Zimtsterne",
+        "value": 28
+       },
+       {
+        "id": "c",
+        "text": "Lebkuchen",
+        "value": 22
+       },
+       {
+        "id": "d",
+        "text": "Spekulatius",
+        "value": 14
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "w_sv_17",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Wann wird der Baum aufgestellt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Am 24. Dezember",
+        "value": 34
+       },
+       {
+        "id": "b",
+        "text": "Am 3. oder 4. Advent",
+        "value": 30
+       },
+       {
+        "id": "c",
+        "text": "Anfang Dezember",
+        "value": 24
+       },
+       {
+        "id": "d",
+        "text": "Schon im November",
+        "value": 12
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "w_sv_18",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Was gibt es an Heiligabend zu essen?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Kartoffelsalat & Würstchen",
+        "value": 38
+       },
+       {
+        "id": "b",
+        "text": "Gans",
+        "value": 24
+       },
+       {
+        "id": "c",
+        "text": "Raclette",
+        "value": 22
+       },
+       {
+        "id": "d",
+        "text": "Fondue",
+        "value": 16
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r7",
+    "title": "Runde 7 · Schätzfrage",
+    "questions": [
+     {
+      "id": "w_est_19",
+      "type": "estimate",
+      "category": "Lieder",
+      "text": "In welchem Jahr erklang „Stille Nacht“ zum ersten Mal?",
+      "min": 1700,
+      "max": 1950,
+      "step": 1,
+      "correctAnswer": 1818,
+      "tolerance": 10,
+      "unit": "",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "w_est_20",
+      "type": "estimate",
+      "category": "Bräuche",
+      "text": "Wie viele Rentiere ziehen in der bekannten Geschichte den Schlitten (ohne das mit der roten Nase)?",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "correctAnswer": 8,
+      "tolerance": 0,
+      "unit": "Rentiere",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "w_est_21",
+      "type": "estimate",
+      "category": "Winter",
+      "text": "Wie viele Weihnachtsbäume werden in Deutschland jedes Jahr ungefähr verkauft?",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "correctAnswer": 24,
+      "tolerance": 3,
+      "unit": "Mio.",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r8",
+    "title": "Runde 8 · Wavelength",
+    "questions": [
+     {
+      "id": "w_wl_22",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "altmodisch",
+      "rightLabel": "modern",
+      "clue": "Lametta",
+      "target": 15,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "w_wl_23",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "kalt",
+      "rightLabel": "heiß",
+      "clue": "Glühwein",
+      "target": 85,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "w_wl_24",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "peinlich",
+      "rightLabel": "stylisch",
+      "clue": "Weihnachtspulli mit Rentier",
+      "target": 40,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r9",
+    "title": "Runde 9 · Punktlandung",
+    "questions": [
+     {
+      "id": "w_pp_25",
+      "type": "pinpoint",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Wo liegt Rovaniemi am Polarkreis?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 53.75,
+      "targetY": 31.5
+     },
+     {
+      "id": "w_pp_26",
+      "type": "pinpoint",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Wo liegt Nürnberg mit seinem Christkindlesmarkt?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 49.84,
+      "targetY": 43.6
+     },
+     {
+      "id": "w_pp_27",
+      "type": "pinpoint",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Wo liegt Bethlehem?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 56.3,
+      "targetY": 52.1
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r10",
+    "title": "Runde 10 · Hotspot",
+    "questions": [
+     {
+      "id": "w_hs_28",
+      "type": "hotspot",
+      "category": "Deko",
+      "text": "Tippe auf den Stern auf dem Baum.",
+      "image": "./assets/beispiele/winterzauber/bilder/wohnzimmer.svg",
+      "imageAlt": "Wohnzimmer mit Kamin und Weihnachtsbaum",
+      "targetX": 75.0,
+      "targetY": 15.7,
+      "radius": 7,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "w_hs_29",
+      "type": "hotspot",
+      "category": "Advent",
+      "text": "Tippe auf die Kerze, die zuletzt angezündet wurde.",
+      "image": "./assets/beispiele/winterzauber/bilder/adventskranz-3.svg",
+      "imageAlt": "Adventskranz mit drei brennenden Kerzen",
+      "targetX": 60.0,
+      "targetY": 40.0,
+      "radius": 7,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "w_hs_30",
+      "type": "hotspot",
+      "category": "Winter",
+      "text": "Tippe auf die Nase des Schneemanns.",
+      "image": "./assets/beispiele/winterzauber/symbole/schneemann.svg",
+      "imageAlt": "Schneemann",
+      "targetX": 55.8,
+      "targetY": 39.7,
+      "radius": 6,
+      "points": 100,
+      "timer": 18
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r11",
+    "title": "Runde 11 · Sortierquiz",
+    "questions": [
+     {
+      "id": "w_sort_31",
+      "type": "sort",
+      "category": "Filme",
+      "text": "Sortiere die Weihnachtsfilme nach Erscheinungsjahr – den ältesten zuerst.",
+      "items": [
+       "Kevin – Allein zu Haus",
+       "Tatsächlich … Liebe",
+       "Ist das Leben nicht schön?",
+       "Drei Haselnüsse für Aschenbrödel"
+      ],
+      "correctOrder": [
+       "Ist das Leben nicht schön?",
+       "Drei Haselnüsse für Aschenbrödel",
+       "Kevin – Allein zu Haus",
+       "Tatsächlich … Liebe"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "w_sort_32",
+      "type": "sort",
+      "category": "Bräuche",
+      "text": "Sortiere die Tage im Kalender – den frühesten zuerst (ab Dezember).",
+      "items": [
+       "Silvester",
+       "Nikolaus",
+       "Heilige Drei Könige",
+       "Heiligabend"
+      ],
+      "correctOrder": [
+       "Nikolaus",
+       "Heiligabend",
+       "Silvester",
+       "Heilige Drei Könige"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "w_sort_33",
+      "type": "sort",
+      "category": "Lieder",
+      "text": "Sortiere die Lieder nach Entstehungsjahr – das älteste zuerst.",
+      "items": [
+       "Last Christmas",
+       "Stille Nacht",
+       "White Christmas",
+       "Jingle Bells"
+      ],
+      "correctOrder": [
+       "Stille Nacht",
+       "Jingle Bells",
+       "White Christmas",
+       "Last Christmas"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r12",
+    "title": "Runde 12 · Einordnen",
+    "questions": [
+     {
+      "id": "w_rank_34",
+      "type": "ranking",
+      "category": "Lieder",
+      "text": "Ordne die Weihnachtslieder nach Entstehungsjahr ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Jahr",
+      "unit": "",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Stille Nacht",
+        "value": 1818,
+        "image": ""
+       },
+       {
+        "name": "O du fröhliche",
+        "value": 1816,
+        "image": ""
+       },
+       {
+        "name": "O Tannenbaum",
+        "value": 1824,
+        "image": ""
+       },
+       {
+        "name": "Jingle Bells",
+        "value": 1857,
+        "image": ""
+       },
+       {
+        "name": "Leise rieselt der Schnee",
+        "value": 1895,
+        "image": ""
+       },
+       {
+        "name": "White Christmas",
+        "value": 1942,
+        "image": ""
+       },
+       {
+        "name": "Rudolph the Red-Nosed Reindeer",
+        "value": 1949,
+        "image": ""
+       },
+       {
+        "name": "Feliz Navidad",
+        "value": 1970,
+        "image": ""
+       },
+       {
+        "name": "Last Christmas",
+        "value": 1984,
+        "image": ""
+       },
+       {
+        "name": "All I Want for Christmas Is You",
+        "value": 1994,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "w_rank_35",
+      "type": "ranking",
+      "category": "Filme",
+      "text": "Ordne die Weihnachtsfilme nach Erscheinungsjahr ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Jahr",
+      "unit": "",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Ist das Leben nicht schön?",
+        "value": 1946,
+        "image": ""
+       },
+       {
+        "name": "Das Wunder von Manhattan",
+        "value": 1947,
+        "image": ""
+       },
+       {
+        "name": "Drei Haselnüsse für Aschenbrödel",
+        "value": 1973,
+        "image": ""
+       },
+       {
+        "name": "Schöne Bescherung",
+        "value": 1989,
+        "image": ""
+       },
+       {
+        "name": "Kevin – Allein zu Haus",
+        "value": 1990,
+        "image": ""
+       },
+       {
+        "name": "Der Grinch",
+        "value": 2000,
+        "image": ""
+       },
+       {
+        "name": "Tatsächlich … Liebe",
+        "value": 2003,
+        "image": ""
+       },
+       {
+        "name": "Der Polarexpress",
+        "value": 2004,
+        "image": ""
+       },
+       {
+        "name": "Disneys Eine Weihnachtsgeschichte",
+        "value": 2009,
+        "image": ""
+       },
+       {
+        "name": "Klaus",
+        "value": 2019,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "w_rank_36",
+      "type": "ranking",
+      "category": "Märkte",
+      "text": "Ordne die Weihnachtsmarkt-Städte nach Einwohnern ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Einwohner",
+      "unit": "Tsd.",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Berlin",
+        "value": 3880,
+        "image": ""
+       },
+       {
+        "name": "Hamburg",
+        "value": 1910,
+        "image": ""
+       },
+       {
+        "name": "München",
+        "value": 1510,
+        "image": ""
+       },
+       {
+        "name": "Köln",
+        "value": 1090,
+        "image": ""
+       },
+       {
+        "name": "Dresden",
+        "value": 566,
+        "image": ""
+       },
+       {
+        "name": "Nürnberg",
+        "value": 527,
+        "image": ""
+       },
+       {
+        "name": "Münster",
+        "value": 322,
+        "image": ""
+       },
+       {
+        "name": "Aachen",
+        "value": 250,
+        "image": ""
+       },
+       {
+        "name": "Lübeck",
+        "value": 218,
+        "image": ""
+       },
+       {
+        "name": "Erfurt",
+        "value": 215,
+        "image": ""
+       },
+       {
+        "name": "Rothenburg ob der Tauber",
+        "value": 11,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r13",
+    "title": "Runde 13 · Zuordnen",
+    "questions": [
+     {
+      "id": "w_match_37",
+      "type": "matching",
+      "category": "Bräuche",
+      "text": "Wer bringt in welchem Land die Geschenke?",
+      "pairs": [
+       {
+        "left": "Deutschland",
+        "right": "Christkind"
+       },
+       {
+        "left": "Italien",
+        "right": "Befana"
+       },
+       {
+        "left": "Russland",
+        "right": "Väterchen Frost"
+       },
+       {
+        "left": "Niederlande",
+        "right": "Sinterklaas"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "w_match_38",
+      "type": "matching",
+      "category": "Plätzchen",
+      "text": "Welches Gebäck ist typisch für welche Stadt?",
+      "pairs": [
+       {
+        "left": "Stollen",
+        "right": "Dresden"
+       },
+       {
+        "left": "Printen",
+        "right": "Aachen"
+       },
+       {
+        "left": "Lebkuchen",
+        "right": "Nürnberg"
+       },
+       {
+        "left": "Marzipan",
+        "right": "Lübeck"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "w_match_39",
+      "type": "matching",
+      "category": "Bräuche",
+      "text": "Welcher Brauch gehört zu welchem Tag?",
+      "pairs": [
+       {
+        "left": "Barbarazweig",
+        "right": "4. Dezember"
+       },
+       {
+        "left": "Nikolaus",
+        "right": "6. Dezember"
+       },
+       {
+        "left": "Luciafest",
+        "right": "13. Dezember"
+       },
+       {
+        "left": "Sternsinger",
+        "right": "6. Januar"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r14",
+    "title": "Runde 14 · Buzzer",
+    "questions": [
+     {
+      "id": "w_buzz_40",
+      "type": "buzzer",
+      "category": "Märkte",
+      "text": "Wie heißt der berühmte Weihnachtsmarkt in Nürnberg?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Christkindlesmarkt",
+      "penalty": 0
+     },
+     {
+      "id": "w_buzz_41",
+      "type": "buzzer",
+      "category": "Plätzchen",
+      "text": "Welches Gewürz gibt den Zimtsternen ihren Namen?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Zimt",
+      "penalty": 0
+     },
+     {
+      "id": "w_buzz_42",
+      "type": "buzzer",
+      "category": "Literatur",
+      "text": "Wie heißt der Geizhals, dem in Charles Dickens’ „Eine Weihnachtsgeschichte“ drei Geister erscheinen?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Ebenezer Scrooge",
+      "penalty": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r15",
+    "title": "Runde 15 · Zeitduell",
+    "questions": [
+     {
+      "id": "w_duel_43",
+      "type": "time-duel",
+      "category": "Winter",
+      "text": "Zeitduell: Was ist auf dem Bild?",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kugel.svg",
+        "answer": "Kugel"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/glocke.svg",
+        "answer": "Glocke"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kerze.svg",
+        "answer": "Kerze"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/geschenk.svg",
+        "answer": "Geschenk"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/tanne.svg",
+        "answer": "Tannenbaum"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schneemann.svg",
+        "answer": "Schneemann"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/strumpf.svg",
+        "answer": "Strumpf"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/lebkuchen.svg",
+        "answer": "Lebkuchenherz"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/zuckerstange.svg",
+        "answer": "Zuckerstange"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schneeflocke.svg",
+        "answer": "Schneeflocke"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schlitten.svg",
+        "answer": "Schlitten"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/muetze.svg",
+        "answer": "Mütze"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/handschuh.svg",
+        "answer": "Handschuh"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/tasse.svg",
+        "answer": "Tasse"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kranz.svg",
+        "answer": "Kranz"
+       }
+      ]
+     },
+     {
+      "id": "w_duel_44",
+      "type": "time-duel",
+      "category": "Winter",
+      "text": "Zeitduell: Was ist auf dem Bild? (tippen)",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "typed",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kugel.svg",
+        "answer": "Kugel"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/glocke.svg",
+        "answer": "Glocke"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kerze.svg",
+        "answer": "Kerze"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/geschenk.svg",
+        "answer": "Geschenk"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/tanne.svg",
+        "answer": "Tannenbaum"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schneemann.svg",
+        "answer": "Schneemann"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/strumpf.svg",
+        "answer": "Strumpf"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/lebkuchen.svg",
+        "answer": "Lebkuchenherz"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/zuckerstange.svg",
+        "answer": "Zuckerstange"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schneeflocke.svg",
+        "answer": "Schneeflocke"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schlitten.svg",
+        "answer": "Schlitten"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/muetze.svg",
+        "answer": "Mütze"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/handschuh.svg",
+        "answer": "Handschuh"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/tasse.svg",
+        "answer": "Tasse"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kranz.svg",
+        "answer": "Kranz"
+       }
+      ]
+     },
+     {
+      "id": "w_duel_45",
+      "type": "time-duel",
+      "category": "Winter",
+      "text": "Zeitduell: Alles für den Gabentisch – schnell!",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kugel.svg",
+        "answer": "Kugel"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/glocke.svg",
+        "answer": "Glocke"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kerze.svg",
+        "answer": "Kerze"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/geschenk.svg",
+        "answer": "Geschenk"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/tanne.svg",
+        "answer": "Tannenbaum"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schneemann.svg",
+        "answer": "Schneemann"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/strumpf.svg",
+        "answer": "Strumpf"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/lebkuchen.svg",
+        "answer": "Lebkuchenherz"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/zuckerstange.svg",
+        "answer": "Zuckerstange"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schneeflocke.svg",
+        "answer": "Schneeflocke"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/schlitten.svg",
+        "answer": "Schlitten"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/muetze.svg",
+        "answer": "Mütze"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/handschuh.svg",
+        "answer": "Handschuh"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/tasse.svg",
+        "answer": "Tasse"
+       },
+       {
+        "image": "./assets/beispiele/winterzauber/symbole/kranz.svg",
+        "answer": "Kranz"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r16",
+    "title": "Runde 16 · Fight List",
+    "questions": [
+     {
+      "id": "w_fl_46",
+      "type": "fight-list",
+      "category": "Plätzchen",
+      "text": "Nenne Plätzchensorten.",
+      "correctAnswers": [
+       "Vanillekipferl",
+       "Zimtsterne",
+       "Zimtstern",
+       "Spekulatius",
+       "Lebkuchen",
+       "Makronen",
+       "Kokosmakronen",
+       "Spritzgebäck",
+       "Butterplätzchen",
+       "Husarenkrapfen",
+       "Bethmännchen",
+       "Printen",
+       "Pfeffernüsse",
+       "Engelsaugen",
+       "Florentiner",
+       "Spitzbuben",
+       "Linzer Augen",
+       "Heidesand",
+       "Elisenlebkuchen",
+       "Ausstecherle",
+       "Terrassenplätzchen"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "w_fl_47",
+      "type": "fight-list",
+      "category": "Bräuche",
+      "text": "Nenne Rentiere aus dem Gedicht „The Night Before Christmas“.",
+      "correctAnswers": [
+       "Dasher",
+       "Dancer",
+       "Prancer",
+       "Vixen",
+       "Comet",
+       "Cupid",
+       "Donner",
+       "Donder",
+       "Blitzen"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "w_fl_48",
+      "type": "fight-list",
+      "category": "Deko",
+      "text": "Nenne Dinge, die an einen Weihnachtsbaum gehören.",
+      "correctAnswers": [
+       "Kugeln",
+       "Christbaumkugeln",
+       "Lametta",
+       "Lichterkette",
+       "Stern",
+       "Christbaumspitze",
+       "Spitze",
+       "Engel",
+       "Strohsterne",
+       "Strohstern",
+       "Kerzen",
+       "Schleifen",
+       "Zapfen",
+       "Glocken",
+       "Girlande",
+       "Zuckerstangen",
+       "Holzfiguren"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r17",
+    "title": "Runde 17 · Bild-Enthüllung",
+    "questions": [
+     {
+      "id": "w_rev_49",
+      "type": "image-reveal",
+      "category": "Winter",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/winterzauber/medien/bild-04.svg",
+      "imageAlt": "Bild",
+      "mode": "pixel",
+      "solution": "Tannenbaum",
+      "aliases": [
+       "Weihnachtsbaum",
+       "Christbaum",
+       "Tanne"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "w_rev_50",
+      "type": "image-reveal",
+      "category": "Plätzchen",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/winterzauber/medien/bild-05.svg",
+      "imageAlt": "Bild",
+      "mode": "zoom",
+      "solution": "Lebkuchenherz",
+      "aliases": [
+       "Lebkuchen",
+       "Herz"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0,
+      "zoomX": 0.5,
+      "zoomY": 0.45,
+      "zoomMax": 8
+     },
+     {
+      "id": "w_rev_51",
+      "type": "image-reveal",
+      "category": "Winter",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/winterzauber/medien/bild-06.svg",
+      "imageAlt": "Bild",
+      "mode": "pixel",
+      "solution": "Schlitten",
+      "aliases": [
+       "Rodel",
+       "Rodelschlitten"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r18",
+    "title": "Runde 18 · Song-Enthüllung",
+    "questions": [
+     {
+      "id": "w_song_52",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Lied ist das?",
+      "audio": "./assets/beispiele/winterzauber/medien/ton-04.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Jingle Bells",
+      "titleAliases": [
+       "Jinglebells",
+       "Ein kleiner weißer Schneemann"
+      ],
+      "artist": "James Lord Pierpont",
+      "artistAliases": [
+       "Pierpont"
+      ],
+      "guessArtist": false,
+      "cover": "./assets/beispiele/winterzauber/medien/bild-07.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "w_song_53",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Lied ist das? (Titel und Komponist)",
+      "audio": "./assets/beispiele/winterzauber/medien/ton-05.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Stille Nacht",
+      "titleAliases": [
+       "Stille Nacht, heilige Nacht",
+       "Silent Night"
+      ],
+      "artist": "Franz Xaver Gruber",
+      "artistAliases": [
+       "Gruber",
+       "Franz Gruber"
+      ],
+      "guessArtist": true,
+      "cover": "./assets/beispiele/winterzauber/medien/bild-08.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "w_song_54",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Lied ist das?",
+      "audio": "./assets/beispiele/winterzauber/medien/ton-06.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "O Tannenbaum",
+      "titleAliases": [
+       "Oh Tannenbaum",
+       "O Tannenbaum, o Tannenbaum"
+      ],
+      "artist": "Volkslied",
+      "artistAliases": [],
+      "guessArtist": false,
+      "cover": "./assets/beispiele/winterzauber/medien/bild-09.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r19",
+    "title": "Runde 19 · Hinweis-Kaskade",
+    "questions": [
+     {
+      "id": "w_clue_55",
+      "type": "clue-cascade",
+      "category": "Bräuche",
+      "points": 100,
+      "text": "Was bin ich?",
+      "clues": [
+       {
+        "text": "Ich stamme aus dem Erzgebirge.",
+        "image": ""
+       },
+       {
+        "text": "Ich bin aus Holz gedrechselt.",
+        "image": ""
+       },
+       {
+        "text": "In meinem Bauch steckt ein Kegel.",
+        "image": ""
+       },
+       {
+        "text": "Aus meinem Mund steigt Duft auf.",
+        "image": ""
+       },
+       {
+        "text": "Ich rauche, ohne zu husten.",
+        "image": ""
+       }
+      ],
+      "solution": "Räuchermann",
+      "aliases": [
+       "Räuchermännchen",
+       "Raeuchermann"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "w_clue_56",
+      "type": "clue-cascade",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Welche Stadt suchen wir?",
+      "clues": [
+       {
+        "text": "Ich liege fast genau am Polarkreis.",
+        "image": ""
+       },
+       {
+        "text": "Ich bin die Hauptstadt Lapplands.",
+        "image": ""
+       },
+       {
+        "text": "Bei mir landen Briefe von Kindern aus aller Welt.",
+        "image": ""
+       },
+       {
+        "text": "Hier soll der Weihnachtsmann wohnen.",
+        "image": ""
+       }
+      ],
+      "solution": "Rovaniemi",
+      "aliases": [],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "w_clue_57",
+      "type": "clue-cascade",
+      "category": "Bräuche",
+      "points": 100,
+      "text": "Wer bin ich?",
+      "clues": [
+       {
+        "text": "Ich lebte im 4. Jahrhundert.",
+        "image": ""
+       },
+       {
+        "text": "Ich war Bischof von Myra.",
+        "image": ""
+       },
+       {
+        "text": "Am 6. Dezember wird an mich gedacht.",
+        "image": ""
+       },
+       {
+        "text": "Kinder stellen für mich Stiefel vor die Tür.",
+        "image": ""
+       }
+      ],
+      "solution": "Nikolaus",
+      "aliases": [
+       "Heiliger Nikolaus",
+       "Sankt Nikolaus",
+       "Nikolaus von Myra",
+       "St. Nikolaus"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r20",
+    "title": "Runde 20 · Zielsumme",
+    "questions": [
+     {
+      "id": "w_ts_58",
+      "type": "target-sum",
+      "category": "Bräuche",
+      "points": 100,
+      "text": "Nenne Tage, deren Datum (Tag im Monat) zusammen möglichst genau 50 ergibt!",
+      "target": 50,
+      "unit": "",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Neujahr",
+        "value": 1,
+        "image": ""
+       },
+       {
+        "name": "Barbaratag",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Nikolaus",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Heilige Drei Könige",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Luciatag",
+        "value": 13,
+        "image": ""
+       },
+       {
+        "name": "Heiligabend",
+        "value": 24,
+        "image": ""
+       },
+       {
+        "name": "1. Weihnachtstag",
+        "value": 25,
+        "image": ""
+       },
+       {
+        "name": "2. Weihnachtstag",
+        "value": 26,
+        "image": ""
+       },
+       {
+        "name": "Silvester",
+        "value": 31,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "w_ts_59",
+      "type": "target-sum",
+      "category": "Märkte",
+      "points": 100,
+      "text": "Nenne Weihnachtsmarkt-Städte, deren Einwohner zusammen möglichst genau das Ziel ergeben!",
+      "target": 1000,
+      "unit": "Tsd. Einwohner (ca.)",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Hamburg",
+        "value": 1910,
+        "image": ""
+       },
+       {
+        "name": "München",
+        "value": 1510,
+        "image": ""
+       },
+       {
+        "name": "Köln",
+        "value": 1090,
+        "image": ""
+       },
+       {
+        "name": "Dresden",
+        "value": 566,
+        "image": ""
+       },
+       {
+        "name": "Nürnberg",
+        "value": 527,
+        "image": ""
+       },
+       {
+        "name": "Münster",
+        "value": 322,
+        "image": ""
+       },
+       {
+        "name": "Aachen",
+        "value": 250,
+        "image": ""
+       },
+       {
+        "name": "Lübeck",
+        "value": 218,
+        "image": ""
+       },
+       {
+        "name": "Erfurt",
+        "value": 215,
+        "image": ""
+       },
+       {
+        "name": "Rothenburg ob der Tauber",
+        "value": 11,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "w_ts_60",
+      "type": "target-sum",
+      "category": "Advent",
+      "points": 100,
+      "text": "Nenne Dinge, deren Zahlen zusammen möglichst genau 30 ergeben!",
+      "target": 30,
+      "unit": "",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Kerzen am Adventskranz",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Türchen im Adventskalender",
+        "value": 24,
+        "image": ""
+       },
+       {
+        "name": "Arme einer Schneeflocke",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Heilige Drei Könige",
+        "value": 3,
+        "image": ""
+       },
+       {
+        "name": "Weihnachtsfeiertage",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Rentiere vor dem Schlitten",
+        "value": 8,
+        "image": ""
+       },
+       {
+        "name": "Tage im Lied „Die zwölf Weihnachtstage“",
+        "value": 12,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r21",
+    "title": "Runde 21 · Knapp daneben",
+    "questions": [
+     {
+      "id": "w_nm_61",
+      "type": "near-miss",
+      "category": "Lieder",
+      "points": 100,
+      "text": "Nenne ein Weihnachtslied, das möglichst nah am Zieljahr entstanden ist!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "Jahr 1850",
+        "value": 1850
+       },
+       {
+        "text": "Jahr 1960",
+        "value": 1960
+       }
+      ],
+      "list": [
+       {
+        "name": "Stille Nacht",
+        "value": 1818,
+        "image": ""
+       },
+       {
+        "name": "O du fröhliche",
+        "value": 1816,
+        "image": ""
+       },
+       {
+        "name": "O Tannenbaum",
+        "value": 1824,
+        "image": ""
+       },
+       {
+        "name": "Jingle Bells",
+        "value": 1857,
+        "image": ""
+       },
+       {
+        "name": "Leise rieselt der Schnee",
+        "value": 1895,
+        "image": ""
+       },
+       {
+        "name": "White Christmas",
+        "value": 1942,
+        "image": ""
+       },
+       {
+        "name": "Rudolph the Red-Nosed Reindeer",
+        "value": 1949,
+        "image": ""
+       },
+       {
+        "name": "Feliz Navidad",
+        "value": 1970,
+        "image": ""
+       },
+       {
+        "name": "Last Christmas",
+        "value": 1984,
+        "image": ""
+       },
+       {
+        "name": "All I Want for Christmas Is You",
+        "value": 1994,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "w_nm_62",
+      "type": "near-miss",
+      "category": "Filme",
+      "points": 100,
+      "text": "Nenne einen Weihnachtsfilm, der möglichst nah am Zieljahr erschienen ist!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "Jahr 1960",
+        "value": 1960
+       },
+       {
+        "text": "Jahr 2000",
+        "value": 2000
+       }
+      ],
+      "list": [
+       {
+        "name": "Ist das Leben nicht schön?",
+        "value": 1946,
+        "image": ""
+       },
+       {
+        "name": "Das Wunder von Manhattan",
+        "value": 1947,
+        "image": ""
+       },
+       {
+        "name": "Drei Haselnüsse für Aschenbrödel",
+        "value": 1973,
+        "image": ""
+       },
+       {
+        "name": "Schöne Bescherung",
+        "value": 1989,
+        "image": ""
+       },
+       {
+        "name": "Kevin – Allein zu Haus",
+        "value": 1990,
+        "image": ""
+       },
+       {
+        "name": "Der Grinch",
+        "value": 2000,
+        "image": ""
+       },
+       {
+        "name": "Tatsächlich … Liebe",
+        "value": 2003,
+        "image": ""
+       },
+       {
+        "name": "Der Polarexpress",
+        "value": 2004,
+        "image": ""
+       },
+       {
+        "name": "Disneys Eine Weihnachtsgeschichte",
+        "value": 2009,
+        "image": ""
+       },
+       {
+        "name": "Klaus",
+        "value": 2019,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "w_nm_63",
+      "type": "near-miss",
+      "category": "Märkte",
+      "points": 100,
+      "text": "Nenne eine Weihnachtsmarkt-Stadt, deren Einwohnerzahl möglichst nah am Ziel liegt (Tausend, ca.)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 500.000",
+        "value": 500
+       },
+       {
+        "text": "ca. 250.000",
+        "value": 250
+       }
+      ],
+      "list": [
+       {
+        "name": "Berlin",
+        "value": 3880,
+        "image": ""
+       },
+       {
+        "name": "Hamburg",
+        "value": 1910,
+        "image": ""
+       },
+       {
+        "name": "München",
+        "value": 1510,
+        "image": ""
+       },
+       {
+        "name": "Köln",
+        "value": 1090,
+        "image": ""
+       },
+       {
+        "name": "Dresden",
+        "value": 566,
+        "image": ""
+       },
+       {
+        "name": "Nürnberg",
+        "value": 527,
+        "image": ""
+       },
+       {
+        "name": "Münster",
+        "value": 322,
+        "image": ""
+       },
+       {
+        "name": "Aachen",
+        "value": 250,
+        "image": ""
+       },
+       {
+        "name": "Lübeck",
+        "value": 218,
+        "image": ""
+       },
+       {
+        "name": "Erfurt",
+        "value": 215,
+        "image": ""
+       },
+       {
+        "name": "Rothenburg ob der Tauber",
+        "value": 11,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r22",
+    "title": "Runde 22 · 3×3-Grid",
+    "questions": [
+     {
+      "id": "w_grid_64",
+      "type": "grid",
+      "category": "Weihnachten",
+      "text": "Finde für jedes Feld etwas, das zu Zeile und Spalte passt!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Gebäck",
+        "image": ""
+       },
+       {
+        "label": "Getränk",
+        "image": ""
+       },
+       {
+        "label": "Deko",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "beginnt mit S",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit L",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit K",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Stollen",
+         "Christstollen",
+         "Spekulatius",
+         "Spritzgebäck",
+         "Spitzbuben",
+         "Schokokekse"
+        ]
+       },
+       {
+        "answers": [
+         "Lebkuchen",
+         "Linzer Augen",
+         "Linzer Torte"
+        ]
+       },
+       {
+        "answers": [
+         "Kokosmakronen",
+         "Kokosmakrone",
+         "Kekse",
+         "Keks",
+         "Kipferl"
+        ]
+       },
+       {
+        "answers": [
+         "Sekt",
+         "Saft",
+         "Sirup",
+         "Schokolade"
+        ]
+       },
+       {
+        "answers": [
+         "Likör",
+         "Limonade",
+         "Lumumba"
+        ]
+       },
+       {
+        "answers": [
+         "Kakao",
+         "Kinderpunsch",
+         "Kaffee",
+         "Kirschsaft"
+        ]
+       },
+       {
+        "answers": [
+         "Stern",
+         "Strohstern",
+         "Schleife",
+         "Schneekugel",
+         "Strumpf"
+        ]
+       },
+       {
+        "answers": [
+         "Lametta",
+         "Lichterkette",
+         "Laterne"
+        ]
+       },
+       {
+        "answers": [
+         "Kugel",
+         "Kerze",
+         "Kranz",
+         "Krippe",
+         "Adventskranz"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "w_grid_65",
+      "type": "grid",
+      "category": "Winter",
+      "text": "Finde für jedes Feld einen Begriff!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Land in Europa",
+        "image": ""
+       },
+       {
+        "label": "Stadt mit Weihnachtsmarkt",
+        "image": ""
+       },
+       {
+        "label": "Wintersport",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "beginnt mit B",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit S",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit R",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Belgien",
+         "Bulgarien",
+         "Bosnien und Herzegowina",
+         "Belarus"
+        ]
+       },
+       {
+        "answers": [
+         "Schweden",
+         "Schweiz",
+         "Spanien",
+         "Serbien",
+         "Slowakei",
+         "Slowenien",
+         "San Marino"
+        ]
+       },
+       {
+        "answers": [
+         "Rumänien",
+         "Russland"
+        ]
+       },
+       {
+        "answers": [
+         "Berlin",
+         "Bremen",
+         "Bonn",
+         "Bamberg",
+         "Bielefeld",
+         "Bochum",
+         "Braunschweig",
+         "Bautzen"
+        ]
+       },
+       {
+        "answers": [
+         "Stuttgart",
+         "Saarbrücken",
+         "Schwerin",
+         "Siegen",
+         "Straßburg",
+         "Salzburg"
+        ]
+       },
+       {
+        "answers": [
+         "Rostock",
+         "Regensburg",
+         "Rothenburg ob der Tauber",
+         "Rothenburg"
+        ]
+       },
+       {
+        "answers": [
+         "Biathlon",
+         "Bobfahren",
+         "Bob"
+        ]
+       },
+       {
+        "answers": [
+         "Skifahren",
+         "Skispringen",
+         "Snowboard",
+         "Snowboarden",
+         "Skilanglauf",
+         "Ski alpin",
+         "Skeleton",
+         "Schlittschuhlaufen",
+         "Skilaufen",
+         "Schlittenfahren"
+        ]
+       },
+       {
+        "answers": [
+         "Rodeln"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "w_grid_66",
+      "type": "grid",
+      "category": "Farben",
+      "text": "Finde für jedes Feld etwas in der passenden Farbe!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Rot",
+        "image": ""
+       },
+       {
+        "label": "Grün",
+        "image": ""
+       },
+       {
+        "label": "Gold",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Deko",
+        "image": ""
+       },
+       {
+        "label": "Essen & Trinken",
+        "image": ""
+       },
+       {
+        "label": "Kleidung",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Kugel",
+         "Schleife",
+         "Weihnachtsstern",
+         "Kerze",
+         "Christbaumkugel"
+        ]
+       },
+       {
+        "answers": [
+         "Glühwein",
+         "Rotkohl",
+         "Apfel",
+         "Bratapfel",
+         "Rotwein",
+         "Preiselbeeren",
+         "Erdbeere"
+        ]
+       },
+       {
+        "answers": [
+         "Mütze",
+         "Weihnachtsmütze",
+         "Socken",
+         "Schal",
+         "Pullover"
+        ]
+       },
+       {
+        "answers": [
+         "Tannenbaum",
+         "Kranz",
+         "Mistelzweig",
+         "Tannenzweig",
+         "Adventskranz",
+         "Girlande"
+        ]
+       },
+       {
+        "answers": [
+         "Grünkohl",
+         "Rosenkohl",
+         "Apfel",
+         "Spinat",
+         "Erbsen",
+         "Pistazien",
+         "Waldmeister"
+        ]
+       },
+       {
+        "answers": [
+         "Pullover",
+         "Schal",
+         "Mütze",
+         "Handschuhe"
+        ]
+       },
+       {
+        "answers": [
+         "Stern",
+         "Engel",
+         "Lametta",
+         "Glocke",
+         "Kugel",
+         "Christbaumspitze"
+        ]
+       },
+       {
+        "answers": [
+         "Sekt",
+         "Champagner",
+         "Honig",
+         "Schokotaler",
+         "Goldtaler"
+        ]
+       },
+       {
+        "answers": [
+         "Kette",
+         "Ring",
+         "Ohrringe",
+         "Krone",
+         "Paillettenkleid"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r23",
+    "title": "Runde 23 · Lückentext",
+    "questions": [
+     {
+      "id": "w_gap_67",
+      "type": "gap-text",
+      "category": "Lieder",
+      "text": "„Stille Nacht“ erklang 1818 zum ersten Mal in ___ bei Salzburg.",
+      "correctAnswers": [
+       "Oberndorf"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "w_gap_68",
+      "type": "gap-text",
+      "category": "Bräuche",
+      "text": "Der Weihnachtsbaum heißt auch ___.",
+      "correctAnswers": [
+       "Christbaum",
+       "Tannenbaum"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "w_gap_69",
+      "type": "gap-text",
+      "category": "Bräuche",
+      "text": "Am 6. Dezember kommt der ___.",
+      "correctAnswers": [
+       "Nikolaus"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_r24",
+    "title": "Runde 24 · ScrabbleLight",
+    "questions": [
+     {
+      "id": "w_lq_70",
+      "type": "letter-quiz",
+      "category": "Weihnachten",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Weihnachten",
+      "word": "STERN",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "S",
+        "solution": "Schlitten",
+        "aliases": [
+         "Schnee",
+         "Stern",
+         "Stollen",
+         "Strumpf",
+         "Schneemann",
+         "Spekulatius"
+        ]
+       },
+       {
+        "letter": "T",
+        "solution": "Tannenbaum",
+        "aliases": [
+         "Türchen",
+         "Truthahn",
+         "Tanne",
+         "Tee"
+        ]
+       },
+       {
+        "letter": "E",
+        "solution": "Engel",
+        "aliases": [
+         "Eiszapfen",
+         "Elch",
+         "Elf"
+        ]
+       },
+       {
+        "letter": "R",
+        "solution": "Rentier",
+        "aliases": [
+         "Räuchermann",
+         "Rute",
+         "Rotkohl"
+        ]
+       },
+       {
+        "letter": "N",
+        "solution": "Nikolaus",
+        "aliases": [
+         "Nussknacker",
+         "Nelken",
+         "Nordpol",
+         "Nüsse"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "w_lq_71",
+      "type": "letter-quiz",
+      "category": "Plätzchen",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Plätzchen & Gebäck",
+      "word": "ZIMT",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "Z",
+        "solution": "Zimtstern",
+        "aliases": [
+         "Zimtsterne",
+         "Zuckerguss",
+         "Zitronenplätzchen"
+        ]
+       },
+       {
+        "letter": "I",
+        "solution": "Ingwerplätzchen",
+        "aliases": [
+         "Ingwerkeks",
+         "Ischler"
+        ]
+       },
+       {
+        "letter": "M",
+        "solution": "Makronen",
+        "aliases": [
+         "Marzipan",
+         "Mandelplätzchen",
+         "Mürbeteig",
+         "Makrone"
+        ]
+       },
+       {
+        "letter": "T",
+        "solution": "Terrassenplätzchen",
+        "aliases": [
+         "Teegebäck",
+         "Taler"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "w_lq_72",
+      "type": "letter-quiz",
+      "category": "Winter",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Winter",
+      "word": "FROST",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "F",
+        "solution": "Fäustling",
+        "aliases": [
+         "Frost",
+         "Feuer",
+         "Fondue",
+         "Flocke"
+        ]
+       },
+       {
+        "letter": "R",
+        "solution": "Rodeln",
+        "aliases": [
+         "Raureif",
+         "Rentier"
+        ]
+       },
+       {
+        "letter": "O",
+        "solution": "Ofen",
+        "aliases": [
+         "Orange",
+         "Orangen"
+        ]
+       },
+       {
+        "letter": "S",
+        "solution": "Schnee",
+        "aliases": [
+         "Schlitten",
+         "Skifahren",
+         "Schal",
+         "Schneemann"
+        ]
+       },
+       {
+        "letter": "T",
+        "solution": "Thermoskanne",
+        "aliases": [
+         "Tee",
+         "Tauwetter"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_brett",
+    "title": "Themen-Brett",
+    "format": "board",
+    "board": {
+     "topics": [
+      "Lieder",
+      "Plätzchen",
+      "Bräuche",
+      "Filme",
+      "Winter"
+     ],
+     "values": [
+      100,
+      300,
+      500
+     ],
+     "doubles": 1
+    },
+    "questions": [
+     {
+      "id": "w_mc_73",
+      "type": "multiple-choice",
+      "category": "Lieder",
+      "text": "Wie geht es weiter: „O Tannenbaum, o Tannenbaum, wie grün sind deine …“",
+      "options": [
+       {
+        "id": "a",
+        "text": "Äste"
+       },
+       {
+        "id": "b",
+        "text": "Blätter"
+       },
+       {
+        "id": "c",
+        "text": "Zweige"
+       },
+       {
+        "id": "d",
+        "text": "Nadeln"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 0,
+       "v": 0
+      }
+     },
+     {
+      "id": "w_gap_74",
+      "type": "gap-text",
+      "category": "Lieder",
+      "text": "„Leise rieselt der ___“",
+      "correctAnswers": [
+       "Schnee"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 0,
+       "v": 1
+      }
+     },
+     {
+      "id": "w_est_75",
+      "type": "estimate",
+      "category": "Lieder",
+      "text": "In welchem Jahr erschien „Last Christmas“?",
+      "min": 1960,
+      "max": 2010,
+      "step": 1,
+      "correctAnswer": 1984,
+      "tolerance": 2,
+      "unit": "",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 0,
+       "v": 2
+      }
+     },
+     {
+      "id": "w_mc_76",
+      "type": "multiple-choice",
+      "category": "Plätzchen",
+      "text": "Welche Zutat gehört NICHT in klassische Vanillekipferl?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Mandeln"
+       },
+       {
+        "id": "b",
+        "text": "Vanillezucker"
+       },
+       {
+        "id": "c",
+        "text": "Butter"
+       },
+       {
+        "id": "d",
+        "text": "Zimt"
+       }
+      ],
+      "correctAnswer": "d",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 0
+      }
+     },
+     {
+      "id": "w_gap_77",
+      "type": "gap-text",
+      "category": "Plätzchen",
+      "text": "Die weiße Schicht auf Zimtsternen ist eine ___ aus Eischnee und Puderzucker.",
+      "correctAnswers": [
+       "Glasur",
+       "Baiserglasur",
+       "Eiweißglasur"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 1,
+       "v": 1
+      }
+     },
+     {
+      "id": "w_mc_78",
+      "type": "multiple-choice",
+      "category": "Plätzchen",
+      "text": "Aus welcher Stadt kommen „Printen“?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Aachen"
+       },
+       {
+        "id": "b",
+        "text": "Nürnberg"
+       },
+       {
+        "id": "c",
+        "text": "Dresden"
+       },
+       {
+        "id": "d",
+        "text": "Lübeck"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 500,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 2
+      }
+     },
+     {
+      "id": "w_mc_79",
+      "type": "multiple-choice",
+      "category": "Bräuche",
+      "text": "Wann stellt man die Stiefel für den Nikolaus vor die Tür?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Am Abend des 5. Dezember"
+       },
+       {
+        "id": "b",
+        "text": "Am 1. Dezember"
+       },
+       {
+        "id": "c",
+        "text": "Am 13. Dezember"
+       },
+       {
+        "id": "d",
+        "text": "Am 24. Dezember"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 0
+      }
+     },
+     {
+      "id": "w_gap_80",
+      "type": "gap-text",
+      "category": "Bräuche",
+      "text": "Zweige, die am 4. Dezember geschnitten werden, heißen ___zweige.",
+      "correctAnswers": [
+       "Barbara",
+       "Barbarazweige"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 2,
+       "v": 1
+      }
+     },
+     {
+      "id": "w_mc_81",
+      "type": "multiple-choice",
+      "category": "Bräuche",
+      "text": "In welchem Land wird das Luciafest am 13. Dezember besonders groß gefeiert?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Schweden"
+       },
+       {
+        "id": "b",
+        "text": "Spanien"
+       },
+       {
+        "id": "c",
+        "text": "Polen"
+       },
+       {
+        "id": "d",
+        "text": "Irland"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 500,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 2
+      }
+     },
+     {
+      "id": "w_mc_82",
+      "type": "multiple-choice",
+      "category": "Filme",
+      "text": "Welche Länder drehten „Drei Haselnüsse für Aschenbrödel“ gemeinsam?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Tschechoslowakei & DDR"
+       },
+       {
+        "id": "b",
+        "text": "Österreich & Schweiz"
+       },
+       {
+        "id": "c",
+        "text": "Polen & Ungarn"
+       },
+       {
+        "id": "d",
+        "text": "Frankreich & Belgien"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 3,
+       "v": 0
+      }
+     },
+     {
+      "id": "w_gap_83",
+      "type": "gap-text",
+      "category": "Filme",
+      "text": "In „Kevin – Allein zu Haus“ verteidigt Kevin das Haus gegen zwei ___.",
+      "correctAnswers": [
+       "Einbrecher",
+       "Diebe",
+       "Ganoven"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 3,
+       "v": 1
+      }
+     },
+     {
+      "id": "w_est_84",
+      "type": "estimate",
+      "category": "Filme",
+      "text": "In welchem Jahr kam „Kevin – Allein zu Haus“ ins Kino?",
+      "min": 1970,
+      "max": 2010,
+      "step": 1,
+      "correctAnswer": 1990,
+      "tolerance": 1,
+      "unit": "",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 3,
+       "v": 2
+      }
+     },
+     {
+      "id": "w_mc_85",
+      "type": "multiple-choice",
+      "category": "Winter",
+      "text": "Bei welcher Temperatur gefriert Wasser (bei normalem Luftdruck)?",
+      "options": [
+       {
+        "id": "a",
+        "text": "0 °C"
+       },
+       {
+        "id": "b",
+        "text": "−4 °C"
+       },
+       {
+        "id": "c",
+        "text": "4 °C"
+       },
+       {
+        "id": "d",
+        "text": "−10 °C"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 0
+      }
+     },
+     {
+      "id": "w_gap_86",
+      "type": "gap-text",
+      "category": "Winter",
+      "text": "Der kürzeste Tag des Jahres ist die ___.",
+      "correctAnswers": [
+       "Wintersonnenwende"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 4,
+       "v": 1
+      }
+     },
+     {
+      "id": "w_est_87",
+      "type": "estimate",
+      "category": "Winter",
+      "text": "An welchem Dezembertag ist meistens die Wintersonnenwende?",
+      "min": 1,
+      "max": 31,
+      "step": 1,
+      "correctAnswer": 21,
+      "tolerance": 0,
+      "unit": "Dezember",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 4,
+       "v": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "beispiel_winterzauber_finale",
+    "title": "Einsatz-Finale",
+    "questions": [
+     {
+      "id": "w_mc_88",
+      "type": "multiple-choice",
+      "category": "Finale",
+      "text": "Wie viele Geschenke gibt es im Lied „Die zwölf Weihnachtstage“, wenn man alle Strophen zusammenzählt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "78"
+       },
+       {
+        "id": "b",
+        "text": "144"
+       },
+       {
+        "id": "c",
+        "text": "300"
+       },
+       {
+        "id": "d",
+        "text": "364"
+       }
+      ],
+      "correctAnswer": "d",
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   }
+  ]
+ }
+}

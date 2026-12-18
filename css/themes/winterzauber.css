@@ -1,0 +1,62 @@
+/* =====================================================================
+   Design „Winterzauber“ (id: winterzauber) – v64
+   Gemütliche Kaminstube: Holzbohlen, Kaminglut als Schein von unten, Cremeweiß für Text, Kerzengold für Punkte,
+   Zeit, Raumcode und Hauptaktion. Antworten A–D = Christbaumkugeln (Buchstabe im Cremekreis + Farbe – nie Farbe allein).
+   Grundfarben/Schriften für alle Seiten im Winterzauber-Design. Die Bildschirme (Lobby am Kamin, Adventstürchen,
+   Geschenke-Podest, Siegerehrung, Spielerleiste, Handy-Ergebnis) und die Deko-Schicht stehen in
+   designs/winterzauber/scenes/winterzauber.css. Farben aus design/vorlagen/winterzauber/tokens-winterzauber.json;
+   alle Motive selbst gezeichnet – keine bekannten Figuren, Filmmotive oder Marken.
+   Schriften: Fraunces (SIL OFL 1.1), Geist (OFL) – lokal in assets/fonts/ (@font-face in designs/winterzauber/tokens.css).
+   ===================================================================== */
+html[data-theme="winterzauber"]{
+  --bg:#2b1813;--bg-deep:#170d0a;--bg2:#311c16;--panel:#21120d;--panel2:#2a1711;--surface:#2a1711;--surface-hi:#3a2016;--input-bg:#170d0a;
+  --text:#fdf4e3;--text-soft:#f0e2c8;--muted:#dcc6a8;--line:rgba(253,244,227,.14);
+  --accent:#f4b942;--accent-hi:#ffd98a;--accent-soft:#ffd98a;--accent-text:#ffd98a;--accent-grad-end:#a8701a;
+  --accent2:#c8303c;--accent2-text:#ffaaa4;
+  --success:#86e3a8;--success-text:#a9f0c6;--warning:#ffd98a;--warning-text:#ffd98a;--danger:#ff8f80;--danger-text:#ffb8ad;
+  --on-accent:#2b1700;--on-success:#06200f;--cat-text-l:86%;
+  --accent-rgb:244,185,66;--accent-soft-rgb:255,217,138;--accent2-rgb:200,48,60;--success-rgb:134,227,168;--danger-rgb:255,143,128;--warning-rgb:255,217,138;
+  --overlay-rgb:253,244,227;--shadow-rgb:0,0,0;--bg-rgb:43,24,19;--surface-rgb:42,23,17;
+  --shadow:0 2px 0 rgba(0,0,0,.3),0 14px 30px rgba(0,0,0,.5);
+  --page-bg:radial-gradient(ellipse 90% 30% at 50% 108%,rgba(255,123,44,.35),transparent 70%),linear-gradient(180deg,#170d0a 0,rgba(23,13,10,.6) 200px,rgba(23,13,10,.2) 100%),repeating-linear-gradient(90deg,#2b1813 0 64px,#311c16 64px 128px);
+  --font-body:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Fraunces",Georgia,serif;--font-title:"Fraunces",Georgia,serif;--display-spacing:.01em;
+  --radius:20px;--radius-sm:10px;
+}
+html[data-theme="winterzauber"] h1,html[data-theme="winterzauber"] h2{font-family:var(--font-display);font-weight:650;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:.01em}
+/* Fragen in Geist fett (nie in der Zierschrift) */
+html[data-theme="winterzauber"] .question-title{font-family:"Geist",system-ui,sans-serif;font-weight:750;font-variation-settings:normal;letter-spacing:-.01em}
+html[data-theme="winterzauber"] .eyebrow{font-family:"Fraunces",Georgia,serif;font-weight:650;font-variation-settings:"SOFT" 100,"opsz" 144;color:#ffd98a;letter-spacing:.14em}
+/* Hauptknopf: Kerzengold-Pille (Vorlage HandyFrage „Kugel A einhängen“) */
+html[data-theme="winterzauber"] .btn--primary{background:#f4b942;color:#2b1700;border-radius:999px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 0 #a8701a,0 10px 20px rgba(0,0,0,.35)}
+html[data-theme="winterzauber"] .btn--primary:hover:not(:disabled){background:#ffd98a}
+html[data-theme="winterzauber"] .panel{background:rgba(33,18,13,.93);border-color:#4d2f22}
+
+/* ---------- Antworten als Christbaumkugeln A–D (goldene Kappe mit Öse, Buchstabe groß im Cremekreis) ---------- */
+html[data-theme="winterzauber"] .answer-btn{background:#21120d;color:#fdf4e3;border-color:transparent;box-shadow:inset 0 0 0 2px #4d2f22,0 6px 14px rgba(0,0,0,.4);flex-direction:column;justify-content:center;text-align:center;gap:6px}
+html[data-theme="winterzauber"] .answer-btn:hover:not(:disabled){background:#2a1711;box-shadow:inset 0 0 0 2px #a07a5a,0 6px 14px rgba(0,0,0,.4)}
+html[data-theme="winterzauber"] .answer-btn.is-selected{background:#21120d;border-color:transparent;box-shadow:0 0 0 3px #f4b942,0 10px 22px rgba(0,0,0,.45);transform:translateY(-4px)}
+html[data-theme="winterzauber"] .answer-btn .answer-index{width:72px;height:84px;min-width:72px;flex:none;box-sizing:border-box;padding:16px 0 0;border:0;border-radius:0;box-shadow:none!important;display:grid;place-items:center;background:var(--kugel) center/contain no-repeat!important;font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:19px;line-height:1;font-weight:700;color:var(--kugel-ink,#c8303c)}
+html[data-theme="winterzauber"] .answer-grid>:nth-child(4n+1){--kugel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Ccircle cx='60' cy='8' r='6' fill='none' stroke='%23d9a441' stroke-width='3'/%3E%3Crect x='47' y='13' width='26' height='16' rx='3' fill='%23d9a441'/%3E%3Cpath d='M52 15 V27 M60 15 V27 M68 15 V27' stroke='%23a8701a' stroke-width='2'/%3E%3Ccircle cx='60' cy='82' r='52' fill='%23c8303c'/%3E%3Cpath d='M12 68 Q60 54 108 68 M12 98 Q60 112 108 98' stroke='%23fdf4e3' stroke-opacity='.55' stroke-width='4' fill='none'/%3E%3Cellipse cx='36' cy='58' rx='10' ry='17' fill='%23fff' fill-opacity='.32' transform='rotate(30 36 58)'/%3E%3Ccircle cx='60' cy='83' r='23' fill='%23fdf4e3'/%3E%3C/svg%3E");--kugel-ink:#c8303c}
+html[data-theme="winterzauber"] .answer-grid>:nth-child(4n+2){--kugel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Ccircle cx='60' cy='8' r='6' fill='none' stroke='%23d9a441' stroke-width='3'/%3E%3Crect x='47' y='13' width='26' height='16' rx='3' fill='%23d9a441'/%3E%3Cpath d='M52 15 V27 M60 15 V27 M68 15 V27' stroke='%23a8701a' stroke-width='2'/%3E%3Ccircle cx='60' cy='82' r='52' fill='%231f7a55'/%3E%3Cpath d='M12 68 Q60 54 108 68 M12 98 Q60 112 108 98' stroke='%23fdf4e3' stroke-opacity='.55' stroke-width='4' fill='none'/%3E%3Cellipse cx='36' cy='58' rx='10' ry='17' fill='%23fff' fill-opacity='.32' transform='rotate(30 36 58)'/%3E%3Ccircle cx='60' cy='83' r='23' fill='%23fdf4e3'/%3E%3C/svg%3E");--kugel-ink:#1f7a55}
+html[data-theme="winterzauber"] .answer-grid>:nth-child(4n+3){--kugel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Ccircle cx='60' cy='8' r='6' fill='none' stroke='%23d9a441' stroke-width='3'/%3E%3Crect x='47' y='13' width='26' height='16' rx='3' fill='%23d9a441'/%3E%3Cpath d='M52 15 V27 M60 15 V27 M68 15 V27' stroke='%23a8701a' stroke-width='2'/%3E%3Ccircle cx='60' cy='82' r='52' fill='%23e2a72e'/%3E%3Cpath d='M12 68 Q60 54 108 68 M12 98 Q60 112 108 98' stroke='%23fdf4e3' stroke-opacity='.55' stroke-width='4' fill='none'/%3E%3Cellipse cx='36' cy='58' rx='10' ry='17' fill='%23fff' fill-opacity='.32' transform='rotate(30 36 58)'/%3E%3Ccircle cx='60' cy='83' r='23' fill='%23fdf4e3'/%3E%3C/svg%3E");--kugel-ink:#2b1700}
+html[data-theme="winterzauber"] .answer-grid>:nth-child(4n+4){--kugel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Ccircle cx='60' cy='8' r='6' fill='none' stroke='%23d9a441' stroke-width='3'/%3E%3Crect x='47' y='13' width='26' height='16' rx='3' fill='%23d9a441'/%3E%3Cpath d='M52 15 V27 M60 15 V27 M68 15 V27' stroke='%23a8701a' stroke-width='2'/%3E%3Ccircle cx='60' cy='82' r='52' fill='%233c68c9'/%3E%3Cpath d='M12 68 Q60 54 108 68 M12 98 Q60 112 108 98' stroke='%23fdf4e3' stroke-opacity='.55' stroke-width='4' fill='none'/%3E%3Cellipse cx='36' cy='58' rx='10' ry='17' fill='%23fff' fill-opacity='.32' transform='rotate(30 36 58)'/%3E%3Ccircle cx='60' cy='83' r='23' fill='%23fdf4e3'/%3E%3C/svg%3E");--kugel-ink:#3c68c9}
+html[data-theme="winterzauber"] .answer-btn .answer-copy{align-items:center;text-align:center}
+html[data-theme="winterzauber"] .answer-btn .answer-copy,html[data-theme="winterzauber"] .answer-btn .answer-copy b{color:#fdf4e3;font-weight:800}
+html[data-theme="winterzauber"] .answer-btn .answer-copy small,html[data-theme="winterzauber"] .answer-btn .answer-copy span{color:#dcc6a8}
+html[data-theme="winterzauber"] .answer-btn.is-correct{background:#21120d;border-color:transparent;box-shadow:0 0 0 3px #f4b942,0 0 40px rgba(255,217,138,.5)}
+html[data-theme="winterzauber"] .answer-btn.is-wrong{background:#21120d;border-color:transparent;box-shadow:inset 0 0 0 2px #ff8f80;opacity:.75}
+html[data-theme="winterzauber"] .answer-btn:disabled{opacity:1}
+html[data-theme="winterzauber"] .answer-btn.is-wrong:disabled{opacity:.75}
+/* „Neu: Spielmodus“-Karte deckend auf der Holzwand */
+html[data-theme="winterzauber"] .beamer-mode-card{background:#21120d;border-color:#4d2f22;box-shadow:inset 0 0 0 2px #4d2f22,0 24px 60px rgba(0,0,0,.6)}
+/* Plätzchen-Farbe pro Spieler (Reihenfolge des Beitritts, siehe player-view data-chip; wool-1 … wool-5) */
+html[data-theme="winterzauber"] [data-chip="0"]{--wool:#c8303c}html[data-theme="winterzauber"] [data-chip="1"]{--wool:#1f7a55}html[data-theme="winterzauber"] [data-chip="2"]{--wool:#3c68c9}html[data-theme="winterzauber"] [data-chip="3"]{--wool:#8b4fc4}html[data-theme="winterzauber"] [data-chip="4"]{--wool:#b8561c}html[data-theme="winterzauber"] [data-chip="5"]{--wool:#c8303c}html[data-theme="winterzauber"] [data-chip="6"]{--wool:#1f7a55}html[data-theme="winterzauber"] [data-chip="7"]{--wool:#3c68c9}
+/* Handy: gewählte Kugel bleibt dunkel mit Goldrand (Vorlage HandyFrage), statt der Standard-Akzentfläche */
+html[data-theme="winterzauber"] #game-question .answer-btn.is-selected:not(.is-correct):not(.is-wrong){background:#21120d;border-color:transparent;color:#fdf4e3;box-shadow:0 0 0 3px #f4b942,0 10px 22px rgba(0,0,0,.45)}
+html[data-theme="winterzauber"] #game-question .answer-btn.is-selected .answer-index{color:var(--kugel-ink)}
+html[data-theme="winterzauber"] #game-question .answer-btn.is-selected:not(.is-correct):not(.is-wrong) .answer-copy b{color:#fdf4e3}
+/* Kugel pendelt beim Einhängen (ruhige Variante: steht still) */
+html[data-theme="winterzauber"] #game-question .answer-btn.is-selected .answer-index{transform-origin:50% 6%;animation:wz-swing 1.4s cubic-bezier(.35,1.6,.5,1) both}
+@keyframes wz-swing{0%{transform:rotate(-14deg)}35%{transform:rotate(9deg)}65%{transform:rotate(-4deg)}100%{transform:none}}
+html[data-motion="reduced"][data-theme="winterzauber"] #game-question .answer-btn.is-selected .answer-index{animation:none}
