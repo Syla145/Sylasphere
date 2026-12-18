@@ -1,0 +1,516 @@
+/* Winterzauber – Szenen Paket 3 (v67): abgeleitet vom Casino-Gerüst (designs/casino/scenes/modes2.css, alle v55/v56-Korrekturen),
+   übersetzt in die Winterzauber-Optik (Farben, Graduate/Teko, Plaketten). Eigene Ergänzungen am Ende der Datei. */
+
+/* ---------- Kaminstuben-Gewand um die bisherige Darstellung (Beamer) ---------- */
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.wzx-dress),html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.question-shell>.wzx-dress){flex:1;min-height:0;display:flex;flex-direction:column}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;color:#fdf4e3}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress.has-side{grid-template-columns:minmax(0,1fr) 400px;column-gap:56px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress>.question-meta{display:none}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress>.question-title{grid-column:1/-1;margin:0;text-align:center;font-family:"Geist",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:1.18;letter-spacing:-.01em;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress>*:not(.question-title):not(.wzx-dress-side){grid-column:1;min-width:0}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress>.wzx-dress-side{grid-column:2;grid-row:2/span 4;align-self:center}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .present-note,html[data-theme="winterzauber"] body.is-staged .wzx-dress>.question-hint{justify-self:center;margin:0;padding:10px 22px;border-radius:999px;background:rgba(33,18,13,.88);border:1px solid #4d2f22;color:#dcc6a8;font-size:22px}
+.wzx-dress-side .wzx-best-row{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.wzx-dress-side .wzx-best-row b{display:block;font-size:30px;overflow-wrap:anywhere}
+.wzx-dress-side .wzx-best-row span{font-size:20px;color:#dcc6a8}
+.wzx-muted{color:#dcc6a8;font-size:20px!important;margin-top:8px!important}
+.wzx-match-p{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;margin:6px 0}
+.wzx-match-p span{min-width:0;overflow-wrap:anywhere}
+.wzx-match-p b{margin-left:auto;flex:none;font-weight:500;font-size:20px;color:#dcc6a8}
+
+/* Bilder im Goldrahmen (Punktlandung, Hotspot, Bild-Enthüllung) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage,html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure{justify-self:center;max-height:520px;width:auto;max-width:100%;padding:14px;border-radius:16px;background:#170d0a;box-shadow:inset 0 0 0 4px #4d2f22,0 24px 50px rgba(0,0,0,.55);box-sizing:border-box}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage img,html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure img{max-height:496px;border-radius:8px;display:block}
+html[data-theme="winterzauber"] .wzx-dress .hotspot-target,html[data-theme="winterzauber"] .wzx-dress .pinpoint-target{box-shadow:0 0 0 4px #ffd98a,0 0 30px rgba(244,185,66,.7)}
+
+/* Stufen-Leiste als Punkte-Leiter „Downs“ (Bild-/Song-Enthüllung, Hinweis-Kaskade) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .stage-layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:48px;align-items:center}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .stage-side-title{font-family:"Fraunces",Georgia,serif;font-size:20px;letter-spacing:.25em;color:#f4b942;text-transform:uppercase;margin-bottom:10px}
+html[data-theme="winterzauber"] .wzx-dress .stage-rail{display:flex;flex-direction:column;gap:10px}
+html[data-theme="winterzauber"] .wzx-dress .stage-chip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;padding:12px 20px;border-radius:14px;background:rgba(29,90,51,.45);border:0;color:#fdf4e3;font-size:22px}
+html[data-theme="winterzauber"] .wzx-dress .stage-chip b{font-weight:600}
+html[data-theme="winterzauber"] .wzx-dress .stage-chip small{font-family:"Fraunces",Georgia,serif;font-size:34px;line-height:1;color:#ffd98a}
+html[data-theme="winterzauber"] .wzx-dress .stage-chip.is-past{background:transparent;color:#dcc6a8}
+html[data-theme="winterzauber"] .wzx-dress .stage-chip.is-current{background:#f4b942;color:#2b1700;box-shadow:0 0 30px rgba(244,185,66,.3)}
+html[data-theme="winterzauber"] .wzx-dress .stage-chip.is-current small{color:#2b1700}
+html[data-theme="winterzauber"] .wzx-dress .stage-pins{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px}
+html[data-theme="winterzauber"] .wzx-dress .stage-pins .present-pin{font-size:18px}
+/* Bild-Enthüllung: Kacheln als Gold-Raster (dunkle Tafel mit Punkten) */
+html[data-theme="winterzauber"] .wzx-dress .reveal-tiles>*,html[data-theme="winterzauber"] .wzx-dress .tiles>*{background:radial-gradient(rgba(170,183,201,.28) 1.2px,transparent 1.8px) 0 0/10px 10px,#1a0e0a;box-shadow:inset 0 0 0 1px #4d2f22}
+/* Hinweis-Kaskade: aufgedeckte Hinweise als Karten, verdeckte rot schraffiert */
+html[data-theme="winterzauber"] .wzx-dress .clue-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+html[data-theme="winterzauber"] .wzx-dress .clue-item{display:flex;align-items:center;gap:18px;min-height:76px;padding:12px 26px;border-radius:14px;background:#21120d;color:#fdf4e3;border:0;box-shadow:0 8px 20px rgba(0,0,0,.35);font-size:28px;font-weight:650}
+html[data-theme="winterzauber"] .wzx-dress .clue-item .clue-no{background:none;color:#b87400;font-family:"Fraunces",Georgia,serif;font-size:44px;width:auto}
+html[data-theme="winterzauber"] .wzx-dress .clue-item.is-hidden{background:radial-gradient(rgba(170,183,201,.14) 1px,transparent 1.5px) 0 0/8px 8px,#1a0e0a;box-shadow:inset 0 0 0 2px #4d2f22;color:#dcc6a8;font-weight:500}
+html[data-theme="winterzauber"] .wzx-dress .clue-item.is-hidden .clue-text{font-size:0}
+html[data-theme="winterzauber"] .wzx-dress .clue-item.is-hidden .clue-text::after{content:"Hinweis noch verdeckt";font-size:24px}
+html[data-theme="winterzauber"] .wzx-dress .clue-item.is-hidden .clue-no{color:#f4b942}
+/* Song-Enthüllung: Gold-Equalizer links */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal{grid-template-columns:400px minmax(0,1fr);column-gap:48px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal>.wzx-song-wheel{grid-column:1;grid-row:2/span 3;align-self:center}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal>*:not(.question-title):not(.wzx-song-wheel){grid-column:2}
+html[data-theme="winterzauber"] .wzx-song-wheel .wzx-roulette{width:380px}
+
+/* Einordnen: Karten auf dem Rasen */
+html[data-theme="winterzauber"] .wzx-dress .rank-line{padding:18px;border-radius:24px;background:#2c1811;box-shadow:inset 0 0 0 5px #b87400,0 20px 40px rgba(0,0,0,.45)}
+html[data-theme="winterzauber"] .wzx-dress .rank-card{background:#21120d;color:#fdf4e3;border:0;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+html[data-theme="winterzauber"] .wzx-dress .rank-card .rank-name{color:#fdf4e3;font-weight:700}
+html[data-theme="winterzauber"] .wzx-dress .rank-card .rank-value{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.6em;color:#f4b942}
+html[data-theme="winterzauber"] .wzx-dress .rank-banner{background:rgba(33,18,13,.9);border:1px solid #f4b942;border-radius:16px;color:#fdf4e3}
+html[data-theme="winterzauber"] .wzx-dress .rank-scale-title{font-family:"Fraunces",Georgia,serif;color:#f4b942}
+
+/* Zielsumme / Knapp daneben: Tabelle als Spieltisch, Nennungen als Karten */
+html[data-theme="winterzauber"] .wzx-dress .picks-target{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+html[data-theme="winterzauber"] .wzx-dress .picks-target .eyebrow{font-family:"Fraunces",Georgia,serif;letter-spacing:.4em;color:#f4b942}
+html[data-theme="winterzauber"] .wzx-dress .picks-target strong{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:72px;line-height:1;color:#ffd98a;text-shadow:0 0 30px rgba(244,185,66,.35)}
+html[data-theme="winterzauber"] .wzx-dress--near-miss .picks-target strong{font-family:"Geist",sans-serif;font-weight:650;font-size:34px;color:#fdf4e3;text-shadow:none}
+html[data-theme="winterzauber"] .wzx-dress .picks-status{justify-self:center;border-radius:999px;background:rgba(33,18,13,.9);border:1px solid #f4b942;color:#fdf4e3}
+html[data-theme="winterzauber"] .wzx-dress .picks-table-wrap{border-radius:20px;background:rgba(33,18,13,.88);box-shadow:inset 0 0 0 1px #4d2f22;padding:12px}
+html[data-theme="winterzauber"] .wzx-dress .picks-table{border-collapse:separate;border-spacing:10px 8px}
+html[data-theme="winterzauber"] .wzx-dress .picks-table th{color:#fdf4e3;font-weight:650;background:none;border:0}
+html[data-theme="winterzauber"] .wzx-dress .picks-table th.is-active{color:#f4b942}
+html[data-theme="winterzauber"] .wzx-dress .picks-table td{background:#21120d;color:#fdf4e3;border:0;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.35);font-weight:650}
+html[data-theme="winterzauber"] .wzx-dress .picks-table tr:nth-child(odd) td{transform:rotate(-1deg)}
+html[data-theme="winterzauber"] .wzx-dress .picks-table tr:nth-child(even) td{transform:rotate(1deg)}
+html[data-theme="winterzauber"] .wzx-dress .picks-table td.is-empty{background:transparent;box-shadow:inset 0 0 0 2px #4d2f22;color:#dcc6a8;transform:none}
+html[data-theme="winterzauber"] .wzx-dress .picks-table td b,html[data-theme="winterzauber"] .wzx-dress .picks-table td em{font-family:"Fraunces",Georgia,serif;font-style:normal;color:#f4b942}
+
+/* 3×3-Grid: Spielfeld-Raster */
+html[data-theme="winterzauber"] .wzx-dress .grid9-board{padding:26px;border-radius:28px;background:#2c1811;box-shadow:inset 0 0 0 6px #b87400,0 24px 50px rgba(0,0,0,.5);gap:14px}
+html[data-theme="winterzauber"] .grid9-head span{font-family:"Fraunces",Georgia,serif;font-weight:700;color:#f4b942;text-transform:uppercase;letter-spacing:.03em}
+html[data-theme="winterzauber"] .grid9-cell{background:transparent;border:2px solid #b87400;border-radius:14px;color:#dcc6a8}
+html[data-theme="winterzauber"] .grid9-cell:not(:empty):has(.grid9-text:not(:empty)),html[data-theme="winterzauber"] .grid9-cell.is-filled,html[data-theme="winterzauber"] .grid9-cell.is-right{background:#21120d;color:#fdf4e3;border-color:transparent;font-weight:700}
+html[data-theme="winterzauber"] .grid9-cell.is-active{border-color:#f4b942;box-shadow:0 0 0 3px rgba(244,185,66,.35);color:#f4b942}
+html[data-theme="winterzauber"] .grid9-cell.is-wrong{background:rgba(122,20,38,.85);color:#21120d}
+
+/* Lückentext: Satz auf einer Karte, Lücke rot mit Goldrand */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--gap-text>.question-title{grid-column:1;justify-self:center;max-width:1300px;padding:48px 56px;border-radius:28px;background:#21120d;color:#fdf4e3;box-shadow:0 24px 60px rgba(0,0,0,.5);line-height:1.5}
+html[data-theme="winterzauber"] .question-type-gap-text .gap-blank{display:inline-block;min-width:5em;height:1.05em;vertical-align:middle;border-radius:10px;background:radial-gradient(rgba(170,183,201,.2) 1px,transparent 1.5px) 0 0/8px 8px,#1a0e0a;box-shadow:0 0 0 3px #f4b942;color:transparent}
+/* v56: Auflösung – Lösung golden IN der Lücke (kein roter Rest), Inhalt oben statt mittig */
+html[data-theme="winterzauber"] .question-type-gap-text .gap-blank.is-solution{height:auto;min-width:0;padding:.02em .4em .06em;line-height:1.2;vertical-align:baseline;background:linear-gradient(180deg,#ffd98a,#f4b942);box-shadow:0 0 0 3px #b87400,0 6px 18px rgba(156,122,44,.45);color:#2b1700;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--gap-text:has(.gap-blank.is-solution){align-content:start}
+
+/* ScrabbleLight: Buchstaben-Kacheln (aufgedeckt creme, offen rot) */
+html[data-theme="winterzauber"] .wzx-dress .letters-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+html[data-theme="winterzauber"] .wzx-dress .letter-tile{width:170px;min-height:190px;border-radius:10px;background:radial-gradient(rgba(170,183,201,.14) 1px,transparent 1.5px) 0 0/8px 8px,#21120d;box-shadow:inset 0 0 0 3px #4d2f22,0 10px 24px rgba(0,0,0,.45);border:0;color:#f4b942;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px}
+html[data-theme="winterzauber"] .wzx-dress .letter-tile b{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:130px;line-height:1;text-shadow:0 0 6px rgba(244,185,66,.9),0 0 22px rgba(244,185,66,.45)}
+html[data-theme="winterzauber"] .wzx-dress .letter-tile.is-done,html[data-theme="winterzauber"] .wzx-dress .letter-tile.is-right,html[data-theme="winterzauber"] .wzx-dress .letter-tile.is-solved{background:#21120d;color:#fdf4e3;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html[data-theme="winterzauber"] .wzx-dress .letter-tile.is-active,html[data-theme="winterzauber"] .wzx-dress .letter-tile.is-current{background:#21120d;color:#fdf4e3;box-shadow:0 0 0 5px #f4b942,0 0 40px rgba(244,185,66,.4)}
+html[data-theme="winterzauber"] .wzx-dress .letter-tile .letter-q,html[data-theme="winterzauber"] .wzx-dress .letter-tile span{font-size:22px;font-weight:600;color:inherit;overflow-wrap:anywhere;text-align:center}
+
+/* ---------- Eigene Szenen: Higher/Lower, Sortieren, Zuordnen ---------- */
+.wzx-hl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:28px}
+.wzx-hl-card{width:300px;min-height:360px;box-sizing:border-box;border-radius:22px;background:#21120d;color:#fdf4e3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 20px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);animation:wz-rise .5s both;animation-delay:calc(var(--i) * 120ms)}
+.wzx-hl-n4 .wzx-hl-card,.wzx-hl-n5 .wzx-hl-card{width:230px;min-height:300px}
+.wzx-hl-label{font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.wzx-hl-n4 .wzx-hl-label,.wzx-hl-n5 .wzx-hl-label{font-size:26px}
+.wzx-hl-value{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:110px;line-height:.9;color:#f4b942}
+.wzx-hl-n4 .wzx-hl-value,.wzx-hl-n5 .wzx-hl-value{font-size:84px}
+.wzx-hl-card small{font-size:24px;color:#dcc6a8}
+.wzx-hl-q{font-family:"Fraunces",Georgia,serif;font-size:120px;line-height:.9;color:#b87400}
+.wzx-hl-step{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:190px}
+.wzx-hl-btn{padding:14px 26px;border-radius:999px;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:26px;text-transform:uppercase;color:#21120d;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.wzx-hl-btn.is-up{background:#0f8a6a}.wzx-hl-btn.is-down{background:#e2482f}
+.wzx-hl-btn.is-right{box-shadow:0 0 0 4px #ffd98a,0 0 30px rgba(244,185,66,.6)}
+.wzx-hl-btn.is-off{opacity:.4}
+.wzx-hl-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:44px;max-width:220px}
+.wzx-hl-chips small{align-self:center;color:#dcc6a8;font-size:18px}
+.wzx-sort-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:24px}
+.wzx-sort-card{position:relative;width:270px;min-height:300px;box-sizing:border-box;border-radius:22px;background:#21120d;color:#fdf4e3;display:flex;align-items:center;justify-content:center;padding:28px 18px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45);animation:wz-rise .5s both;animation-delay:calc(var(--i) * 110ms)}
+.wzx-sort-n6 .wzx-sort-card,.wzx-sort-n7 .wzx-sort-card,.wzx-sort-n8 .wzx-sort-card{width:200px;min-height:240px}
+.wzx-sort-card b{font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.wzx-sort-no{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#f4b942;color:#2b1700;display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;font-size:40px;box-shadow:0 4px 0 #b87400}
+.wzx-sort.is-reveal .wzx-sort-row{padding-top:30px}
+.wzx-sort-hint{text-align:center;color:#dcc6a8;font-size:24px;margin:0}
+.wzx-sort-res{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 40px;margin:0;font-size:26px;color:#dcc6a8}
+.wzx-sort-res b{color:#ffd98a}
+.wzx-match-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.wzx-match-board{display:grid;grid-template-columns:400px 260px 400px;align-items:center}
+.wzx-match-col{display:flex;flex-direction:column;gap:22px}
+.wzx-match-l,.wzx-match-r{height:92px;box-sizing:border-box;display:flex;align-items:center;padding:0 26px;border-radius:16px;font-size:30px;font-weight:700;overflow-wrap:anywhere;line-height:1.1;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.wzx-match-l{background:#21120d;color:#fdf4e3}
+.wzx-match-r{background:#21120d;color:#fdf4e3;box-shadow:inset 0 0 0 3px #f4b942,0 8px 20px rgba(0,0,0,.35)}
+.wzx-match-lines{width:260px;height:100%;overflow:visible}
+.wzx-match-lines path{fill:none;stroke:#f4b942;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:wzx-draw 1s ease-out forwards}
+@keyframes wzx-draw{to{stroke-dashoffset:0}}
+.wzx-match-side{width:400px}
+
+/* ---------- Handy: Punktlandung, Sortieren/Einordnen/Zuordnen, Higher/Lower, Texteingabe, Grid ---------- */
+html[data-theme="winterzauber"] .wzx-phone-pin .hotspot-stage{border-radius:18px;box-shadow:0 0 0 3px #f4b942}
+html[data-theme="winterzauber"] .wzx-phone-pin .pinpoint-circle.is-mine{border-color:#f4b942;background:rgba(244,185,66,.18)}
+.wzx-pin-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+html[data-theme="winterzauber"] .sort-item{min-height:60px;background:#21120d;color:#fdf4e3;border:0;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.35);font-weight:650}
+html[data-theme="winterzauber"] .sort-item::before{background:none;color:#b87400;font-family:"Fraunces",Georgia,serif;font-size:30px;font-weight:500}
+html[data-theme="winterzauber"] .sort-item .icon-btn{width:44px;height:44px;border:0;background:transparent;color:#dcc6a8;font-size:22px}
+html[data-theme="winterzauber"] .sort-item .sort-handle{color:#b87400;font-size:22px}
+html[data-theme="winterzauber"] .sort-item.is-dragging{box-shadow:0 0 0 3px #f4b942,0 16px 30px rgba(0,0,0,.45);opacity:1}
+html[data-theme="winterzauber"] .sort-item.is-correct{box-shadow:0 0 0 3px #8fe0b4}
+html[data-theme="winterzauber"] .sort-item.is-wrong{box-shadow:0 0 0 3px #ffaaa4}
+.wzx-match-phone{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:start}
+.wzx-match-lefts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.wzx-match-lefts li{min-height:60px;box-sizing:border-box;display:flex;align-items:center;padding:6px 10px;border-radius:14px;background:#21120d;color:#fdf4e3;font-weight:650;box-shadow:inset 0 0 0 2px #f4b942;overflow-wrap:anywhere;font-size:.95rem}
+.wzx-match-phone .sort-list{counter-reset:none}
+.wzx-match-phone .sort-item::before{display:none}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-card{background:#21120d;color:#fdf4e3;border:0;text-align:center}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-card span{font-family:"Fraunces",Georgia,serif;font-size:2.4rem;line-height:1;color:#f4b942}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn{min-height:56px;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.05rem;border:0;color:#21120d;border-radius:16px}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn:first-child{background:#0f8a6a}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn:last-child{background:#e2482f}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn:first-child::before{content:"▲ "}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn:last-child::before{content:"▼ "}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn.is-selected{box-shadow:0 0 0 3px #ffd98a,0 0 20px rgba(244,185,66,.5)}
+html[data-theme="winterzauber"] .stage-login .input,html[data-theme="winterzauber"] .gap-input,html[data-theme="winterzauber"] .picks-input .input,html[data-theme="winterzauber"] .grid9-input .input{min-height:56px;border-radius:14px;background:#21120d;border:2px solid #f4b942;color:#fdf4e3;font-size:1.1rem;font-weight:650}
+html[data-theme="winterzauber"] .stage-login .btn--primary{min-height:56px}
+html[data-theme="winterzauber"] .stage-rail:not(.is-vertical) .stage-chip{background:rgba(33,18,13,.88);border-color:#4d2f22}
+html[data-theme="winterzauber"] .stage-rail:not(.is-vertical) .stage-chip.is-current{background:#f4b942;color:#2b1700;border-color:#f4b942}
+html[data-theme="winterzauber"] .reveal-figure{border-radius:18px;box-shadow:0 0 0 3px #f4b942}
+html[data-theme="winterzauber"] .grid9-cell{min-height:56px}
+
+/* ---------- Themen-Brett (Ablauf-ThemenBrett) ---------- */
+.wzx-board{display:flex;flex-direction:column;gap:20px}
+.wzx-board-row{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.wzx-board-grid{display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:18px}
+.wzx-board-topic{min-height:96px;box-sizing:border-box;display:grid;place-items:center;padding:10px;border-radius:14px;background:#2c1811;box-shadow:inset 0 0 0 3px #b87400;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:26px;color:#f4b942;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;line-height:1.1}
+.wzx-board-cell{position:relative;min-height:120px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#2c1811,#1e4a37);box-shadow:inset 0 0 0 3px #b87400,0 10px 22px rgba(0,0,0,.35);font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:68px;color:#ffd98a}
+.wzx-board-cell.is-used{background:transparent;box-shadow:inset 0 0 0 2px rgba(44,90,71,.7);color:transparent;font-size:0}
+.wzx-board-cell.is-used .wzx-board-by{position:absolute;inset:auto 0 10px;display:flex;justify-content:center;align-items:center;gap:6px;font-family:"Geist",sans-serif;font-size:18px;color:#dcc6a8}
+.wzx-board-cell.is-used.is-right .wzx-board-by{color:#8fe0b4}
+.wzx-board-cell.is-picked{background:#21120d;color:#f4b942;box-shadow:0 0 0 5px #f4b942,0 0 40px rgba(244,185,66,.45);transform:scale(1.05)}
+.wzx-board-cell .wzx-board-double{position:absolute;top:6px;right:10px;font-size:22px}
+.wzx-board-double-banner{justify-self:center;padding:10px 26px;border-radius:999px;background:#f4b942;box-shadow:inset 0 0 0 2px #f4b942;font-family:"Fraunces",Georgia,serif;font-size:26px;color:#ffd98a;text-transform:uppercase;letter-spacing:.1em}
+.wzx-board .wzx-info b{color:#ffd98a}
+
+/* ---------- Einsatz-Finale: Setzen (Ablauf-Finale) und Auflösung (Ablauf-FinaleAufloesung) ---------- */
+.wzx-final{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px 96px 40px;text-align:center}
+.wzx-final-kicker{font-family:"Fraunces",Georgia,serif;font-size:30px;letter-spacing:.4em;color:#f4b942;text-shadow:0 0 10px rgba(244,185,66,.7);text-transform:uppercase}
+.wzx-allin{display:flex;align-items:center;gap:56px}
+.wzx-allin .wz-cookie{--s:200px;font-size:0}
+.wzx-allin b{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:200px;line-height:.85;letter-spacing:.02em;color:#f4b942;text-shadow:0 0 6px rgba(244,185,66,.9),0 0 22px rgba(244,185,66,.5);animation:none}
+.wzx-final h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:72px;letter-spacing:.06em;text-transform:uppercase}
+.wzx-final-rules{margin:0;font-size:28px;line-height:1.45;color:#dcc6a8}
+.wzx-final-rules .is-plus{color:#8fe0b4;font-weight:700}.wzx-final-rules .is-minus{color:#ffaaa4;font-weight:700}
+.wzx-final-players{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:20px;width:100%;margin-top:8px}
+.wzx-final-p{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px;border-radius:18px;background:rgba(33,18,13,.88);box-shadow:inset 0 0 0 1px #4d2f22}
+.wzx-final-p strong{font-size:26px;overflow-wrap:anywhere;line-height:1.15}
+.wzx-final-p b{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:36px;color:#ffd98a}
+.wzx-final-p em{font-style:normal;font-size:20px;color:#dcc6a8}
+.wzx-final-p.is-set em{color:#8fe0b4;font-weight:600}
+.wzx-finrev{display:flex;flex-direction:column;gap:20px}
+.wzx-finrev-sol{text-align:center}
+.wzx-finrev-sol small{display:block;font-size:24px;color:#dcc6a8}
+.wzx-finrev-sol b{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:56px;line-height:1.15;overflow-wrap:anywhere}
+.wzx-finrev-row{flex:1;min-height:0;display:grid;grid-template-columns:460px minmax(0,1fr) 460px;gap:40px;align-items:center}
+.wzx-finrev-col{display:flex;flex-direction:column;gap:12px}
+.wzx-finrev-col>small{font-family:"Fraunces",Georgia,serif;font-size:22px;letter-spacing:.3em;color:#f4b942;text-transform:uppercase}
+.wzx-finrev-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(33,18,13,.9);font-size:24px;font-weight:650}
+.wzx-finrev-item span{min-width:0;overflow-wrap:anywhere}
+.wzx-finrev-item em{margin-left:auto;font-style:normal;font-size:22px}
+.wzx-finrev-item em.is-up{color:#8fe0b4}.wzx-finrev-item em.is-down{color:#ffaaa4}
+.wzx-finrev-item b{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:36px;color:#ffd98a;min-width:70px;text-align:right}
+.wzx-finrev-item.is-hidden{background:radial-gradient(rgba(170,183,201,.14) 1px,transparent 1.5px) 0 0/8px 8px,#1a0e0a;box-shadow:inset 0 0 0 2px #f4b942}
+.wzx-finrev-item.is-hidden em{color:#dcc6a8;font-size:20px;font-style:normal}
+.wzx-finrev-now{display:flex;flex-direction:column;align-items:center;gap:12px}
+.wzx-finrev-now>small{font-family:"Fraunces",Georgia,serif;font-size:24px;letter-spacing:.3em;color:#f4b942;text-transform:uppercase}
+.wzx-finrev-card{width:100%;max-width:560px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 28px;border-radius:24px;background:#21120d;color:#fdf4e3;box-shadow:0 0 0 5px #f4b942,0 24px 60px rgba(0,0,0,.5);animation:wzm-chip .5s cubic-bezier(.3,1.4,.5,1) both}
+.wzx-finrev-card strong{font-size:36px;overflow-wrap:anywhere;line-height:1.15}
+.wzx-finrev-card .wzx-finrev-ans{font-size:24px;color:#dcc6a8;overflow-wrap:anywhere}
+.wzx-finrev-stake{display:flex;align-items:baseline;gap:16px;font-size:24px;color:#dcc6a8}
+.wzx-finrev-stake b{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:96px;line-height:.9;color:#f4b942}
+.wzx-finrev-verdict{padding:8px 22px;border-radius:999px;font-weight:700;font-size:24px;color:#21120d}
+.wzx-finrev-verdict.is-right{background:#0f8a6a}.wzx-finrev-verdict.is-wrong{background:#e2482f}
+.wzx-finrev-score{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:64px;line-height:1;color:#ffd98a}
+.wzx-finrev-score em{font-family:"Geist",sans-serif;font-style:normal;font-size:24px;color:#8fe0b4;margin-left:10px}
+.wzx-finrev-note{font-size:20px;color:#dcc6a8;margin:4px 0 0}
+/* Handy: Einsatz mit 0 / ¼ / ½ / All-in */
+.stake-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0}
+.stake-quick .btn{min-height:48px;justify-content:center}
+html[data-theme="winterzauber"] .show-stake{background:rgba(33,18,13,.9);border:2px solid #f4b942;border-radius:20px}
+html[data-theme="winterzauber"] .show-stake .estimate-value{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:84px;line-height:1;color:#ffd98a}
+html[data-theme="winterzauber"] .stake-quick .btn{background:rgba(33,18,13,.88);border:1px solid #8a6a4f;color:#fdf4e3;border-radius:14px}
+html[data-theme="winterzauber"] .show-stake input[type=range]{accent-color:#f4b942}
+
+/* ---------- Ruhige Variante ---------- */
+html[data-motion="reduced"] .wzx-hl-card,html[data-motion="reduced"] .wzx-sort-card,html[data-motion="reduced"] .wzx-match-lines path,html[data-motion="reduced"] .wzx-allin b,html[data-motion="reduced"] .wzx-finrev-card{animation:none!important}
+html[data-motion="reduced"] .wzx-match-lines path{stroke-dashoffset:0}
+html[data-motion="reduced"] .wzx-board-cell.is-picked{transform:none}
+
+/* ---------- Nachbesserungen nach dem ersten Durchlauf ---------- */
+/* Lösung + Antworten unter den Szenen (Beamer): kompakt, zweispaltig, Winterzauber-Farben */
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.question-shell>.wzx-dress)~#spectator-stats,html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.wzx-dress)~#spectator-stats{display:flex;flex-direction:column;gap:10px}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .reveal-box{align-self:center;margin:0;padding:10px 28px;border-radius:999px;background:rgba(33,18,13,.92);border:2px solid #f4b942;flex-direction:row;align-items:baseline;gap:16px;display:flex}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .reveal-box span{font-family:"Fraunces",Georgia,serif;color:#f4b942;letter-spacing:.2em;font-size:18px}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .reveal-box strong{font-size:30px;color:#fdf4e3}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="winterzauber"] body.is-staged #spectator-stats .all-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .all-answers-title{grid-column:1/-1}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .stage-result-row,html[data-theme="winterzauber"] body.is-staged #spectator-stats .all-answers-row{padding:6px 12px;font-size:18px;border-radius:10px;background:rgba(33,18,13,.85)}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .stage-result{display:none}
+/* Song-Enthüllung: Stufen untereinander wie in der Vorlage */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal .stage-rail{flex-direction:column;display:flex}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal .stage-chip{width:auto;min-height:0;text-align:left}
+/* Zielsumme / Knapp daneben: Ziel kompakt in der Mitte */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .picks-target{justify-self:center;background:none;border:0;box-shadow:none;padding:0}
+/* Zuordnen am Handy: beide Spalten gleich hoch, nichts ragt heraus */
+.wzx-match-phone>*{min-width:0}
+.wzx-match-phone .sort-list{gap:9px}
+.wzx-match-phone .sort-item{min-height:64px;box-sizing:border-box;gap:2px;padding:4px 4px 4px 8px}
+.wzx-match-phone .sort-label{min-width:0;overflow-wrap:anywhere;font-size:.95rem}
+.wzx-match-phone .sort-handle{display:none}
+.wzx-match-lefts li{min-height:64px}
+.wzx-match-phone .sort-controls{flex:none;display:flex}
+
+/* Brett + Finale: Abstand zum Bühnenrand wie Kopfzeile */
+.wzx-board,.wzx-finrev{padding-inline:96px;box-sizing:border-box}
+.wzx-finrev-row{gap:40px}
+body:not(.is-staged) .wzx-board,body:not(.is-staged) .wzx-finrev{padding-inline:calc(3*var(--vw,1vw))}
+/* Antwortliste unter Szenen ohne eigene Auflösung: breit, mehrspaltig, niedrig */
+html[data-theme="winterzauber"] body.is-staged #spectator-stats>*{width:100%;box-sizing:border-box}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="winterzauber"] body.is-staged #spectator-stats .all-answers{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));width:100%}
+/* Punktlandung/Hotspot-Bild etwas niedriger (Timer-Kopf braucht Platz) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage,html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure{max-height:480px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage img,html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure img{max-height:456px}
+/* Eingeloggt-Leiste: Namen vollständig (nie abgeschnitten), Plakette + Name nebeneinander */
+html[data-theme="winterzauber"] .wzx-dress .stage-pins{justify-content:flex-start;gap:6px 14px}
+html[data-theme="winterzauber"] .wzx-dress .stage-pins .present-pin,html[data-theme="winterzauber"] .wzx-dress .song-stage-pins .present-pin{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+html[data-theme="winterzauber"] .wzx-dress .stage-pins .present-pin i,html[data-theme="winterzauber"] .wzx-dress .song-stage-pins .present-pin i{width:30px;height:30px;font-size:18px}
+html[data-theme="winterzauber"] .wzx-dress .stage-pins .present-pin small,html[data-theme="winterzauber"] .wzx-dress .song-stage-pins .present-pin small{max-width:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;font-size:16px;text-align:left;background:transparent;padding:0;color:inherit}
+/* Antwortliste: 5 Spalten bei vielen Spielern */
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .stage-result-list,html[data-theme="winterzauber"] body.is-staged #spectator-stats .all-answers{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+html[data-theme="winterzauber"] body.is-staged #spectator-stats .all-answers-row{font-size:16px;padding:4px 10px;gap:2px 8px}
+/* Song-Enthüllung: Auflösungskarte flacher */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal .song-reveal-card{grid-template-columns:96px 1fr;padding:10px 14px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal .stage-pins{gap:2px 12px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal .stage-pins .present-pin i{width:24px;height:24px;font-size:14px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal .stage-pins .present-pin small{font-size:14px}
+/* Lückentext: Satzkarte etwas kompakter (viele Spieler = lange Antwortliste) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--gap-text>.question-title{padding:32px 48px;line-height:1.35}
+/* Punktlandung/Hotspot nach der Auflösung etwas niedriger (Platz für die Spielerleiste mit 2 Zeilen) */
+html[data-theme="winterzauber"] body.is-staged #spectator-live[data-phase="resolved"] .wzx-dress .hotspot-stage{max-height:440px}
+html[data-theme="winterzauber"] body.is-staged #spectator-live[data-phase="resolved"] .wzx-dress .hotspot-stage img{max-height:416px}
+/* v56: Lückentext-Auflösung – Satzkarte oben, Lösung + Antworten rücken direkt darunter (kein leerer Bereich) */
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(.wzx-dress--gap-text .gap-blank.is-solution){flex:none}
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(.wzx-dress--gap-text .gap-blank.is-solution)>.question-shell,html[data-theme="winterzauber"] body.is-staged .wzx-dress--gap-text:has(.gap-blank.is-solution){flex:none}
+/* v56: Hinweis-Kaskade – Lösung als aufgedeckte Karte + wer bei welchem Hinweis richtig/falsch lag */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--clue-cascade .stage-result{display:grid;gap:14px;grid-column:1/-1}
+html[data-theme="winterzauber"] .wzx-dress .stage-solution{justify-self:center;display:flex;align-items:center;gap:26px;padding:18px 44px;border-radius:22px;background:#21120d;color:#fdf4e3;border:0;box-shadow:0 0 0 4px #f4b942,0 24px 60px rgba(0,0,0,.5);animation:wzx-flip .6s ease both}
+html[data-theme="winterzauber"] .wzx-dress .stage-solution .eyebrow{font-family:"Fraunces",Georgia,serif;letter-spacing:.25em;color:#b87400;font-size:22px;text-transform:uppercase}
+html[data-theme="winterzauber"] .wzx-dress .stage-solution strong{font-family:"Fraunces",Georgia,serif;font-size:56px;line-height:1.05;color:#fdf4e3}
+html[data-theme="winterzauber"] .wzx-dress .stage-result-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px 16px}
+html[data-theme="winterzauber"] .wzx-dress .stage-result-row{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto;padding:8px 14px;border-radius:12px;background:rgba(33,18,13,.88);border-left:4px solid #4d2f22;color:#fdf4e3;font-size:20px}
+html[data-theme="winterzauber"] .wzx-dress .stage-result-row.is-right{border-left-color:#8fe0b4}
+html[data-theme="winterzauber"] .wzx-dress .stage-result-row.is-wrong{border-left-color:#ffaaa4}
+html[data-theme="winterzauber"] .wzx-dress .stage-result-row b{font-family:"Fraunces",Georgia,serif;font-size:28px;color:#ffd98a}
+html[data-theme="winterzauber"] .wzx-dress .stage-who{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-theme="winterzauber"] .wzx-dress .stage-who strong{overflow-wrap:anywhere}
+@keyframes wzx-flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+html[data-motion="reduced"] .wzx-dress .stage-solution{animation:none}
+
+/* =====================================================================
+   Winterzauber-Ergänzungen (v60)
+   ===================================================================== */
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.wzx){flex:1;min-height:0;display:flex;flex-direction:column}
+.wzx{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;color:#fdf4e3;font-family:"Geist",system-ui,sans-serif}
+.wzx-head{display:flex;justify-content:center;text-align:center;flex:none}
+html[data-theme="winterzauber"] .wzx .wzx-q{margin:0;max-width:1640px;font-family:"Geist",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:64px;letter-spacing:-.01em;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.wzx-info{width:360px;flex:none;box-sizing:border-box;padding:20px 24px;border-radius:14px;background:rgba(33,18,13,.92);box-shadow:inset 0 0 0 2px #4d2f22;display:flex;flex-direction:column;gap:8px}
+.wzx-info small{font-family:"Fraunces",Georgia,serif;font-size:20px;letter-spacing:.14em;color:#ffd98a;text-transform:uppercase}
+.wzx-info small.is-hit{color:#8fe0b4}.wzx-info small.is-miss{color:#ffaaa4;margin-top:8px}
+.wzx-info p{margin:0;font-size:22px;line-height:1.4}
+.wzx-row{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.wzx-row span{min-width:0;overflow-wrap:break-word}
+.wzx-row b{margin-left:auto;font-weight:500;font-size:20px;color:#dcc6a8;white-space:nowrap}
+.wzx-row b.is-up{color:#8fe0b4}
+.wzx-best-row{display:flex;align-items:center;gap:16px}
+.wzx-best-row b{display:block;font-size:30px;overflow-wrap:anywhere}
+.wzx-best-row span{font-size:20px;color:#dcc6a8}
+.wzx-stat{font-family:"Fraunces",Georgia,serif;font-size:16px;letter-spacing:.16em;color:#dcc6a8;text-transform:uppercase}
+/* Higher/Lower: Stat-Karten, Knöpfe Grün/Rot */
+.wzx-hl-card{box-shadow:inset 0 0 0 2px #4d2f22,0 14px 30px rgba(0,0,0,.45)}
+.wzx-hl-value{font-size:110px!important;line-height:.95!important}
+.wzx-hl-q{font-family:"Fraunces",Georgia,serif;font-size:130px;line-height:1;color:#ffd98a}
+.wzx-hl-btn{font-family:"Fraunces",Georgia,serif!important;letter-spacing:.04em}
+.wzx-hl-btn.is-right{box-shadow:0 0 0 4px #f4b942,0 0 30px rgba(244,185,66,.5)!important}
+/* Sortieren: Yard-Marker über den Stat-Karten */
+.wzx-sort-slot{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wzx-yard{display:inline-block;padding:2px 14px;border-radius:8px;background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;font-size:40px;line-height:44px;white-space:nowrap}
+.wzx-sort-card{flex-direction:column;gap:12px;box-shadow:inset 0 0 0 2px #4d2f22,0 14px 30px rgba(0,0,0,.45)}
+.wzx-sort.is-reveal .wzx-sort-card b{color:#fdf4e3}
+/* Zuordnen: Amber-Linien, rechte Spalte mit Amber-Rand */
+.wzx-match-lines path{stroke:#f4b942!important}
+.wzx-match.is-reveal .wzx-match-r{box-shadow:inset 0 0 0 3px #f4b942}
+/* Themen-Brett: Gold-Tafel 5×3 */
+.wzx-board-grid.wzm-board{display:grid;padding:20px;align-items:stretch}
+.wzx-board-topic{background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;color:#ffd98a;font-weight:400}
+.wzx-board-cell{background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;font-size:0}
+.wzx-board-cell b{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:68px;line-height:1;color:#f4b942;text-shadow:0 0 6px rgba(244,185,66,.9),0 0 22px rgba(244,185,66,.45)}
+.wzx-board-cell.is-used{background:radial-gradient(rgba(170,183,201,.12) 1px,transparent 1.5px) 0 0/8px 8px,#1a0e0a}
+.wzx-board-cell.is-used b{color:#5b3a2c;text-shadow:none;font-size:40px}
+.wzx-board-cell.is-picked{background:#2c1811;box-shadow:0 0 0 4px #f4b942,0 0 36px rgba(244,185,66,.55)}
+.wzx-board-by{font-size:16px}
+/* Einsatz-Finale „Hail Mary“ */
+.wzx-hail{display:flex;align-items:center;gap:56px}
+.wzx-hail .wz-star{--w:170px}
+.wzx-hail-board{padding:10px 46px}
+.wzx-hail-board b{font-size:180px;line-height:.9;letter-spacing:.04em;text-transform:uppercase;animation:none}
+.wzx-final h1{font-weight:400}
+.wzx-final-rules{color:#fdf4e3}
+.wzx-final-p{box-shadow:inset 0 0 0 2px #4d2f22;background:#21120d}
+.wzx-final-p b.wzm-gold{font-size:38px;color:#f4b942}
+.wzx-finrev-card{border-radius:16px}
+.wzx-finrev-stake b.wzm-gold{font-size:110px;line-height:.9}
+.wzx-finrev-score b.wzm-gold{font-size:64px}
+.wzx-finrev-item b.wzm-gold{font-size:36px}
+.wzx-finrev-item.is-hidden{box-shadow:inset 0 0 0 2px #f4b942}
+.wzx-finrev-verdict.is-right{background:#0f8a6a}
+/* Hinweis-Kaskade: Lösungstafel oben */
+.wzx-solboard{flex-direction:row;justify-content:flex-start;gap:24px;padding:14px 28px;max-width:1200px;justify-self:center;width:100%;box-sizing:border-box}
+.wzx-solboard b{font-size:72px;line-height:1;text-transform:uppercase;overflow-wrap:anywhere}
+.wzx-solboard:not(.is-open) b{color:#5b3a2c;text-shadow:none;letter-spacing:.2em}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress>.wzx-solboard{grid-column:1/-1}
+/* Punkte-Leiter „Downs“ */
+html[data-theme="winterzauber"] .wzx-dress .stage-chip>small::after{content:" P"}
+/* Song-Enthüllung: Equalizer links */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal{grid-template-columns:420px minmax(0,1fr);column-gap:48px}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal>.wzx-song-eq{grid-column:1;grid-row:2/span 3;align-self:center}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--song-reveal>*:not(.question-title):not(.wzx-song-eq){grid-column:2}
+.wzx-song-eq .wzm-jumbo{width:420px;height:300px}
+/* Zielsumme / Knapp daneben: Gold-Ziel */
+html[data-theme="winterzauber"] .wzx-dress .picks-target strong{font-family:"Fraunces",Georgia,serif;font-weight:500;color:#f4b942;text-shadow:0 0 6px rgba(244,185,66,.9),0 0 22px rgba(244,185,66,.45)}
+/* Handy: Punktlandung-Knöpfe, Zuordnen, Höher/Tiefer, Texteingabe, Grid, Einsatz */
+.wzx-pin-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.wzx-match-phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:start}
+.wzx-match-lefts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wzx-match-lefts li{min-height:52px;box-sizing:border-box;display:flex;align-items:center;padding:8px 12px;border-radius:12px;background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;font-weight:700;overflow-wrap:anywhere}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn{min-height:64px;font-family:"Fraunces",Georgia,serif;font-size:20px;border-radius:999px}
+html[data-theme="winterzauber"] .question-type-higher-lower .hl-compare .btn:last-child{background:#e2482f;color:#fff}
+html[data-theme="winterzauber"] #game-question .question-shell input[type="text"],html[data-theme="winterzauber"] #game-question .question-shell textarea{background:#170d0a;border:2px solid #8a6a4f;border-radius:12px;color:#fdf4e3;font-size:18px}
+html[data-theme="winterzauber"] #game-question .question-shell input[type="text"]:focus,html[data-theme="winterzauber"] #game-question .question-shell textarea:focus{border-color:#f4b942;outline:none;box-shadow:0 0 0 3px rgba(244,185,66,.3)}
+html[data-motion="reduced"] .wzx-hail-board b{animation:none!important}
+.wzx-board{padding-top:34px}
+.wzx-board .wzx-head{padding:0 380px}
+/* Neu-Karte im Finale: oben in der Szene, Bälle weg, Tafel kleiner – nichts rutscht aus dem Bild */
+.wzx-final:has(>.beamer-mode-card){justify-content:flex-start;gap:12px}
+.wzx-final:has(>.beamer-mode-card) .wzx-hail .wz-star{display:none}
+.wzx-final:has(>.beamer-mode-card) .wzx-hail-board b{font-size:110px}
+.wzx-final:has(>.beamer-mode-card) h1{font-size:52px}
+/* Bild-Enthüllung: Jumbotron bleibt sichtbar, auch solange das Bild noch nicht geladen ist (Gold-Raster) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress--image-reveal .reveal-figure{min-width:640px;min-height:400px;background:radial-gradient(rgba(170,183,201,.18) 1.2px,transparent 1.8px) 0 0/10px 10px,#170d0a}
+/* Hail Mary: der Bildschirm wird bei jedem gesetzten Einsatz neu gezeichnet und die Neu-Karte neu eingehängt –
+   ohne Einblend-Verzögerung, sonst startet die Animation immer wieder und die Karte bleibt unsichtbar */
+html[data-theme="winterzauber"] body.is-staged #spectator-live[data-phase] .wzx-final>.beamer-mode-card{animation:none}
+/* v61: SVG-Bilder ohne width/height (nur viewBox, z. B. Beispielquizze) wären sonst 300×150 px klein – feste Höhe, Breite aus dem Seitenverhältnis */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage img[src$=".svg"],html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure img[src$=".svg"]{height:400px;width:auto;max-width:100%}
+/* v61: gespielte Felder – Name unter der Punktzahl statt darüber (lange Namen brechen um und lägen sonst auf der Zahl) */
+.wzx-board-cell.is-used{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 10px}
+.wzx-board-cell.is-used .wzx-board-by{position:static;inset:auto;flex-wrap:wrap;text-align:center;line-height:1.15}
+
+/* =====================================================================
+   Winterzauber-Eigenheiten (v67) – nach design/vorlagen/winterzauber/ (Modus-Sortierquiz, Modus-Einordnen, Modus-Zuordnen,
+   Modus-BildEnthuellung, Ablauf-ThemenBrett, Ablauf-Finale, Ablauf-FinaleAufloesung). Überschreibt das Gerüst oben.
+   ===================================================================== */
+/* Bilder im Goldrahmen (Punktlandung, Hotspot, Bild-Enthüllung) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage,html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure,html[data-theme="winterzauber"] body.is-staged .wzx-dress .pinpoint-stage{padding:14px;border-radius:10px;background:linear-gradient(135deg,#d9a441,#8a5a1a 40%,#e9c06a 60%,#8a5a1a);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage img,html[data-theme="winterzauber"] body.is-staged .wzx-dress .reveal-figure img,html[data-theme="winterzauber"] body.is-staged .wzx-dress .pinpoint-stage img{border-radius:4px;background:#170d0a}
+/* Bild-Enthüllung: Abdeckraster dunkel mit Goldpunkten */
+html[data-theme="winterzauber"] .wzx-dress .reveal-tile,html[data-theme="winterzauber"] .wzx-dress .reveal-cover>*{background:radial-gradient(rgba(244,185,66,.22) 1.5px,transparent 2px) 0 0/12px 12px,#1a0e0a}
+/* Punkte-Leiter „Stufe 1–4 / Letzte Chance“: aktuelle Stufe gold, vergangene gedimmt */
+html[data-theme="winterzauber"] .wzx-dress .stage-rail .stage-chip{background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;color:#fdf4e3;border:0}
+html[data-theme="winterzauber"] .wzx-dress .stage-rail .stage-chip>small{font-family:"Fraunces",Georgia,serif;font-weight:700;color:#f4b942}
+html[data-theme="winterzauber"] .wzx-dress .stage-rail .stage-chip.is-current{background:#f4b942;color:#2b1700;box-shadow:0 0 24px rgba(244,185,66,.4)}
+html[data-theme="winterzauber"] .wzx-dress .stage-rail .stage-chip.is-current>small{color:#2b1700}
+html[data-theme="winterzauber"] .wzx-dress .stage-rail .stage-chip.is-past{opacity:.55}
+/* Hinweis-Kaskade: Lösungsschild oben (Holzschild) */
+.wzx-solboard{justify-self:center;grid-column:1/-1;padding:10px 40px}
+.wzx-solboard b{font-size:56px;line-height:1.1;letter-spacing:.04em;overflow-wrap:anywhere;text-align:center}
+.wzx-solboard:not(.is-open) b{color:#cdb79a;text-shadow:none}
+/* Song-Enthüllung: Kamin-Radio links */
+.wzx-song-eq .wzm-frame{width:420px;height:220px}
+.wzx-radio{display:block;margin-top:8px;text-align:center;font-family:"Fraunces",Georgia,serif;font-weight:650;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#dcc6a8}
+/* Einordnen: Karten auf grünem Filz, Jahreszahlen gold */
+html[data-theme="winterzauber"] .wzx-dress .rank-line{background:repeating-linear-gradient(90deg,#1e4a37 0 90px,#21553f 90px 180px);box-shadow:0 0 0 5px #fdf4e3,0 20px 40px rgba(0,0,0,.45);border-radius:20px}
+html[data-theme="winterzauber"] .wzx-dress .rank-card{display:flex;flex-direction:column;justify-content:space-between}
+html[data-theme="winterzauber"] .wzx-dress .rank-card .rank-value{margin-top:auto;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144}
+/* Sortieren: Karte mit Platznummer, Jahreszahl immer unten auf derselben Höhe */
+.wzx-sort-row{align-items:stretch}
+.wzx-sort-slot{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wzx-sort-slot .wzx-sort-no{position:static;transform:none;width:auto;height:auto;display:inline-flex;padding:2px 16px;border-radius:10px;background:linear-gradient(180deg,#5b3621,#43271a);color:inherit;box-shadow:inset 0 0 0 3px #3a2016,inset 0 0 0 6px rgba(244,185,66,.35),0 10px 22px rgba(0,0,0,.45)}
+.wzx-sort-no b{font-size:40px;line-height:46px}
+.wzx-sort-card{flex:1;display:grid!important;grid-template-rows:auto 1fr;align-items:center;justify-items:center;gap:8px;width:270px;min-height:400px;padding:22px 14px;background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22,0 14px 30px rgba(0,0,0,.45)}
+.wzx-sort.has-years .wzx-sort-card{grid-template-rows:auto 1fr 110px}
+.wzx-sort-n6 .wzx-sort-card,.wzx-sort-n7 .wzx-sort-card,.wzx-sort-n8 .wzx-sort-card{width:200px;min-height:300px}
+.wzx-sort.has-years.wzx-sort-n6 .wzx-sort-card,.wzx-sort.has-years.wzx-sort-n7 .wzx-sort-card,.wzx-sort.has-years.wzx-sort-n8 .wzx-sort-card{grid-template-rows:auto 1fr 90px}
+.wzx-sort:not(.has-years) .wzx-sort-year{display:none}
+.wzx-sort:not(.has-years) .wzx-sort-card{min-height:320px}
+.wzx-stat{font-family:"Fraunces",Georgia,serif;font-weight:650;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#dcc6a8}
+.wzx-sort-card .wzx-sort-label{align-self:center;font-size:34px;font-weight:800;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.wzx-sort-year{align-self:center;font-size:84px;line-height:1}
+.wzx-sort-year:empty{visibility:hidden}
+/* Zuordnen: Goldlinien, rechte Spalte mit Goldrand */
+html[data-theme="winterzauber"] .wzx-match-lines path{stroke:#f4b942;stroke-width:5;fill:none}
+html[data-theme="winterzauber"] .wzx-match-l{background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22}
+html[data-theme="winterzauber"] .wzx-match-r{background:#21120d;box-shadow:inset 0 0 0 3px #f4b942}
+/* Themen-Brett: Holzrahmen 5×3 mit Goldziffern */
+.wzx-board-grid.wzm-board{display:grid;padding:20px;gap:16px;align-items:stretch;background:linear-gradient(180deg,#5b3621,#3a2016);border-radius:18px}
+.wzx-board-topic{display:grid;place-items:center;min-height:88px;padding:6px 10px;border-radius:10px;background:#1a0e0a;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.04em;text-transform:uppercase;color:#ffd98a;text-align:center;overflow-wrap:anywhere}
+.wzx-board-cell{background:#1a0e0a;box-shadow:inset 0 0 0 2px #4d2f22}
+.wzx-board-cell b{font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:84px;line-height:1;color:#f4b942;text-shadow:0 0 18px rgba(244,185,66,.35)}
+.wzx-board-cell.is-used{background:#5b3a2c;box-shadow:inset 0 0 0 2px rgba(253,244,227,.12)}
+.wzx-board-cell.is-used b{font-size:40px;color:#cdb79a;text-shadow:none}
+.wzx-board-cell.is-picked{box-shadow:0 0 0 5px #f4b942,0 0 30px rgba(244,185,66,.45)}
+/* Einsatz-Finale „Bescherung“: zwei Geschenke, Holzschild, Schlitten vor dem Mond */
+.wzx-final{position:relative}
+.wzx-final-moon{position:absolute;right:110px;top:118px;display:flex;align-items:center;gap:0;pointer-events:none}
+.wzx-final-moon .wz-sleigh-svg{width:300px;height:auto;margin-right:-30px;position:relative;z-index:1}
+.wzx-final-disc{display:block;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff9e6,#f3e2b8 60%,#d8c08a);box-shadow:0 0 50px 10px rgba(253,244,227,.25)}
+.wzx-final-kicker{letter-spacing:.18em;font-weight:650;font-size:28px;text-shadow:none}
+.wzx-hail{gap:44px}
+.wzx-hail-board{padding:6px 50px 18px}
+.wzx-hail-board b{font-size:160px;line-height:1.05;letter-spacing:0;text-transform:none;font-weight:800;animation:none}
+.wzx-gift{position:relative;display:block;width:150px;height:120px;margin-top:30px;background:var(--gift);border-radius:4px;box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.wzx-gift-v{position:absolute;left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:#f4b942}
+.wzx-gift-h{position:absolute;left:0;right:0;top:45%;height:26px;background:#f4b942}
+.wzx-gift-bow{position:absolute;left:50%;top:-40px;width:64px;height:44px;margin-left:-32px;border:10px solid #f4b942;border-bottom:0;border-radius:32px 32px 0 0;box-sizing:border-box}
+.wzx-final h1{font-weight:800;font-size:64px;letter-spacing:.04em}
+.wzx-final-p .wz-cookie{margin-bottom:4px}
+.wzx-final-p b.wzm-gold{font-size:34px}
+.wzx-final:has(>.beamer-mode-card) .wzx-gift,.wzx-final:has(>.beamer-mode-card) .wzx-final-moon{display:none}
+.wzx-final:has(>.beamer-mode-card) .wzx-hail-board b{font-size:96px}
+/* Finale-Auflösung: Volltreffer / Daneben */
+.wzx-finrev-verdict.is-right{color:#8fe0b4}
+.wzx-finrev-verdict.is-wrong{color:#ffaaa4}
+/* Handy: Einsatz-Knöpfe und Punktlandung im Winterzauber-Look */
+html[data-theme="winterzauber"] .wzx-pin-btns .wzm-step,html[data-theme="winterzauber"] .stake-quick .btn{min-height:48px;border-radius:12px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #8a6a4f;color:#fdf4e3;font-weight:800}
+/* Punktlandung/Hotspot: auf dem Bild nur die Avatare – die vollen Namen stehen in der Liste Getroffen/Daneben daneben (nie verdeckt) */
+html[data-theme="winterzauber"] .wzx-dress.has-side .present-pin small{display:none}
+html[data-theme="winterzauber"] .wzx-dress.has-side .hit-list{display:none}
+/* Hinweis-Kaskade: Namen in der Ergebnisliste nicht mitten im Wort umbrechen (lieber zweizeilig an Wortgrenzen) */
+html[data-theme="winterzauber"] .wzx-dress .stage-result-row,html[data-theme="winterzauber"] body.is-staged #spectator-stats .stage-result-row{grid-template-columns:minmax(150px,1.4fr) auto minmax(0,1fr) auto}
+html[data-theme="winterzauber"] .stage-who strong{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+/* Song-Enthüllung: „Kamin-Radio“ direkt unter dem Goldrahmen */
+.wzx-song-eq{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* Themen-Brett mit Neu-Karte (erste Frage eines Spielmodus): Karte oben, Brett kompakter – nichts rutscht unter die Spielerleiste */
+.wzx-board>.beamer-mode-card{width:min(1040px,100%);align-self:center;margin:0 auto}
+.wzx-board:has(>.beamer-mode-card){gap:10px}
+.wzx-board:has(>.beamer-mode-card) .wzx-q{font-size:40px!important;line-height:48px!important}
+.wzx-board:has(>.beamer-mode-card) .wzx-board-topic{min-height:44px;font-size:18px}
+.wzx-board:has(>.beamer-mode-card) .wzx-board-cell{min-height:58px}
+.wzx-board:has(>.beamer-mode-card) .wzx-board-cell b{font-size:44px}
+.wzx-board:has(>.beamer-mode-card) .wzx-board-grid.wzm-board{padding:12px;gap:10px}
+.wzx-board:has(>.beamer-mode-card) .wzx-info p{display:none}
+/* Finale mit Neu-Karte: schmaler (nicht unter Zahnrad + Code-Schild) und unter der Girlande */
+.wzx-final>.beamer-mode-card{width:min(1040px,100%)}
+.wzx-final:has(>.beamer-mode-card){padding-top:76px}
+/* Zuordnen am Handy: Pfeile übereinander, damit rechte Begriffe nicht mitten im Wort umbrechen */
+html[data-theme="winterzauber"] .wzx-match-phone{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+html[data-theme="winterzauber"] .wzx-match-phone .sort-controls{flex-direction:column;gap:2px}
+html[data-theme="winterzauber"] .wzx-match-phone .sort-controls .icon-btn,html[data-theme="winterzauber"] .wzx-match-phone .sort-controls button{width:44px;height:44px;min-height:44px;padding:0}
+html[data-theme="winterzauber"] .wzx-match-phone .sort-list,html[data-theme="winterzauber"] .wzx-match-lefts{gap:10px}
+html[data-theme="winterzauber"] .wzx-match-phone .sort-item,html[data-theme="winterzauber"] .wzx-match-lefts li{height:100px;min-height:100px;box-sizing:border-box;margin:0}
+html[data-theme="winterzauber"] .wzx-match-phone .sort-label,html[data-theme="winterzauber"] .wzx-match-lefts li{overflow-wrap:break-word;word-break:normal;hyphens:auto}
+/* Sortieren: Ergebniszeile als Fließtext („A, B alles richtig“), Teiltreffer darunter */
+.wzx-sort-res{display:block;text-align:center;line-height:1.4}
+.wzx-sort-res span{display:block;margin-top:4px;font-size:22px}
+/* Goldrahmen bei Punktlandung/Hotspot als Rand (der Zoom-Ausschnitt liegt absolut über dem Innenabstand und würde einen Padding-Rahmen verdecken) */
+html[data-theme="winterzauber"] body.is-staged .wzx-dress .hotspot-stage{padding:0;border:14px solid #d9a441;border-image:linear-gradient(135deg,#d9a441,#8a5a1a 40%,#e9c06a 60%,#8a5a1a) 1;border-radius:0;box-sizing:content-box}
+/* Bilderquiz/Audio (Paket 2): Antworttexte nicht mitten im Wort umbrechen */
+.wzm-wtile-text{overflow-wrap:break-word;word-break:normal;hyphens:auto;font-size:26px}
+.wzm-wtile .wz-kugel{width:72px;height:auto}

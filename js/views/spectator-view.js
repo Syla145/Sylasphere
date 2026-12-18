@@ -153,6 +153,9 @@
       return;
     }
     const answers = state.answers[current.question.id] || {};
+    // v67: Themen-Brett – nur wer am Zug ist, antwortet; die anderen zählen nicht als „keine Antwort“
+    const turn = state.show?.kind === 'board' && state.show.current?.qid === current.question.id && !state.show.current.shared && !current.round?.board?.othersGuess ? state.show.current.by : null;
+    const answering = turn ? state.players.filter(p => p.id === turn) : state.players;
     // v45: große Auflösung (Balken in A/B/C/D-Farben, Avatare, „x % lagen richtig“) – nicht im Brett/Einsatz-Finale
     const isFinalQ = state.show?.kind === 'final' && state.show.qid === current.question.id;
     if (resolved && isFinalQ && state.show.phase === 'reveal' && paintScreen(shown, 'final-reveal', { current })) { els['spectator-stats'].innerHTML = ''; return; } // v50: Finale-Auflösung im Design
@@ -169,8 +172,8 @@
     const live = Renderers.presentLive(current.question) ? Object.entries(answers).map(([id, r]) => `${id}:${r?.answer?.stage ?? r?.stage ?? ''}`).sort().join(',') : sceneOwns && window.SylasphereDesigns.sceneLive(current.question.type) ? Object.keys(answers).sort().join(',') : '';
     const key = JSON.stringify([current.question.id, resolved, result ?? null, live, state.players.length]);
     if (shown.dataset.renderKey === key && sceneOwns && shown.dataset.scene) { /* v49: Szene unverändert – nicht neu zeichnen (Audio, Animationen laufen weiter) */ }
-    else if (shown.dataset.renderKey === key && shown.querySelector('.question-shell')) Quiz.typeDef(current.question.type)?.update?.(current.question, shown, { readOnly: true, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers });
-    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers, role: 'spectator', startedAt: state.questionStartedAt, endsAt: state.questionEndsAt || null }); shown.dataset.renderKey = key; }
+    else if (shown.dataset.renderKey === key && shown.querySelector('.question-shell')) Quiz.typeDef(current.question.type)?.update?.(current.question, shown, { readOnly: true, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: answering, answers });
+    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: answering, answers, role: 'spectator', startedAt: state.questionStartedAt, endsAt: state.questionEndsAt || null }); shown.dataset.renderKey = key; }
     let html = ''; // v31: „x von y haben geantwortet“ steht groß in der Kopfzeile
     if (pendingReveal) html += '<div class="notice notice--warning reveal-wait"><strong>Antworten geschlossen</strong><span>Die Auflösung folgt durch den Moderator.</span></div>';
     if (resolved && sceneOwns && !result?.board && !isFinalQ) { els['spectator-stats'].innerHTML = html; return; } // v49: Szene zeigt Lösung, Stimmen und Tipps

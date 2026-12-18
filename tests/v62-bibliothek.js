@@ -20,14 +20,14 @@ const secs=L.exampleSections([...items,pub,mine]);
 ok(secs.map(s=>s.id).join()==='designs,public,demos','genau drei Rubriken: Designs, Veröffentlicht, Weitere Demos');
 ok(secs.map(s=>s.icon+' '+s.title).join('|')==='🎨 Designs|📣 Veröffentlicht|🧪 Weitere Demos','Titel mit Symbolen');
 const designs=secs[0].items;
-ok(designs.map(it=>it.group).join()==='normal,casino,gameday','Designs: je Design genau ein Beispielquiz, Normal → Casino → Gameday');
+ok(designs.map(it=>it.group).join()==='normal,casino,gameday,winterzauber','Designs: je Design genau ein Beispielquiz, Normal → Casino → Gameday → Winterzauber (v67)');
 ok(designs.every(it=>it.group!=='demos')&&secs[2].items.every(it=>it.group==='demos')&&secs[2].items.length===list.filter(e=>e.group==='demos').length,'group demos nur unter Weitere Demos');
 ok(secs[2].collapsed&&!secs[0].collapsed&&!secs[1].collapsed,'nur Weitere Demos eingeklappt');
 ok(!secs.some(s=>s.items.includes(mine)),'eigene Quizze nie unter Beispiele');
 // künftiges Design: Katalog-Reihenfolge vor unbekannten, Normal immer zuerst
-const cat=[{id:'neon'},{id:'casino',name:'Casino-Nacht',badge:'♠'},{id:'gameday',name:'Gameday',badge:'🏈'},{id:'xmas',name:'Weihnachten',badge:'🎄'}];
+const cat=[{id:'neon'},{id:'casino',name:'Casino-Nacht',badge:'♠'},{id:'gameday',name:'Gameday',badge:'🏈'},{id:'winterzauber',name:'Winterzauber',badge:'🎄'},{id:'xmas',name:'Weihnachten',badge:'🎄'}];
 const more=[L.exampleItem({file:'x.json',group:'xmas'},null,{},0),L.exampleItem({file:'u.json',group:'zzz'},null,{},1),...items];
-ok(L.exampleSections(more,{catalog:cat})[0].items.map(it=>it.group).join()==='normal,casino,gameday,xmas,zzz','neues Design erscheint automatisch unter Designs (Katalog-Reihenfolge)');
+ok(L.exampleSections(more,{catalog:cat})[0].items.map(it=>it.group).join()==='normal,casino,gameday,winterzauber,xmas,zzz','neues Design erscheint automatisch unter Designs (Katalog-Reihenfolge)');
 // Leere Rubriken
 ok(L.exampleSections(items).map(s=>s.id).join()==='designs,demos','ohne Veröffentlichte: Rubrik entfällt');
 ok(L.exampleSections([]).length===0,'keine Beispiele: keine Rubrik');

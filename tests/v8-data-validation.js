@@ -47,7 +47,7 @@ canonical(show,'showtime');
 // Themen-Brett mit 15 Feldern, Einsatz-Finale, alle Dateien unter assets/ vorhanden, in quiz-list.json mit "group"
 const selectable=Quiz.SUPPORTED_TYPES.filter(t=>!Quiz.typeDef(t)?.hidden);
 const beispiele=fs.readdirSync(path.join(root,'data')).filter(f=>/^beispiel-.+\.json$/.test(f));
-ok(['beispiel-normal.json','beispiel-casino.json','beispiel-gameday.json'].every(f=>beispiele.includes(f)),'Beispielquizze normal, casino, gameday vorhanden');
+ok(['beispiel-normal.json','beispiel-casino.json','beispiel-gameday.json','beispiel-winterzauber.json'].every(f=>beispiele.includes(f)),'Beispielquizze normal, casino, gameday, winterzauber vorhanden');
 for(const file of beispiele){
  const raw=JSON.parse(fs.readFileSync(path.join(root,'data',file),'utf8'));const v=Validator.validate(raw);
  ok(v.valid,`${file}: validiert fehlerfrei (${v.errors.map(e=>e.message).join('; ')})`);if(!v.valid)continue;

@@ -19,13 +19,15 @@
   "kulisse": "designs/winterzauber/kulisse.css",
   "scenes": {
     "bildschirme": "scenes/winterzauber.js",
-    "spielmodi": "scenes/modes.js"
+    "spielmodi": "scenes/modes.js",
+    "spielmodi3": "scenes/modes3.js"
   },
   "ready": true,
   "vorlage": "design/vorlagen/winterzauber (Bilder, HTML, tokens-winterzauber.json, beispiel/ für Paket 3)",
-  "hinweis": "Paket 1 (v64): Kaminstube mit Girlande, Sockelleiste + Kirchenmaus, leiser Schneefall; Bildschirme Lobby, Runden-Intro (Adventstürchen), Spielerleiste, Zwischenstand, Siegerehrung, Handy-Ergebnis. Paket 2 (v66): Spielmodus-Szenen MC, Bilder-/Audio-Quiz (Kamin-Radio), Dilemma, Wahr/Falsch, Publikums-Duell, Buzzer (Kling!), Schätzfrage (Girlande), Wavelength, Zeitduell, Fight List (Sanduhr). Paket 3 folgt.",
+  "hinweis": "Paket 1 (v64): Kaminstube mit Girlande, Sockelleiste + Kirchenmaus, leiser Schneefall; Bildschirme Lobby, Runden-Intro (Adventstürchen), Spielerleiste, Zwischenstand, Siegerehrung, Handy-Ergebnis. Paket 2 (v66): Spielmodus-Szenen MC, Bilder-/Audio-Quiz (Kamin-Radio), Dilemma, Wahr/Falsch, Publikums-Duell, Buzzer (Kling!), Schätzfrage (Girlande), Wavelength, Zeitduell, Fight List (Sanduhr). Paket 3 (v67): übrige Spielmodi (eigene Szenen Sortieren + Zuordnen, Kaminstuben-Gewand für die anderen), Themen-Brett, Einsatz-Finale „Bescherung“, Beispielquiz data/beispiel-winterzauber.json.",
   "styles": [
     "designs/winterzauber/scenes/winterzauber.css",
-    "designs/winterzauber/scenes/modes.css"
+    "designs/winterzauber/scenes/modes.css",
+    "designs/winterzauber/scenes/modes3.css"
   ]
 }

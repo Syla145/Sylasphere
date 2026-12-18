@@ -1,5 +1,17 @@
 # Sylasphere – Changelog
 
+## v67 – Winterzauber, Paket 3: übrige Spielmodi, Themen-Brett, Finale „Bescherung“, Beispielquiz
+
+- **Themen-Brett (alle Designs):** Die Trefferquote am Beamer zählt nur noch den Spieler am Zug – vorher standen alle anderen als „Keine Antwort“ in der Liste und die Quote lag fast immer bei 0 %.
+- **Übrige Spielmodi** (`designs/winterzauber/scenes/modes3.js` = `SylasphereWinterzauberModes3`, Aussehen `scenes/modes3.css`, Modelle aus `SylasphereCasinoModes2`):
+  - eigene Szenen für **Sortieren** (Karten mit Platznummer; steht eine Jahreszahl im Text, sitzt sie auf allen Karten auf derselben Höhe) und **Zuordnen** (Goldlinien, Trefferliste; am Handy rechte Spalte als Sortierliste).
+  - „Kaminstuben-Gewand“ für die anderen: **Punktlandung** und **Hotspot** im Goldrahmen mit Liste Getroffen/Daneben (Handy: Kleiner/Größer/Neu + Zoom-Knöpfe), **Einordnen** auf grünem Filz, **Bild-Enthüllung** mit Abdeckraster und Punkte-Leiter „Stufe 1–4 / Letzte Chance“, **Song-Enthüllung** mit Kamin-Radio, **Hinweis-Kaskade** mit Lösungsschild oben, **Zielsumme**, **Knapp daneben** (vom größten zum kleinsten Abstand), **3×3-Grid** (pro Feld genau die Punkte), **Lückentext** (Lösung in der Lücke), **ScrabbleLight**.
+  - Higher/Lower bleibt bei der Standard-Szene.
+- **Themen-Brett** als Holzrahmen 5×3 mit Goldziffern (nur wer am Zug ist, antwortet). **Einsatz-Finale „Bescherung“** zwischen zwei Geschenken, Schlitten vor dem Mond; Auflösung vom Letzten zum Ersten mit „Volltreffer! +300“ / „Daneben“.
+- **Beispielquiz** `data/beispiel-winterzauber.json` + `assets/beispiele/winterzauber/` aus der Vorlage übernommen (Inhalt unverändert, Validator ohne Fehler und Hinweise), in `data/quiz-list.json` bei den Design-Beispielen mit Vorschaubild `wohnzimmer.svg`. Ordner `beispiel/` aus der Vorlage gelöscht.
+- Skill `neues-design` um die Winterzauber-Erfahrungen ergänzt (Deko-Schicht, Easter Eggs, Pakete 2/3 per Ersetzungsliste, Stolperfallen).
+- Test `tests/v67-winterzauber-paket3.js`; `tests/v8-data-validation.js` prüft auch das Winterzauber-Beispielquiz.
+
 ## v66 – Winterzauber, Paket 2: Spielmodus-Szenen am Beamer und Handy
 
 - **Eigene Winterzauber-Szenen** (`designs/winterzauber/scenes/modes.js` = `SylasphereWinterzauberModes`, Aussehen `scenes/modes.css`) nach den Vorlagen in `design/vorlagen/winterzauber/`. Die Datenmodelle kommen wie bei Gameday aus `SylasphereCasinoModes`, damit alle Designs gleich rechnen.

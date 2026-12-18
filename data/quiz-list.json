@@ -23,6 +23,14 @@
     "cover": "./assets/beispiele/gameday/bilder/spielfeld.svg"
   },
   {
+    "title": "Beispielquiz – Winterzauber",
+    "description": "Alle Spielmodi im Winterzauber-Design: Advent, Plätzchen, Lieder, Filme und Bräuche – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
+    "file": "beispiel-winterzauber.json",
+    "group": "winterzauber",
+    "theme": "winterzauber",
+    "cover": "./assets/beispiele/winterzauber/bilder/wohnzimmer.svg"
+  },
+  {
     "title": "Show-Abend",
     "description": "Themen-Brett mit 5 Themen × 3 Feldern (ein Doppel-Feld) und Einsatz-Finale zum Schluss – ab 3 Spielern.",
     "file": "quiz-show-abend.json",
