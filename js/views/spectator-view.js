@@ -7,7 +7,7 @@
   const Firebase = window.JHQuizFirebase;
   const Renderers = window.SchmobinRenderers;
   const Timer = window.SchmobinTimer;
-  let engine = null, state = null, timer = null, transport = 'local', connecting = false;
+  let engine = null, state = null, timer = null, transport = 'local', connecting = false, progress = null; // v68: progress = Quiz.progress(state)
   const els = {};
 
   document.addEventListener('DOMContentLoaded', init);
@@ -85,6 +85,7 @@
     else if (current.question && state.questionStartedAt && state.scoredQuestionIds?.includes(current.question.id)) statusLabel = 'Auflösung';
     else if (current.question && state.questionStartedAt) statusLabel = 'Antworten geschlossen';
     App.setText(els['spectator-status'], statusLabel);
+    progress = Quiz.progress ? Quiz.progress(state) : null; // v68: Fortschritt 0…1 für Kopfzeile, Designs und Szenen
     const total = Quiz.allQuestions(state.quiz).length;
     let idx = 0; for (let i = 0; i < state.currentRoundIndex; i++) idx += state.quiz.quiz.rounds[i].questions.length; idx += state.currentQuestionIndex;
     // v31: Kopfzeile nur während des Spiels; Lobby und Spielende ohne „Frage x/y“, Timer und Tabelle
@@ -110,13 +111,46 @@
     if (standingsUp) { App.setText(els['spectator-status'], 'Zwischenstand'); els['beamer-top'].hidden = true; els['beamer-side'].hidden = true; els['spectator-live'].dataset.phase = 'standings'; }
     // v65: Probefrage – gut sichtbarer Hinweis im Kopfbereich (Aussehen kommt aus dem Design)
     { const badge = document.getElementById('beamer-practice'); if (badge) { const on = playing && !standingsUp && Quiz.isPractice(current.question, state.quiz); badge.hidden = !on; els['spectator-live'].classList.toggle('is-practice', on); } }
+    renderProgress(playing && !standingsUp);
     renderQuestion(current); renderLeaderboard(); renderTimer(); renderPause(); renderModeCard(current);
     scheduleFit();
     window.SylasphereSfx?.observe(state, { current }); // v27
   }
 
   // v48: Bildschirme eines Design-Pakets (js/core/designs.js – z. B. Casino: Spieltisch, Spielautomat, Chip-Türme, Jackpot)
-  const paintScreen = (el, name, ctx) => Boolean(window.SylasphereDesigns?.paint(el, name, Object.assign({ state, transport }, ctx)) && (el.dataset.screen = name));
+  const paintScreen = (el, name, ctx) => Boolean(window.SylasphereDesigns?.paint(el, name, Object.assign({ state, transport, progress }, ctx)) && (el.dataset.screen = name));
+  /**
+   * v68: Fortschrittsanzeige. Standard = dünne Linie unter der Kopfzeile + „Runde x/y“.
+   * Ein Design mit Bildschirm 'progress' zeigt ihn selbst (Inhalt neben dem Code-Schild, optional eigener Kopfzeilen-Text).
+   * Der Wert liegt immer auch als CSS-Variable --quiz-progress (0…1) und data-progress (0–100) an der Bühne.
+   */
+  function renderProgress(visible) {
+    const p = progress || { value: 0, percent: 0, label: '' };
+    const stage = document.getElementById('beamer-stage') || document.body;
+    stage.style.setProperty('--quiz-progress', String(Math.round(p.value * 10000) / 10000));
+    stage.dataset.progress = String(p.percent);
+    const host = document.getElementById('beamer-progress-design');
+    const line = document.getElementById('beamer-progressline');
+    const round = document.getElementById('beamer-round');
+    const D = window.SylasphereDesigns;
+    const ctx = { state, progress: p, visible };
+    const own = D?.screen ? D.screen('progress', ctx) : null;
+    if (host) {
+      if (own) { D.paint(host, 'progress', ctx); host.hidden = false; }
+      else if (!host.hidden) { host.innerHTML = ''; delete host.dataset.renderKey; host.hidden = true; }
+    }
+    els['spectator-live'].classList.toggle('has-design-progress', Boolean(own));
+    if (line) {
+      line.hidden = !visible || Boolean(own);
+      line.style.setProperty('--p', String(p.value));
+      line.setAttribute('aria-valuenow', String(p.percent));
+    }
+    if (round) {
+      const text = visible ? (own && own.header != null ? own.header : p.label) : '';
+      App.setText(round, text);
+      round.hidden = !text;
+    }
+  }
   function renderQuestion(current) {
     const shownEl = els['spectator-question'];
     delete shownEl.dataset.screen; // wird von paintScreen wieder gesetzt
@@ -173,7 +207,7 @@
     const key = JSON.stringify([current.question.id, resolved, result ?? null, live, state.players.length]);
     if (shown.dataset.renderKey === key && sceneOwns && shown.dataset.scene) { /* v49: Szene unverändert – nicht neu zeichnen (Audio, Animationen laufen weiter) */ }
     else if (shown.dataset.renderKey === key && shown.querySelector('.question-shell')) Quiz.typeDef(current.question.type)?.update?.(current.question, shown, { readOnly: true, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: answering, answers });
-    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: answering, answers, role: 'spectator', startedAt: state.questionStartedAt, endsAt: state.questionEndsAt || null }); shown.dataset.renderKey = key; }
+    else { Renderers.renderPresent(current.question, shown, { progress, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: answering, answers, role: 'spectator', startedAt: state.questionStartedAt, endsAt: state.questionEndsAt || null }); shown.dataset.renderKey = key; }
     let html = ''; // v31: „x von y haben geantwortet“ steht groß in der Kopfzeile
     if (pendingReveal) html += '<div class="notice notice--warning reveal-wait"><strong>Antworten geschlossen</strong><span>Die Auflösung folgt durch den Moderator.</span></div>';
     if (resolved && sceneOwns && !result?.board && !isFinalQ) { els['spectator-stats'].innerHTML = html; return; } // v49: Szene zeigt Lösung, Stimmen und Tipps

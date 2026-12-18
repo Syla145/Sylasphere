@@ -98,13 +98,18 @@ html[data-theme="gameday"] body.is-staged .presenter .answer-btn .answer-copy b{
 .gd-kick{position:absolute;left:260px;top:120px;width:1400px;height:220px;pointer-events:none}
 .gd-arc{position:absolute;inset:0;overflow:visible}
 .gd-arc path{stroke:#ffd166;stroke-width:4;stroke-dasharray:4 14;fill:none;opacity:.7}
-.gd-kick-ball{position:absolute;left:0;top:0;offset-path:path("M40 200 Q 700 -120 1360 200");offset-rotate:auto;offset-distance:50%;animation:gd-kickoff 1.2s cubic-bezier(.15,.6,.25,1) both}
+.gd-kick-ball{position:absolute;left:0;top:0;offset-path:path("M40 200 Q 700 -120 1360 200");offset-rotate:auto;offset-distance:var(--to,50%);animation:gd-kickoff 1.4s cubic-bezier(.15,.6,.25,1) both}
 .gd-kick-ball .gd-ball{transform:rotate(-20deg)}
-@keyframes gd-kickoff{from{offset-distance:0%}to{offset-distance:50%}}
+@keyframes gd-kickoff{from{offset-distance:var(--from,0%)}to{offset-distance:var(--to,50%)}} /* v68: Ball rollt vom alten zum neuen Fortschritt */
 .gd-intro>.gd-kicker{position:relative;z-index:1;margin-top:120px}
 /* Neu-Karte oben in der Intro: Bogen weg, damit nichts darunter verschwindet */
-.gd-intro:has(>.beamer-mode-card) .gd-kick{display:none}
-.gd-intro:has(>.beamer-mode-card)>.gd-kicker{margin-top:0}
+/* v68: mit Neu-Karte bleibt der Fortschritts-Bogen sichtbar – flacher, an der Stelle des „Kickoff“-Schriftzugs */
+.gd-intro:has(>.beamer-mode-card){gap:20px}
+.gd-intro:has(>.beamer-mode-card) .gd-kick{position:relative;left:auto;top:auto;flex:none;height:100px}
+.gd-intro:has(>.beamer-mode-card) .gd-arc path{d:path("M40 90 Q 700 -20 1360 90")}
+.gd-intro:has(>.beamer-mode-card) .gd-kick-ball{offset-path:path("M40 90 Q 700 -20 1360 90")}
+.gd-intro:has(>.beamer-mode-card) .gd-kick-ball .gd-ball{transform:rotate(-20deg) scale(.7)}
+.gd-intro:has(>.beamer-mode-card)>.gd-kicker{display:none}
 .gd-intro-main{display:flex;align-items:center;gap:56px;position:relative;z-index:1}
 .gd-chalk{border-radius:18px;padding:18px;background:#6b4a2b;box-shadow:0 30px 60px rgba(0,0,0,.6);flex:none}
 .gd-chalk-in{border-radius:10px;background:#0f2a1b;padding:10px}
@@ -270,3 +275,6 @@ html[data-theme="gameday"] .practice-badge::before{content:"🚩"}
 html[data-theme="gameday"] .practice-badge span{color:#222}
 html[data-theme="gameday"] .practice-note{border:0;border-radius:6px;background:var(--gd-flag,#ffd400);color:#111}
 html[data-theme="gameday"] .practice-note span{color:#222}
+
+/* v68: Fortschritt – „Ball an der 40“ klein in der Kopfzeile (Text kommt aus dem Bildschirm 'progress') */
+html[data-theme="gameday"] body.is-staged .beamer-round{font-family:"Graduate",serif;font-size:20px;font-weight:400;letter-spacing:.06em;color:#ffd166;border-color:rgba(255,209,102,.55);padding:2px 14px;text-transform:uppercase}

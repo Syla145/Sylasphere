@@ -319,11 +319,20 @@
   }
 
   // ---------------------------------------------------------------- Registrieren
-  const api = { CHIPS, SUITS, roundLabel, chipIndex, chipColor, jeton, seats, lobbyModel, lobbyHTML, topicOf, reelSize, introModel, introHTML, barLayout, barModel, barHTML, towersModel, standingsHTML, streaks, awards, ceremonyModel, ceremonyHTML, phoneResultModel, phoneResultHTML };
+  /** v68: Fortschritt als Chip-Stapel neben dem Code-Schild – wächst mit dem Quiz, höchstens 10 Chips */
+  const CHIP_COLORS = ['#e3364b', '#1f8f5f', '#2a5bd7', '#111', '#c9a227'];
+  function chipCount(p) { const v = Number(p?.value); return Number.isFinite(v) ? Math.max(0, Math.min(10, Math.round(v * 10))) : 0; }
+  function chipStackHTML(p) {
+    const n = chipCount(p);
+    const chips = Array.from({ length: n }, (_, i) => `<i class="cz-pchip${i === n - 1 ? ' is-top' : ''}" style="--i:${i};--c:${CHIP_COLORS[i % CHIP_COLORS.length]}"></i>`).join('');
+    return { key: `chips:${n}`, html: `<span class="cz-pstack" data-chips="${n}" title="Fortschritt ${Math.round((Number(p?.value) || 0) * 100)} %">${chips}</span>` };
+  }
+  const api = { chipCount, chipStackHTML, CHIPS, SUITS, roundLabel, chipIndex, chipColor, jeton, seats, lobbyModel, lobbyHTML, topicOf, reelSize, introModel, introHTML, barLayout, barModel, barHTML, towersModel, standingsHTML, streaks, awards, ceremonyModel, ceremonyHTML, phoneResultModel, phoneResultHTML };
   window.SylasphereCasino = api;
   const D = window.SylasphereDesigns;
   if (D?.registerScreen) {
     D.registerScreen(ID, 'lobby', ({ state, transport }) => (state ? lobbyHTML(state, transport) : null));
+    D.registerScreen(ID, 'progress', ({ progress }) => chipStackHTML(progress)); // v68
     D.registerScreen(ID, 'round-intro', ({ state, current }) => (state && current?.question ? introHTML(state, current) : null));
     D.registerScreen(ID, 'player-bar', ({ state, current }) => (state ? barHTML(state, current) : null));
     D.registerScreen(ID, 'standings', ({ state, view }) => (state && view ? standingsHTML(state, view) : null));

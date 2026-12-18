@@ -82,8 +82,9 @@
    *   'ceremony'      – Beamer-Siegerehrung (ctx: { state, ranked })
    *   'phone-result'  – Handy-Ergebniskarte nach der Auflösung (ctx: { state, current, playerId, record, solution })
    * Ein Bildschirm liefert HTML (String) oder { html, key?, mount(el) } – null/false = bisherige Darstellung.
+   * v68: 'progress' (ctx.progress = Quiz.progress) darf zusätzlich { header } liefern = Text statt „Runde x/y“ in der Kopfzeile ('' = keiner).
    */
-  const SCREENS = ['lobby', 'round-intro', 'player-bar', 'standings', 'ceremony', 'phone-result', 'show-board', 'final-wager', 'final-reveal']; // v50: Themen-Brett + Einsatz-Finale
+  const SCREENS = ['lobby', 'round-intro', 'player-bar', 'standings', 'ceremony', 'phone-result', 'show-board', 'final-wager', 'final-reveal', 'progress']; // v50: Themen-Brett + Einsatz-Finale; v68: Fortschritt
   const screens = new Map();         // "<design>|<bildschirm>" → fn(ctx)
   function registerScreen(design, name, fn) {
     if (!design || !name || typeof fn !== 'function') throw new Error('registerScreen braucht Design, Bildschirm und Funktion.');
@@ -99,7 +100,7 @@
       const out = fn(ctx);
       if (out == null || out === false) return null;
       const html = typeof out === 'string' ? out : String(out.html || '');
-      return { html, key: out.key != null ? String(out.key) : hash(html), mount: typeof out.mount === 'function' ? out.mount : null, design, name };
+      return { html, key: out.key != null ? String(out.key) : hash(html), mount: typeof out.mount === 'function' ? out.mount : null, header: typeof out === 'object' && out.header != null ? String(out.header) : null, design, name };
     } catch (error) {
       console.warn(`Bildschirm ${name} fehlgeschlagen – bisherige Darstellung`, error);
       return null;

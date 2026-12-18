@@ -1,5 +1,17 @@
 # Sylasphere – Changelog
 
+## v68 – Fortschrittsanzeige am Beamer
+
+- **Kern:** `Quiz.progress(state)` (`js/core/quiz-utils.js`, ohne DOM) liefert den Quiz-Fortschritt 0…1 = aufgelöste Fragen ÷ alle Fragen (inkl. Themen-Brett und Einsatz-Finale; Probefragen zählen mit; Spielende = 1), dazu `round`/`rounds`, `label` („Runde 3/8“) sowie `roundStart`/`prevRoundStart` für Animationen.
+- **Szenen und Bildschirme** bekommen den Wert als `ctx.progress`; die Bühne trägt ihn zusätzlich als CSS-Variable `--quiz-progress` (0…1) und `data-progress` (0–100).
+- **Standard (alle Designs ohne eigene Variante):** dünne Linie (4 px) in der Akzentfarbe unter der Kopfzeile – im normalen Fluss, nie über Text oder Namen – und „Runde 3/8“ in der Kopfzeile.
+- **Eigene Varianten** über den neuen Bildschirm `progress` (`SylasphereDesigns.registerScreen(design, 'progress', ctx => ({ html, key, header }))`, `header` ersetzt „Runde x/y“):
+  - **Gameday:** Der Football auf dem gepunkteten Bogen im Runden-Intro steht an der Stelle des Fortschritts (links = Start, rechts = Ende) und rollt beim Intro vom alten zum neuen Stand; Kopfzeile „Ball an der 40“.
+  - **Casino:** Chip-Stapel neben dem Code-Schild wächst mit dem Fortschritt (höchstens 10 Chips, der neue fällt oben drauf).
+  - **Winterzauber:** Die 32 Lichter der Tannengirlande gehen von links nach rechts an (aus = gedimmt, an = leuchtend); am Ende leuchtet alles.
+- **Animationen reduzieren:** Linie, Ball, Chips und Lichter springen ohne Bewegung.
+- Test `tests/v68-fortschritt.js`.
+
 ## v67 – Winterzauber, Paket 3: übrige Spielmodi, Themen-Brett, Finale „Bescherung“, Beispielquiz
 
 - **Themen-Brett (alle Designs):** Die Trefferquote am Beamer zählt nur noch den Spieler am Zug – vorher standen alle anderen als „Keine Antwort“ in der Liste und die Quote lag fast immer bei 0 %.

@@ -33,3 +33,10 @@ html[data-theme="winterzauber"] body.is-staged .beamer-stage>main{position:relat
 /* Ruhige Variante: kein Schneefall, keine Bewegung */
 html[data-motion="reduced"] .wz-snow,html[data-motion="reduced"] .theme-deco--snow{display:none}
 html[data-motion="reduced"] .wz-garland .wz-bulb{animation:none}
+
+/* v68: Fortschritt – die 32 Lichter der Girlande gehen von links nach rechts an (--quiz-progress 0…1 an der Bühne, spectator-view).
+   Aus = gedimmt (kein Schein), an = leuchtend; am Ende leuchtet alles. Ohne Wert (Moderator/Vorschau) bleiben alle an. */
+.wz-garland .wz-bulb{--on:clamp(0,calc(var(--quiz-progress,1) * 32 - var(--i)),1)}
+.wz-garland .wz-bulb ellipse{opacity:calc(.28 + .72 * var(--on));transition:opacity .7s ease}
+.wz-garland .wz-bulb circle{opacity:calc(.22 * var(--on));transition:opacity .7s ease}
+html[data-motion="reduced"] .wz-garland .wz-bulb ellipse,html[data-motion="reduced"] .wz-garland .wz-bulb circle{transition:none}

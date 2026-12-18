@@ -164,7 +164,14 @@
       points: Q?.pointsLabel ? Q.pointsLabel(q) : ''
     };
   }
-  function introHTML(state, current) {
+  /** v68: Fortschritt → Yard-Zahl 0–100 und Ball-Position auf dem Bogen (links = Start, rechts = Ende) */
+  const yard = p => Math.max(0, Math.min(100, Math.round(num(p?.value, 0) * 100)));
+  function kickPos(p, roundNo) {
+    const to = Math.max(0, Math.min(1, num(p?.value, 0)));
+    const from = roundNo > 1 ? Math.min(to, Math.max(0, num(p?.prevRoundStart, 0))) : 0;
+    return { from: Math.round(from * 1000) / 10, to: Math.round(to * 1000) / 10 };
+  }
+  function introHTML(state, current, progress) {
     const m = introModel(state, current);
     if (!m.first) {
       // nächste Frage innerhalb des Quarters: neuer Spielzug auf der Anzeigetafel
@@ -173,10 +180,11 @@
         html: `<div class="gd-scene gd-snap" data-mode-host><span class="gd-kicker">Nächster Spielzug</span><div class="gd-board gd-snap-board"><span class="gd-board-label">Frage ${m.questionNo} / ${m.total}</span><h1 class="gd-snap-title">${esc(m.category)}</h1><div class="gd-board-line"></div><span class="gd-snap-mode">${esc(m.icon)} ${esc(m.mode)}${m.points ? ` · ${esc(m.points)}` : ''}</span></div><div class="gd-snap-round">${esc(m.roundLabel)}</div></div>`
       };
     }
+    const kick = kickPos(progress || window.SchmobinQuiz?.progress?.(state), m.roundNo);
     return {
-      key: `r:${m.roundNo}:${m.title}:${m.count}`,
+      key: `r:${m.roundNo}:${m.title}:${m.count}:${kick.to}`,
       html: `<div class="gd-scene gd-intro" data-mode-host>
-        <div class="gd-kick" aria-hidden="true"><svg class="gd-arc" width="1400" height="220" viewBox="0 0 1400 220"><path d="M40 200 Q 700 -120 1360 200"/></svg><span class="gd-kick-ball">${ball('l')}</span></div>
+        <div class="gd-kick" aria-hidden="true"><svg class="gd-arc" width="1400" height="220" viewBox="0 0 1400 220"><path d="M40 200 Q 700 -120 1360 200"/></svg><span class="gd-kick-ball" style="--from:${kick.from}%;--to:${kick.to}%">${ball('l')}</span></div>
         <span class="gd-kicker">${m.roundNo === 1 ? 'Kickoff' : 'Kickoff · Weiter geht’s'}</span>
         <div class="gd-intro-main">
           <div class="gd-chalk"><div class="gd-chalk-in">${PLAY}</div></div>
@@ -327,12 +335,13 @@
   }
 
   // ---------------------------------------------------------------- Registrieren
-  const api = { ID, JERSEYS, HELMETS, TROPHY, jerseyIndex, jerseyColor, plaque, helmetSVG, ball, quarterLabel, roundName, footballText, fieldSpots, lobbyModel, lobbyHTML, titleSize, introModel, introHTML, barLayout, barModel, barHTML, lanePct, tableModel, standingsHTML, AWARD_NAMES, awards, winnerSize, ceremonyModel, ceremonyHTML, solutionHelmet, phoneResultModel, phoneResultHTML };
+  const api = { yard, kickPos, ID, JERSEYS, HELMETS, TROPHY, jerseyIndex, jerseyColor, plaque, helmetSVG, ball, quarterLabel, roundName, footballText, fieldSpots, lobbyModel, lobbyHTML, titleSize, introModel, introHTML, barLayout, barModel, barHTML, lanePct, tableModel, standingsHTML, AWARD_NAMES, awards, winnerSize, ceremonyModel, ceremonyHTML, solutionHelmet, phoneResultModel, phoneResultHTML };
   window.SylasphereGameday = api;
   const D = window.SylasphereDesigns;
   if (D?.registerScreen) {
     D.registerScreen(ID, 'lobby', ({ state, transport }) => (state ? lobbyHTML(state, transport) : null));
-    D.registerScreen(ID, 'round-intro', ({ state, current }) => (state && current?.question ? introHTML(state, current) : null));
+    D.registerScreen(ID, 'round-intro', ({ state, current, progress }) => (state && current?.question ? introHTML(state, current, progress) : null));
+    D.registerScreen(ID, 'progress', ({ progress }) => ({ html: '', key: 'gd', header: `Ball an der ${yard(progress)}` })); // v68
     D.registerScreen(ID, 'player-bar', ({ state, current }) => (state ? barHTML(state, current) : null));
     D.registerScreen(ID, 'standings', ({ state, view }) => (state && view ? standingsHTML(state, view) : null));
     D.registerScreen(ID, 'ceremony', ({ state, ranked }) => (state ? ceremonyHTML(state, ranked) : null));

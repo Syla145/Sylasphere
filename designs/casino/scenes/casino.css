@@ -224,3 +224,11 @@ html[data-theme="casino"] .practice-badge{border:2px solid var(--casino-gold,#d9
 html[data-theme="casino"] .practice-badge span{color:#d8e2db;font-family:"Geist",system-ui,sans-serif}
 html[data-theme="casino"] .practice-note{border:2px solid var(--casino-gold,#d9b45a);background:#0d3a28;color:#f2d488}
 html[data-theme="casino"] .practice-note span{color:#d8e2db}
+
+/* v68: Fortschritt – Chip-Stapel neben dem Code-Schild (max. 10 Chips, neuer Chip fällt oben drauf) */
+html[data-theme="casino"] body.is-staged .beamer-progress-design{position:relative;width:64px;height:76px;margin-left:6px}
+.cz-pstack{position:absolute;left:0;bottom:0;width:64px;height:76px}
+.cz-pchip{position:absolute;left:4px;bottom:calc(var(--i) * 6px);width:56px;height:16px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.9) 0 18%,transparent 19%),repeating-conic-gradient(from 0deg,var(--c) 0 30deg,#fff 30deg 45deg);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000),0 4px 6px rgba(0,0,0,.45)}
+.cz-pchip.is-top{animation:cz-pchip-drop .55s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cz-pchip-drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+html[data-motion="reduced"] .cz-pchip.is-top{animation:none}

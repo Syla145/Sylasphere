@@ -465,3 +465,16 @@ em.is-practice{font-style:italic;opacity:.8;white-space:nowrap}
 .ed-q-practice{flex:none;font-size:.85rem;line-height:1}
 .trial-bar .trial-end{margin-left:auto;min-height:44px}
 @media(max-width:700px){.trial-bar .trial-end{order:-1;width:100%;margin-left:0}}
+
+/* ---------- v68: Fortschrittsanzeige am Beamer (Standard) ----------
+   Dünne Linie (4 px) unter der Kopfzeile in der Akzentfarbe + „Runde x/y“ in der Kopfzeile.
+   Liegt im normalen Fluss zwischen Kopfzeile und Inhalt – nie über Text oder Namen.
+   Designs mit eigener Variante (Bildschirm 'progress') blenden die Linie aus. */
+.beamer-kicker{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;min-width:0}
+.beamer-round{display:inline-flex;align-items:center;padding:2px 12px;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.55);color:var(--text);font-size:.95rem;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.is-staged .beamer-round{font-size:20px;padding:2px 14px}
+.beamer-round[hidden],.beamer-progressline[hidden],.beamer-progress-design[hidden]{display:none}
+.beamer-progressline{flex:none;height:4px;margin:-8px 0 0;border-radius:2px;background:rgba(var(--accent-rgb),.16);overflow:hidden}
+.beamer-progressline i{display:block;width:100%;height:100%;border-radius:inherit;background:var(--accent);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+html[data-motion="reduced"] .beamer-progressline i{transition:none}
+.beamer-progress-design{display:inline-flex;align-items:center;pointer-events:none}

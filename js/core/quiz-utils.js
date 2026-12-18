@@ -287,6 +287,31 @@
   }
   /** Ist die laufende Frage eine Probefrage? */
   function currentIsPractice(state, question) { return isPractice(question, state?.quiz); }
+  /**
+   * v68: Quiz-Fortschritt 0…1 = aufgelöste Fragen ÷ alle Fragen (inkl. Themen-Brett und Einsatz-Finale, Probefragen zählen mit).
+   * Dazu Runde x von y und die Stände am Anfang der aktuellen/vorigen Runde (für Animationen „vom alten zum neuen Stand“).
+   * Ohne DOM – Designs entscheiden, wie sie den Wert zeigen.
+   */
+  function progress(state) {
+    const rounds = Array.isArray(state?.quiz?.quiz?.rounds) ? state.quiz.quiz.rounds : Array.isArray(state?.quiz?.rounds) ? state.quiz.rounds : [];
+    const sizes = rounds.map(r => (Array.isArray(r?.questions) ? r.questions.filter(q => q && q.id != null).length : 0));
+    const total = sizes.reduce((a, b) => a + b, 0);
+    const scored = new Set((Array.isArray(state?.scoredQuestionIds) ? state.scoredQuestionIds : []).map(String));
+    let done = 0;
+    rounds.forEach(r => (r?.questions || []).forEach(q => { if (q && q.id != null && scored.has(String(q.id))) done += 1; }));
+    const finished = state?.status === 'finished';
+    if (finished) done = total;
+    const value = total ? Math.min(1, Math.max(0, done / total)) : (finished ? 1 : 0);
+    const n = rounds.length;
+    const ri = n ? Math.min(n - 1, Math.max(0, Math.floor(Number(state?.currentRoundIndex) || 0))) : 0;
+    const at = r => { let c = 0; for (let i = 0; i < r; i++) c += sizes[i]; return total ? c / total : 0; };
+    const round = state?.status === 'lobby' || !n ? 0 : ri + 1;
+    return {
+      value, done, total, percent: Math.round(value * 100),
+      round, rounds: n, roundStart: at(ri), prevRoundStart: ri > 0 ? at(ri - 1) : 0,
+      label: round ? `Runde ${round}/${n}` : ''
+    };
+  }
   /** „+100 (Probe)“ bzw. „+100“ */
   function gainLabel(points, practice) {
     const p = Math.round(Number(points) || 0);
@@ -295,7 +320,7 @@
   }
 
   const api = {
-    practiceAllowed, isPractice, practiceIds, countedIds, currentIsPractice, gainLabel,
+    practiceAllowed, isPractice, practiceIds, countedIds, currentIsPractice, gainLabel, progress,
     BOARD_TYPES, isBoardRound, judge, isFinalWager, normalizeBoard,
     clone, numberOr, categoryKey, cleanCategory, slug,
     normalizeQuiz, extractCategories, allQuestions, categoryHue, topic, scoreAnswer, correctAnswerText, answerLabel, normalizeTerm,

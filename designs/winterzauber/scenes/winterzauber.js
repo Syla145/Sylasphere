@@ -434,11 +434,12 @@
   }
 
   // ---------------------------------------------------------------- Registrieren
-  const api = { ID, WOOL, KUGELN, GIFT, STAR, SLEIGH, woolIndex, woolColor, cookie, kugelSVG, stockingSVG, candle, tree, holly, mouseSVG, gift, roundLabel, roundName, MOUSE_SPOTS, mouseSpot, garlandSVG, decoHTML, mountDeco, stockingLayout, lobbyModel, lobbyHTML, titleSize, adventDoors, introModel, introHTML, barLayout, barModel, barHTML, shelfPct, tableModel, standingsHTML, AWARD_NAMES, awards, winnerSize, ceremonyModel, ceremonyHTML, solutionKugel, phoneResultModel, phoneResultHTML };
+  const api = { BULBS: 32, litBulbs: p => Math.max(0, Math.min(32, Math.round((Number(p?.value) || 0) * 32))), ID, WOOL, KUGELN, GIFT, STAR, SLEIGH, woolIndex, woolColor, cookie, kugelSVG, stockingSVG, candle, tree, holly, mouseSVG, gift, roundLabel, roundName, MOUSE_SPOTS, mouseSpot, garlandSVG, decoHTML, mountDeco, stockingLayout, lobbyModel, lobbyHTML, titleSize, adventDoors, introModel, introHTML, barLayout, barModel, barHTML, shelfPct, tableModel, standingsHTML, AWARD_NAMES, awards, winnerSize, ceremonyModel, ceremonyHTML, solutionKugel, phoneResultModel, phoneResultHTML };
   window.SylasphereWinterzauber = api;
   const D = window.SylasphereDesigns;
   if (D?.registerScreen) {
     D.registerScreen(ID, 'lobby', ({ state, transport }) => (state ? lobbyHTML(state, transport) : null));
+    D.registerScreen(ID, 'progress', () => ({ html: '', key: 'lichter' })); // v68: Girlanden-Lichter folgen --quiz-progress (kulisse.css)
     D.registerScreen(ID, 'round-intro', ({ state, current }) => (state && current?.question ? introHTML(state, current) : null));
     D.registerScreen(ID, 'player-bar', ({ state, current }) => (state ? barHTML(state, current) : null));
     D.registerScreen(ID, 'standings', ({ state, view }) => (state && view ? standingsHTML(state, view) : null));
