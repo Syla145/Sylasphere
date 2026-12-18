@@ -1,5 +1,18 @@
 # Sylasphere – Changelog
 
+## v66 – Winterzauber, Paket 2: Spielmodus-Szenen am Beamer und Handy
+
+- **Eigene Winterzauber-Szenen** (`designs/winterzauber/scenes/modes.js` = `SylasphereWinterzauberModes`, Aussehen `scenes/modes.css`) nach den Vorlagen in `design/vorlagen/winterzauber/`. Die Datenmodelle kommen wie bei Gameday aus `SylasphereCasinoModes`, damit alle Designs gleich rechnen.
+  - **Multiple Choice:** Kugel-Kacheln A–D; Auflösung: die richtige Kachel hebt sich mit Goldrand, Glow und Stechpalme, Balken mit Anzahl und Emojis, Trefferquote (ohne Antwort = falsch). Am Handy pendelt die Kugel beim Einloggen.
+  - **Bilderquiz** im Goldrahmen, **Audio-Quiz** als „Kamin-Radio“ mit goldenem Equalizer (läuft nur, solange Audio spielt).
+  - **Dilemma** mit „VS“ (Gleichstand = niemand Punkte), **Wahr/Falsch** als Geschenkpapier WAHR (Tannengrün) / FALSCH (Beerenrot), **Publikums-Duell** als Holzschild-Tafel mit „noch dunkel“ und „100 Gäste befragt“.
+  - **Buzzer:** große goldene Glocke „Kling!“, „Zuerst geklingelt“ groß, Plätze darunter; am Handy die Glocke „Kling!“ (Text exakt mittig).
+  - **Schätzfrage:** Tannengirlande mit Glühbirnen als Skala, Tipps als Plätzchen-Pins (nie überlappend), Lösung als Goldmarke mit Stern; am Handy Goldzahl und Feinknöpfe −10/−1/+1/+10.
+  - **Wavelength:** Halbkreis in Tannengrün mit gepunktetem Goldrand, Lösungszonen über den Rand, jede Spieler-Linie verlängert mit Plätzchen, Name und Punkten; am Handy Tannengrün-Keile, Goldzeiger, „etwas links/rechts“.
+  - **Zeitduell:** „Am Zug“ + Uhr, Bild im Goldrahmen, „Als Nächstes“. **Fight List:** Begriffe als Chips, „Sanduhr“ mit der Restzeit, Spielerliste.
+- Der Beamer reicht das Fragen-Ende (`endsAt`) an die Szenen weiter (für die Sanduhr).
+- Alle Animationen mit ruhiger Variante. Test `tests/v66-winterzauber-spielmodi.js`.
+
 ## v65 – Probelauf beenden + Probefrage
 
 - **Probelauf beenden:** In der Steuerleiste von `probelauf.html` gibt es „✕ Probelauf beenden“ (immer sichtbar, am Handy ganz oben in voller Breite, ≥ 44 px; Umschalt+Esc). Nach der Rückfrage „Probelauf beenden? Der Testlauf wird verworfen.“ werden Bots, Timer, eingebettete Seiten (Moderator, Beamer, Handy – damit auch deren Töne) und ein geöffnetes Beamer-Fenster beendet, alle Spuren des Probelauf-Raums aus localStorage/sessionStorage gelöscht (Raum, Fernbedienungs-Schlüssel, Probelauf-Quiz; die Bot-Einstellungen bleiben) und es geht zurück auf die Moderieren-Seite (Bibliothek, Reiter „Beispiele“). Der Probelauf nutzt weiterhin kein Firebase.

@@ -170,7 +170,7 @@
     const key = JSON.stringify([current.question.id, resolved, result ?? null, live, state.players.length]);
     if (shown.dataset.renderKey === key && sceneOwns && shown.dataset.scene) { /* v49: Szene unverändert – nicht neu zeichnen (Audio, Animationen laufen weiter) */ }
     else if (shown.dataset.renderKey === key && shown.querySelector('.question-shell')) Quiz.typeDef(current.question.type)?.update?.(current.question, shown, { readOnly: true, reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers });
-    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers, role: 'spectator', startedAt: state.questionStartedAt }); shown.dataset.renderKey = key; }
+    else { Renderers.renderPresent(current.question, shown, { reveal: resolved, result, stage: state.stage, stageReveal: state.stageReveal || null, players: state.players, answers, role: 'spectator', startedAt: state.questionStartedAt, endsAt: state.questionEndsAt || null }); shown.dataset.renderKey = key; }
     let html = ''; // v31: „x von y haben geantwortet“ steht groß in der Kopfzeile
     if (pendingReveal) html += '<div class="notice notice--warning reveal-wait"><strong>Antworten geschlossen</strong><span>Die Auflösung folgt durch den Moderator.</span></div>';
     if (resolved && sceneOwns && !result?.board && !isFinalQ) { els['spectator-stats'].innerHTML = html; return; } // v49: Szene zeigt Lösung, Stimmen und Tipps

@@ -1,0 +1,301 @@
+/* =====================================================================
+   Winterzauber – Szenen Paket 2 (v66): Spielmodi am Beamer (Bühne 1920×1080) und Handy.
+   Maße/Farben nach design/vorlagen/winterzauber/html/ (FrageMC, AufloesungMC, Modus-*, Buzzer, Schaetzfrage, Handy-*).
+   Flächen #21120d mit Rand #4d2f22, Gold #f4b942, Creme #fdf4e3, Holzschilder wie das Code-Schild.
+   Ruhige Variante: html[data-motion="reduced"] → keine Bewegung (Balken stehen, Equalizer still, Glocke ruhig, Stern liegt).
+   ===================================================================== */
+
+/* ---------- Grundgerüst ---------- */
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.wzm){flex:1;min-height:0;display:flex;flex-direction:column}
+.wzm{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:24px;color:#fdf4e3;font-family:"Geist",system-ui,sans-serif}
+.wzm-head{display:flex;justify-content:center;text-align:center;flex:none}
+html[data-theme="winterzauber"] .wzm .wzm-q{margin:0;text-transform:none;font-variant:normal;max-width:1640px;font-family:"Geist",system-ui,sans-serif;font-weight:800;font-size:54px;line-height:64px;letter-spacing:-.01em;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.wzm-gold{font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-variant-numeric:lining-nums tabular-nums;color:#f4b942;text-shadow:0 0 18px rgba(244,185,66,.35)}
+.wzm-eyebrow{font-family:"Fraunces",Georgia,serif;font-weight:650;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:26px;letter-spacing:.14em;color:#f4b942;text-transform:uppercase}
+.wzm-info{width:340px;flex:none;box-sizing:border-box;padding:22px 24px;border-radius:18px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #4d2f22,0 14px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:8px}
+.wzm-info small{font-family:"Fraunces",Georgia,serif;font-weight:650;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:20px;letter-spacing:.14em;color:#f4b942;text-transform:uppercase}
+.wzm-info p{margin:0;font-size:23px;line-height:1.38}
+.wzm-info.is-tie{box-shadow:inset 0 0 0 3px #ffaaa4}
+.wzm-rate b{font-size:96px;line-height:90px}
+.wzm-rate span{font-size:26px}
+.wzm-rate em{font-style:normal;font-size:20px;color:#dcc6a8}
+.wzm-none{font-size:18px!important;color:#dcc6a8;overflow-wrap:anywhere}
+.wzm-board{display:inline-flex;flex-direction:column;align-items:center;padding:8px 26px;border-radius:14px;background:linear-gradient(180deg,#5b3621,#43271a);box-shadow:inset 0 0 0 3px #3a2016,inset 0 0 0 6px rgba(244,185,66,.35),0 16px 34px rgba(0,0,0,.5)}
+.wzm-board-label{font-family:"Fraunces",Georgia,serif;font-weight:650;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:16px;letter-spacing:.2em;color:#dcc6a8;text-transform:uppercase}
+.wzm-t-l{font-size:34px}.wzm-t-m{font-size:30px}.wzm-t-s{font-size:25px}.wzm-t-xs{font-size:21px}
+
+/* ---------- Multiple Choice: Kugel-Kacheln (FrageMC + AufloesungMC) ---------- */
+.wzm-mc-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px;padding-bottom:12px}
+.wzm-tiles{display:flex;align-items:flex-end;justify-content:center;gap:44px}
+.wzm-col{display:flex;flex-direction:column;align-items:center;gap:14px;width:320px}
+.wzm-mc.is-reveal .wzm-col{width:260px}
+.wzm-n5 .wzm-col,.wzm-n6 .wzm-col,.wzm-mc.is-reveal.wzm-n5 .wzm-col,.wzm-mc.is-reveal.wzm-n6 .wzm-col{width:220px}
+.wzm-n5 .wzm-tiles,.wzm-n6 .wzm-tiles{gap:24px}
+.wzm-tile{position:relative;width:100%;height:400px;box-sizing:border-box;border-radius:20px;background:#21120d;box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 0 2px #4d2f22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;text-align:center;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}
+.wzm-mc.is-reveal .wzm-tile{height:300px}
+.wzm-tile-text{font-weight:750;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.wzm-tile-holly{position:absolute;top:-30px;right:-26px}
+.wzm-col.is-win .wzm-tile{box-shadow:0 0 0 4px #f4b942,0 0 46px rgba(244,185,66,.45),0 26px 50px rgba(0,0,0,.55);transform:translateY(-10px)}
+.wzm-col.is-lose .wzm-tile{background:rgba(33,18,13,.6);box-shadow:inset 0 0 0 2px rgba(77,47,34,.8)}
+.wzm-col.is-lose .wzm-tile>*{opacity:.55}
+.wzm-col.is-lose .wz-kugel,.wzm-wtile.is-lose .wz-kugel{filter:grayscale(.9) brightness(.7)}
+.wzm-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:40px;justify-content:flex-end}
+.wzm-voters{display:flex;gap:2px;font-size:28px;line-height:1;min-height:30px}
+.wzm-voters small{font-size:18px;color:#dcc6a8;align-self:center;margin-left:4px}
+.wzm-bar{width:120px;height:var(--h,0px);min-height:46px;box-sizing:border-box;border-radius:10px 10px 0 0;background:#5b3a2c;display:flex;justify-content:center;padding-top:8px;transform-origin:bottom;animation:wzm-grow .8s .2s cubic-bezier(.2,.8,.2,1) both}
+.wzm-bar b{font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:44px;line-height:44px;color:#fdf4e3}
+.wzm-col.is-win .wzm-bar{background:#f4b942;box-shadow:0 0 30px rgba(244,185,66,.4)}
+.wzm-col.is-win .wzm-bar b{color:#2b1700}
+@keyframes wzm-grow{from{transform:scaleY(0)}}
+
+/* ---------- Bilderquiz / Audio-Quiz: Goldrahmen + Kugel-Kacheln quer ---------- */
+.wzm-media-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.wzm-media-left{display:flex;flex-direction:column;gap:8px;flex:none}
+.wzm-frame{width:780px;height:470px;box-sizing:border-box;padding:14px;border-radius:10px;background:linear-gradient(135deg,#d9a441,#8a5a1a 40%,#e9c06a 60%,#8a5a1a);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.wzm-frame-in{width:100%;height:100%;box-sizing:border-box;border-radius:4px;background:#170d0a;display:grid;place-items:center;overflow:hidden}
+.wzm-frame img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.wzm-noimg,.wzm-noaudio{font-size:22px;color:#dcc6a8}
+.wzm-frame--audio{height:340px}
+.wzm-frame--audio .wzm-frame-in{place-items:end center;padding:30px 32px}
+.wzm-eq{display:flex;align-items:flex-end;justify-content:center;gap:9px;width:100%;height:100%}
+.wzm-eq i{flex:1;max-width:20px;height:var(--h);border-radius:3px 3px 0 0;background:#f4b942;box-shadow:0 0 10px rgba(244,185,66,.45);opacity:.3;transform-origin:bottom;transform:scaleY(.35)}
+.wzm-media.is-playing .wzm-eq i{opacity:1;animation:wzm-eq .9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -73ms)}
+@keyframes wzm-eq{0%{transform:scaleY(.25)}50%{transform:scaleY(1)}100%{transform:scaleY(.5)}}
+.wzm-eq-time{display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.wzm-eq-time b{font-size:40px;line-height:40px}
+.wzm-eq-time span{font-family:"Fraunces",Georgia,serif;font-weight:650;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:20px;letter-spacing:.18em;text-transform:uppercase}
+.wzm-audio{width:100%;height:44px;margin-top:4px;accent-color:#f4b942}
+.wzm-media-right{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.wzm-wtiles{display:grid;grid-template-columns:repeat(2,minmax(0,328px));gap:24px}
+.wzm-wtile{position:relative;min-height:128px;box-sizing:border-box;padding:14px 22px;border-radius:14px;background:#21120d;box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 0 0 2px #4d2f22;display:flex;align-items:center;gap:16px;transition:transform .32s}
+.wzm-wtile .wz-kugel{flex:none}
+.wzm-wtile-text{font-size:28px;font-weight:750;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.wzm-wtile-votes{position:absolute;top:-16px;right:14px;display:flex;align-items:center;gap:2px;padding:2px 10px;border-radius:999px;background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;font-size:20px}
+.wzm-wtile-votes b{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:24px;line-height:28px;color:#f4b942;margin-right:4px}
+.wzm-wtile-votes small{color:#dcc6a8}
+.wzm-wtile-holly{position:absolute;left:-18px;bottom:-20px}
+.wzm-wtile.is-win{box-shadow:0 0 0 4px #f4b942,0 0 40px rgba(244,185,66,.45),0 20px 40px rgba(0,0,0,.5);transform:translateY(-6px)}
+.wzm-wtile.is-lose{background:rgba(33,18,13,.6);box-shadow:inset 0 0 0 2px rgba(77,47,34,.8)}
+.wzm-wtile.is-lose>:not(.wzm-wtile-votes){opacity:.55}
+.wzm-media-right .wzm-rate{width:auto;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.wzm-media-right .wzm-rate small{width:100%}
+.wzm-media-right .wzm-rate b{font-size:64px;line-height:60px}
+
+/* ---------- Dilemma: „VS“ ---------- */
+.wzm-dl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.wzm-dl-cards{display:flex;align-items:flex-end;gap:28px}
+.wzm-dl,.wzm-mc.is-reveal .wzm-dl{width:540px}
+.wzm-n3 .wzm-dl,.wzm-n4 .wzm-dl{width:270px}
+.wzm-n3 .wzm-dl-cards,.wzm-n4 .wzm-dl-cards{gap:16px}
+.wzm-n3 .wzm-vs,.wzm-n4 .wzm-vs{font-size:30px}
+.wzm-n3 .wzm-dl-row,.wzm-n4 .wzm-dl-row{gap:32px}
+.wzm-dl .wzm-tile{height:310px}
+.wzm-dl .wzm-tile-text{font-size:42px}
+.wzm-n3 .wzm-dl .wzm-tile-text,.wzm-n4 .wzm-dl .wzm-tile-text{font-size:30px}
+.wzm-vs{align-self:center;font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:48px;color:#f4b942;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.wzm-dilemma.is-reveal .wzm-vs{align-self:flex-end;margin-bottom:140px}
+.wzm-dilemma.is-tie .wzm-col.is-lose .wzm-tile{background:#21120d}
+.wzm-dilemma.is-tie .wzm-col .wzm-tile>*{opacity:1}
+.wzm-dilemma.is-tie .wz-kugel{filter:none}
+
+/* ---------- Wahr/Falsch: Geschenkpapier ---------- */
+.wzm-wrap-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.wzm-wrap{position:relative;width:640px;height:440px;box-sizing:border-box;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;box-shadow:0 0 0 5px #fdf4e3,0 24px 50px rgba(0,0,0,.5);transition:opacity .32s,transform .32s}
+.wzm-wrap--green{background:repeating-linear-gradient(135deg,#1f7a55 0 40px,#2b8a63 40px 80px)}
+.wzm-wrap--red{background:repeating-linear-gradient(135deg,#b8323a 0 40px,#c64550 40px 80px)}
+.wzm-wrap-word{font-family:"Fraunces",Georgia,serif;font-weight:800;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:120px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:#fdf4e3;text-shadow:0 4px 12px rgba(0,0,0,.35);text-align:center;overflow-wrap:anywhere}
+.wzm-wrap-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:520px}
+.wzm-wrap-dots small{font-size:22px;align-self:center}
+.wzm-wrap-count{font-size:28px}
+.wzm-wrap-holly{position:absolute;top:-36px;right:-30px}
+.wzm-wrap.is-win{box-shadow:0 0 0 6px #f4b942,0 0 60px rgba(244,185,66,.55),0 24px 50px rgba(0,0,0,.5);transform:scale(1.02)}
+.wzm-wrap.is-lose{opacity:.45}
+.wzm-wrap-mid{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:24px;color:#dcc6a8}
+.wzm-wrap-board b{font-size:64px;line-height:64px}
+.wzm-truefalse .wzm-rate{width:300px}
+
+/* ---------- Publikums-Duell: Holzschild-Tafel ---------- */
+.wzm-sv-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:56px}
+.wzm-sv-board{padding:20px;border-radius:18px;background:linear-gradient(180deg,#5b3621,#3a2016);box-shadow:inset 0 0 0 3px #3a2016,inset 0 0 0 6px rgba(244,185,66,.35),0 20px 44px rgba(0,0,0,.55)}
+.wzm-sv-grid{display:grid;grid-template-columns:minmax(0,460px);gap:16px}
+.wzm-sv-grid.is-two{grid-template-columns:repeat(2,minmax(0,460px))}
+.wzm-sv{min-height:82px;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:10px 22px;border-radius:10px;background:radial-gradient(rgba(244,185,66,.18) 1.5px,transparent 2px) 0 0/10px 10px,#1a0e0a}
+.wzm-sv-rank{font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:44px;line-height:44px;color:#dcc6a8;width:34px}
+.wzm-sv em{font-style:normal;font-size:24px;color:#dcc6a8}
+.wzm-sv.is-open{background:#2c1811;animation:wzm-flip .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .15s)}
+.wzm-sv.is-open b{flex:1;min-width:0;font-size:30px;font-weight:800;overflow-wrap:anywhere}
+.wzm-sv.is-top{box-shadow:inset 0 0 0 3px #f4b942,0 0 24px rgba(244,185,66,.3)}
+.wzm-sv-picks{font-size:22px}.wzm-sv-picks small{font-size:16px;color:#dcc6a8}
+.wzm-sv-val{font-size:52px;line-height:52px}
+@keyframes wzm-flip{from{transform:rotateX(90deg);opacity:0}}
+
+/* ---------- Buzzer: goldene Glocke „Kling!“ ---------- */
+.wzm-bz-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:120px}
+.wzm-bell{position:relative;width:340px;height:340px;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd98a,#f4b942 55%,#a8701a);box-shadow:0 16px 0 #6b4500,0 0 0 14px #21120d,0 0 0 18px #4d2f22,0 40px 80px rgba(0,0,0,.6)}
+.wzm-bell-icon{position:absolute;left:50%;top:13%;width:120px;height:120px;transform:translateX(-50%)}
+.wzm-bell span{position:absolute;left:0;right:0;top:56%;text-align:center;font-family:"Fraunces",Georgia,serif;font-weight:800;font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:72px;line-height:1;color:#2b1700;transform:rotate(-8deg)}
+.wzm-bell-holly{position:absolute;top:-24px;left:-6px;z-index:1}
+.wzm-buzzer.is-open .wzm-bell{animation:wzm-ring 2.4s ease-in-out infinite}
+.wzm-buzzer.is-open .wzm-bell-icon{transform-origin:50% 10%;animation:wzm-clapper 2.4s ease-in-out infinite}
+@keyframes wzm-ring{50%{box-shadow:0 16px 0 #6b4500,0 0 0 14px #21120d,0 0 0 18px #4d2f22,0 0 80px 24px rgba(244,185,66,.4)}}
+@keyframes wzm-clapper{0%,40%,100%{transform:translateX(-50%) rotate(0)}10%{transform:translateX(-50%) rotate(-10deg)}20%{transform:translateX(-50%) rotate(8deg)}30%{transform:translateX(-50%) rotate(-4deg)}}
+.wzm-bz-side{width:620px;display:flex;flex-direction:column;gap:18px}
+.wzm-bz-who{display:flex;align-items:center;gap:26px}
+.wzm-bz-who .wz-cookie{--s:150px;font-size:66px}
+.wzm-bz-who b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:72px;line-height:1.05;overflow-wrap:anywhere}
+.wzm-bz-who em{font-style:normal;font-size:52px;line-height:52px}
+.wzm-bz-hint{margin:0;font-size:30px;line-height:1.35}
+.wzm-bz-sol{padding:16px 22px;border-radius:18px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #4d2f22}
+.wzm-bz-sol small{display:block;font-family:"Fraunces",Georgia,serif;font-weight:650;font-size:18px;letter-spacing:.14em;color:#f4b942;text-transform:uppercase}
+.wzm-bz-sol b{font-size:34px;overflow-wrap:anywhere}
+.wzm-bz-list{display:flex;flex-direction:column;gap:10px;padding:16px 22px;border-radius:18px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #4d2f22}
+.wzm-bz-list div{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700}
+.wzm-bz-list span{min-width:0;overflow-wrap:anywhere}
+.wzm-bz-list em{margin-left:auto;font-style:normal;font-weight:500;font-size:20px;color:#dcc6a8;white-space:nowrap}
+.wzm-bz-list .is-out em{color:#ffaaa4}
+.wzm-bz-list small{font-size:18px;color:#dcc6a8}
+
+/* ---------- Schätzfrage: Tannengirlande als Skala ---------- */
+.wzm-est-top{display:flex;align-items:center;justify-content:center;gap:28px;flex:none;min-height:110px;flex-wrap:wrap}
+.wzm-est-board{padding:4px 30px}
+.wzm-est-val{font-size:110px;line-height:110px}
+.wzm-est-unit{font-size:34px;font-weight:700}
+.wzm-est-range{margin:0;font-size:32px}
+.wzm-best{display:flex;align-items:center;gap:16px;padding:14px 22px;border-radius:18px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #4d2f22}
+.wzm-best b{display:block;font-size:26px;overflow-wrap:anywhere}
+.wzm-best span{font-size:20px;color:#dcc6a8}
+.wzm-garland-wrap{position:relative;width:1500px;margin:auto auto 0;padding-top:calc(var(--lanes) * 50px + 64px)}
+.wzm-pins{position:absolute;left:0;right:0;top:0;height:calc(var(--lanes) * 50px + 64px)}
+.wzm-pin{position:absolute;bottom:calc(var(--lane) * 50px + 64px);width:44px;margin-left:-22px;height:44px;animation:wzm-drop .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--lane) * .1s)}
+.wzm-pin .wz-cookie{position:relative;z-index:1}
+.wzm-pin-label{position:absolute;z-index:2;left:48px;top:50%;transform:translateY(-50%);max-width:var(--lw);width:max-content;box-sizing:border-box;padding:2px 8px;border-radius:8px;background:rgba(33,18,13,.9);font-size:18px;line-height:1.15;overflow-wrap:break-word}
+.wzm-pin.is-flip .wzm-pin-label{left:auto;right:48px;text-align:right}
+.wzm-pin-label b{font-weight:800}
+.wzm-pin-stem{position:absolute;z-index:0;left:21px;top:44px;width:3px;height:calc(var(--lane) * 50px + 64px);background:#fdf4e3;opacity:.85}
+.wzm-pin.is-hit .wz-cookie{box-shadow:0 0 0 3px #f4b942,0 0 20px rgba(244,185,66,.6)}
+@keyframes wzm-drop{from{transform:translateY(-40px);opacity:0}}
+.wzm-garland{position:relative;height:150px;border-radius:75px;background:repeating-linear-gradient(100deg,#1e4a37 0 30px,#2d6a4f 30px 60px,#173b2c 60px 90px);box-shadow:inset 0 -10px 20px rgba(0,0,0,.35),0 20px 40px rgba(0,0,0,.4)}
+.wzm-wire{position:absolute;left:0;right:0;top:50%;width:100%;height:30px;transform:translateY(-50%)}
+.wzm-bulb{position:absolute;top:50%;width:18px;height:26px;margin:-8px 0 0 -9px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 14px var(--c),inset 0 -4px 6px rgba(0,0,0,.25)}
+.wzm-bulb::before{content:"";position:absolute;left:4px;top:-6px;width:10px;height:7px;border-radius:2px;background:#2b1813}
+.wzm-garland-nums{position:relative;height:44px;margin-top:14px}
+.wzm-gn{position:absolute;transform:translateX(-50%);font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:30px;line-height:32px;color:#fdf4e3;white-space:nowrap}
+.wzm-marker{position:absolute;top:-36px;bottom:-24px;width:10px;margin-left:-5px;border-radius:5px;background:#f4b942;box-shadow:0 0 24px rgba(244,185,66,.8);animation:wzm-mark .9s cubic-bezier(.15,.6,.25,1) both}
+.wzm-marker .wz-star{position:absolute;left:50%;top:-44px;width:84px;height:84px;transform:translateX(-50%);filter:drop-shadow(0 0 14px rgba(244,185,66,.7))}
+@keyframes wzm-mark{from{transform:translateY(-120px);opacity:0}}
+
+/* ---------- Wavelength: Tannengrün, Goldrand gepunktet, Zonen über den Rand ---------- */
+.wzm-wl-row{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:0}
+.wzm-wl-stage{position:relative;width:var(--w);height:var(--h);flex:none;margin:0 90px 44px}
+.wzm-wl-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wzm-wl-seg.is-a{fill:#1e4a37}.wzm-wl-seg.is-b{fill:#2d6a4f}
+.wzm-wl-seg{stroke:#fdf4e3;stroke-width:2;stroke-opacity:.55}
+.wzm-wl-dots circle{fill:#f4b942}
+.wzm-wl-hub{fill:#f4b942;stroke:#a8701a;stroke-width:8}
+.wzm-wl-zone--4{fill:#f4b942;opacity:.8}.wzm-wl-zone--3{fill:#d8b06a;opacity:.62}.wzm-wl-zone--2{fill:#8f6e45;opacity:.6}
+.wzm-wl-line{stroke-width:5;stroke-linecap:round;opacity:.95}
+.wzm-wl-needle{stroke:#fff3d6;stroke-width:4;stroke-dasharray:10 8}
+.wzm-wl-tag{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;width:190px;min-height:52px;box-sizing:border-box;padding:4px 8px 4px 5px;border-radius:12px;background:rgba(33,18,13,.94);box-shadow:inset 0 0 0 2px #4d2f22,0 8px 18px rgba(0,0,0,.45);animation:wzm-tag .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.3s + var(--i) * .08s)}
+.wzm-wl-tag.is-hit{box-shadow:inset 0 0 0 3px #f4b942,0 8px 18px rgba(0,0,0,.45)}
+.wzm-wl-tag span{display:grid;min-width:0;line-height:1.1}
+.wzm-wl-tag b{font-size:17px;overflow-wrap:anywhere}
+.wzm-wl-tag em{font-style:normal;font-size:15px;font-weight:700;color:#dcc6a8;white-space:nowrap}
+.wzm-wl-tag.is-hit em{color:#8fe0b4}
+@keyframes wzm-tag{from{transform:translate(-50%,-50%) scale(.6);opacity:0}}
+.wzm-wl-poles{position:absolute;left:0;right:0;bottom:-44px;display:flex;justify-content:space-between;padding:0 220px;font-size:26px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.wzm-wl-poles span{max-width:40%;overflow-wrap:anywhere}
+.wzm-wavelength:not(.is-reveal) .wzm-wl-row{align-items:center}
+.wzm-wl-row .wzm-info{align-self:center;width:300px}
+.wzm-clue{font-size:34px!important;font-weight:800}
+.wzm-wl-keys{display:flex;flex-direction:column;gap:4px}
+.wzm-wl-keys span{display:flex;align-items:center;gap:10px}
+.wzm-wl-keys i{width:18px;height:18px;border-radius:3px}
+.wzm-wl-keys .is-4{background:#f4b942}.wzm-wl-keys .is-3{background:#d8b06a}.wzm-wl-keys .is-2{background:#8f6e45}
+
+/* ---------- Zeitduell ---------- */
+html[data-theme="winterzauber"] .duel.wzm-duel{display:grid;grid-template-columns:400px minmax(0,600px) 400px;grid-template-areas:"now stage next" ". foot ." "turn turn turn";justify-content:center;gap:16px 44px;align-items:center}
+html[data-theme="winterzauber"] .duel.wzm-duel .duel-stage{grid-area:stage;border-radius:10px;padding:14px;background:linear-gradient(135deg,#d9a441,#8a5a1a 40%,#e9c06a 60%,#8a5a1a);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+html[data-theme="winterzauber"] .duel.wzm-duel .duel-image{inset:14px;border-radius:4px;overflow:hidden;background:#170d0a}
+html[data-theme="winterzauber"] .duel.wzm-duel .duel-overlay{inset:14px}
+html[data-theme="winterzauber"] .duel.wzm-duel .duel-turn{grid-area:turn;text-align:center;font-size:24px;color:#dcc6a8}
+html[data-theme="winterzauber"] body.is-staged .duel.wzm-duel .duel-clocks{display:none}
+html[data-theme="winterzauber"] body.is-staged .duel.wzm-duel{flex:1}
+html[data-theme="winterzauber"] body.is-staged .question-type-time-duel>.question-meta{display:none}
+html[data-theme="winterzauber"] body.is-staged .question-type-time-duel>.question-title{text-align:center;font-size:54px}
+.wzm-duel-now{grid-area:now}.wzm-duel-next{grid-area:next}
+.wzm-duel-foot{grid-area:foot;margin:0;text-align:center;font-size:24px;overflow-wrap:anywhere}
+.wzm-duel-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 20px;border-radius:20px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #4d2f22;text-align:center;min-height:380px;box-sizing:border-box;justify-content:center}
+.wzm-duel-now{box-shadow:0 0 0 5px #f4b942,0 0 40px rgba(244,185,66,.35)}
+.wzm-duel-next .wzm-eyebrow{color:#dcc6a8}
+.wzm-duel-name{font-size:36px;font-weight:800;overflow-wrap:anywhere}
+.wzm-duel-clock{font-size:120px;line-height:1;font-variant-numeric:tabular-nums}
+.wzm-duel-clock.is-wait{font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;color:#cdb79a;font-size:104px}
+.wzm-duel-clock.is-critical{color:#ffaaa4;text-shadow:0 0 18px rgba(255,170,164,.6)}
+.wzm-duel-sub{font-size:22px;color:#dcc6a8}
+.wzm-duel-places{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;max-height:420px;overflow:hidden}
+.wzm-duel-places div{display:flex;align-items:center;gap:10px;font-size:21px}
+.wzm-duel-places b{width:34px;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:26px;color:#f4b942}
+.wzm-duel-places span{min-width:0;overflow-wrap:anywhere}
+.wzm-duel-places em{margin-left:auto;font-style:normal;font-family:"Fraunces",Georgia,serif;font-size:24px;color:#dcc6a8}
+.wzm-duel-places .is-out{opacity:.55}
+.wzm-duel.is-reveal .duel-turn{display:none}
+
+/* ---------- Fight List: Chips + Sanduhr ---------- */
+.wzm-fl-row{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:64px}
+.wzm-fl-main{flex:1;max-width:1000px;display:flex;flex-direction:column;gap:24px}
+.wzm-fl-count{display:flex;align-items:center;gap:22px;font-size:28px}
+.wzm-fl-board{padding:2px 24px}
+.wzm-fl-board b{font-size:88px;line-height:96px}
+.wzm-fl-chips{display:flex;flex-wrap:wrap;gap:14px}
+.wzm-fl-chip{padding:10px 22px;border-radius:999px;background:#21120d;box-shadow:inset 0 0 0 2px #4d2f22;font-size:28px;font-weight:800;overflow-wrap:anywhere;animation:wzm-chip .4s both}
+@keyframes wzm-chip{from{transform:scale(.6);opacity:0}}
+.wzm-fl-chip.is-miss{background:transparent;box-shadow:inset 0 0 0 2px rgba(253,244,227,.35);color:#dcc6a8;font-weight:600}
+.wzm-fl-chip.is-ghost{background:transparent;box-shadow:inset 0 0 0 2px #f4b942;color:#f4b942;font-weight:500;animation:none}
+.wzm-fl-right{display:flex;flex-direction:column;align-items:center;gap:20px}
+.wzm-sand b{font-size:80px;line-height:84px}
+.wzm-fl-side{width:430px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:18px 22px;border-radius:18px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #4d2f22}
+.wzm-fl-p{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.wzm-fl-p span{min-width:0;overflow-wrap:break-word;hyphens:manual}
+.wzm-fl-p b{margin-left:auto;font-weight:500;font-size:19px;color:#dcc6a8;white-space:nowrap}
+.wzm-fl-p.is-done b{color:#8fe0b4}
+.wzm-fight.is-reveal .wzm-fl-p.is-done b{color:#dcc6a8}
+.wzm-fl-n9,.wzm-fl-n10,.wzm-fl-n11,.wzm-fl-n12,.wzm-fl-n13{width:720px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+
+/* ---------- Wartehinweis unter den Szenen ---------- */
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.wzm)~#spectator-stats{display:flex;justify-content:center}
+html[data-theme="winterzauber"] body.is-staged #spectator-question:has(>.wzm)~#spectator-stats .reveal-wait{display:inline-flex;gap:12px;align-items:center;margin:0 auto;padding:10px 20px;border-radius:999px;background:rgba(33,18,13,.93);border:2px solid #f4b942;font-size:20px}
+
+/* ---------- Handy ---------- */
+/* Buzzer: goldene Glocke „Kling!“, Text exakt mittig */
+html[data-theme="winterzauber"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden]){position:relative;display:block;width:min(300px,calc(78*var(--vw,1vw)));height:min(300px,calc(78*var(--vw,1vw)));aspect-ratio:1;line-height:0;color:transparent;overflow:hidden;margin:18px auto;border-radius:50%;padding:0;border:0;font-size:0;background:radial-gradient(circle at 40% 35%,#ffd98a,#f4b942 55%,#a8701a);box-shadow:0 12px 0 #6b4500,0 26px 40px rgba(0,0,0,.5)}
+html[data-theme="winterzauber"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::before{content:"";position:absolute;left:50%;top:16%;width:30%;height:30%;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='13' r='6' fill='none' stroke='%232b1700' stroke-width='5'/%3E%3Cpath d='M50 18 C30 18 24 36 24 54 C24 66 18 72 12 78 L88 78 C82 72 76 66 76 54 C76 36 70 18 50 18Z' fill='%232b1700'/%3E%3Ccircle cx='50' cy='86' r='9' fill='%232b1700'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-theme="winterzauber"] #game-panel[data-type="buzzer"] #submit-answer:not([hidden])::after{content:"Kling!";text-transform:none;letter-spacing:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-top:22%;line-height:1;font-family:"Fraunces",Georgia,serif;font-weight:800;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(40px,calc(14*var(--vw,1vw)),56px);color:#2b1700}
+html[data-theme="winterzauber"] #game-panel[data-type="buzzer"] #submit-answer:disabled{filter:grayscale(.8);opacity:.6}
+html[data-theme="winterzauber"] #game-panel[data-type="buzzer"] #submit-answer:active:not(:disabled){transform:translateY(6px);box-shadow:0 6px 0 #6b4500,0 12px 24px rgba(0,0,0,.5)}
+/* Wahr/Falsch: Geschenkpapier Grün/Rot statt Kugeln */
+html[data-theme="winterzauber"] .question-type-true-false .answer-grid>:nth-child(1){background:repeating-linear-gradient(135deg,#1f7a55 0 22px,#2b8a63 22px 44px)}
+html[data-theme="winterzauber"] .question-type-true-false .answer-grid>:nth-child(2){background:repeating-linear-gradient(135deg,#b8323a 0 22px,#c64550 22px 44px)}
+html[data-theme="winterzauber"] .question-type-true-false .answer-grid>* .answer-index{display:none}
+html[data-theme="winterzauber"] .question-type-true-false .answer-grid>* .answer-copy b{color:#fdf4e3!important;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+html[data-theme="winterzauber"] #game-question .question-type-true-false .answer-btn.is-selected:not(.is-correct):not(.is-wrong){box-shadow:0 0 0 4px #f4b942,0 10px 22px rgba(0,0,0,.45)}
+html[data-theme="winterzauber"] #game-question .question-type-true-false .answer-grid>:nth-child(1).is-selected:not(.is-correct):not(.is-wrong){background:repeating-linear-gradient(135deg,#1f7a55 0 22px,#2b8a63 22px 44px)}
+html[data-theme="winterzauber"] #game-question .question-type-true-false .answer-grid>:nth-child(2).is-selected:not(.is-correct):not(.is-wrong){background:repeating-linear-gradient(135deg,#b8323a 0 22px,#c64550 22px 44px)}
+/* Schätzen: Goldzahl, Feinknöpfe */
+html[data-theme="winterzauber"] .wzm-phone-est .estimate-value{overflow-wrap:anywhere;font-family:"Fraunces",Georgia,serif;font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(40px,calc(14*var(--vw,1vw)),60px);line-height:1.05;color:#f4b942;text-shadow:0 0 18px rgba(244,185,66,.45)}
+html[data-theme="winterzauber"] .wzm-phone-est .estimate-range{accent-color:#f4b942}
+.wzm-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.wzm-nudge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+html[data-theme="winterzauber"] .wzm-step{min-height:48px;border-radius:12px;background:rgba(33,18,13,.93);box-shadow:inset 0 0 0 2px #8a6a4f;color:#fdf4e3;font-weight:800;font-size:17px}
+/* Wavelength: Tannengrün-Keile, Creme-Rand, Goldzeiger */
+.wzm-wl-wedges .is-a{fill:#1e4a37}.wzm-wl-wedges .is-b{fill:#2d6a4f}
+.wzm-wl-wedges path{stroke:#fdf4e3;stroke-opacity:.35;stroke-width:.6}
+html[data-theme="winterzauber"] .wzm-phone-wl .wl-face{fill:#fdf4e3}
+html[data-theme="winterzauber"] .wzm-phone-wl .wl-needle{stroke:#f4b942}
+html[data-theme="winterzauber"] .wzm-phone-wl .wl-hub{fill:#f4b942}
+html[data-theme="winterzauber"] .wzm-phone-wl .wl-pole{font-weight:800}
+
+/* ---------- Ruhige Variante: keine Bewegung ---------- */
+html[data-motion="reduced"] .wzm-bar,html[data-motion="reduced"] .wzm-media.is-playing .wzm-eq i,html[data-motion="reduced"] .wzm-sv.is-open,html[data-motion="reduced"] .wzm-buzzer.is-open .wzm-bell,html[data-motion="reduced"] .wzm-buzzer.is-open .wzm-bell-icon,
+html[data-motion="reduced"] .wzm-pin,html[data-motion="reduced"] .wzm-marker,html[data-motion="reduced"] .wzm-wl-tag,html[data-motion="reduced"] .wzm-fl-chip{animation:none!important}
+html[data-motion="reduced"] .wzm-media.is-playing .wzm-eq i{transform:scaleY(.8)}
+html[data-motion="reduced"] .wzm-tile,html[data-motion="reduced"] .wzm-wtile,html[data-motion="reduced"] .wzm-wrap{transition:none}

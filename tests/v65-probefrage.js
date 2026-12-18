@@ -190,7 +190,7 @@ e.finish({highlights:H.compute(e.load())});
     ok(getAt(data,`rooms/${code}/scores/${pl.userId}`)===100,'online: normale Frage danach zählt wieder');
   }catch(err){fail++;console.error('FAIL online',err.message)}
   // Version
-  ok(read('js/core/app.js').includes("const APP_VERSION = 'v65';"),'APP_VERSION v65');
+  ok(/APP_VERSION = 'v(6[5-9]|[7-9]\d)'/.test(read('js/core/app.js')),'APP_VERSION ab v65');
   ok(read('CHANGELOG.md').includes('## v65 – '),'CHANGELOG v65');
   console.log(`PASS ${pass} / FAIL ${fail}`);process.exit(fail?1:0);
 })();
