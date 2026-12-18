@@ -87,44 +87,42 @@
   }
 
   /**
-   * v61: Beispiele in Abschnitte gliedern (ohne DOM):
-   * Normal → je Show-Design ein Abschnitt (Reihenfolge wie im Design-Katalog, sonst wie in quiz-list.json)
-   * → Veröffentlicht (publicExamples) → Weitere Demos (eingeklappt). Leere Abschnitte entfallen.
-   * → [{ id, title, theme, kind: 'normal'|'design'|'public'|'demos', collapsed, items }]
+   * v62: Reiter „📁 Beispiele“ in genau drei Rubriken (ohne DOM), leere Rubriken entfallen:
+   * 🎨 Designs (je Design ein Beispielquiz = group ≠ 'demos'; Normal → Designs in Katalog-Reihenfolge → unbekannte wie in quiz-list.json)
+   * → 📣 Veröffentlicht (publicExamples, neueste zuerst) → 🧪 Weitere Demos (group 'demos', eingeklappt).
+   * → [{ id, title, icon, collapsed, items }]
    */
+  function themeCatalog(catalog) { return catalog || window.SylasphereThemes?.list?.() || []; }
   function exampleSections(items, { catalog } = {}) {
     const list = (items || []).filter(isExample);
     const byOrder = (a, b) => num(a.order) - num(b.order);
     const repo = list.filter(it => it.source === 'example').sort(byOrder);
-    const themes = catalog || window.SylasphereThemes?.list?.() || window.SylasphereThemes?.THEMES || [];
-    const themeOf = id => (Array.isArray(themes) ? themes.find(t => t.id === id) : themes[id]) || null;
-    const themeRank = id => { const i = Array.isArray(themes) ? themes.findIndex(t => t.id === id) : -1; return i < 0 ? 999 : i; };
-    const sections = [{ id: 'normal', title: 'Normal', theme: '', kind: 'normal', collapsed: false, items: repo.filter(it => it.group === 'normal') }];
-    const designIds = [];
-    repo.forEach(it => { if (it.group !== 'normal' && it.group !== 'demos' && !designIds.includes(it.group)) designIds.push(it.group); });
-    designIds.sort((a, b) => themeRank(a) - themeRank(b));
-    designIds.forEach(id => { const t = themeOf(id); sections.push({ id, title: String(t?.name || id), theme: id, kind: 'design', collapsed: false, items: repo.filter(it => it.group === id) }); });
-    sections.push({ id: 'public', title: 'Veröffentlicht', theme: '', kind: 'public', collapsed: false, items: list.filter(it => it.source === 'public').sort((a, b) => num(b.publishedAt) - num(a.publishedAt)) });
-    sections.push({ id: 'demos', title: 'Weitere Demos', theme: '', kind: 'demos', collapsed: true, items: repo.filter(it => it.group === 'demos') });
-    return sections.filter(sec => sec.items.length);
+    const themes = themeCatalog(catalog);
+    const rank = it => { if (it.group === 'normal') return -1; const i = themes.findIndex(t => t.id === it.group); return i < 0 ? 999 : i; };
+    const designs = repo.filter(it => it.group !== 'demos').sort((a, b) => rank(a) - rank(b) || byOrder(a, b));
+    return [
+      { id: 'designs', title: 'Designs', icon: '🎨', collapsed: false, items: designs },
+      { id: 'public', title: 'Veröffentlicht', icon: '📣', collapsed: false, items: list.filter(it => it.source === 'public').sort((a, b) => num(b.publishedAt) - num(a.publishedAt)) },
+      { id: 'demos', title: 'Weitere Demos', icon: '🧪', collapsed: true, items: repo.filter(it => it.group === 'demos') }
+    ].filter(sec => sec.items.length);
   }
 
-  /** v61: kleines Design-Vorschaubild (Farben + Zeichen des Designs) */
-  function designThumbHTML(themeId) {
-    const t = window.SylasphereThemes?.get?.(themeId) || null;
-    const sw = t?.swatch || ['#0c1327', '#7c5cff', '#28d7d0', '#ffffff'];
-    return `<span class="lib-sec-thumb" aria-hidden="true" style="background:linear-gradient(135deg, ${esc(sw[0])} 0 55%, ${esc(sw[1])} 55% 75%, ${esc(sw[2] || sw[1])} 75%)"><b style="color:${esc(sw[3] || '#fff')}">${esc(t?.badge || '🎨')}</b></span>`;
+  /** v62: Badge einer Design-Beispielkarte: „Normal“ bzw. Design-Symbol + Name (z. B. „🏈 Gameday“) */
+  function designLabel(group, catalog) {
+    if (!group || group === 'demos') return '';
+    if (group === 'normal') return 'Normal';
+    const t = themeCatalog(catalog).find(x => x.id === group) || window.SylasphereThemes?.get?.(group) || null;
+    return `${t?.badge ? `${t.badge} ` : ''}${t?.name || group}`;
   }
 
-  /** v61: Abschnitte als HTML; open = Set der aufgeklappten eingeklappten Abschnitte */
+  /** v62: Rubriken als HTML – jede mit normalem Karten-Raster; open = Set der aufgeklappten eingeklappten Rubriken */
   function sectionsHTML(sections, cardOptions = {}, open = new Set()) {
-    const icon = { normal: '📚', public: '📢', demos: '🧪' };
     return sections.map(sec => {
-      const head = `${sec.kind === 'design' ? designThumbHTML(sec.theme) : `<span class="lib-sec-icon" aria-hidden="true">${icon[sec.kind] || '📁'}</span>`}<span class="lib-sec-title">${esc(sec.title)}</span><span class="lib-sec-count">${sec.items.length}</span>`;
-      const cards = `<div class="lib-sec-grid">${sec.items.map(it => cardHTML(it, cardOptions)).join('')}</div>`;
+      const head = `<span class="lib-sec-icon" aria-hidden="true">${sec.icon}</span><span class="lib-sec-title">${esc(sec.title)}</span><span class="lib-sec-count">${sec.items.length}</span>`;
+      const cards = `<div class="lib-grid lib-sec-grid">${sec.items.map(it => cardHTML(it, cardOptions)).join('')}</div>`;
       return sec.collapsed
-        ? `<details class="lib-sec lib-sec--${esc(sec.kind)}" data-sec="${esc(sec.id)}"${open.has(sec.id) ? ' open' : ''}><summary class="lib-sec-head">${head}</summary>${cards}</details>`
-        : `<section class="lib-sec lib-sec--${esc(sec.kind)}" data-sec="${esc(sec.id)}"><h3 class="lib-sec-head">${head}</h3>${cards}</section>`;
+        ? `<details class="lib-sec lib-sec--${esc(sec.id)}" data-sec="${esc(sec.id)}"${open.has(sec.id) ? ' open' : ''}><summary class="lib-sec-head">${head}</summary>${cards}</details>`
+        : `<section class="lib-sec lib-sec--${esc(sec.id)}" data-sec="${esc(sec.id)}"><h3 class="lib-sec-head">${head}</h3>${cards}</section>`;
     }).join('');
   }
 
@@ -197,7 +195,7 @@
       + (mine ? `<button type="button" class="btn btn--danger" data-lib="delete" title="Löschen">🗑</button>` : '')
       + trialBtn
       + publish;
-    const tag = mine ? `☁️ Meins${item.published ? ' · 📢 veröffentlicht' : ''}` : item.source === 'public' ? `📁 Beispiel${item.author ? ` · ${item.author}` : ''}` : '📁 Beispiel';
+    const tag = mine ? `☁️ Meins${item.published ? ' · 📢 veröffentlicht' : ''}` : item.source === 'public' ? `📁 Beispiel${item.author ? ` · ${item.author}` : ''}` : designLabel(item.group) || '📁 Beispiel'; // v62: Design-Beispiele zeigen ihr Design
     return `<article class="lib-card" data-key="${esc(item.key)}"><div class="lib-cover" style="${esc(coverStyle(item))}"><span class="lib-tag">${esc(tag)}</span><div class="lib-modes">${modes}</div></div><div class="lib-body"><h3>${esc(item.title)}</h3>${item.description ? `<p>${esc(item.description)}</p>` : ''}<div class="lib-meta">${meta}</div><div class="lib-actions">${actions}</div></div></article>`;
   }
 
@@ -208,9 +206,11 @@
    */
   function mount(container, options = {}) {
     if (!container) return null;
-    const ui = { items: [], query: '', filter: 'all', loading: true, error: '', reports: null, open: new Set() };
+    // v62: Reiter Beispiele · Meine Quizze · Meine Spiele (kein „Alle“); Start immer auf „Beispiele“ (options.filter für den Editor)
+    const TABS = [['examples', '📁 Beispiele'], ['mine', '☁️ Meine Quizze'], ['games', '📄 Meine Spiele']];
+    const ui = { items: [], query: '', filter: TABS.some(([id]) => id === options.filter) ? options.filter : 'examples', loading: true, error: '', reports: null, open: new Set() };
     container.classList.add('lib');
-    container.innerHTML = `<div class="lib-bar"><h2 class="lib-title">📚 ${esc(options.title || 'Quiz-Bibliothek')}</h2><input class="input lib-search" type="search" placeholder="🔍 Quiz suchen …" aria-label="Quiz suchen"><div class="lib-filter" role="tablist" aria-label="Filter">${[['all', 'Alle'], ['mine', '☁️ Meine Quizze'], ['examples', '📁 Beispiele'], ['games', '📄 Meine Spiele']].map(([id, label]) => `<button type="button" role="tab" data-filter="${id}" aria-selected="${id === 'all'}">${label}</button>`).join('')}</div></div><div class="lib-grid" aria-live="polite"></div><div class="lib-foot"></div>`;
+    container.innerHTML = `<div class="lib-bar"><h2 class="lib-title">📚 ${esc(options.title || 'Quiz-Bibliothek')}</h2><input class="input lib-search" type="search" placeholder="🔍 Quiz suchen …" aria-label="Quiz suchen"><div class="lib-filter" role="tablist" aria-label="Filter">${TABS.map(([id, label]) => `<button type="button" role="tab" data-filter="${id}" aria-selected="${id === ui.filter}">${label}</button>`).join('')}</div></div><div class="lib-grid" aria-live="polite"></div><div class="lib-foot"></div>`;
     const grid = container.querySelector('.lib-grid');
     const search = container.querySelector('.lib-search');
     const foot = container.querySelector('.lib-foot');
@@ -227,12 +227,13 @@
       const newCard = options.newCard ? `<button type="button" class="lib-new" data-lib-new><span>＋</span><b>Neues Quiz</b><small>Leer starten – die erste Runde ist schon angelegt</small></button>` : '';
       const empty = ui.loading ? '<p class="microcopy lib-empty">Lade Quizze …</p>' : !list.length ? `<p class="microcopy lib-empty">${ui.query ? 'Kein Quiz passt zur Suche.' : ui.filter === 'mine' ? (window.SylasphereCloud?.available() ? 'Noch keine eigenen Quizze – lege im Editor eins an.' : 'Melde dich mit einem Moderator-Konto an, um eigene Quizze zu sehen.') : 'Keine Quizze gefunden.'}</p>` : '';
       const cardOptions = Object.assign({}, options, { canPublish: Boolean(window.SylasphereExamples?.canPublish()) });
-      // v61: „📁 Beispiele“ in Abschnitten (Normal, je Design, Veröffentlicht, Weitere Demos eingeklappt – bei Suche aufgeklappt)
-      const body = ui.filter === 'examples'
+      // v62: „📁 Beispiele“ in drei Rubriken (Designs, Veröffentlicht, Weitere Demos eingeklappt – bei Suche aufgeklappt); „Neues Quiz“ unter „Meine Quizze“
+      const examples = ui.filter === 'examples';
+      const body = examples
         ? sectionsHTML(exampleSections(list), cardOptions, ui.query.trim() ? new Set(['demos']) : ui.open)
         : list.map(it => cardHTML(it, cardOptions)).join('');
-      grid.classList.toggle('lib-grid--sections', ui.filter === 'examples');
-      grid.innerHTML = (ui.filter === 'examples' ? '' : newCard) + body + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
+      grid.classList.toggle('lib-grid--sections', examples);
+      grid.innerHTML = (examples || ui.query.trim() ? '' : newCard) + body + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
     };
     const renderReports = async () => {
       const R = window.SylasphereReports;
@@ -350,5 +351,5 @@
     if (target) window.open('./probelauf.html', target); else location.href = './probelauf.html';
   }
 
-  window.SylasphereLibrary = { openTrial, estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, exampleSections, sectionsHTML, designThumbHTML, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
+  window.SylasphereLibrary = { openTrial, estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, exampleSections, sectionsHTML, designLabel, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
 })();

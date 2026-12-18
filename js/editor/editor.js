@@ -110,7 +110,7 @@
     const avail = Boolean(Cloud()?.available());
     if (library) { if (library.avail !== avail) { library.avail = avail; library.reload(); } return; } // nur bei echter Änderung neu laden
     library = window.SylasphereLibrary.mount(els['editor-library'], {
-      primary: 'edit', newCard: true, title: 'Meine Quizze & Vorlagen',
+      primary: 'edit', newCard: true, filter: 'mine', title: 'Meine Quizze & Vorlagen', // v62: Editor startet bei „Meine Quizze“ (dort liegt „Neues Quiz“)
       onNew: () => { state = createBlankQuiz(); setCloudId(''); setCopyNotice(false); openWorkspace('Neues Quiz erstellt.'); },
       onEdit: item => (item.source === 'mine' ? openCloudQuiz(item.id) : item.source === 'public' ? openPublicExample(item.id) : openExample(item.file)),
       onStart: item => { location.href = `./moderator.html?quiz=${encodeURIComponent(item.key)}`; },

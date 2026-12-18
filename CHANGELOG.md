@@ -1,5 +1,12 @@
 # Sylasphere – Changelog
 
+## v62 – Bibliothek neu gegliedert
+
+- **Reiter:** „Alle“ entfällt. Es bleiben „📁 Beispiele“ · „☁️ Meine Quizze“ · „📄 Meine Spiele“. Über „Moderieren“ landet man immer auf „Beispiele“; der Editor startet bei „Meine Quizze“ (dort liegt „Neues Quiz“). Die Suche durchsucht den aktiven Reiter.
+- **„Beispiele“ in drei Rubriken** mit normalem Karten-Raster (Handy: 1 Spalte): „🎨 Designs“ (je Design ein Beispielquiz – Normal → Casino → Gameday → künftige Designs; Badge = Design-Symbol + Name statt „Beispiel“), „📣 Veröffentlicht“ (mit Autor) und „🧪 Weitere Demos“ (eingeklappt, Anzahl in der Kopfzeile). Leere Rubriken werden ausgeblendet; keine eigene Überschrift pro Design mehr.
+- **Handy:** Die drei Reiter stehen in einer Zeile (bisher war „Meine Spiele“ am Rand abgeschnitten und nur per Wischen erreichbar).
+- **Neues Design:** Eintrag in `data/quiz-list.json` mit `"group": "<design-id>"` genügt – die Karte erscheint automatisch unter „Designs“ (Skill neues-design ergänzt).
+
 ## v61 – Beispielquizze pro Design + neue Gliederung der Beispiele
 
 - **Drei neue Beispielquizze:** „Beispielquiz – Alle Spielmodi“ (normal), „Beispielquiz – Casino-Nacht“ und „Beispielquiz – Gameday“ (`data/beispiel-*.json`, Medien in `assets/beispiele/`). Jedes Quiz hat alle 24 auswählbaren Spielmodi mit je 3 Fragen, ein Themen-Brett (5 × 3 Felder) und ein Einsatz-Finale.

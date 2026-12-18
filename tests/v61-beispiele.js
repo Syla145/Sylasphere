@@ -24,24 +24,24 @@ ok(L.exampleItem({file:'x.json'},null).group==='demos','ohne group → Weitere D
 const pub=L.publicItem({id:'p1',title:'Freigabe',publishedAt:5});
 const mine=L.cloudItem({id:'m1',title:'Meins'});
 const secs=L.exampleSections([...items,pub,mine]);
-ok(secs.map(s=>s.id).join()==='normal,casino,gameday,public,demos','Reihenfolge: Normal, Casino, Gameday, Veröffentlicht, Weitere Demos');
-ok(secs.find(s=>s.id==='casino').title==='Casino-Nacht'&&secs.find(s=>s.id==='gameday').title==='Gameday','Design-Abschnitte mit Design-Namen');
+ok(secs.map(s=>s.id).join()==='designs,public,demos','Rubriken (seit v62): Designs, Veröffentlicht, Weitere Demos');
+ok(secs[0].items.map(it=>it.group).join()==='normal,casino,gameday','Designs: Normal, Casino, Gameday');
 ok(secs.find(s=>s.id==='demos').collapsed===true&&secs.filter(s=>s.collapsed).length===1,'nur Weitere Demos eingeklappt');
 ok(!secs.some(s=>s.items.some(it=>it.source==='mine')),'eigene Quizze nicht unter Beispiele');
 ok(secs.find(s=>s.id==='public').items[0].key==='pub:p1','Veröffentlicht = publicExamples');
 // künftiges Design automatisch
 const future=L.exampleSections([...items,L.exampleItem({file:'beispiel-xmas.json',group:'xmas'},null,{},99)]);
-ok(future.some(s=>s.id==='xmas'&&s.kind==='design'),'weiteres Design mit group bekommt automatisch einen Abschnitt');
+ok(future[0].items.some(it=>it.group==='xmas'),'weiteres Design mit group erscheint automatisch unter Designs');
 ok(L.exampleSections([items[5]]).map(s=>s.id).join()==='demos','leere Abschnitte entfallen');
 // HTML
 const html=L.sectionsHTML(secs,{primary:'start'});
 ok(/<details class="lib-sec lib-sec--demos" data-sec="demos">/.test(html)&&!/data-sec="demos" open/.test(html),'Weitere Demos als eingeklapptes <details>');
 ok(L.sectionsHTML(secs,{},new Set(['demos'])).includes('data-sec="demos" open'),'aufgeklappt bleibt aufgeklappt');
-ok((html.match(/lib-sec-thumb/g)||[]).length===2&&html.includes('♠')&&html.includes('🏈'),'Vorschaubild je Design');
+ok(html.includes('♠ Casino-Nacht')&&html.includes('🏈 Gameday'),'Design-Symbol + Name auf der Karte');
 ok((html.match(/✎ Als Kopie bearbeiten/g)||[]).length===secs.reduce((n,s)=>n+s.items.length,0),'Bearbeiten bleibt „✎ Als Kopie bearbeiten“');
 const lib=read('js/core/library.js');
-ok(/ui\.filter === 'examples'\s*\n?\s*\? sectionsHTML\(exampleSections/.test(lib),'Filter „📁 Beispiele“ zeigt Abschnitte');
-const css=read('css/main.css');ok(/\.lib-sec-grid\{/.test(css)&&/data-motion="reduced"\] details\.lib-sec/.test(css)&&!/\.lib-sec[^{]*\{[^}]*\b\d+v[hw]\b/.test(css),'CSS Abschnitte (ruhige Variante, kein vh/vw)');
+ok(/\? sectionsHTML\(exampleSections/.test(lib),'Filter „📁 Beispiele“ zeigt Abschnitte');
+const css=read('css/main.css');ok(/\.lib-sec\{/.test(css)&&/data-motion="reduced"\] details\.lib-sec/.test(css)&&!/\.lib-sec[^{]*\{[^}]*\b\d+v[hw]\b/.test(css),'CSS Abschnitte (ruhige Variante, kein vh/vw)');
 ok(/optgroup/.test(read('js/editor/editor.js')),'Editor-Auswahl gruppiert');
 // Medien der Beispielquizze: SVG nur mit viewBox → in eingekleideten Casino-/Gameday-Szenen feste Höhe
 ok(/czm-dress \.reveal-figure img\[src\$="\.svg"\]\{height:400px/.test(read('designs/casino/scenes/modes2.css'))&&/gdx-dress \.reveal-figure img\[src\$="\.svg"\]\{height:400px/.test(read('designs/gameday/scenes/modes3.css')),'SVG-Bilder in Casino/Gameday nicht winzig');
