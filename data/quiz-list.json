@@ -1,42 +1,70 @@
 [
   {
+    "title": "Beispielquiz – Alle Spielmodi",
+    "description": "Das Standard-Beispiel: jeder Spielmodus mit 3 Fragen, ein Themen-Brett und ein Einsatz-Finale – Allgemeinwissen für jeden Spieleabend.",
+    "file": "beispiel-normal.json",
+    "group": "normal"
+  },
+  {
+    "title": "Beispielquiz – Casino-Nacht",
+    "description": "Alle Spielmodi im Casino-Design: Karten, Roulette, Würfel, Bond und Las Vegas – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
+    "file": "beispiel-casino.json",
+    "group": "casino",
+    "theme": "casino"
+  },
+  {
+    "title": "Beispielquiz – Gameday",
+    "description": "Alle Spielmodi im Gameday-Design: Regeln, Positionen, Stadion-Sound und USA – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
+    "file": "beispiel-gameday.json",
+    "group": "gameday",
+    "theme": "gameday"
+  },
+  {
     "title": "Show-Abend",
     "description": "Themen-Brett mit 5 Themen × 3 Feldern (ein Doppel-Feld) und Einsatz-Finale zum Schluss – ab 3 Spielern.",
-    "file": "quiz-show-abend.json"
+    "file": "quiz-show-abend.json",
+    "group": "demos"
   },
   {
     "title": "Sylasphere: Showtime · alle 24 Spielmodi",
     "description": "Showcase mit allen 24 Spielmodi – von Multiple Choice über Buzzer und Hotspot bis Song-Enthüllung, Zeitduell, Einordnen und 3×3-Grid.",
-    "file": "quiz-showtime.json"
+    "file": "quiz-showtime.json",
+    "group": "demos"
   },
   {
     "title": "Einordnen – Demo",
     "description": "Länder nach Einwohnern (Werte erst am Ende) und nach Fläche (Werte sofort, 30 s pro Zug) einordnen – mit Leben und Stechen.",
-    "file": "quiz-einordnen-demo.json"
+    "file": "quiz-einordnen-demo.json",
+    "group": "demos"
   },
   {
     "title": "3×3-Grid – Demo",
     "description": "Zwei Grids zum Ausprobieren: Städte der Welt und Tiere. Jedes Feld muss zu Zeile und Spalte passen – 3 Minuten Zeit.",
-    "file": "quiz-grid-demo.json"
+    "file": "quiz-grid-demo.json",
+    "group": "demos"
   },
   {
     "title": "Zeitduell – Demo",
     "description": "Zwei Zeitduelle mit 16 Bildern: einmal mündlich (Moderator drückt ✓ oder Passen), einmal getippt (automatische Prüfung).",
-    "file": "quiz-zeitduell-demo.json"
+    "file": "quiz-zeitduell-demo.json",
+    "group": "demos"
   },
   {
     "title": "Sylasphere: Party Mix",
     "description": "Drei lockere Runden mit Sport, Gaming, Technik, Geschichte, Reisen, Essen, Film & Popkultur.",
-    "file": "quiz-party-mix.json"
+    "file": "quiz-party-mix.json",
+    "group": "demos"
   },
   {
     "title": "Legacy-Referenz · 6 Spielmodi",
     "description": "Kompaktes Legacy-Referenzquiz mit den ursprünglichen sechs Spielmodi – ideal für Regressionstests.",
-    "file": "quiz-sample.json"
+    "file": "quiz-sample.json",
+    "group": "demos"
   },
   {
     "title": "Demo komplett – 3 Runden",
     "description": "Umfangreicher Import- und Funktionstest mit vielen Themen, Timern und Punktewerten.",
-    "file": "quiz-demo-komplett.json"
+    "file": "quiz-demo-komplett.json",
+    "group": "demos"
   }
 ]

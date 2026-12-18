@@ -1,0 +1,3169 @@
+{
+ "quiz": {
+  "id": "beispiel_gameday",
+  "title": "Beispielquiz – Gameday",
+  "description": "Alle Spielmodi im Gameday-Design: Regeln, Positionen, Stadion-Sound und USA – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
+  "settings": {
+   "defaultTimer": 20,
+   "defaultPoints": 100,
+   "buzzerEnabled": true,
+   "theme": "gameday",
+   "finalWager": true
+  },
+  "categories": [
+   "Ausrüstung",
+   "Begriffe",
+   "Dilemma",
+   "Finale",
+   "Football",
+   "Gameday",
+   "Gefühl",
+   "Geschichte",
+   "Musik",
+   "Positionen",
+   "Regeln",
+   "Snacks",
+   "Spielablauf",
+   "Spielfeld",
+   "Spielzüge",
+   "Sport",
+   "Stadien",
+   "Stadion & Fans",
+   "Stadion-Sound",
+   "USA",
+   "Umfrage"
+  ],
+  "rounds": [
+   {
+    "id": "beispiel_gameday_r1",
+    "title": "Runde 1 · Multiple Choice",
+    "questions": [
+     {
+      "id": "g_mc_1",
+      "type": "multiple-choice",
+      "category": "Regeln",
+      "text": "Wie viele Punkte bringt ein Touchdown (ohne Extrapunkt)?",
+      "options": [
+       {
+        "id": "a",
+        "text": "3"
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "7"
+       },
+       {
+        "id": "d",
+        "text": "2"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "g_mc_2",
+      "type": "multiple-choice",
+      "category": "Regeln",
+      "text": "Wie viele Spieler pro Team stehen gleichzeitig auf dem Feld?",
+      "options": [
+       {
+        "id": "a",
+        "text": "9"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "11"
+       },
+       {
+        "id": "d",
+        "text": "12"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "g_mc_3",
+      "type": "multiple-choice",
+      "category": "Regeln",
+      "text": "Wie viele Yards braucht ein Team für ein neues First Down?",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "15"
+       },
+       {
+        "id": "d",
+        "text": "20"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r2",
+    "title": "Runde 2 · Bilderquiz",
+    "questions": [
+     {
+      "id": "g_img_4",
+      "type": "image-quiz",
+      "category": "Spielzüge",
+      "text": "Was wurde hier gerade erzielt?",
+      "image": "./assets/beispiele/gameday/medien/bild-01.svg",
+      "imageAlt": "Ball fliegt durch die Torstangen",
+      "options": [
+       {
+        "id": "a",
+        "text": "Field Goal"
+       },
+       {
+        "id": "b",
+        "text": "Touchdown"
+       },
+       {
+        "id": "c",
+        "text": "Safety"
+       },
+       {
+        "id": "d",
+        "text": "Punt"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "g_img_5",
+      "type": "image-quiz",
+      "category": "Regeln",
+      "text": "Was zeigt der Schiedsrichter mit beiden Armen nach oben an?",
+      "image": "./assets/beispiele/gameday/medien/bild-02.svg",
+      "imageAlt": "Schiedsrichter mit erhobenen Armen",
+      "options": [
+       {
+        "id": "a",
+        "text": "Touchdown"
+       },
+       {
+        "id": "b",
+        "text": "Foul"
+       },
+       {
+        "id": "c",
+        "text": "Timeout"
+       },
+       {
+        "id": "d",
+        "text": "Fumble"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "g_img_6",
+      "type": "image-quiz",
+      "category": "Spielfeld",
+      "text": "Wie heißen die farbigen Bereiche an beiden Enden des Feldes?",
+      "image": "./assets/beispiele/gameday/medien/bild-03.svg",
+      "imageAlt": "Footballfeld von oben",
+      "options": [
+       {
+        "id": "a",
+        "text": "Endzone"
+       },
+       {
+        "id": "b",
+        "text": "Pocket"
+       },
+       {
+        "id": "c",
+        "text": "Sideline"
+       },
+       {
+        "id": "d",
+        "text": "Red Zone"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r3",
+    "title": "Runde 3 · Audio-Quiz",
+    "questions": [
+     {
+      "id": "g_aud_7",
+      "type": "audio-quiz",
+      "category": "Stadion-Sound",
+      "text": "Wie oft pfeift der Schiedsrichter?",
+      "audio": "./assets/beispiele/gameday/medien/ton-01.mp3",
+      "audioLabel": "Schiedsrichterpfiff",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       },
+       {
+        "id": "d",
+        "text": "5"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "g_aud_8",
+      "type": "audio-quiz",
+      "category": "Stadion-Sound",
+      "text": "Wie oft ertönt das Air-Horn?",
+      "audio": "./assets/beispiele/gameday/medien/ton-02.mp3",
+      "audioLabel": "Air-Horn",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       },
+       {
+        "id": "d",
+        "text": "5"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "g_aud_9",
+      "type": "audio-quiz",
+      "category": "Stadion-Sound",
+      "text": "Was passiert mit dem Klatschen der Fans?",
+      "audio": "./assets/beispiele/gameday/medien/ton-03.mp3",
+      "audioLabel": "Klatschen",
+      "options": [
+       {
+        "id": "a",
+        "text": "Es wird schneller"
+       },
+       {
+        "id": "b",
+        "text": "Es wird langsamer"
+       },
+       {
+        "id": "c",
+        "text": "Es bleibt gleich"
+       },
+       {
+        "id": "d",
+        "text": "Es hört plötzlich auf"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r4",
+    "title": "Runde 4 · Dilemma",
+    "questions": [
+     {
+      "id": "g_cons_10",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Lieber Quarterback oder Kicker sein?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Quarterback"
+       },
+       {
+        "id": "b",
+        "text": "Kicker"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "g_cons_11",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Lieber das Spiel schauen oder nur die Halbzeitshow?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Das Spiel"
+       },
+       {
+        "id": "b",
+        "text": "Die Halbzeitshow"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "g_cons_12",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Was ist der beste Snack fürs große Finale? Denk wie die Gruppe!",
+      "options": [
+       {
+        "id": "a",
+        "text": "Chicken Wings"
+       },
+       {
+        "id": "b",
+        "text": "Nachos"
+       },
+       {
+        "id": "c",
+        "text": "Pizza"
+       },
+       {
+        "id": "d",
+        "text": "Burger"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r5",
+    "title": "Runde 5 · Wahr oder falsch",
+    "questions": [
+     {
+      "id": "g_tf_13",
+      "type": "true-false",
+      "category": "Spielfeld",
+      "text": "Das Footballfeld ist ohne Endzonen 100 Yards lang.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "g_tf_14",
+      "type": "true-false",
+      "category": "Regeln",
+      "text": "Ein Safety bringt der Verteidigung 2 Punkte.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "g_tf_15",
+      "type": "true-false",
+      "category": "Regeln",
+      "text": "Ein Field Goal zählt 4 Punkte.",
+      "correctAnswer": "false",
+      "points": 100,
+      "timer": 15
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r6",
+    "title": "Runde 6 · Publikums-Duell",
+    "questions": [
+     {
+      "id": "g_sv_16",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Was ist am Football-Abend am wichtigsten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Snacks",
+        "value": 40
+       },
+       {
+        "id": "b",
+        "text": "Das Spiel",
+        "value": 30
+       },
+       {
+        "id": "c",
+        "text": "Halbzeitshow",
+        "value": 18
+       },
+       {
+        "id": "d",
+        "text": "Werbespots",
+        "value": 12
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "g_sv_17",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Welche Position ist am beliebtesten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Quarterback",
+        "value": 45
+       },
+       {
+        "id": "b",
+        "text": "Wide Receiver",
+        "value": 25
+       },
+       {
+        "id": "c",
+        "text": "Running Back",
+        "value": 18
+       },
+       {
+        "id": "d",
+        "text": "Kicker",
+        "value": 12
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "g_sv_18",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Welcher Snack gehört dazu?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Chicken Wings",
+        "value": 38
+       },
+       {
+        "id": "b",
+        "text": "Nachos",
+        "value": 27
+       },
+       {
+        "id": "c",
+        "text": "Pizza",
+        "value": 22
+       },
+       {
+        "id": "d",
+        "text": "Chips & Dip",
+        "value": 13
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r7",
+    "title": "Runde 7 · Schätzfrage",
+    "questions": [
+     {
+      "id": "g_est_19",
+      "type": "estimate",
+      "category": "Spielfeld",
+      "text": "Wie lang ist ein Footballfeld inklusive Endzonen?",
+      "min": 100,
+      "max": 140,
+      "step": 1,
+      "correctAnswer": 120,
+      "tolerance": 1,
+      "unit": "Yards",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "g_est_20",
+      "type": "estimate",
+      "category": "Regeln",
+      "text": "Wie viele Minuten dauert die reguläre Spielzeit (vier Viertel)?",
+      "min": 30,
+      "max": 90,
+      "step": 1,
+      "correctAnswer": 60,
+      "tolerance": 1,
+      "unit": "Minuten",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "g_est_21",
+      "type": "estimate",
+      "category": "Geschichte",
+      "text": "In welchem Jahr fand der erste Super Bowl statt?",
+      "min": 1950,
+      "max": 2000,
+      "step": 1,
+      "correctAnswer": 1967,
+      "tolerance": 1,
+      "unit": "",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r8",
+    "title": "Runde 8 · Wavelength",
+    "questions": [
+     {
+      "id": "g_wl_22",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "defensiv",
+      "rightLabel": "offensiv",
+      "clue": "Punt beim vierten Versuch",
+      "target": 18,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "g_wl_23",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "entspannt",
+      "rightLabel": "nervenaufreibend",
+      "clue": "Field Goal in der letzten Sekunde zum Sieg",
+      "target": 95,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "g_wl_24",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "gesund",
+      "rightLabel": "ungesund",
+      "clue": "Chicken Wings mit Käsesoße",
+      "target": 85,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r9",
+    "title": "Runde 9 · Punktlandung",
+    "questions": [
+     {
+      "id": "g_pp_25",
+      "type": "pinpoint",
+      "category": "USA",
+      "points": 100,
+      "text": "Wo liegt New Orleans?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 21.4,
+      "targetY": 53.0
+     },
+     {
+      "id": "g_pp_26",
+      "type": "pinpoint",
+      "category": "USA",
+      "points": 100,
+      "text": "Wo liegt Miami?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 24.4,
+      "targetY": 54.8
+     },
+     {
+      "id": "g_pp_27",
+      "type": "pinpoint",
+      "category": "USA",
+      "points": 100,
+      "text": "Wo liegt Chicago?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 22.55,
+      "targetY": 47.8
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r10",
+    "title": "Runde 10 · Hotspot",
+    "questions": [
+     {
+      "id": "g_hs_28",
+      "type": "hotspot",
+      "category": "Spielfeld",
+      "text": "Tippe auf die rote Endzone.",
+      "image": "./assets/beispiele/gameday/bilder/spielfeld.svg",
+      "imageAlt": "Footballfeld von oben",
+      "targetX": 95.8,
+      "targetY": 50,
+      "radius": 6,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "g_hs_29",
+      "type": "hotspot",
+      "category": "Ausrüstung",
+      "text": "Tippe auf das Gesichtsgitter des Helms.",
+      "image": "./assets/beispiele/gameday/bilder/helm-gross.svg",
+      "imageAlt": "Footballhelm",
+      "targetX": 73.8,
+      "targetY": 56.5,
+      "radius": 8,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "g_hs_30",
+      "type": "hotspot",
+      "category": "Spielfeld",
+      "text": "Tippe auf die Querlatte der Torstangen.",
+      "image": "./assets/beispiele/gameday/bilder/torpfosten.svg",
+      "imageAlt": "Torstangen",
+      "targetX": 50,
+      "targetY": 56.7,
+      "radius": 8,
+      "points": 100,
+      "timer": 18
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r11",
+    "title": "Runde 11 · Sortierquiz",
+    "questions": [
+     {
+      "id": "g_sort_31",
+      "type": "sort",
+      "category": "Regeln",
+      "text": "Sortiere nach Punkten – die wenigsten zuerst.",
+      "items": [
+       "Touchdown",
+       "Extrapunkt",
+       "Field Goal",
+       "Safety"
+      ],
+      "correctOrder": [
+       "Extrapunkt",
+       "Safety",
+       "Field Goal",
+       "Touchdown"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "g_sort_32",
+      "type": "sort",
+      "category": "Spielfeld",
+      "text": "Sortiere das Feld von der eigenen bis zur gegnerischen Endzone.",
+      "items": [
+       "50-Yard-Linie",
+       "Gegnerische Endzone",
+       "Eigene 20-Yard-Linie",
+       "Eigene Endzone",
+       "Gegnerische 20-Yard-Linie"
+      ],
+      "correctOrder": [
+       "Eigene Endzone",
+       "Eigene 20-Yard-Linie",
+       "50-Yard-Linie",
+       "Gegnerische 20-Yard-Linie",
+       "Gegnerische Endzone"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "g_sort_33",
+      "type": "sort",
+      "category": "Spielablauf",
+      "text": "Sortiere den Ablauf eines Spiels.",
+      "items": [
+       "Halbzeitshow",
+       "Kickoff",
+       "Viertes Viertel",
+       "Münzwurf",
+       "Erstes Viertel"
+      ],
+      "correctOrder": [
+       "Münzwurf",
+       "Kickoff",
+       "Erstes Viertel",
+       "Halbzeitshow",
+       "Viertes Viertel"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r12",
+    "title": "Runde 12 · Einordnen",
+    "questions": [
+     {
+      "id": "g_rank_34",
+      "type": "ranking",
+      "category": "Sport",
+      "text": "Ordne die Sportarten nach Spielfeldlänge ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Länge",
+      "unit": "m",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "American Football",
+        "value": 110,
+        "image": ""
+       },
+       {
+        "name": "Fußball",
+        "value": 105,
+        "image": ""
+       },
+       {
+        "name": "Eishockey",
+        "value": 60,
+        "image": ""
+       },
+       {
+        "name": "Handball",
+        "value": 40,
+        "image": ""
+       },
+       {
+        "name": "Basketball",
+        "value": 28,
+        "image": ""
+       },
+       {
+        "name": "Tennis",
+        "value": 23.8,
+        "image": ""
+       },
+       {
+        "name": "Volleyball",
+        "value": 18,
+        "image": ""
+       },
+       {
+        "name": "Rugby",
+        "value": 100,
+        "image": ""
+       },
+       {
+        "name": "Feldhockey",
+        "value": 91.4,
+        "image": ""
+       },
+       {
+        "name": "Wasserball",
+        "value": 30,
+        "image": ""
+       },
+       {
+        "name": "Badminton",
+        "value": 13.4,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "g_rank_35",
+      "type": "ranking",
+      "category": "Sport",
+      "text": "Ordne die Bälle nach Gewicht ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Gewicht",
+      "unit": "g",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Basketball",
+        "value": 620,
+        "image": ""
+       },
+       {
+        "name": "Handball",
+        "value": 450,
+        "image": ""
+       },
+       {
+        "name": "Fußball",
+        "value": 430,
+        "image": ""
+       },
+       {
+        "name": "American Football",
+        "value": 410,
+        "image": ""
+       },
+       {
+        "name": "Volleyball",
+        "value": 270,
+        "image": ""
+       },
+       {
+        "name": "Tennisball",
+        "value": 58,
+        "image": ""
+       },
+       {
+        "name": "Golfball",
+        "value": 46,
+        "image": ""
+       },
+       {
+        "name": "Baseball",
+        "value": 145,
+        "image": ""
+       },
+       {
+        "name": "Bowlingkugel",
+        "value": 7000,
+        "image": ""
+       },
+       {
+        "name": "Tischtennisball",
+        "value": 2.7,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "g_rank_36",
+      "type": "ranking",
+      "category": "Stadien",
+      "text": "Ordne die Stadien nach Zuschauerplätzen ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Plätze",
+      "unit": "Tsd.",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Michigan Stadium",
+        "value": 107.6,
+        "image": ""
+       },
+       {
+        "name": "Wembley-Stadion",
+        "value": 90,
+        "image": ""
+       },
+       {
+        "name": "MetLife Stadium",
+        "value": 82.5,
+        "image": ""
+       },
+       {
+        "name": "Signal Iduna Park",
+        "value": 81.4,
+        "image": ""
+       },
+       {
+        "name": "Allianz Arena",
+        "value": 75,
+        "image": ""
+       },
+       {
+        "name": "Olympiastadion Berlin",
+        "value": 74.5,
+        "image": ""
+       },
+       {
+        "name": "Melbourne Cricket Ground",
+        "value": 100,
+        "image": ""
+       },
+       {
+        "name": "Maracanã",
+        "value": 78.8,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r13",
+    "title": "Runde 13 · Zuordnen",
+    "questions": [
+     {
+      "id": "g_match_37",
+      "type": "matching",
+      "category": "Positionen",
+      "text": "Was macht welche Position?",
+      "pairs": [
+       {
+        "left": "Quarterback",
+        "right": "Wirft die Pässe"
+       },
+       {
+        "left": "Kicker",
+        "right": "Schießt Field Goals"
+       },
+       {
+        "left": "Wide Receiver",
+        "right": "Fängt Pässe"
+       },
+       {
+        "left": "Linebacker",
+        "right": "Stoppt den Gegner"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "g_match_38",
+      "type": "matching",
+      "category": "Regeln",
+      "text": "Wie viele Punkte gibt es wofür?",
+      "pairs": [
+       {
+        "left": "Touchdown",
+        "right": "6 Punkte"
+       },
+       {
+        "left": "Field Goal",
+        "right": "3 Punkte"
+       },
+       {
+        "left": "Safety",
+        "right": "2 Punkte"
+       },
+       {
+        "left": "Extrapunkt",
+        "right": "1 Punkt"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "g_match_39",
+      "type": "matching",
+      "category": "Begriffe",
+      "text": "Was bedeutet welcher Begriff?",
+      "pairs": [
+       {
+        "left": "Fumble",
+        "right": "Ball fallen gelassen"
+       },
+       {
+        "left": "Interception",
+        "right": "Pass vom Gegner abgefangen"
+       },
+       {
+        "left": "Sack",
+        "right": "Quarterback zu Boden gebracht"
+       },
+       {
+        "left": "Punt",
+        "right": "Ball weit weggeschossen"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r14",
+    "title": "Runde 14 · Buzzer",
+    "questions": [
+     {
+      "id": "g_buzz_40",
+      "type": "buzzer",
+      "category": "Positionen",
+      "text": "Wie heißt der Spieler, der die Pässe wirft?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Quarterback",
+      "penalty": 0
+     },
+     {
+      "id": "g_buzz_41",
+      "type": "buzzer",
+      "category": "Spielfeld",
+      "text": "Wie heißt der Bereich hinter der Torlinie?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Endzone",
+      "penalty": 0
+     },
+     {
+      "id": "g_buzz_42",
+      "type": "buzzer",
+      "category": "Begriffe",
+      "text": "Wie heißt es, wenn die Verteidigung einen Pass abfängt?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Interception",
+      "penalty": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r15",
+    "title": "Runde 15 · Zeitduell",
+    "questions": [
+     {
+      "id": "g_duel_43",
+      "type": "time-duel",
+      "category": "Gameday",
+      "text": "Zeitduell: Was ist auf dem Bild?",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/gameday/symbole/football.svg",
+        "answer": "Football"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/helm.svg",
+        "answer": "Helm"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/pfeife.svg",
+        "answer": "Pfeife"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/pokal.svg",
+        "answer": "Pokal"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/flagge.svg",
+        "answer": "Flagge"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/trikot.svg",
+        "answer": "Trikot"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/stoppuhr.svg",
+        "answer": "Stoppuhr"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/torpfosten.svg",
+        "answer": "Torstangen"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/hotdog.svg",
+        "answer": "Hotdog"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/megafon.svg",
+        "answer": "Megafon"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/kappe.svg",
+        "answer": "Kappe"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/medaille.svg",
+        "answer": "Medaille"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/trommel.svg",
+        "answer": "Trommel"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/popcorn.svg",
+        "answer": "Popcorn"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/fernseher.svg",
+        "answer": "Fernseher"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/stern.svg",
+        "answer": "Stern"
+       }
+      ]
+     },
+     {
+      "id": "g_duel_44",
+      "type": "time-duel",
+      "category": "Gameday",
+      "text": "Zeitduell: Was ist auf dem Bild? (tippen)",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "typed",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/gameday/symbole/football.svg",
+        "answer": "Football"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/helm.svg",
+        "answer": "Helm"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/pfeife.svg",
+        "answer": "Pfeife"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/pokal.svg",
+        "answer": "Pokal"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/flagge.svg",
+        "answer": "Flagge"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/trikot.svg",
+        "answer": "Trikot"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/stoppuhr.svg",
+        "answer": "Stoppuhr"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/torpfosten.svg",
+        "answer": "Torstangen"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/hotdog.svg",
+        "answer": "Hotdog"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/megafon.svg",
+        "answer": "Megafon"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/kappe.svg",
+        "answer": "Kappe"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/medaille.svg",
+        "answer": "Medaille"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/trommel.svg",
+        "answer": "Trommel"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/popcorn.svg",
+        "answer": "Popcorn"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/fernseher.svg",
+        "answer": "Fernseher"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/stern.svg",
+        "answer": "Stern"
+       }
+      ]
+     },
+     {
+      "id": "g_duel_45",
+      "type": "time-duel",
+      "category": "Gameday",
+      "text": "Zeitduell: Alles fürs Stadion",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/gameday/symbole/football.svg",
+        "answer": "Football"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/helm.svg",
+        "answer": "Helm"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/pfeife.svg",
+        "answer": "Pfeife"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/pokal.svg",
+        "answer": "Pokal"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/flagge.svg",
+        "answer": "Flagge"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/trikot.svg",
+        "answer": "Trikot"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/stoppuhr.svg",
+        "answer": "Stoppuhr"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/torpfosten.svg",
+        "answer": "Torstangen"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/hotdog.svg",
+        "answer": "Hotdog"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/megafon.svg",
+        "answer": "Megafon"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/kappe.svg",
+        "answer": "Kappe"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/medaille.svg",
+        "answer": "Medaille"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/trommel.svg",
+        "answer": "Trommel"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/popcorn.svg",
+        "answer": "Popcorn"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/fernseher.svg",
+        "answer": "Fernseher"
+       },
+       {
+        "image": "./assets/beispiele/gameday/symbole/stern.svg",
+        "answer": "Stern"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r16",
+    "title": "Runde 16 · Fight List",
+    "questions": [
+     {
+      "id": "g_fl_46",
+      "type": "fight-list",
+      "category": "Positionen",
+      "text": "Nenne Positionen im American Football.",
+      "correctAnswers": [
+       "Quarterback",
+       "Running Back",
+       "Wide Receiver",
+       "Tight End",
+       "Center",
+       "Guard",
+       "Tackle",
+       "Fullback",
+       "Linebacker",
+       "Cornerback",
+       "Safety",
+       "Defensive End",
+       "Defensive Tackle",
+       "Kicker",
+       "Punter",
+       "Long Snapper"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "g_fl_47",
+      "type": "fight-list",
+      "category": "USA",
+      "text": "Nenne US-Bundesstaaten.",
+      "correctAnswers": [
+       "Alabama",
+       "Alaska",
+       "Arizona",
+       "Arkansas",
+       "Kalifornien",
+       "Colorado",
+       "Connecticut",
+       "Delaware",
+       "Florida",
+       "Georgia",
+       "Hawaii",
+       "Idaho",
+       "Illinois",
+       "Indiana",
+       "Iowa",
+       "Kansas",
+       "Kentucky",
+       "Louisiana",
+       "Maine",
+       "Maryland",
+       "Massachusetts",
+       "Michigan",
+       "Minnesota",
+       "Mississippi",
+       "Missouri",
+       "Montana",
+       "Nebraska",
+       "Nevada",
+       "New Hampshire",
+       "New Jersey",
+       "New Mexico",
+       "New York",
+       "North Carolina",
+       "North Dakota",
+       "Ohio",
+       "Oklahoma",
+       "Oregon",
+       "Pennsylvania",
+       "Rhode Island",
+       "South Carolina",
+       "South Dakota",
+       "Tennessee",
+       "Texas",
+       "Utah",
+       "Vermont",
+       "Virginia",
+       "Washington",
+       "West Virginia",
+       "Wisconsin",
+       "Wyoming",
+       "California",
+       "Neumexiko",
+       "Nord-Carolina",
+       "Nord-Dakota",
+       "Pennsylvanien",
+       "Süd-Carolina",
+       "Süd-Dakota"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "g_fl_48",
+      "type": "fight-list",
+      "category": "Regeln",
+      "text": "Nenne Möglichkeiten, Punkte zu erzielen.",
+      "correctAnswers": [
+       "Touchdown",
+       "Field Goal",
+       "Safety",
+       "Extrapunkt",
+       "Two-Point Conversion",
+       "Zwei-Punkte-Versuch",
+       "PAT"
+      ],
+      "maxEntries": 4,
+      "pointsPerAnswer": 25,
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r17",
+    "title": "Runde 17 · Bild-Enthüllung",
+    "questions": [
+     {
+      "id": "g_rev_49",
+      "type": "image-reveal",
+      "category": "Ausrüstung",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/gameday/medien/bild-04.svg",
+      "imageAlt": "Bild",
+      "mode": "zoom",
+      "solution": "Helm",
+      "aliases": [
+       "Footballhelm",
+       "Football-Helm"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0,
+      "zoomX": 0.75,
+      "zoomY": 0.55,
+      "zoomMax": 8
+     },
+     {
+      "id": "g_rev_50",
+      "type": "image-reveal",
+      "category": "Gameday",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/gameday/medien/bild-05.svg",
+      "imageAlt": "Bild",
+      "mode": "pixel",
+      "solution": "Pokal",
+      "aliases": [
+       "Trophäe",
+       "Siegerpokal"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "g_rev_51",
+      "type": "image-reveal",
+      "category": "Spielfeld",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/gameday/medien/bild-06.svg",
+      "imageAlt": "Bild",
+      "mode": "pixel",
+      "solution": "Torstangen",
+      "aliases": [
+       "Torpfosten",
+       "Goalpost",
+       "Goal Post",
+       "Tor"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r18",
+    "title": "Runde 18 · Song-Enthüllung",
+    "questions": [
+     {
+      "id": "g_song_52",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Lied ist das?",
+      "audio": "./assets/beispiele/gameday/medien/ton-04.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Yankee Doodle",
+      "titleAliases": [
+       "Yankee Doodle Dandy"
+      ],
+      "artist": "Volkslied",
+      "artistAliases": [],
+      "guessArtist": false,
+      "cover": "./assets/beispiele/gameday/medien/bild-07.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "g_song_53",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Lied ist das?",
+      "audio": "./assets/beispiele/gameday/medien/ton-05.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "When the Saints Go Marching In",
+      "titleAliases": [
+       "When the Saints",
+       "The Saints",
+       "Oh When the Saints"
+      ],
+      "artist": "Traditional",
+      "artistAliases": [],
+      "guessArtist": false,
+      "cover": "./assets/beispiele/gameday/medien/bild-08.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "g_song_54",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Stadion-Lied ist das?",
+      "audio": "./assets/beispiele/gameday/medien/ton-06.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Take Me Out to the Ball Game",
+      "titleAliases": [
+       "Take Me Out to the Ballgame",
+       "Take Me Out"
+      ],
+      "artist": "Albert Von Tilzer",
+      "artistAliases": [
+       "Von Tilzer"
+      ],
+      "guessArtist": false,
+      "cover": "./assets/beispiele/gameday/medien/bild-09.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r19",
+    "title": "Runde 19 · Hinweis-Kaskade",
+    "questions": [
+     {
+      "id": "g_clue_55",
+      "type": "clue-cascade",
+      "category": "Positionen",
+      "points": 100,
+      "text": "Welche Position suchen wir?",
+      "clues": [
+       {
+        "text": "Ich stehe meistens direkt hinter dem Center.",
+        "image": ""
+       },
+       {
+        "text": "Vor jedem Spielzug sage ich meinem Team, was gespielt wird.",
+        "image": ""
+       },
+       {
+        "text": "Ich werfe die meisten Pässe.",
+        "image": ""
+       },
+       {
+        "text": "Ich bin der Spielmacher der Offense.",
+        "image": ""
+       }
+      ],
+      "solution": "Quarterback",
+      "aliases": [
+       "QB"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "g_clue_56",
+      "type": "clue-cascade",
+      "category": "Gameday",
+      "points": 100,
+      "text": "Welches Ereignis suchen wir?",
+      "clues": [
+       {
+        "text": "Ich finde jedes Jahr Anfang Februar statt.",
+        "image": ""
+       },
+       {
+        "text": "Meine Werbespots gehören zu den teuersten im Fernsehen.",
+        "image": ""
+       },
+       {
+        "text": "Meine Halbzeitshow ist legendär.",
+        "image": ""
+       },
+       {
+        "text": "Ich bin das Endspiel der großen US-Profiliga.",
+        "image": ""
+       }
+      ],
+      "solution": "Super Bowl",
+      "aliases": [
+       "Superbowl"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "g_clue_57",
+      "type": "clue-cascade",
+      "category": "USA",
+      "points": 100,
+      "text": "Welche Stadt suchen wir?",
+      "clues": [
+       {
+        "text": "Ich liege am Mississippi.",
+        "image": ""
+       },
+       {
+        "text": "Ich bin berühmt für Jazz.",
+        "image": ""
+       },
+       {
+        "text": "Mardi Gras ist hier das größte Fest.",
+        "image": ""
+       },
+       {
+        "text": "Mein Spitzname ist „The Big Easy“.",
+        "image": ""
+       }
+      ],
+      "solution": "New Orleans",
+      "aliases": [],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r20",
+    "title": "Runde 20 · Zielsumme",
+    "questions": [
+     {
+      "id": "g_ts_58",
+      "type": "target-sum",
+      "category": "Regeln",
+      "points": 100,
+      "text": "Nenne Punktarten, die zusammen möglichst genau das Ziel ergeben!",
+      "target": 10,
+      "unit": "Punkte",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Touchdown",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Field Goal",
+        "value": 3,
+        "image": ""
+       },
+       {
+        "name": "Safety",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Two-Point Conversion",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Extrapunkt",
+        "value": 1,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "g_ts_59",
+      "type": "target-sum",
+      "category": "Stadien",
+      "points": 100,
+      "text": "Nenne Stadien, deren Plätze zusammen möglichst genau das Ziel ergeben!",
+      "target": 250,
+      "unit": "Tsd. Plätze",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Michigan Stadium",
+        "value": 107.6,
+        "image": ""
+       },
+       {
+        "name": "Wembley-Stadion",
+        "value": 90,
+        "image": ""
+       },
+       {
+        "name": "MetLife Stadium",
+        "value": 82.5,
+        "image": ""
+       },
+       {
+        "name": "Signal Iduna Park",
+        "value": 81.4,
+        "image": ""
+       },
+       {
+        "name": "Allianz Arena",
+        "value": 75,
+        "image": ""
+       },
+       {
+        "name": "Olympiastadion Berlin",
+        "value": 74.5,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "g_ts_60",
+      "type": "target-sum",
+      "category": "Sport",
+      "points": 100,
+      "text": "Nenne Sportarten, deren Spieler pro Team zusammen möglichst genau das Ziel ergeben!",
+      "target": 30,
+      "unit": "Spieler",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Rugby Union",
+        "value": 15,
+        "image": ""
+       },
+       {
+        "name": "American Football",
+        "value": 11,
+        "image": ""
+       },
+       {
+        "name": "Fußball",
+        "value": 11,
+        "image": ""
+       },
+       {
+        "name": "Baseball",
+        "value": 9,
+        "image": ""
+       },
+       {
+        "name": "Handball",
+        "value": 7,
+        "image": ""
+       },
+       {
+        "name": "Wasserball",
+        "value": 7,
+        "image": ""
+       },
+       {
+        "name": "Eishockey",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Volleyball",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Basketball",
+        "value": 5,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r21",
+    "title": "Runde 21 · Knapp daneben",
+    "questions": [
+     {
+      "id": "g_nm_61",
+      "type": "near-miss",
+      "category": "Stadien",
+      "points": 100,
+      "text": "Nenne ein Stadion, dessen Platzzahl möglichst nah am Ziel liegt (Tausend)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 80.000 Plätze",
+        "value": 80
+       },
+       {
+        "text": "ca. 100.000 Plätze",
+        "value": 100
+       }
+      ],
+      "list": [
+       {
+        "name": "Michigan Stadium",
+        "value": 107.6,
+        "image": ""
+       },
+       {
+        "name": "Wembley-Stadion",
+        "value": 90,
+        "image": ""
+       },
+       {
+        "name": "MetLife Stadium",
+        "value": 82.5,
+        "image": ""
+       },
+       {
+        "name": "Signal Iduna Park",
+        "value": 81.4,
+        "image": ""
+       },
+       {
+        "name": "Allianz Arena",
+        "value": 75,
+        "image": ""
+       },
+       {
+        "name": "Olympiastadion Berlin",
+        "value": 74.5,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "g_nm_62",
+      "type": "near-miss",
+      "category": "Sport",
+      "points": 100,
+      "text": "Nenne eine Sportart, deren Spielfeld möglichst nah an der Ziellänge liegt (Meter)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 50 Meter",
+        "value": 50
+       },
+       {
+        "text": "ca. 100 Meter",
+        "value": 100
+       }
+      ],
+      "list": [
+       {
+        "name": "American Football",
+        "value": 110,
+        "image": ""
+       },
+       {
+        "name": "Fußball",
+        "value": 105,
+        "image": ""
+       },
+       {
+        "name": "Eishockey",
+        "value": 60,
+        "image": ""
+       },
+       {
+        "name": "Handball",
+        "value": 40,
+        "image": ""
+       },
+       {
+        "name": "Basketball",
+        "value": 28,
+        "image": ""
+       },
+       {
+        "name": "Tennis",
+        "value": 23.8,
+        "image": ""
+       },
+       {
+        "name": "Volleyball",
+        "value": 18,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "g_nm_63",
+      "type": "near-miss",
+      "category": "USA",
+      "points": 100,
+      "text": "Nenne eine US-Stadt, deren Einwohnerzahl möglichst nah am Ziel liegt (Millionen, ca.)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 1 Million",
+        "value": 1.0
+       },
+       {
+        "text": "ca. 3 Millionen",
+        "value": 3.0
+       }
+      ],
+      "list": [
+       {
+        "name": "New York",
+        "value": 8.3,
+        "image": ""
+       },
+       {
+        "name": "Los Angeles",
+        "value": 3.8,
+        "image": ""
+       },
+       {
+        "name": "Chicago",
+        "value": 2.7,
+        "image": ""
+       },
+       {
+        "name": "Houston",
+        "value": 2.3,
+        "image": ""
+       },
+       {
+        "name": "Phoenix",
+        "value": 1.6,
+        "image": ""
+       },
+       {
+        "name": "Philadelphia",
+        "value": 1.55,
+        "image": ""
+       },
+       {
+        "name": "San Antonio",
+        "value": 1.5,
+        "image": ""
+       },
+       {
+        "name": "Dallas",
+        "value": 1.3,
+        "image": ""
+       },
+       {
+        "name": "Seattle",
+        "value": 0.75,
+        "image": ""
+       },
+       {
+        "name": "Denver",
+        "value": 0.72,
+        "image": ""
+       },
+       {
+        "name": "Boston",
+        "value": 0.65,
+        "image": ""
+       },
+       {
+        "name": "Kansas City",
+        "value": 0.51,
+        "image": ""
+       },
+       {
+        "name": "Miami",
+        "value": 0.45,
+        "image": ""
+       },
+       {
+        "name": "New Orleans",
+        "value": 0.36,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r22",
+    "title": "Runde 22 · 3×3-Grid",
+    "questions": [
+     {
+      "id": "g_grid_64",
+      "type": "grid",
+      "category": "Positionen",
+      "text": "Finde für jedes Feld einen Begriff!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Position",
+        "image": ""
+       },
+       {
+        "label": "Aktion",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit S",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Offense",
+        "image": ""
+       },
+       {
+        "label": "Defense",
+        "image": ""
+       },
+       {
+        "label": "Special Teams",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Quarterback",
+         "Running Back",
+         "Wide Receiver",
+         "Tight End",
+         "Center",
+         "Guard",
+         "Tackle",
+         "Fullback"
+        ]
+       },
+       {
+        "answers": [
+         "Linebacker",
+         "Cornerback",
+         "Safety",
+         "Defensive End",
+         "Defensive Tackle",
+         "Nose Tackle"
+        ]
+       },
+       {
+        "answers": [
+         "Kicker",
+         "Punter",
+         "Long Snapper",
+         "Holder",
+         "Returner",
+         "Kick Returner",
+         "Punt Returner"
+        ]
+       },
+       {
+        "answers": [
+         "Pass",
+         "Touchdown",
+         "Snap",
+         "Handoff",
+         "Lauf",
+         "Spike",
+         "Audible"
+        ]
+       },
+       {
+        "answers": [
+         "Sack",
+         "Interception",
+         "Tackle",
+         "Blitz",
+         "Fumble Recovery",
+         "Pass Deflection"
+        ]
+       },
+       {
+        "answers": [
+         "Kickoff",
+         "Punt",
+         "Field Goal",
+         "Extrapunkt",
+         "Onside Kick",
+         "Fair Catch"
+        ]
+       },
+       {
+        "answers": [
+         "Snap",
+         "Screen Pass",
+         "Slot Receiver",
+         "Shotgun",
+         "Spike"
+        ]
+       },
+       {
+        "answers": [
+         "Safety",
+         "Sack",
+         "Stunt"
+        ]
+       },
+       {
+        "answers": [
+         "Squib Kick",
+         "Snapper",
+         "Long Snapper"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "g_grid_65",
+      "type": "grid",
+      "category": "Sport",
+      "text": "Finde für jedes Feld einen Begriff!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Begriff",
+        "image": ""
+       },
+       {
+        "label": "Position",
+        "image": ""
+       },
+       {
+        "label": "Punkte",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Fußball",
+        "image": ""
+       },
+       {
+        "label": "Basketball",
+        "image": ""
+       },
+       {
+        "label": "American Football",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Abseits",
+         "Elfmeter",
+         "Ecke",
+         "Eckball",
+         "Freistoß",
+         "Einwurf",
+         "Hattrick"
+        ]
+       },
+       {
+        "answers": [
+         "Dunk",
+         "Rebound",
+         "Dribbling",
+         "Korbleger",
+         "Airball",
+         "Alley-oop"
+        ]
+       },
+       {
+        "answers": [
+         "Fumble",
+         "Snap",
+         "Huddle",
+         "Blitz",
+         "Down",
+         "Sack",
+         "Interception"
+        ]
+       },
+       {
+        "answers": [
+         "Torwart",
+         "Stürmer",
+         "Verteidiger",
+         "Mittelfeldspieler",
+         "Libero",
+         "Außenverteidiger"
+        ]
+       },
+       {
+        "answers": [
+         "Center",
+         "Point Guard",
+         "Shooting Guard",
+         "Forward",
+         "Power Forward",
+         "Small Forward"
+        ]
+       },
+       {
+        "answers": [
+         "Quarterback",
+         "Kicker",
+         "Running Back",
+         "Wide Receiver",
+         "Linebacker",
+         "Tight End"
+        ]
+       },
+       {
+        "answers": [
+         "Tor"
+        ]
+       },
+       {
+        "answers": [
+         "Dreier",
+         "Freiwurf",
+         "Korb",
+         "Zweier",
+         "Dreipunktwurf"
+        ]
+       },
+       {
+        "answers": [
+         "Touchdown",
+         "Field Goal",
+         "Safety",
+         "Extrapunkt"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "g_grid_66",
+      "type": "grid",
+      "category": "USA",
+      "text": "Finde für jedes Feld einen Begriff!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "beginnt mit B",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit H",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit S",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Essen",
+        "image": ""
+       },
+       {
+        "label": "Ausrüstung",
+        "image": ""
+       },
+       {
+        "label": "Kleidung",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Burger",
+         "Brownie",
+         "Bagel",
+         "Barbecue",
+         "Buffalo Wings",
+         "Brezel"
+        ]
+       },
+       {
+        "answers": [
+         "Ball",
+         "Basketball",
+         "Baseballschläger",
+         "Brustpanzer"
+        ]
+       },
+       {
+        "answers": [
+         "Basecap",
+         "Baseballcap",
+         "Bomberjacke",
+         "Badehose",
+         "Bluse"
+        ]
+       },
+       {
+        "answers": [
+         "Hotdog",
+         "Hamburger",
+         "Hash Browns",
+         "Hähnchen"
+        ]
+       },
+       {
+        "answers": [
+         "Helm",
+         "Handschuh",
+         "Handschuhe",
+         "Hantel",
+         "Hockeyschläger"
+        ]
+       },
+       {
+        "answers": [
+         "Hoodie",
+         "Hose",
+         "Hemd",
+         "Hut"
+        ]
+       },
+       {
+        "answers": [
+         "Sandwich",
+         "Steak",
+         "Spare Ribs",
+         "Spareribs",
+         "S’mores",
+         "Salsa"
+        ]
+       },
+       {
+        "answers": [
+         "Schulterpolster",
+         "Shoulder Pads",
+         "Stoppuhr",
+         "Schienbeinschoner",
+         "Schläger",
+         "Stollenschuhe"
+        ]
+       },
+       {
+        "answers": [
+         "Shirt",
+         "T-Shirt",
+         "Sweatshirt",
+         "Socken",
+         "Schal",
+         "Shorts",
+         "Sneaker",
+         "Sneakers"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r23",
+    "title": "Runde 23 · Lückentext",
+    "questions": [
+     {
+      "id": "g_gap_67",
+      "type": "gap-text",
+      "category": "Positionen",
+      "text": "Der Spieler, der die Pässe wirft, heißt ___.",
+      "correctAnswers": [
+       "Quarterback",
+       "QB"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "g_gap_68",
+      "type": "gap-text",
+      "category": "Regeln",
+      "text": "Ein Touchdown zählt ___ Punkte.",
+      "correctAnswers": [
+       "6",
+       "sechs"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "g_gap_69",
+      "type": "gap-text",
+      "category": "Spielfeld",
+      "text": "Der Bereich hinter der Torlinie heißt ___.",
+      "correctAnswers": [
+       "Endzone",
+       "End Zone"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_r24",
+    "title": "Runde 24 · ScrabbleLight",
+    "questions": [
+     {
+      "id": "g_lq_70",
+      "type": "letter-quiz",
+      "category": "Football",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Football-Begriffe",
+      "word": "SNAP",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "S",
+        "solution": "Snap",
+        "aliases": [
+         "Safety",
+         "Sack",
+         "Spike",
+         "Shotgun",
+         "Sideline",
+         "Special Teams"
+        ]
+       },
+       {
+        "letter": "N",
+        "solution": "Nose Tackle",
+        "aliases": [
+         "Neutral Zone",
+         "No Huddle",
+         "Nickel"
+        ]
+       },
+       {
+        "letter": "A",
+        "solution": "Audible",
+        "aliases": [
+         "Air Raid",
+         "Arm Tackle"
+        ]
+       },
+       {
+        "letter": "P",
+        "solution": "Pass",
+        "aliases": [
+         "Punt",
+         "Punter",
+         "Pick Six",
+         "Pocket",
+         "Play"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "g_lq_71",
+      "type": "letter-quiz",
+      "category": "USA",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "US-Bundesstaaten",
+      "word": "OHIO",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "O",
+        "solution": "Ohio",
+        "aliases": [
+         "Oregon",
+         "Oklahoma"
+        ]
+       },
+       {
+        "letter": "H",
+        "solution": "Hawaii",
+        "aliases": []
+       },
+       {
+        "letter": "I",
+        "solution": "Idaho",
+        "aliases": [
+         "Illinois",
+         "Indiana",
+         "Iowa"
+        ]
+       },
+       {
+        "letter": "O",
+        "solution": "Oregon",
+        "aliases": [
+         "Ohio",
+         "Oklahoma"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "g_lq_72",
+      "type": "letter-quiz",
+      "category": "Snacks",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Stadion-Snacks",
+      "word": "NACHOS",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "N",
+        "solution": "Nachos",
+        "aliases": [
+         "Nüsse",
+         "Nuggets",
+         "Chicken Nuggets"
+        ]
+       },
+       {
+        "letter": "A",
+        "solution": "Apfel",
+        "aliases": [
+         "Ananas",
+         "Avocado-Dip"
+        ]
+       },
+       {
+        "letter": "C",
+        "solution": "Chips",
+        "aliases": [
+         "Chicken Wings",
+         "Cookies",
+         "Cheeseburger",
+         "Cola",
+         "Cupcake"
+        ]
+       },
+       {
+        "letter": "H",
+        "solution": "Hotdog",
+        "aliases": [
+         "Hamburger",
+         "Hähnchen"
+        ]
+       },
+       {
+        "letter": "O",
+        "solution": "Onion Rings",
+        "aliases": [
+         "Oliven"
+        ]
+       },
+       {
+        "letter": "S",
+        "solution": "Salsa",
+        "aliases": [
+         "Salzstangen",
+         "Sandwich",
+         "Spare Ribs",
+         "Spareribs"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_brett",
+    "title": "Themen-Brett",
+    "format": "board",
+    "board": {
+     "topics": [
+      "Regeln",
+      "Positionen",
+      "Stadion & Fans",
+      "Geschichte",
+      "USA"
+     ],
+     "values": [
+      100,
+      300,
+      500
+     ],
+     "doubles": 1
+    },
+    "questions": [
+     {
+      "id": "g_mc_73",
+      "type": "multiple-choice",
+      "category": "Regeln",
+      "text": "Wie viele Versuche (Downs) hat ein Team für 10 Yards?",
+      "options": [
+       {
+        "id": "a",
+        "text": "3"
+       },
+       {
+        "id": "b",
+        "text": "4"
+       },
+       {
+        "id": "c",
+        "text": "5"
+       },
+       {
+        "id": "d",
+        "text": "6"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 0,
+       "v": 0
+      }
+     },
+     {
+      "id": "g_mc_74",
+      "type": "multiple-choice",
+      "category": "Regeln",
+      "text": "Wie viele Viertel hat ein Spiel?",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "3"
+       },
+       {
+        "id": "c",
+        "text": "4"
+       },
+       {
+        "id": "d",
+        "text": "5"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 0,
+       "v": 1
+      }
+     },
+     {
+      "id": "g_est_75",
+      "type": "estimate",
+      "category": "Regeln",
+      "text": "Wie viele Sekunden hat die Offense zwischen zwei Spielzügen (Play Clock)?",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "correctAnswer": 40,
+      "tolerance": 2,
+      "unit": "Sekunden",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 0,
+       "v": 2
+      }
+     },
+     {
+      "id": "g_mc_76",
+      "type": "multiple-choice",
+      "category": "Positionen",
+      "text": "Wer schießt beim vierten Versuch meistens weit nach vorn?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Kicker"
+       },
+       {
+        "id": "b",
+        "text": "Punter"
+       },
+       {
+        "id": "c",
+        "text": "Center"
+       },
+       {
+        "id": "d",
+        "text": "Safety"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 0
+      }
+     },
+     {
+      "id": "g_gap_77",
+      "type": "gap-text",
+      "category": "Positionen",
+      "text": "Der Spieler, der den Ball zum Quarterback snappt, heißt ___.",
+      "correctAnswers": [
+       "Center"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 1,
+       "v": 1
+      }
+     },
+     {
+      "id": "g_mc_78",
+      "type": "multiple-choice",
+      "category": "Positionen",
+      "text": "Welche Position gehört zur Defense?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Tight End"
+       },
+       {
+        "id": "b",
+        "text": "Cornerback"
+       },
+       {
+        "id": "c",
+        "text": "Guard"
+       },
+       {
+        "id": "d",
+        "text": "Fullback"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 500,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 2
+      }
+     },
+     {
+      "id": "g_mc_79",
+      "type": "multiple-choice",
+      "category": "Stadion & Fans",
+      "text": "Wie nennt man das Grillen auf dem Stadionparkplatz?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Tailgating"
+       },
+       {
+        "id": "b",
+        "text": "Barbecueing"
+       },
+       {
+        "id": "c",
+        "text": "Parking Party"
+       },
+       {
+        "id": "d",
+        "text": "Grill-Out"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 0
+      }
+     },
+     {
+      "id": "g_est_80",
+      "type": "estimate",
+      "category": "Stadion & Fans",
+      "text": "Wie viele Plätze hat das Michigan Stadium (Tausend)?",
+      "min": 50,
+      "max": 150,
+      "step": 0.1,
+      "correctAnswer": 107.6,
+      "tolerance": 3,
+      "unit": "Tsd.",
+      "points": 300,
+      "timer": 25,
+      "cell": {
+       "t": 2,
+       "v": 1
+      }
+     },
+     {
+      "id": "g_mc_81",
+      "type": "multiple-choice",
+      "category": "Stadion & Fans",
+      "text": "Wie heißt die Welle, die Fans durchs Stadion schicken?",
+      "options": [
+       {
+        "id": "a",
+        "text": "La Ola"
+       },
+       {
+        "id": "b",
+        "text": "La Bamba"
+       },
+       {
+        "id": "c",
+        "text": "La Vida"
+       },
+       {
+        "id": "d",
+        "text": "La Luna"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 500,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 2
+      }
+     },
+     {
+      "id": "g_est_82",
+      "type": "estimate",
+      "category": "Geschichte",
+      "text": "In welchem Jahr fand das erste Football-Spiel zwischen zwei Colleges statt?",
+      "min": 1800,
+      "max": 1950,
+      "step": 1,
+      "correctAnswer": 1869,
+      "tolerance": 5,
+      "unit": "",
+      "points": 100,
+      "timer": 25,
+      "cell": {
+       "t": 3,
+       "v": 0
+      }
+     },
+     {
+      "id": "g_mc_83",
+      "type": "multiple-choice",
+      "category": "Geschichte",
+      "text": "Welche zwei Ligen fusionierten 1970 zur heutigen US-Profiliga?",
+      "options": [
+       {
+        "id": "a",
+        "text": "AFL und NFL"
+       },
+       {
+        "id": "b",
+        "text": "CFL und NFL"
+       },
+       {
+        "id": "c",
+        "text": "XFL und NFL"
+       },
+       {
+        "id": "d",
+        "text": "USFL und NFL"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 3,
+       "v": 1
+      }
+     },
+     {
+      "id": "g_gap_84",
+      "type": "gap-text",
+      "category": "Geschichte",
+      "text": "Das große Endspiel heißt Super ___.",
+      "correctAnswers": [
+       "Bowl"
+      ],
+      "points": 500,
+      "timer": 30,
+      "cell": {
+       "t": 3,
+       "v": 2
+      }
+     },
+     {
+      "id": "g_mc_85",
+      "type": "multiple-choice",
+      "category": "USA",
+      "text": "Wie viele Bundesstaaten haben die USA?",
+      "options": [
+       {
+        "id": "a",
+        "text": "48"
+       },
+       {
+        "id": "b",
+        "text": "50"
+       },
+       {
+        "id": "c",
+        "text": "51"
+       },
+       {
+        "id": "d",
+        "text": "52"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 0
+      }
+     },
+     {
+      "id": "g_mc_86",
+      "type": "multiple-choice",
+      "category": "USA",
+      "text": "Was ist die Hauptstadt der USA?",
+      "options": [
+       {
+        "id": "a",
+        "text": "New York"
+       },
+       {
+        "id": "b",
+        "text": "Washington, D.C."
+       },
+       {
+        "id": "c",
+        "text": "Chicago"
+       },
+       {
+        "id": "d",
+        "text": "Philadelphia"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 1
+      }
+     },
+     {
+      "id": "g_est_87",
+      "type": "estimate",
+      "category": "USA",
+      "text": "Wie viele Sterne hat die US-Flagge?",
+      "min": 30,
+      "max": 60,
+      "step": 1,
+      "correctAnswer": 50,
+      "tolerance": 0,
+      "unit": "Sterne",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 4,
+       "v": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "beispiel_gameday_finale",
+    "title": "Einsatz-Finale",
+    "questions": [
+     {
+      "id": "g_mc_88",
+      "type": "multiple-choice",
+      "category": "Finale",
+      "text": "Wie viele Punkte erzielt ein Team mit Touchdown plus erfolgreicher Two-Point Conversion?",
+      "options": [
+       {
+        "id": "a",
+        "text": "7"
+       },
+       {
+        "id": "b",
+        "text": "8"
+       },
+       {
+        "id": "c",
+        "text": "9"
+       },
+       {
+        "id": "d",
+        "text": "6"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   }
+  ]
+ }
+}

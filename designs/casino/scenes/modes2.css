@@ -306,3 +306,5 @@ html[data-theme="casino"] .czm-dress .stage-who{display:flex;align-items:center;
 html[data-theme="casino"] .czm-dress .stage-who strong{overflow-wrap:anywhere}
 @keyframes czm-flip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
 html[data-motion="reduced"] .czm-dress .stage-solution{animation:none}
+/* v61: SVG-Bilder ohne width/height (nur viewBox, z. B. Beispielquizze) wären sonst 300×150 px klein – feste Höhe, Breite aus dem Seitenverhältnis */
+html[data-theme="casino"] body.is-staged .czm-dress .hotspot-stage img[src$=".svg"],html[data-theme="casino"] body.is-staged .czm-dress .reveal-figure img[src$=".svg"]{height:400px;width:auto;max-width:100%}

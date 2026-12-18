@@ -1,5 +1,14 @@
 # Sylasphere – Changelog
 
+## v61 – Beispielquizze pro Design + neue Gliederung der Beispiele
+
+- **Drei neue Beispielquizze:** „Beispielquiz – Alle Spielmodi“ (normal), „Beispielquiz – Casino-Nacht“ und „Beispielquiz – Gameday“ (`data/beispiel-*.json`, Medien in `assets/beispiele/`). Jedes Quiz hat alle 24 auswählbaren Spielmodi mit je 3 Fragen, ein Themen-Brett (5 × 3 Felder) und ein Einsatz-Finale.
+- **`data/quiz-list.json`:** Jeder Eintrag hat jetzt `"group"` („normal“, Design-ID oder „demos“), Show-Designs zusätzlich `"theme"`. Die neuen Beispielquizze stehen oben, alle bisherigen Beispiele gehören zu „demos“.
+- **Bibliothek → „📁 Beispiele“** zeigt Abschnitte: Normal → je Show-Design (Name + kleines Vorschaubild, künftige Designs automatisch) → Veröffentlicht → Weitere Demos (eingeklappt, bei der Suche aufgeklappt). Bearbeiten bleibt „✎ Als Kopie bearbeiten“. Die Quiz-Auswahl im Editor ist genauso gruppiert.
+- **Test:** `tests/v8-data-validation.js` prüft jede `data/beispiel-*.json` (fehlerfrei, jeder auswählbare Spielmodus mit ≥ 3 Fragen, Themen-Brett mit 15 Feldern, Einsatz-Finale, alle `assets/`-Dateien vorhanden, richtige Antworten bringen Punkte); `tests/v61-beispiele.js` prüft die Gliederung.
+- **Korrekturen aus dem Probelauf:** SVG-Bilder, die nur eine `viewBox` haben (z. B. in den Beispielquizzen), waren in den eingekleideten Casino-/Gameday-Szenen (Bild-Enthüllung, Hotspot, Punktlandung) nur 300 × 150 px groß – jetzt 400 px hoch. Gameday-Themen-Brett: der Name steht in gespielten Feldern unter der Punktzahl statt darauf.
+- **Regel (CLAUDE.md, Skill neues-design):** Jedes neue Show-Design bekommt ein Beispielquiz `data/beispiel-<design-id>.json`; jeder neue Spielmodus wird in allen Beispielquizzen mit 3 Fragen ergänzt.
+
 ## v60 – Gameday Paket 3: alle Spielmodi, Themen-Brett und „Hail Mary“
 - **Gameday ist komplett:** jeder Spielmodus hat jetzt eine Gameday-Szene (`designs/gameday/scenes/modes3.js` + `modes3.css`).
 - **Eigene Szenen:** Higher/Lower mit Stat-Karten und HÖHER/TIEFER samt Abstimmung, Sortieren mit Yard-Markern (10 YD … 50 YD) über den Karten, Zuordnen mit Amber-Linien und Liste „Richtig zugeordnet“.

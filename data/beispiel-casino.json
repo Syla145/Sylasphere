@@ -1,0 +1,3191 @@
+{
+ "quiz": {
+  "id": "beispiel_casino",
+  "title": "Beispielquiz – Casino-Nacht",
+  "description": "Alle Spielmodi im Casino-Design: Karten, Roulette, Würfel, Bond und Las Vegas – je 3 Fragen, Themen-Brett und Einsatz-Finale.",
+  "settings": {
+   "defaultTimer": 20,
+   "defaultPoints": 100,
+   "buzzerEnabled": true,
+   "theme": "casino",
+   "finalWager": true
+  },
+  "categories": [
+   "Begriffe",
+   "Blackjack",
+   "Bond & Kino",
+   "Casino",
+   "Casino-Städte",
+   "Casinos",
+   "Dilemma",
+   "Edelsteine",
+   "Finale",
+   "Gefühl",
+   "Geschichte",
+   "Karten",
+   "Kino",
+   "Klänge",
+   "Las Vegas",
+   "Musik",
+   "Poker",
+   "Roulette",
+   "Spielautomat",
+   "Spiele",
+   "Umfrage",
+   "Würfel"
+  ],
+  "rounds": [
+   {
+    "id": "beispiel_casino_r1",
+    "title": "Runde 1 · Multiple Choice",
+    "questions": [
+     {
+      "id": "c_mc_1",
+      "type": "multiple-choice",
+      "category": "Karten",
+      "text": "Wie viele Karten hat ein Pokerdeck ohne Joker?",
+      "options": [
+       {
+        "id": "a",
+        "text": "32"
+       },
+       {
+        "id": "b",
+        "text": "48"
+       },
+       {
+        "id": "c",
+        "text": "52"
+       },
+       {
+        "id": "d",
+        "text": "54"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "c_mc_2",
+      "type": "multiple-choice",
+      "category": "Roulette",
+      "text": "Welche Zahl ist beim europäischen Roulette grün?",
+      "options": [
+       {
+        "id": "a",
+        "text": "0"
+       },
+       {
+        "id": "b",
+        "text": "00"
+       },
+       {
+        "id": "c",
+        "text": "13"
+       },
+       {
+        "id": "d",
+        "text": "36"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "c_mc_3",
+      "type": "multiple-choice",
+      "category": "Poker",
+      "text": "Welche dieser Pokerhände ist am höchsten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Full House"
+       },
+       {
+        "id": "b",
+        "text": "Straight Flush"
+       },
+       {
+        "id": "c",
+        "text": "Vierling"
+       },
+       {
+        "id": "d",
+        "text": "Flush"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r2",
+    "title": "Runde 2 · Bilderquiz",
+    "questions": [
+     {
+      "id": "c_img_4",
+      "type": "image-quiz",
+      "category": "Karten",
+      "text": "Welche Karte ist das?",
+      "image": "./assets/beispiele/casino/medien/bild-01.svg",
+      "imageAlt": "Spielkarte",
+      "options": [
+       {
+        "id": "a",
+        "text": "Herz-Dame"
+       },
+       {
+        "id": "b",
+        "text": "Karo-Dame"
+       },
+       {
+        "id": "c",
+        "text": "Herz-König"
+       },
+       {
+        "id": "d",
+        "text": "Pik-Dame"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "c_img_5",
+      "type": "image-quiz",
+      "category": "Würfel",
+      "text": "Welche Augensumme zeigen die Würfel?",
+      "image": "./assets/beispiele/casino/medien/bild-02.svg",
+      "imageAlt": "Zwei Würfel",
+      "options": [
+       {
+        "id": "a",
+        "text": "9"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "11"
+       },
+       {
+        "id": "d",
+        "text": "12"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "c_img_6",
+      "type": "image-quiz",
+      "category": "Poker",
+      "text": "Welche Pokerhand ist das?",
+      "image": "./assets/beispiele/casino/medien/bild-03.svg",
+      "imageAlt": "Fünf Spielkarten",
+      "options": [
+       {
+        "id": "a",
+        "text": "Full House"
+       },
+       {
+        "id": "b",
+        "text": "Drilling"
+       },
+       {
+        "id": "c",
+        "text": "Zwei Paare"
+       },
+       {
+        "id": "d",
+        "text": "Vierling"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r3",
+    "title": "Runde 3 · Audio-Quiz",
+    "questions": [
+     {
+      "id": "c_aud_7",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Wie oft klingelt die Jackpot-Glocke?",
+      "audio": "./assets/beispiele/casino/medien/ton-01.mp3",
+      "audioLabel": "Glocke",
+      "options": [
+       {
+        "id": "a",
+        "text": "5"
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "7"
+       },
+       {
+        "id": "d",
+        "text": "8"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "c_aud_8",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Was passiert mit dem Glücksrad?",
+      "audio": "./assets/beispiele/casino/medien/ton-02.mp3",
+      "audioLabel": "Klicken eines Glücksrads",
+      "options": [
+       {
+        "id": "a",
+        "text": "Es wird schneller"
+       },
+       {
+        "id": "b",
+        "text": "Es wird langsamer"
+       },
+       {
+        "id": "c",
+        "text": "Es bleibt gleich schnell"
+       },
+       {
+        "id": "d",
+        "text": "Es dreht rückwärts"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "c_aud_9",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Wie bewegt sich die Gewinn-Fanfare?",
+      "audio": "./assets/beispiele/casino/medien/ton-03.mp3",
+      "audioLabel": "Fanfare",
+      "options": [
+       {
+        "id": "a",
+        "text": "Sie steigt an"
+       },
+       {
+        "id": "b",
+        "text": "Sie fällt ab"
+       },
+       {
+        "id": "c",
+        "text": "Alle Töne gleich"
+       },
+       {
+        "id": "d",
+        "text": "Erst hoch, dann runter"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r4",
+    "title": "Runde 4 · Dilemma",
+    "questions": [
+     {
+      "id": "c_cons_10",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Rot oder Schwarz – worauf setzt die Gruppe?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Rot"
+       },
+       {
+        "id": "b",
+        "text": "Schwarz"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "c_cons_11",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Lieber 100 € sicher oder 50 % Chance auf 300 €?",
+      "options": [
+       {
+        "id": "a",
+        "text": "100 € sicher"
+       },
+       {
+        "id": "b",
+        "text": "50 % Chance auf 300 €"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "c_cons_12",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Was ist das beste Casino-Spiel? Denk wie die Gruppe!",
+      "options": [
+       {
+        "id": "a",
+        "text": "Poker"
+       },
+       {
+        "id": "b",
+        "text": "Roulette"
+       },
+       {
+        "id": "c",
+        "text": "Blackjack"
+       },
+       {
+        "id": "d",
+        "text": "Spielautomat"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r5",
+    "title": "Runde 5 · Wahr oder falsch",
+    "questions": [
+     {
+      "id": "c_tf_13",
+      "type": "true-false",
+      "category": "Roulette",
+      "text": "Alle Zahlen von 1 bis 36 auf dem Roulettetisch ergeben zusammen 666.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "c_tf_14",
+      "type": "true-false",
+      "category": "Blackjack",
+      "text": "Beim Blackjack zählt ein Ass immer 11 Punkte.",
+      "correctAnswer": "false",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "c_tf_15",
+      "type": "true-false",
+      "category": "Würfel",
+      "text": "Bei einem normalen Würfel ergeben gegenüberliegende Seiten immer 7.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r6",
+    "title": "Runde 6 · Publikums-Duell",
+    "questions": [
+     {
+      "id": "c_sv_16",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Was wird an einem Casino-Abend am meisten bestellt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Cocktail",
+        "value": 38
+       },
+       {
+        "id": "b",
+        "text": "Sekt",
+        "value": 27
+       },
+       {
+        "id": "c",
+        "text": "Softdrink",
+        "value": 21
+       },
+       {
+        "id": "d",
+        "text": "Wasser",
+        "value": 14
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "c_sv_17",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Welches Casino-Spiel ist am beliebtesten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Poker",
+        "value": 35
+       },
+       {
+        "id": "b",
+        "text": "Roulette",
+        "value": 30
+       },
+       {
+        "id": "c",
+        "text": "Blackjack",
+        "value": 22
+       },
+       {
+        "id": "d",
+        "text": "Spielautomat",
+        "value": 13
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "c_sv_18",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Welcher Glücksbringer ist am beliebtesten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Kleeblatt",
+        "value": 40
+       },
+       {
+        "id": "b",
+        "text": "Hufeisen",
+        "value": 25
+       },
+       {
+        "id": "c",
+        "text": "Glückscent",
+        "value": 20
+       },
+       {
+        "id": "d",
+        "text": "Schornsteinfeger",
+        "value": 15
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r7",
+    "title": "Runde 7 · Schätzfrage",
+    "questions": [
+     {
+      "id": "c_est_19",
+      "type": "estimate",
+      "category": "Roulette",
+      "text": "Wie viele Felder hat ein europäischer Roulettekessel?",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "correctAnswer": 37,
+      "tolerance": 1,
+      "unit": "Felder",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "c_est_20",
+      "type": "estimate",
+      "category": "Geschichte",
+      "text": "In welchem Jahr eröffnete das Casino von Monte-Carlo?",
+      "min": 1800,
+      "max": 1950,
+      "step": 1,
+      "correctAnswer": 1863,
+      "tolerance": 5,
+      "unit": "",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "c_est_21",
+      "type": "estimate",
+      "category": "Roulette",
+      "text": "Wie hoch ist die Chance in Prozent, beim europäischen Roulette mit einer einzelnen Zahl zu gewinnen?",
+      "min": 0,
+      "max": 20,
+      "step": 0.1,
+      "correctAnswer": 2.7,
+      "tolerance": 0.3,
+      "unit": "%",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r8",
+    "title": "Runde 8 · Wavelength",
+    "questions": [
+     {
+      "id": "c_wl_22",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "Pech",
+      "rightLabel": "Glück",
+      "clue": "Eine schwarze Katze kreuzt den Weg",
+      "target": 15,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "c_wl_23",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "sicher",
+      "rightLabel": "riskant",
+      "clue": "Alles auf eine Zahl setzen",
+      "target": 92,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "c_wl_24",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "langweilig",
+      "rightLabel": "aufregend",
+      "clue": "Bingo im Gemeindesaal",
+      "target": 30,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r9",
+    "title": "Runde 9 · Punktlandung",
+    "questions": [
+     {
+      "id": "c_pp_25",
+      "type": "pinpoint",
+      "category": "Casino-Städte",
+      "points": 100,
+      "text": "Wo liegt Monaco?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 48.8,
+      "targetY": 46.3
+     },
+     {
+      "id": "c_pp_26",
+      "type": "pinpoint",
+      "category": "Casino-Städte",
+      "points": 100,
+      "text": "Wo liegt Las Vegas?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 14.5,
+      "targetY": 50.2
+     },
+     {
+      "id": "c_pp_27",
+      "type": "pinpoint",
+      "category": "Casino-Städte",
+      "points": 100,
+      "text": "Wo liegt Macau?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 77.8,
+      "targetY": 56.0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r10",
+    "title": "Runde 10 · Hotspot",
+    "questions": [
+     {
+      "id": "c_hs_28",
+      "type": "hotspot",
+      "category": "Karten",
+      "text": "Tippe auf das Ass.",
+      "image": "./assets/beispiele/casino/bilder/kartenfaecher.svg",
+      "imageAlt": "Fünf Spielkarten im Fächer",
+      "targetX": 52.5,
+      "targetY": 41.7,
+      "radius": 8,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "c_hs_29",
+      "type": "hotspot",
+      "category": "Roulette",
+      "text": "Tippe auf die 17.",
+      "image": "./assets/beispiele/casino/bilder/roulette-tableau.svg",
+      "imageAlt": "Roulette-Tableau",
+      "targetX": 49.9,
+      "targetY": 50.0,
+      "radius": 4,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "c_hs_30",
+      "type": "hotspot",
+      "category": "Spielautomat",
+      "text": "Tippe auf die Kirsche.",
+      "image": "./assets/beispiele/casino/bilder/automat.svg",
+      "imageAlt": "Spielautomat mit drei Walzen",
+      "targetX": 50.0,
+      "targetY": 45.0,
+      "radius": 8,
+      "points": 100,
+      "timer": 18
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r11",
+    "title": "Runde 11 · Sortierquiz",
+    "questions": [
+     {
+      "id": "c_sort_31",
+      "type": "sort",
+      "category": "Poker",
+      "text": "Sortiere die Pokerhände – die niedrigste zuerst.",
+      "items": [
+       "Drilling",
+       "Flush",
+       "Paar",
+       "Straße",
+       "Zwei Paare"
+      ],
+      "correctOrder": [
+       "Paar",
+       "Zwei Paare",
+       "Drilling",
+       "Straße",
+       "Flush"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "c_sort_32",
+      "type": "sort",
+      "category": "Karten",
+      "text": "Sortiere die Karten nach Rang – die niedrigste zuerst.",
+      "items": [
+       "König",
+       "7",
+       "Ass",
+       "Dame",
+       "Bube"
+      ],
+      "correctOrder": [
+       "7",
+       "Bube",
+       "Dame",
+       "König",
+       "Ass"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "c_sort_33",
+      "type": "sort",
+      "category": "Würfel",
+      "text": "Zwei Würfel: Sortiere die Summen von selten nach häufig.",
+      "items": [
+       "Summe 6",
+       "Summe 2",
+       "Summe 7",
+       "Summe 4"
+      ],
+      "correctOrder": [
+       "Summe 2",
+       "Summe 4",
+       "Summe 6",
+       "Summe 7"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r12",
+    "title": "Runde 12 · Einordnen",
+    "questions": [
+     {
+      "id": "c_rank_34",
+      "type": "ranking",
+      "category": "Roulette",
+      "text": "Ordne die Roulette-Wetten nach Auszahlung ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Auszahlung",
+      "unit": "fach",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Plein (eine Zahl)",
+        "value": 35,
+        "image": ""
+       },
+       {
+        "name": "Cheval (zwei Zahlen)",
+        "value": 17,
+        "image": ""
+       },
+       {
+        "name": "Transversale (drei Zahlen)",
+        "value": 11,
+        "image": ""
+       },
+       {
+        "name": "Carré (vier Zahlen)",
+        "value": 8,
+        "image": ""
+       },
+       {
+        "name": "Sixain (sechs Zahlen)",
+        "value": 5,
+        "image": ""
+       },
+       {
+        "name": "Dutzend",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Rot / Schwarz",
+        "value": 1,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "c_rank_35",
+      "type": "ranking",
+      "category": "Kino",
+      "text": "Ordne die Casino-Filme nach Erscheinungsjahr ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Jahr",
+      "unit": "",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Der Clou",
+        "value": 1973,
+        "image": ""
+       },
+       {
+        "name": "Rain Man",
+        "value": 1988,
+        "image": ""
+       },
+       {
+        "name": "Casino",
+        "value": 1995,
+        "image": ""
+       },
+       {
+        "name": "Ocean’s Eleven",
+        "value": 2001,
+        "image": ""
+       },
+       {
+        "name": "Casino Royale",
+        "value": 2006,
+        "image": ""
+       },
+       {
+        "name": "Ocean’s 13",
+        "value": 2007,
+        "image": ""
+       },
+       {
+        "name": "21",
+        "value": 2008,
+        "image": ""
+       },
+       {
+        "name": "Hangover",
+        "value": 2009,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "c_rank_36",
+      "type": "ranking",
+      "category": "Spiele",
+      "text": "Ordne die Spiele nach Erscheinungsjahr ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Jahr",
+      "unit": "",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Mensch ärgere Dich nicht",
+        "value": 1914,
+        "image": ""
+       },
+       {
+        "name": "Monopoly",
+        "value": 1935,
+        "image": ""
+       },
+       {
+        "name": "Scrabble",
+        "value": 1948,
+        "image": ""
+       },
+       {
+        "name": "UNO",
+        "value": 1971,
+        "image": ""
+       },
+       {
+        "name": "Zauberwürfel",
+        "value": 1974,
+        "image": ""
+       },
+       {
+        "name": "Tetris",
+        "value": 1984,
+        "image": ""
+       },
+       {
+        "name": "Die Siedler von Catan",
+        "value": 1995,
+        "image": ""
+       },
+       {
+        "name": "Pokémon Rot und Grün",
+        "value": 1996,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r13",
+    "title": "Runde 13 · Zuordnen",
+    "questions": [
+     {
+      "id": "c_match_37",
+      "type": "matching",
+      "category": "Spiele",
+      "text": "Was gehört zu welchem Spiel?",
+      "pairs": [
+       {
+        "left": "Blackjack",
+        "right": "21 Punkte"
+       },
+       {
+        "left": "Roulette",
+        "right": "Kugel und Kessel"
+       },
+       {
+        "left": "Poker",
+        "right": "Bluffen"
+       },
+       {
+        "left": "Bingo",
+        "right": "Volle Reihe"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "c_match_38",
+      "type": "matching",
+      "category": "Begriffe",
+      "text": "Was bedeutet welcher Begriff?",
+      "pairs": [
+       {
+        "left": "All-in",
+        "right": "Alles setzen"
+       },
+       {
+        "left": "Croupier",
+        "right": "Spielleiter am Tisch"
+       },
+       {
+        "left": "Jackpot",
+        "right": "Hauptgewinn"
+       },
+       {
+        "left": "Jeton",
+        "right": "Spielmarke"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "c_match_39",
+      "type": "matching",
+      "category": "Casinos",
+      "text": "In welchem Land steht welches Casino?",
+      "pairs": [
+       {
+        "left": "Casino de Monte-Carlo",
+        "right": "Monaco"
+       },
+       {
+        "left": "Bellagio",
+        "right": "USA"
+       },
+       {
+        "left": "The Venetian Macao",
+        "right": "China (Macau)"
+       },
+       {
+        "left": "Spielbank Baden-Baden",
+        "right": "Deutschland"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r14",
+    "title": "Runde 14 · Buzzer",
+    "questions": [
+     {
+      "id": "c_buzz_40",
+      "type": "buzzer",
+      "category": "Poker",
+      "text": "Wie heißen beim Texas Hold’em die ersten drei offenen Karten?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Flop",
+      "penalty": 0
+     },
+     {
+      "id": "c_buzz_41",
+      "type": "buzzer",
+      "category": "Casino",
+      "text": "Wie heißt der Spielleiter am Casinotisch?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Croupier",
+      "penalty": 0
+     },
+     {
+      "id": "c_buzz_42",
+      "type": "buzzer",
+      "category": "Blackjack",
+      "text": "Wie viele Punkte hat ein „Blackjack“?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "21",
+      "penalty": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r15",
+    "title": "Runde 15 · Zeitduell",
+    "questions": [
+     {
+      "id": "c_duel_43",
+      "type": "time-duel",
+      "category": "Casino",
+      "text": "Zeitduell: Was ist auf dem Bild?",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/casino/symbole/wuerfel.svg",
+        "answer": "Würfel"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kirsche.svg",
+        "answer": "Kirsche"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/glocke.svg",
+        "answer": "Glocke"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/sieben.svg",
+        "answer": "Sieben"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/krone.svg",
+        "answer": "Krone"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kleeblatt.svg",
+        "answer": "Kleeblatt"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/hufeisen.svg",
+        "answer": "Hufeisen"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/diamant.svg",
+        "answer": "Diamant"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/muenze.svg",
+        "answer": "Münze"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/zylinder.svg",
+        "answer": "Zylinder"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/cocktail.svg",
+        "answer": "Cocktail"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/chip.svg",
+        "answer": "Chip"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/schluessel.svg",
+        "answer": "Schlüssel"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/herz.svg",
+        "answer": "Herz"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/pik.svg",
+        "answer": "Pik"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/karo.svg",
+        "answer": "Karo"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kreuz.svg",
+        "answer": "Kreuz"
+       }
+      ]
+     },
+     {
+      "id": "c_duel_44",
+      "type": "time-duel",
+      "category": "Casino",
+      "text": "Zeitduell: Was ist auf dem Bild? (tippen)",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "typed",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/casino/symbole/wuerfel.svg",
+        "answer": "Würfel"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kirsche.svg",
+        "answer": "Kirsche"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/glocke.svg",
+        "answer": "Glocke"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/sieben.svg",
+        "answer": "Sieben"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/krone.svg",
+        "answer": "Krone"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kleeblatt.svg",
+        "answer": "Kleeblatt"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/hufeisen.svg",
+        "answer": "Hufeisen"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/diamant.svg",
+        "answer": "Diamant"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/muenze.svg",
+        "answer": "Münze"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/zylinder.svg",
+        "answer": "Zylinder"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/cocktail.svg",
+        "answer": "Cocktail"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/chip.svg",
+        "answer": "Chip"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/schluessel.svg",
+        "answer": "Schlüssel"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/herz.svg",
+        "answer": "Herz"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/pik.svg",
+        "answer": "Pik"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/karo.svg",
+        "answer": "Karo"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kreuz.svg",
+        "answer": "Kreuz"
+       }
+      ]
+     },
+     {
+      "id": "c_duel_45",
+      "type": "time-duel",
+      "category": "Casino",
+      "text": "Zeitduell: Casino-Symbole – schnell!",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/beispiele/casino/symbole/wuerfel.svg",
+        "answer": "Würfel"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kirsche.svg",
+        "answer": "Kirsche"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/glocke.svg",
+        "answer": "Glocke"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/sieben.svg",
+        "answer": "Sieben"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/krone.svg",
+        "answer": "Krone"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kleeblatt.svg",
+        "answer": "Kleeblatt"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/hufeisen.svg",
+        "answer": "Hufeisen"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/diamant.svg",
+        "answer": "Diamant"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/muenze.svg",
+        "answer": "Münze"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/zylinder.svg",
+        "answer": "Zylinder"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/cocktail.svg",
+        "answer": "Cocktail"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/chip.svg",
+        "answer": "Chip"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/schluessel.svg",
+        "answer": "Schlüssel"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/herz.svg",
+        "answer": "Herz"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/pik.svg",
+        "answer": "Pik"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/karo.svg",
+        "answer": "Karo"
+       },
+       {
+        "image": "./assets/beispiele/casino/symbole/kreuz.svg",
+        "answer": "Kreuz"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r16",
+    "title": "Runde 16 · Fight List",
+    "questions": [
+     {
+      "id": "c_fl_46",
+      "type": "fight-list",
+      "category": "Poker",
+      "text": "Nenne Pokerhände.",
+      "correctAnswers": [
+       "Höchste Karte",
+       "Paar",
+       "Zwei Paare",
+       "Drilling",
+       "Straße",
+       "Flush",
+       "Full House",
+       "Vierling",
+       "Straight Flush",
+       "Royal Flush"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "c_fl_47",
+      "type": "fight-list",
+      "category": "Casino",
+      "text": "Nenne Casino-Spiele.",
+      "correctAnswers": [
+       "Roulette",
+       "Blackjack",
+       "Poker",
+       "Baccara",
+       "Craps",
+       "Spielautomat",
+       "Bingo",
+       "Keno",
+       "Sic Bo",
+       "Glücksrad",
+       "Black Jack",
+       "Baccarat"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "c_fl_48",
+      "type": "fight-list",
+      "category": "Karten",
+      "text": "Nenne die vier Farben im französischen Blatt.",
+      "correctAnswers": [
+       "Herz",
+       "Karo",
+       "Pik",
+       "Kreuz",
+       "Treff"
+      ],
+      "maxEntries": 4,
+      "pointsPerAnswer": 25,
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r17",
+    "title": "Runde 17 · Bild-Enthüllung",
+    "questions": [
+     {
+      "id": "c_rev_49",
+      "type": "image-reveal",
+      "category": "Casino",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/casino/medien/bild-04.svg",
+      "imageAlt": "Bild",
+      "mode": "zoom",
+      "solution": "Roulette",
+      "aliases": [
+       "Roulettekessel",
+       "Roulette-Kessel",
+       "Roulette-Rad"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0,
+      "zoomX": 0.72,
+      "zoomY": 0.35,
+      "zoomMax": 8
+     },
+     {
+      "id": "c_rev_50",
+      "type": "image-reveal",
+      "category": "Casino",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/casino/medien/bild-05.svg",
+      "imageAlt": "Bild",
+      "mode": "pixel",
+      "solution": "Spielautomat",
+      "aliases": [
+       "Slot Machine",
+       "Einarmiger Bandit",
+       "Automat",
+       "Slotmaschine"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "c_rev_51",
+      "type": "image-reveal",
+      "category": "Casino",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/casino/medien/bild-06.svg",
+      "imageAlt": "Bild",
+      "mode": "zoom",
+      "solution": "Würfel",
+      "aliases": [
+       "Wuerfel"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0,
+      "zoomX": 0.5,
+      "zoomY": 0.5,
+      "zoomMax": 10
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r18",
+    "title": "Runde 18 · Song-Enthüllung",
+    "questions": [
+     {
+      "id": "c_song_52",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Stück ist das? (Titel und Komponist)",
+      "audio": "./assets/beispiele/casino/medien/ton-04.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Can-Can",
+      "titleAliases": [
+       "Cancan",
+       "Galop infernal",
+       "Höllen-Galopp",
+       "Orpheus in der Unterwelt"
+      ],
+      "artist": "Jacques Offenbach",
+      "artistAliases": [
+       "Offenbach"
+      ],
+      "guessArtist": true,
+      "cover": "./assets/beispiele/casino/medien/bild-07.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "c_song_53",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Stück ist das? (Titel und Komponist)",
+      "audio": "./assets/beispiele/casino/medien/ton-05.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "The Entertainer",
+      "titleAliases": [
+       "Entertainer"
+      ],
+      "artist": "Scott Joplin",
+      "artistAliases": [
+       "Joplin"
+      ],
+      "guessArtist": true,
+      "cover": "./assets/beispiele/casino/medien/bild-08.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "c_song_54",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welche Arie ist das? (Titel und Komponist)",
+      "audio": "./assets/beispiele/casino/medien/ton-06.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Habanera",
+      "titleAliases": [
+       "L’amour est un oiseau rebelle",
+       "Carmen"
+      ],
+      "artist": "Georges Bizet",
+      "artistAliases": [
+       "Bizet"
+      ],
+      "guessArtist": true,
+      "cover": "./assets/beispiele/casino/medien/bild-09.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r19",
+    "title": "Runde 19 · Hinweis-Kaskade",
+    "questions": [
+     {
+      "id": "c_clue_55",
+      "type": "clue-cascade",
+      "category": "Casino",
+      "points": 100,
+      "text": "Welches Spiel bin ich?",
+      "clues": [
+       {
+        "text": "Im 18. Jahrhundert wurde ich in Frankreich beliebt.",
+        "image": ""
+       },
+       {
+        "text": "Mein Name bedeutet „kleines Rad“.",
+        "image": ""
+       },
+       {
+        "text": "Bei mir gibt es eine grüne Null.",
+        "image": ""
+       },
+       {
+        "text": "„Rien ne va plus!“",
+        "image": ""
+       }
+      ],
+      "solution": "Roulette",
+      "aliases": [],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "c_clue_56",
+      "type": "clue-cascade",
+      "category": "Casino-Städte",
+      "points": 100,
+      "text": "Welche Stadt suchen wir?",
+      "clues": [
+       {
+        "text": "Ich liege mitten in einer Wüste.",
+        "image": ""
+       },
+       {
+        "text": "Ich wurde 1905 gegründet.",
+        "image": ""
+       },
+       {
+        "text": "Mein Spitzname ist „Sin City“.",
+        "image": ""
+       },
+       {
+        "text": "Meine bekannteste Straße heißt „The Strip“.",
+        "image": ""
+       }
+      ],
+      "solution": "Las Vegas",
+      "aliases": [
+       "Vegas"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "c_clue_57",
+      "type": "clue-cascade",
+      "category": "Kino",
+      "points": 100,
+      "text": "Wer bin ich?",
+      "clues": [
+       {
+        "text": "1953 erschien mein erster Roman.",
+        "image": ""
+       },
+       {
+        "text": "Im Casino spiele ich gern Baccara.",
+        "image": ""
+       },
+       {
+        "text": "Ich trinke meinen Martini geschüttelt, nicht gerührt.",
+        "image": ""
+       },
+       {
+        "text": "Meine Nummer ist 007.",
+        "image": ""
+       }
+      ],
+      "solution": "James Bond",
+      "aliases": [
+       "Bond",
+       "007"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r20",
+    "title": "Runde 20 · Zielsumme",
+    "questions": [
+     {
+      "id": "c_ts_58",
+      "type": "target-sum",
+      "category": "Blackjack",
+      "points": 100,
+      "text": "Nenne Karten, die zusammen möglichst genau 21 ergeben – nicht drüber!",
+      "target": 21,
+      "unit": "Punkte",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Ass",
+        "value": 11,
+        "image": ""
+       },
+       {
+        "name": "König",
+        "value": 10,
+        "image": ""
+       },
+       {
+        "name": "Dame",
+        "value": 10,
+        "image": ""
+       },
+       {
+        "name": "Bube",
+        "value": 10,
+        "image": ""
+       },
+       {
+        "name": "Zehn",
+        "value": 10,
+        "image": ""
+       },
+       {
+        "name": "Neun",
+        "value": 9,
+        "image": ""
+       },
+       {
+        "name": "Acht",
+        "value": 8,
+        "image": ""
+       },
+       {
+        "name": "Sieben",
+        "value": 7,
+        "image": ""
+       },
+       {
+        "name": "Sechs",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Fünf",
+        "value": 5,
+        "image": ""
+       },
+       {
+        "name": "Vier",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Drei",
+        "value": 3,
+        "image": ""
+       },
+       {
+        "name": "Zwei",
+        "value": 2,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "c_ts_59",
+      "type": "target-sum",
+      "category": "Casino-Städte",
+      "points": 100,
+      "text": "Nenne Casino-Städte, deren Einwohner zusammen möglichst genau das Ziel ergeben!",
+      "target": 1000,
+      "unit": "Tsd. Einwohner (ca.)",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Macau",
+        "value": 684,
+        "image": ""
+       },
+       {
+        "name": "Las Vegas",
+        "value": 656,
+        "image": ""
+       },
+       {
+        "name": "Wiesbaden",
+        "value": 283,
+        "image": ""
+       },
+       {
+        "name": "Reno",
+        "value": 274,
+        "image": ""
+       },
+       {
+        "name": "Baden-Baden",
+        "value": 57,
+        "image": ""
+       },
+       {
+        "name": "Bad Homburg",
+        "value": 54,
+        "image": ""
+       },
+       {
+        "name": "Monaco",
+        "value": 38,
+        "image": ""
+       },
+       {
+        "name": "Atlantic City",
+        "value": 38,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "c_ts_60",
+      "type": "target-sum",
+      "category": "Roulette",
+      "points": 100,
+      "text": "Nenne Roulette-Wetten, deren Auszahlungen zusammen möglichst genau das Ziel ergeben!",
+      "target": 50,
+      "unit": "-fach",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Plein",
+        "value": 35,
+        "image": ""
+       },
+       {
+        "name": "Cheval",
+        "value": 17,
+        "image": ""
+       },
+       {
+        "name": "Transversale",
+        "value": 11,
+        "image": ""
+       },
+       {
+        "name": "Carré",
+        "value": 8,
+        "image": ""
+       },
+       {
+        "name": "Sixain",
+        "value": 5,
+        "image": ""
+       },
+       {
+        "name": "Dutzend",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Einfache Chance",
+        "value": 1,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r21",
+    "title": "Runde 21 · Knapp daneben",
+    "questions": [
+     {
+      "id": "c_nm_61",
+      "type": "near-miss",
+      "category": "Casino-Städte",
+      "points": 100,
+      "text": "Nenne eine Casino-Stadt, deren Einwohnerzahl möglichst nah am Ziel liegt (Tausend, ca.)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 300.000 Einwohner",
+        "value": 300
+       },
+       {
+        "text": "ca. 50.000 Einwohner",
+        "value": 50
+       }
+      ],
+      "list": [
+       {
+        "name": "Macau",
+        "value": 684,
+        "image": ""
+       },
+       {
+        "name": "Las Vegas",
+        "value": 656,
+        "image": ""
+       },
+       {
+        "name": "Wiesbaden",
+        "value": 283,
+        "image": ""
+       },
+       {
+        "name": "Reno",
+        "value": 274,
+        "image": ""
+       },
+       {
+        "name": "Baden-Baden",
+        "value": 57,
+        "image": ""
+       },
+       {
+        "name": "Bad Homburg",
+        "value": 54,
+        "image": ""
+       },
+       {
+        "name": "Monaco",
+        "value": 38,
+        "image": ""
+       },
+       {
+        "name": "Atlantic City",
+        "value": 38,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "c_nm_62",
+      "type": "near-miss",
+      "category": "Kino",
+      "points": 100,
+      "text": "Nenne einen Bond-Film, der möglichst nah am Zieljahr erschienen ist!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "Jahr 1970",
+        "value": 1970
+       },
+       {
+        "text": "Jahr 1990",
+        "value": 1990
+       }
+      ],
+      "list": [
+       {
+        "name": "James Bond jagt Dr. No",
+        "value": 1962,
+        "image": ""
+       },
+       {
+        "name": "Goldfinger",
+        "value": 1964,
+        "image": ""
+       },
+       {
+        "name": "Feuerball",
+        "value": 1965,
+        "image": ""
+       },
+       {
+        "name": "Man lebt nur zweimal",
+        "value": 1967,
+        "image": ""
+       },
+       {
+        "name": "Diamantenfieber",
+        "value": 1971,
+        "image": ""
+       },
+       {
+        "name": "Leben und sterben lassen",
+        "value": 1973,
+        "image": ""
+       },
+       {
+        "name": "Der Spion, der mich liebte",
+        "value": 1977,
+        "image": ""
+       },
+       {
+        "name": "Moonraker",
+        "value": 1979,
+        "image": ""
+       },
+       {
+        "name": "In tödlicher Mission",
+        "value": 1981,
+        "image": ""
+       },
+       {
+        "name": "Octopussy",
+        "value": 1983,
+        "image": ""
+       },
+       {
+        "name": "Im Angesicht des Todes",
+        "value": 1985,
+        "image": ""
+       },
+       {
+        "name": "Der Hauch des Todes",
+        "value": 1987,
+        "image": ""
+       },
+       {
+        "name": "Lizenz zum Töten",
+        "value": 1989,
+        "image": ""
+       },
+       {
+        "name": "GoldenEye",
+        "value": 1995,
+        "image": ""
+       },
+       {
+        "name": "Der Morgen stirbt nie",
+        "value": 1997,
+        "image": ""
+       },
+       {
+        "name": "Die Welt ist nicht genug",
+        "value": 1999,
+        "image": ""
+       },
+       {
+        "name": "Stirb an einem anderen Tag",
+        "value": 2002,
+        "image": ""
+       },
+       {
+        "name": "Casino Royale",
+        "value": 2006,
+        "image": ""
+       },
+       {
+        "name": "Ein Quantum Trost",
+        "value": 2008,
+        "image": ""
+       },
+       {
+        "name": "Skyfall",
+        "value": 2012,
+        "image": ""
+       },
+       {
+        "name": "Spectre",
+        "value": 2015,
+        "image": ""
+       },
+       {
+        "name": "Keine Zeit zu sterben",
+        "value": 2021,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "c_nm_63",
+      "type": "near-miss",
+      "category": "Kino",
+      "points": 100,
+      "text": "Nenne einen Casino-Film, der möglichst nah am Zieljahr erschienen ist!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "Jahr 1990",
+        "value": 1990
+       },
+       {
+        "text": "Jahr 2005",
+        "value": 2005
+       }
+      ],
+      "list": [
+       {
+        "name": "Der Clou",
+        "value": 1973,
+        "image": ""
+       },
+       {
+        "name": "Rain Man",
+        "value": 1988,
+        "image": ""
+       },
+       {
+        "name": "Casino",
+        "value": 1995,
+        "image": ""
+       },
+       {
+        "name": "Ocean’s Eleven",
+        "value": 2001,
+        "image": ""
+       },
+       {
+        "name": "Casino Royale",
+        "value": 2006,
+        "image": ""
+       },
+       {
+        "name": "Ocean’s 13",
+        "value": 2007,
+        "image": ""
+       },
+       {
+        "name": "21",
+        "value": 2008,
+        "image": ""
+       },
+       {
+        "name": "Hangover",
+        "value": 2009,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r22",
+    "title": "Runde 22 · 3×3-Grid",
+    "questions": [
+     {
+      "id": "c_grid_64",
+      "type": "grid",
+      "category": "Roulette",
+      "text": "Welche Roulette-Zahl passt in jedes Feld?",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "1. Dutzend (1–12)",
+        "image": ""
+       },
+       {
+        "label": "2. Dutzend (13–24)",
+        "image": ""
+       },
+       {
+        "label": "3. Dutzend (25–36)",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Rot",
+        "image": ""
+       },
+       {
+        "label": "Schwarz",
+        "image": ""
+       },
+       {
+        "label": "Gerade",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "1",
+         "3",
+         "5",
+         "7",
+         "9",
+         "12"
+        ]
+       },
+       {
+        "answers": [
+         "2",
+         "4",
+         "6",
+         "8",
+         "10",
+         "11"
+        ]
+       },
+       {
+        "answers": [
+         "2",
+         "4",
+         "6",
+         "8",
+         "10",
+         "12"
+        ]
+       },
+       {
+        "answers": [
+         "14",
+         "16",
+         "18",
+         "19",
+         "21",
+         "23"
+        ]
+       },
+       {
+        "answers": [
+         "13",
+         "15",
+         "17",
+         "20",
+         "22",
+         "24"
+        ]
+       },
+       {
+        "answers": [
+         "14",
+         "16",
+         "18",
+         "20",
+         "22",
+         "24"
+        ]
+       },
+       {
+        "answers": [
+         "25",
+         "27",
+         "30",
+         "32",
+         "34",
+         "36"
+        ]
+       },
+       {
+        "answers": [
+         "26",
+         "28",
+         "29",
+         "31",
+         "33",
+         "35"
+        ]
+       },
+       {
+        "answers": [
+         "26",
+         "28",
+         "30",
+         "32",
+         "34",
+         "36"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "c_grid_65",
+      "type": "grid",
+      "category": "Spiele",
+      "text": "Finde für jedes Feld ein Spiel!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "beginnt mit B",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit M",
+        "image": ""
+       },
+       {
+        "label": "beginnt mit S",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Kartenspiel",
+        "image": ""
+       },
+       {
+        "label": "Würfelspiel",
+        "image": ""
+       },
+       {
+        "label": "Brettspiel",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Blackjack",
+         "Bridge",
+         "Bohnanza",
+         "Baccara",
+         "Baccarat"
+        ]
+       },
+       {
+        "answers": [
+         "Bunco",
+         "Backgammon"
+        ]
+       },
+       {
+        "answers": [
+         "Backgammon",
+         "Blokus"
+        ]
+       },
+       {
+        "answers": [
+         "Mau-Mau",
+         "Mau Mau",
+         "Memory"
+        ]
+       },
+       {
+        "answers": [
+         "Mäxchen",
+         "Meiern",
+         "Mia"
+        ]
+       },
+       {
+        "answers": [
+         "Monopoly",
+         "Mühle",
+         "Mensch ärgere Dich nicht",
+         "Malefiz",
+         "Mastermind"
+        ]
+       },
+       {
+        "answers": [
+         "Skat",
+         "Schafkopf",
+         "Solitaire",
+         "Schwimmen",
+         "Spider Solitaire",
+         "Siebzehn und vier"
+        ]
+       },
+       {
+        "answers": [
+         "Schocken",
+         "Shut the Box",
+         "Sechs nimmt"
+        ]
+       },
+       {
+        "answers": [
+         "Schach",
+         "Scrabble",
+         "Siedler von Catan",
+         "Die Siedler von Catan",
+         "Stratego"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "c_grid_66",
+      "type": "grid",
+      "category": "Karten",
+      "text": "Welche Karte passt in jedes Feld?",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Bildkarte",
+        "image": ""
+       },
+       {
+        "label": "Ass",
+        "image": ""
+       },
+       {
+        "label": "Zahl unter 5",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Herz",
+        "image": ""
+       },
+       {
+        "label": "Pik",
+        "image": ""
+       },
+       {
+        "label": "Karo",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Herz-Bube",
+         "Herz Bube",
+         "Herzbube",
+         "Herz-Dame",
+         "Herz Dame",
+         "Herzdame",
+         "Herz-König",
+         "Herz König",
+         "Herzkönig"
+        ]
+       },
+       {
+        "answers": [
+         "Pik-Bube",
+         "Pik Bube",
+         "Pikbube",
+         "Pik-Dame",
+         "Pik Dame",
+         "Pikdame",
+         "Pik-König",
+         "Pik König",
+         "Pikkönig"
+        ]
+       },
+       {
+        "answers": [
+         "Karo-Bube",
+         "Karo Bube",
+         "Karobube",
+         "Karo-Dame",
+         "Karo Dame",
+         "Karodame",
+         "Karo-König",
+         "Karo König",
+         "Karokönig"
+        ]
+       },
+       {
+        "answers": [
+         "Herz-Ass",
+         "Herz Ass",
+         "Herzass"
+        ]
+       },
+       {
+        "answers": [
+         "Pik-Ass",
+         "Pik Ass",
+         "Pikass"
+        ]
+       },
+       {
+        "answers": [
+         "Karo-Ass",
+         "Karo Ass",
+         "Karoass"
+        ]
+       },
+       {
+        "answers": [
+         "Herz-2",
+         "Herz 2",
+         "Herz2",
+         "Herz-3",
+         "Herz 3",
+         "Herz3",
+         "Herz-4",
+         "Herz 4",
+         "Herz4"
+        ]
+       },
+       {
+        "answers": [
+         "Pik-2",
+         "Pik 2",
+         "Pik2",
+         "Pik-3",
+         "Pik 3",
+         "Pik3",
+         "Pik-4",
+         "Pik 4",
+         "Pik4"
+        ]
+       },
+       {
+        "answers": [
+         "Karo-2",
+         "Karo 2",
+         "Karo2",
+         "Karo-3",
+         "Karo 3",
+         "Karo3",
+         "Karo-4",
+         "Karo 4",
+         "Karo4"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r23",
+    "title": "Runde 23 · Lückentext",
+    "questions": [
+     {
+      "id": "c_gap_67",
+      "type": "gap-text",
+      "category": "Roulette",
+      "text": "Der Croupier ruft: „Rien ne va ___!“",
+      "correctAnswers": [
+       "plus"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "c_gap_68",
+      "type": "gap-text",
+      "category": "Würfel",
+      "text": "Zeigen alle Würfel die gleiche Zahl, nennt man das einen ___.",
+      "correctAnswers": [
+       "Pasch"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "c_gap_69",
+      "type": "gap-text",
+      "category": "Casino",
+      "text": "Der Hauptgewinn, der immer weiter wächst, heißt ___.",
+      "correctAnswers": [
+       "Jackpot"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_r24",
+    "title": "Runde 24 · ScrabbleLight",
+    "questions": [
+     {
+      "id": "c_lq_70",
+      "type": "letter-quiz",
+      "category": "Casino",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Casino-Begriffe",
+      "word": "KARTE",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "K",
+        "solution": "Kugel",
+        "aliases": [
+         "Kessel",
+         "Karo",
+         "König",
+         "Kreuz",
+         "Keno",
+         "Kasino",
+         "Karte",
+         "Kartenspiel"
+        ]
+       },
+       {
+        "letter": "A",
+        "solution": "Ass",
+        "aliases": [
+         "All-in",
+         "Automat",
+         "Anfangseinsatz"
+        ]
+       },
+       {
+        "letter": "R",
+        "solution": "Roulette",
+        "aliases": [
+         "Rot",
+         "Rubbellos",
+         "Royal Flush",
+         "Rien ne va plus",
+         "Rake"
+        ]
+       },
+       {
+        "letter": "T",
+        "solution": "Tisch",
+        "aliases": [
+         "Trumpf",
+         "Transversale",
+         "Texas Hold’em",
+         "Trinkgeld",
+         "Treff"
+        ]
+       },
+       {
+        "letter": "E",
+        "solution": "Einsatz",
+        "aliases": [
+         "Einarmiger Bandit",
+         "Einfache Chance"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "c_lq_71",
+      "type": "letter-quiz",
+      "category": "Karten",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Kartenspiele",
+      "word": "BUBE",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "B",
+        "solution": "Blackjack",
+        "aliases": [
+         "Bridge",
+         "Bohnanza",
+         "Baccara",
+         "Baccarat"
+        ]
+       },
+       {
+        "letter": "U",
+        "solution": "UNO",
+        "aliases": [
+         "Uno"
+        ]
+       },
+       {
+        "letter": "B",
+        "solution": "Bridge",
+        "aliases": [
+         "Blackjack",
+         "Bohnanza",
+         "Baccara",
+         "Baccarat"
+        ]
+       },
+       {
+        "letter": "E",
+        "solution": "Elfer raus",
+        "aliases": [
+         "Elfer raus!",
+         "Ecarté"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "c_lq_72",
+      "type": "letter-quiz",
+      "category": "Edelsteine",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Edelsteine & Edelmetalle",
+      "word": "GOLD",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "G",
+        "solution": "Granat",
+        "aliases": [
+         "Gold"
+        ]
+       },
+       {
+        "letter": "O",
+        "solution": "Opal",
+        "aliases": [
+         "Onyx"
+        ]
+       },
+       {
+        "letter": "L",
+        "solution": "Lapislazuli",
+        "aliases": []
+       },
+       {
+        "letter": "D",
+        "solution": "Diamant",
+        "aliases": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_brett",
+    "title": "Themen-Brett",
+    "format": "board",
+    "board": {
+     "topics": [
+      "Roulette",
+      "Karten",
+      "Würfel",
+      "Bond & Kino",
+      "Las Vegas"
+     ],
+     "values": [
+      100,
+      300,
+      500
+     ],
+     "doubles": 1
+    },
+    "questions": [
+     {
+      "id": "c_mc_73",
+      "type": "multiple-choice",
+      "category": "Roulette",
+      "text": "Welche Farben haben die Zahlen 1 bis 36?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Rot und Schwarz"
+       },
+       {
+        "id": "b",
+        "text": "Rot und Grün"
+       },
+       {
+        "id": "c",
+        "text": "Schwarz und Weiß"
+       },
+       {
+        "id": "d",
+        "text": "Blau und Rot"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 0,
+       "v": 0
+      }
+     },
+     {
+      "id": "c_gap_74",
+      "type": "gap-text",
+      "category": "Roulette",
+      "text": "Die grüne Zahl beim Roulette ist die ___.",
+      "correctAnswers": [
+       "Null",
+       "0"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 0,
+       "v": 1
+      }
+     },
+     {
+      "id": "c_est_75",
+      "type": "estimate",
+      "category": "Roulette",
+      "text": "Wie viele Zahlen hat das amerikanische Roulette (mit 0 und 00)?",
+      "min": 30,
+      "max": 45,
+      "step": 1,
+      "correctAnswer": 38,
+      "tolerance": 1,
+      "unit": "Zahlen",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 0,
+       "v": 2
+      }
+     },
+     {
+      "id": "c_mc_76",
+      "type": "multiple-choice",
+      "category": "Karten",
+      "text": "Wie viele Karten hat ein Skatblatt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "24"
+       },
+       {
+        "id": "b",
+        "text": "32"
+       },
+       {
+        "id": "c",
+        "text": "36"
+       },
+       {
+        "id": "d",
+        "text": "52"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 0
+      }
+     },
+     {
+      "id": "c_mc_77",
+      "type": "multiple-choice",
+      "category": "Karten",
+      "text": "Welche Karte ist beim Poker die höchste?",
+      "options": [
+       {
+        "id": "a",
+        "text": "König"
+       },
+       {
+        "id": "b",
+        "text": "Ass"
+       },
+       {
+        "id": "c",
+        "text": "Dame"
+       },
+       {
+        "id": "d",
+        "text": "Joker"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 1
+      }
+     },
+     {
+      "id": "c_est_78",
+      "type": "estimate",
+      "category": "Karten",
+      "text": "Wie viele Bildkarten (Bube, Dame, König) hat ein 52er-Blatt?",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "correctAnswer": 12,
+      "tolerance": 0,
+      "unit": "Karten",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 1,
+       "v": 2
+      }
+     },
+     {
+      "id": "c_mc_79",
+      "type": "multiple-choice",
+      "category": "Würfel",
+      "text": "Welche Augenzahl liegt beim Würfel gegenüber der 1?",
+      "options": [
+       {
+        "id": "a",
+        "text": "2"
+       },
+       {
+        "id": "b",
+        "text": "5"
+       },
+       {
+        "id": "c",
+        "text": "6"
+       },
+       {
+        "id": "d",
+        "text": "3"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 0
+      }
+     },
+     {
+      "id": "c_gap_80",
+      "type": "gap-text",
+      "category": "Würfel",
+      "text": "Das Würfelspiel mit Kniffel-Block heißt ___.",
+      "correctAnswers": [
+       "Kniffel",
+       "Yahtzee"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 2,
+       "v": 1
+      }
+     },
+     {
+      "id": "c_est_81",
+      "type": "estimate",
+      "category": "Würfel",
+      "text": "Wie viele Augen hat ein Würfel insgesamt?",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "correctAnswer": 21,
+      "tolerance": 0,
+      "unit": "Augen",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 2,
+       "v": 2
+      }
+     },
+     {
+      "id": "c_mc_82",
+      "type": "multiple-choice",
+      "category": "Bond & Kino",
+      "text": "Wie heißt der erste Bond-Roman, der in einem Casino spielt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Goldfinger"
+       },
+       {
+        "id": "b",
+        "text": "Casino Royale"
+       },
+       {
+        "id": "c",
+        "text": "Skyfall"
+       },
+       {
+        "id": "d",
+        "text": "Moonraker"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 3,
+       "v": 0
+      }
+     },
+     {
+      "id": "c_mc_83",
+      "type": "multiple-choice",
+      "category": "Bond & Kino",
+      "text": "Wie viele Gauner planen in „Ocean’s Eleven“ den Coup?",
+      "options": [
+       {
+        "id": "a",
+        "text": "7"
+       },
+       {
+        "id": "b",
+        "text": "9"
+       },
+       {
+        "id": "c",
+        "text": "11"
+       },
+       {
+        "id": "d",
+        "text": "13"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 3,
+       "v": 1
+      }
+     },
+     {
+      "id": "c_gap_84",
+      "type": "gap-text",
+      "category": "Bond & Kino",
+      "text": "James Bond trinkt seinen Martini geschüttelt, nicht ___.",
+      "correctAnswers": [
+       "gerührt"
+      ],
+      "points": 500,
+      "timer": 30,
+      "cell": {
+       "t": 3,
+       "v": 2
+      }
+     },
+     {
+      "id": "c_mc_85",
+      "type": "multiple-choice",
+      "category": "Las Vegas",
+      "text": "In welchem US-Bundesstaat liegt Las Vegas?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Kalifornien"
+       },
+       {
+        "id": "b",
+        "text": "Arizona"
+       },
+       {
+        "id": "c",
+        "text": "Nevada"
+       },
+       {
+        "id": "d",
+        "text": "Utah"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 0
+      }
+     },
+     {
+      "id": "c_mc_86",
+      "type": "multiple-choice",
+      "category": "Las Vegas",
+      "text": "Wie heißt die berühmte Hotel-Straße in Las Vegas?",
+      "options": [
+       {
+        "id": "a",
+        "text": "The Strip"
+       },
+       {
+        "id": "b",
+        "text": "Broadway"
+       },
+       {
+        "id": "c",
+        "text": "Sunset Boulevard"
+       },
+       {
+        "id": "d",
+        "text": "Fifth Avenue"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 1
+      }
+     },
+     {
+      "id": "c_est_87",
+      "type": "estimate",
+      "category": "Las Vegas",
+      "text": "In welchem Jahr wurde Las Vegas gegründet?",
+      "min": 1850,
+      "max": 1950,
+      "step": 1,
+      "correctAnswer": 1905,
+      "tolerance": 3,
+      "unit": "",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 4,
+       "v": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "beispiel_casino_finale",
+    "title": "Einsatz-Finale",
+    "questions": [
+     {
+      "id": "c_mc_88",
+      "type": "multiple-choice",
+      "category": "Finale",
+      "text": "Wie hoch ist der Hausvorteil beim europäischen Roulette (ca.)?",
+      "options": [
+       {
+        "id": "a",
+        "text": "0,5 %"
+       },
+       {
+        "id": "b",
+        "text": "2,7 %"
+       },
+       {
+        "id": "c",
+        "text": "5,3 %"
+       },
+       {
+        "id": "d",
+        "text": "10 %"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   }
+  ]
+ }
+}

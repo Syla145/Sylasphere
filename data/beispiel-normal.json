@@ -1,0 +1,3415 @@
+{
+ "quiz": {
+  "id": "beispiel_normal",
+  "title": "Beispielquiz – Alle Spielmodi",
+  "description": "Das Standard-Beispiel: jeder Spielmodus mit 3 Fragen, ein Themen-Brett und ein Einsatz-Finale – Allgemeinwissen für jeden Spieleabend.",
+  "settings": {
+   "defaultTimer": 20,
+   "defaultPoints": 100,
+   "buzzerEnabled": true,
+   "theme": "neon",
+   "finalWager": true
+  },
+  "categories": [
+   "Allgemeinwissen",
+   "Alltag",
+   "Bauwerke",
+   "Chemie",
+   "Deutschland",
+   "Dilemma",
+   "Erdkunde",
+   "Essen",
+   "Essen & Trinken",
+   "Finale",
+   "Flaggen",
+   "Gefühl",
+   "Geografie",
+   "Geschichte",
+   "Klänge",
+   "Kunst",
+   "Körper",
+   "Literatur",
+   "Musik",
+   "Natur",
+   "Reisen",
+   "Sport",
+   "Tiere",
+   "Umfrage",
+   "Weltraum",
+   "Zahlen & Daten",
+   "Zeit"
+  ],
+  "rounds": [
+   {
+    "id": "beispiel_normal_r1",
+    "title": "Runde 1 · Multiple Choice",
+    "questions": [
+     {
+      "id": "n_mc_1",
+      "type": "multiple-choice",
+      "category": "Weltraum",
+      "text": "Welcher Planet ist der Sonne am nächsten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Venus"
+       },
+       {
+        "id": "b",
+        "text": "Merkur"
+       },
+       {
+        "id": "c",
+        "text": "Mars"
+       },
+       {
+        "id": "d",
+        "text": "Erde"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "n_mc_2",
+      "type": "multiple-choice",
+      "category": "Deutschland",
+      "text": "Wie viele Bundesländer hat Deutschland?",
+      "options": [
+       {
+        "id": "a",
+        "text": "14"
+       },
+       {
+        "id": "b",
+        "text": "15"
+       },
+       {
+        "id": "c",
+        "text": "16"
+       },
+       {
+        "id": "d",
+        "text": "17"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "n_mc_3",
+      "type": "multiple-choice",
+      "category": "Kunst",
+      "text": "Wer malte die „Mona Lisa“?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Michelangelo"
+       },
+       {
+        "id": "b",
+        "text": "Leonardo da Vinci"
+       },
+       {
+        "id": "c",
+        "text": "Raffael"
+       },
+       {
+        "id": "d",
+        "text": "Botticelli"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r2",
+    "title": "Runde 2 · Bilderquiz",
+    "questions": [
+     {
+      "id": "n_img_4",
+      "type": "image-quiz",
+      "category": "Flaggen",
+      "text": "Welches Land hat diese Flagge?",
+      "image": "./assets/beispiele/normal/medien/bild-01.svg",
+      "imageAlt": "Weiße Flagge mit rotem Kreis",
+      "options": [
+       {
+        "id": "a",
+        "text": "China"
+       },
+       {
+        "id": "b",
+        "text": "Japan"
+       },
+       {
+        "id": "c",
+        "text": "Südkorea"
+       },
+       {
+        "id": "d",
+        "text": "Vietnam"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "n_img_5",
+      "type": "image-quiz",
+      "category": "Flaggen",
+      "text": "Welches Land hat diese Flagge?",
+      "image": "./assets/beispiele/normal/medien/bild-02.svg",
+      "imageAlt": "Gelb-blau-rote Querstreifen",
+      "options": [
+       {
+        "id": "a",
+        "text": "Ecuador"
+       },
+       {
+        "id": "b",
+        "text": "Venezuela"
+       },
+       {
+        "id": "c",
+        "text": "Kolumbien"
+       },
+       {
+        "id": "d",
+        "text": "Rumänien"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "n_img_6",
+      "type": "image-quiz",
+      "category": "Flaggen",
+      "text": "Welches Land hat diese Flagge?",
+      "image": "./assets/beispiele/normal/medien/bild-03.svg",
+      "imageAlt": "Grün-weiß-orange Längsstreifen",
+      "options": [
+       {
+        "id": "a",
+        "text": "Italien"
+       },
+       {
+        "id": "b",
+        "text": "Irland"
+       },
+       {
+        "id": "c",
+        "text": "Elfenbeinküste"
+       },
+       {
+        "id": "d",
+        "text": "Mexiko"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r3",
+    "title": "Runde 3 · Audio-Quiz",
+    "questions": [
+     {
+      "id": "n_aud_7",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Wie viele Töne hörst du?",
+      "audio": "./assets/beispiele/normal/medien/ton-01.mp3",
+      "audioLabel": "Kurze Pieptöne",
+      "options": [
+       {
+        "id": "a",
+        "text": "3"
+       },
+       {
+        "id": "b",
+        "text": "4"
+       },
+       {
+        "id": "c",
+        "text": "5"
+       },
+       {
+        "id": "d",
+        "text": "6"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "n_aud_8",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Welches Morsezeichen ist das?",
+      "audio": "./assets/beispiele/normal/medien/ton-02.mp3",
+      "audioLabel": "Morsezeichen",
+      "options": [
+       {
+        "id": "a",
+        "text": "SOS"
+       },
+       {
+        "id": "b",
+        "text": "OK"
+       },
+       {
+        "id": "c",
+        "text": "HI"
+       },
+       {
+        "id": "d",
+        "text": "EIS"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "n_aud_9",
+      "type": "audio-quiz",
+      "category": "Klänge",
+      "text": "Was passiert mit dem Tempo?",
+      "audio": "./assets/beispiele/normal/medien/ton-03.mp3",
+      "audioLabel": "Klopfgeräusch",
+      "options": [
+       {
+        "id": "a",
+        "text": "Es wird schneller"
+       },
+       {
+        "id": "b",
+        "text": "Es wird langsamer"
+       },
+       {
+        "id": "c",
+        "text": "Es bleibt gleich"
+       },
+       {
+        "id": "d",
+        "text": "Erst schneller, dann langsamer"
+       }
+      ],
+      "correctAnswer": "a",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r4",
+    "title": "Runde 4 · Dilemma",
+    "questions": [
+     {
+      "id": "n_cons_10",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Lieber immer 10 Minuten zu früh oder immer 10 Minuten zu spät?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Immer zu früh"
+       },
+       {
+        "id": "b",
+        "text": "Immer zu spät"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "n_cons_11",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Lieber nie wieder Sommer oder nie wieder Winter?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Nie wieder Sommer"
+       },
+       {
+        "id": "b",
+        "text": "Nie wieder Winter"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     },
+     {
+      "id": "n_cons_12",
+      "type": "consensus",
+      "category": "Dilemma",
+      "text": "Was gibt es beim nächsten Spieleabend? Denk wie die Gruppe!",
+      "options": [
+       {
+        "id": "a",
+        "text": "Pizza"
+       },
+       {
+        "id": "b",
+        "text": "Pasta"
+       },
+       {
+        "id": "c",
+        "text": "Burger"
+       },
+       {
+        "id": "d",
+        "text": "Sushi"
+       }
+      ],
+      "points": 100,
+      "timer": 20
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r5",
+    "title": "Runde 5 · Wahr oder falsch",
+    "questions": [
+     {
+      "id": "n_tf_13",
+      "type": "true-false",
+      "category": "Tiere",
+      "text": "Ein Oktopus hat drei Herzen.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "n_tf_14",
+      "type": "true-false",
+      "category": "Geografie",
+      "text": "Die Chinesische Mauer ist vom Mond aus mit bloßem Auge zu sehen.",
+      "correctAnswer": "false",
+      "points": 100,
+      "timer": 15
+     },
+     {
+      "id": "n_tf_15",
+      "type": "true-false",
+      "category": "Natur",
+      "text": "Bananen sind botanisch gesehen Beeren.",
+      "correctAnswer": "true",
+      "points": 100,
+      "timer": 15
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r6",
+    "title": "Runde 6 · Publikums-Duell",
+    "questions": [
+     {
+      "id": "n_sv_16",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Was isst man im Kino am liebsten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Popcorn",
+        "value": 48
+       },
+       {
+        "id": "b",
+        "text": "Nachos",
+        "value": 22
+       },
+       {
+        "id": "c",
+        "text": "Süßigkeiten",
+        "value": 18
+       },
+       {
+        "id": "d",
+        "text": "Eis",
+        "value": 12
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "n_sv_17",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Welches Haustier ist am beliebtesten?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Hund",
+        "value": 41
+       },
+       {
+        "id": "b",
+        "text": "Katze",
+        "value": 37
+       },
+       {
+        "id": "c",
+        "text": "Fische",
+        "value": 12
+       },
+       {
+        "id": "d",
+        "text": "Kaninchen",
+        "value": 10
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     },
+     {
+      "id": "n_sv_18",
+      "type": "survey",
+      "category": "Umfrage",
+      "text": "In unserer Beispiel-Umfrage mit 100 Stimmen: Womit beginnt der perfekte Sonntag?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Ausschlafen",
+        "value": 45
+       },
+       {
+        "id": "b",
+        "text": "Frühstück",
+        "value": 30
+       },
+       {
+        "id": "c",
+        "text": "Sport",
+        "value": 15
+       },
+       {
+        "id": "d",
+        "text": "Kaffee im Bett",
+        "value": 10
+       }
+      ],
+      "points": 100,
+      "timer": 22
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r7",
+    "title": "Runde 7 · Schätzfrage",
+    "questions": [
+     {
+      "id": "n_est_19",
+      "type": "estimate",
+      "category": "Geografie",
+      "text": "Wie hoch ist die Zugspitze?",
+      "min": 2000,
+      "max": 3500,
+      "step": 1,
+      "correctAnswer": 2962,
+      "tolerance": 50,
+      "unit": "Meter",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "n_est_20",
+      "type": "estimate",
+      "category": "Geschichte",
+      "text": "In welchem Jahr fiel die Berliner Mauer?",
+      "min": 1950,
+      "max": 2000,
+      "step": 1,
+      "correctAnswer": 1989,
+      "tolerance": 1,
+      "unit": "",
+      "points": 100,
+      "timer": 25
+     },
+     {
+      "id": "n_est_21",
+      "type": "estimate",
+      "category": "Musik",
+      "text": "Wie viele Tasten hat ein klassisches Klavier?",
+      "min": 50,
+      "max": 120,
+      "step": 1,
+      "correctAnswer": 88,
+      "tolerance": 2,
+      "unit": "Tasten",
+      "points": 100,
+      "timer": 25
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r8",
+    "title": "Runde 8 · Wavelength",
+    "questions": [
+     {
+      "id": "n_wl_22",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "kalt",
+      "rightLabel": "heiß",
+      "clue": "Badewasser",
+      "target": 70,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "n_wl_23",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "langweilig",
+      "rightLabel": "spannend",
+      "clue": "Steuererklärung",
+      "target": 8,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     },
+     {
+      "id": "n_wl_24",
+      "type": "wavelength",
+      "category": "Gefühl",
+      "points": 100,
+      "text": "Wo liegt der Begriff auf der Skala?",
+      "leftLabel": "ungesund",
+      "rightLabel": "gesund",
+      "clue": "Smoothie",
+      "target": 72,
+      "zones": [
+       3,
+       7,
+       12
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r9",
+    "title": "Runde 9 · Punktlandung",
+    "questions": [
+     {
+      "id": "n_pp_25",
+      "type": "pinpoint",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Wo liegt Kairo?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 55.3,
+      "targetY": 53.0
+     },
+     {
+      "id": "n_pp_26",
+      "type": "pinpoint",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Wo liegt Istanbul?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 54.5,
+      "targetY": 47.3
+     },
+     {
+      "id": "n_pp_27",
+      "type": "pinpoint",
+      "category": "Geografie",
+      "points": 100,
+      "text": "Wo liegt New York?",
+      "image": "./assets/Weltkarte.jpg",
+      "targetX": 25.9,
+      "targetY": 48.3
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r10",
+    "title": "Runde 10 · Hotspot",
+    "questions": [
+     {
+      "id": "n_hs_28",
+      "type": "hotspot",
+      "category": "Weltraum",
+      "text": "Tippe auf den Saturn.",
+      "image": "./assets/beispiele/normal/bilder/sonnensystem.svg",
+      "imageAlt": "Sonnensystem mit Planeten",
+      "targetX": 70.5,
+      "targetY": 50,
+      "radius": 7,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "n_hs_29",
+      "type": "hotspot",
+      "category": "Alltag",
+      "text": "Tippe auf die Zahl 3.",
+      "image": "./assets/beispiele/normal/bilder/uhr.svg",
+      "imageAlt": "Uhr mit Ziffern",
+      "targetX": 73.8,
+      "targetY": 50,
+      "radius": 7,
+      "points": 100,
+      "timer": 18
+     },
+     {
+      "id": "n_hs_30",
+      "type": "hotspot",
+      "category": "Geografie",
+      "text": "Tippe auf Australien.",
+      "image": "./assets/Weltkarte.jpg",
+      "imageAlt": "Weltkarte",
+      "targetX": 85.0,
+      "targetY": 73.0,
+      "radius": 8,
+      "points": 100,
+      "timer": 18
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r11",
+    "title": "Runde 11 · Sortierquiz",
+    "questions": [
+     {
+      "id": "n_sort_31",
+      "type": "sort",
+      "category": "Tiere",
+      "text": "Sortiere die Tiere nach Größe – das kleinste zuerst.",
+      "items": [
+       "Pferd",
+       "Maus",
+       "Elefant",
+       "Katze"
+      ],
+      "correctOrder": [
+       "Maus",
+       "Katze",
+       "Pferd",
+       "Elefant"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "n_sort_32",
+      "type": "sort",
+      "category": "Geschichte",
+      "text": "Sortiere die Erfindungen nach Jahr – die älteste zuerst.",
+      "items": [
+       "Telefon",
+       "Internet",
+       "Buchdruck",
+       "Dampfmaschine"
+      ],
+      "correctOrder": [
+       "Buchdruck",
+       "Dampfmaschine",
+       "Telefon",
+       "Internet"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "n_sort_33",
+      "type": "sort",
+      "category": "Weltraum",
+      "text": "Sortiere die Planeten nach Größe – den größten zuerst.",
+      "items": [
+       "Erde",
+       "Mars",
+       "Jupiter",
+       "Saturn"
+      ],
+      "correctOrder": [
+       "Jupiter",
+       "Saturn",
+       "Erde",
+       "Mars"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r12",
+    "title": "Runde 12 · Einordnen",
+    "questions": [
+     {
+      "id": "n_rank_34",
+      "type": "ranking",
+      "category": "Geografie",
+      "text": "Ordne die Länder nach Fläche ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Fläche",
+      "unit": "Mio. km²",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Russland",
+        "value": 17.1,
+        "image": ""
+       },
+       {
+        "name": "Kanada",
+        "value": 9.98,
+        "image": ""
+       },
+       {
+        "name": "USA",
+        "value": 9.83,
+        "image": ""
+       },
+       {
+        "name": "China",
+        "value": 9.6,
+        "image": ""
+       },
+       {
+        "name": "Brasilien",
+        "value": 8.5,
+        "image": ""
+       },
+       {
+        "name": "Australien",
+        "value": 7.7,
+        "image": ""
+       },
+       {
+        "name": "Indien",
+        "value": 3.29,
+        "image": ""
+       },
+       {
+        "name": "Deutschland",
+        "value": 0.36,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "n_rank_35",
+      "type": "ranking",
+      "category": "Geografie",
+      "text": "Ordne die Berge nach Höhe ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Höhe",
+      "unit": "m",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Mount Everest",
+        "value": 8849,
+        "image": ""
+       },
+       {
+        "name": "K2",
+        "value": 8611,
+        "image": ""
+       },
+       {
+        "name": "Aconcagua",
+        "value": 6961,
+        "image": ""
+       },
+       {
+        "name": "Denali",
+        "value": 6190,
+        "image": ""
+       },
+       {
+        "name": "Kilimandscharo",
+        "value": 5895,
+        "image": ""
+       },
+       {
+        "name": "Mont Blanc",
+        "value": 4806,
+        "image": ""
+       },
+       {
+        "name": "Matterhorn",
+        "value": 4478,
+        "image": ""
+       },
+       {
+        "name": "Zugspitze",
+        "value": 2962,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     },
+     {
+      "id": "n_rank_36",
+      "type": "ranking",
+      "category": "Geschichte",
+      "text": "Ordne die Ereignisse nach Jahr ein!",
+      "points": 100,
+      "timer": 0,
+      "scale": "Jahr",
+      "unit": "",
+      "lives": 2,
+      "turnSeconds": 0,
+      "anchor": 0,
+      "items": [
+       {
+        "name": "Buchdruck (Gutenberg)",
+        "value": 1450,
+        "image": ""
+       },
+       {
+        "name": "Telefon-Patent",
+        "value": 1876,
+        "image": ""
+       },
+       {
+        "name": "Glühbirne (Edison)",
+        "value": 1879,
+        "image": ""
+       },
+       {
+        "name": "Erstes Auto (Benz)",
+        "value": 1886,
+        "image": ""
+       },
+       {
+        "name": "Erster Motorflug",
+        "value": 1903,
+        "image": ""
+       },
+       {
+        "name": "Mondlandung",
+        "value": 1969,
+        "image": ""
+       },
+       {
+        "name": "Mauerfall",
+        "value": 1989,
+        "image": ""
+       },
+       {
+        "name": "Erstes iPhone",
+        "value": 2007,
+        "image": ""
+       }
+      ],
+      "cardPoints": 10,
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "revealValues": "end",
+      "showAnchor": true
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r13",
+    "title": "Runde 13 · Zuordnen",
+    "questions": [
+     {
+      "id": "n_match_37",
+      "type": "matching",
+      "category": "Geografie",
+      "text": "Ordne jedem Land seine Hauptstadt zu.",
+      "pairs": [
+       {
+        "left": "Japan",
+        "right": "Tokio"
+       },
+       {
+        "left": "Ägypten",
+        "right": "Kairo"
+       },
+       {
+        "left": "Peru",
+        "right": "Lima"
+       },
+       {
+        "left": "Norwegen",
+        "right": "Oslo"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "n_match_38",
+      "type": "matching",
+      "category": "Musik",
+      "text": "Wer hat welches Werk komponiert?",
+      "pairs": [
+       {
+        "left": "Beethoven",
+        "right": "Für Elise"
+       },
+       {
+        "left": "Mozart",
+        "right": "Die Zauberflöte"
+       },
+       {
+        "left": "Vivaldi",
+        "right": "Die vier Jahreszeiten"
+       },
+       {
+        "left": "Bach",
+        "right": "Brandenburgische Konzerte"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     },
+     {
+      "id": "n_match_39",
+      "type": "matching",
+      "category": "Tiere",
+      "text": "Wie heißt das Junge?",
+      "pairs": [
+       {
+        "left": "Pferd",
+        "right": "Fohlen"
+       },
+       {
+        "left": "Kuh",
+        "right": "Kalb"
+       },
+       {
+        "left": "Schaf",
+        "right": "Lamm"
+       },
+       {
+        "left": "Hund",
+        "right": "Welpe"
+       }
+      ],
+      "points": 100,
+      "timer": 40
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r14",
+    "title": "Runde 14 · Buzzer",
+    "questions": [
+     {
+      "id": "n_buzz_40",
+      "type": "buzzer",
+      "category": "Chemie",
+      "text": "Welches Element hat das chemische Symbol O?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Sauerstoff",
+      "penalty": 0
+     },
+     {
+      "id": "n_buzz_41",
+      "type": "buzzer",
+      "category": "Geografie",
+      "text": "Wie heißt der größte Ozean der Erde?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Pazifik",
+      "penalty": 0
+     },
+     {
+      "id": "n_buzz_42",
+      "type": "buzzer",
+      "category": "Literatur",
+      "text": "Wer schrieb „Faust“?",
+      "points": 100,
+      "timer": 0,
+      "buzzerMode": "spoken",
+      "solution": "Johann Wolfgang von Goethe",
+      "penalty": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r15",
+    "title": "Runde 15 · Zeitduell",
+    "questions": [
+     {
+      "id": "n_duel_43",
+      "type": "time-duel",
+      "category": "Allgemeinwissen",
+      "text": "Zeitduell: Was ist auf dem Bild?",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/duell/sonne.svg",
+        "answer": "Sonne"
+       },
+       {
+        "image": "./assets/duell/mond.svg",
+        "answer": "Mond"
+       },
+       {
+        "image": "./assets/duell/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/duell/herz.svg",
+        "answer": "Herz"
+       },
+       {
+        "image": "./assets/duell/baum.svg",
+        "answer": "Baum"
+       },
+       {
+        "image": "./assets/duell/haus.svg",
+        "answer": "Haus"
+       },
+       {
+        "image": "./assets/duell/fisch.svg",
+        "answer": "Fisch"
+       },
+       {
+        "image": "./assets/duell/wolke.svg",
+        "answer": "Wolke"
+       },
+       {
+        "image": "./assets/duell/blume.svg",
+        "answer": "Blume"
+       },
+       {
+        "image": "./assets/duell/apfel.svg",
+        "answer": "Apfel"
+       },
+       {
+        "image": "./assets/duell/pilz.svg",
+        "answer": "Pilz"
+       },
+       {
+        "image": "./assets/duell/regenschirm.svg",
+        "answer": "Regenschirm"
+       },
+       {
+        "image": "./assets/duell/boot.svg",
+        "answer": "Boot"
+       },
+       {
+        "image": "./assets/duell/schneemann.svg",
+        "answer": "Schneemann"
+       },
+       {
+        "image": "./assets/duell/eis.svg",
+        "answer": "Eis"
+       },
+       {
+        "image": "./assets/duell/kerze.svg",
+        "answer": "Kerze"
+       }
+      ]
+     },
+     {
+      "id": "n_duel_44",
+      "type": "time-duel",
+      "category": "Allgemeinwissen",
+      "text": "Zeitduell: Was ist auf dem Bild? (tippen)",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "typed",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/duell/sonne.svg",
+        "answer": "Sonne"
+       },
+       {
+        "image": "./assets/duell/mond.svg",
+        "answer": "Mond"
+       },
+       {
+        "image": "./assets/duell/stern.svg",
+        "answer": "Stern"
+       },
+       {
+        "image": "./assets/duell/herz.svg",
+        "answer": "Herz"
+       },
+       {
+        "image": "./assets/duell/baum.svg",
+        "answer": "Baum"
+       },
+       {
+        "image": "./assets/duell/haus.svg",
+        "answer": "Haus"
+       },
+       {
+        "image": "./assets/duell/fisch.svg",
+        "answer": "Fisch"
+       },
+       {
+        "image": "./assets/duell/wolke.svg",
+        "answer": "Wolke"
+       },
+       {
+        "image": "./assets/duell/blume.svg",
+        "answer": "Blume"
+       },
+       {
+        "image": "./assets/duell/apfel.svg",
+        "answer": "Apfel"
+       },
+       {
+        "image": "./assets/duell/pilz.svg",
+        "answer": "Pilz"
+       },
+       {
+        "image": "./assets/duell/regenschirm.svg",
+        "answer": "Regenschirm"
+       },
+       {
+        "image": "./assets/duell/boot.svg",
+        "answer": "Boot"
+       },
+       {
+        "image": "./assets/duell/schneemann.svg",
+        "answer": "Schneemann"
+       },
+       {
+        "image": "./assets/duell/eis.svg",
+        "answer": "Eis"
+       },
+       {
+        "image": "./assets/duell/kerze.svg",
+        "answer": "Kerze"
+       }
+      ]
+     },
+     {
+      "id": "n_duel_45",
+      "type": "time-duel",
+      "category": "Flaggen",
+      "text": "Zeitduell: Welches Land?",
+      "points": 200,
+      "timer": 0,
+      "clockSeconds": 30,
+      "passPenalty": 3,
+      "answerMode": "spoken",
+      "placePoints": [
+       100,
+       60,
+       30
+      ],
+      "shuffleImages": true,
+      "items": [
+       {
+        "image": "./assets/flaggen/deutschland.svg",
+        "answer": "Deutschland"
+       },
+       {
+        "image": "./assets/flaggen/frankreich.svg",
+        "answer": "Frankreich"
+       },
+       {
+        "image": "./assets/flaggen/italien.svg",
+        "answer": "Italien"
+       },
+       {
+        "image": "./assets/flaggen/oesterreich.svg",
+        "answer": "Österreich"
+       },
+       {
+        "image": "./assets/flaggen/schweiz.svg",
+        "answer": "Schweiz"
+       },
+       {
+        "image": "./assets/flaggen/polen.svg",
+        "answer": "Polen"
+       },
+       {
+        "image": "./assets/flaggen/belgien.svg",
+        "answer": "Belgien"
+       },
+       {
+        "image": "./assets/flaggen/niederlande.svg",
+        "answer": "Niederlande"
+       },
+       {
+        "image": "./assets/flaggen/russland.svg",
+        "answer": "Russland"
+       },
+       {
+        "image": "./assets/flaggen/indien.svg",
+        "answer": "Indien"
+       },
+       {
+        "image": "./assets/flaggen/japan.svg",
+        "answer": "Japan"
+       },
+       {
+        "image": "./assets/flaggen/irland.svg",
+        "answer": "Irland"
+       },
+       {
+        "image": "./assets/flaggen/island.svg",
+        "answer": "Island"
+       },
+       {
+        "image": "./assets/flaggen/kolumbien.svg",
+        "answer": "Kolumbien"
+       },
+       {
+        "image": "./assets/flaggen/nigeria.svg",
+        "answer": "Nigeria"
+       },
+       {
+        "image": "./assets/flaggen/estland.svg",
+        "answer": "Estland"
+       },
+       {
+        "image": "./assets/flaggen/indonesien.svg",
+        "answer": "Indonesien"
+       },
+       {
+        "image": "./assets/flaggen/bangladesch.svg",
+        "answer": "Bangladesch"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r16",
+    "title": "Runde 16 · Fight List",
+    "questions": [
+     {
+      "id": "n_fl_46",
+      "type": "fight-list",
+      "category": "Weltraum",
+      "text": "Nenne Planeten unseres Sonnensystems.",
+      "correctAnswers": [
+       "Merkur",
+       "Venus",
+       "Erde",
+       "Mars",
+       "Jupiter",
+       "Saturn",
+       "Uranus",
+       "Neptun"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "n_fl_47",
+      "type": "fight-list",
+      "category": "Geografie",
+      "text": "Nenne Nachbarländer von Deutschland.",
+      "correctAnswers": [
+       "Dänemark",
+       "Polen",
+       "Tschechien",
+       "Österreich",
+       "Schweiz",
+       "Frankreich",
+       "Luxemburg",
+       "Belgien",
+       "Niederlande"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "n_fl_48",
+      "type": "fight-list",
+      "category": "Natur",
+      "text": "Nenne Farben des Regenbogens.",
+      "correctAnswers": [
+       "Rot",
+       "Orange",
+       "Gelb",
+       "Grün",
+       "Blau",
+       "Indigo",
+       "Violett",
+       "Lila"
+      ],
+      "maxEntries": 5,
+      "pointsPerAnswer": 20,
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r17",
+    "title": "Runde 17 · Bild-Enthüllung",
+    "questions": [
+     {
+      "id": "n_rev_49",
+      "type": "image-reveal",
+      "category": "Flaggen",
+      "points": 100,
+      "text": "Welches Land hat diese Flagge?",
+      "image": "./assets/beispiele/normal/medien/bild-04.svg",
+      "imageAlt": "Flagge",
+      "mode": "pixel",
+      "solution": "Nigeria",
+      "aliases": [],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "n_rev_50",
+      "type": "image-reveal",
+      "category": "Alltag",
+      "points": 100,
+      "text": "Was ist auf dem Bild?",
+      "image": "./assets/beispiele/normal/medien/bild-05.svg",
+      "imageAlt": "Bild",
+      "mode": "zoom",
+      "solution": "Regenschirm",
+      "aliases": [
+       "Schirm"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0,
+      "zoomX": 0.5,
+      "zoomY": 0.3,
+      "zoomMax": 8
+     },
+     {
+      "id": "n_rev_51",
+      "type": "image-reveal",
+      "category": "Flaggen",
+      "points": 100,
+      "text": "Welches Land hat diese Flagge?",
+      "image": "./assets/beispiele/normal/medien/bild-06.svg",
+      "imageAlt": "Flagge",
+      "mode": "pixel",
+      "solution": "Italien",
+      "aliases": [
+       "Italy"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r18",
+    "title": "Runde 18 · Song-Enthüllung",
+    "questions": [
+     {
+      "id": "n_song_52",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Stück ist das? (Titel und Komponist)",
+      "audio": "./assets/beispiele/normal/medien/ton-04.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Ode an die Freude",
+      "titleAliases": [
+       "Freude schöner Götterfunken",
+       "An die Freude",
+       "Europahymne"
+      ],
+      "artist": "Ludwig van Beethoven",
+      "artistAliases": [
+       "Beethoven"
+      ],
+      "guessArtist": true,
+      "cover": "./assets/beispiele/normal/medien/bild-07.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "n_song_53",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Stück ist das? (Titel und Komponist)",
+      "audio": "./assets/beispiele/normal/medien/ton-05.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Für Elise",
+      "titleAliases": [
+       "Fuer Elise",
+       "Elise"
+      ],
+      "artist": "Ludwig van Beethoven",
+      "artistAliases": [
+       "Beethoven"
+      ],
+      "guessArtist": true,
+      "cover": "./assets/beispiele/normal/medien/bild-08.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     },
+     {
+      "id": "n_song_54",
+      "type": "song-reveal",
+      "category": "Musik",
+      "text": "Welches Lied ist das?",
+      "audio": "./assets/beispiele/normal/medien/ton-06.mp3",
+      "clipStart": 0,
+      "stages": [
+       {
+        "duration": 1,
+        "percent": 100
+       },
+       {
+        "duration": 3,
+        "percent": 75
+       },
+       {
+        "duration": 6,
+        "percent": 50
+       },
+       {
+        "duration": 12,
+        "percent": 25
+       }
+      ],
+      "songTitle": "Bruder Jakob",
+      "titleAliases": [
+       "Frère Jacques",
+       "Bruder Jakob schläfst du noch"
+      ],
+      "artist": "Volkslied",
+      "artistAliases": [],
+      "guessArtist": false,
+      "cover": "./assets/beispiele/normal/medien/bild-09.svg",
+      "revealStart": 0,
+      "revealDuration": 10,
+      "points": 150,
+      "timer": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r19",
+    "title": "Runde 19 · Hinweis-Kaskade",
+    "questions": [
+     {
+      "id": "n_clue_55",
+      "type": "clue-cascade",
+      "category": "Geschichte",
+      "points": 100,
+      "text": "Wer bin ich?",
+      "clues": [
+       {
+        "text": "Ich wurde 1867 in Warschau geboren.",
+        "image": ""
+       },
+       {
+        "text": "Ich habe zwei chemische Elemente entdeckt.",
+        "image": ""
+       },
+       {
+        "text": "Ein Element ist nach meinem Heimatland benannt: Polonium.",
+        "image": ""
+       },
+       {
+        "text": "Ich bekam als erster Mensch Nobelpreise in zwei Naturwissenschaften.",
+        "image": ""
+       }
+      ],
+      "solution": "Marie Curie",
+      "aliases": [
+       "Curie",
+       "Marie Skłodowska-Curie",
+       "Madame Curie"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "n_clue_56",
+      "type": "clue-cascade",
+      "category": "Tiere",
+      "points": 100,
+      "text": "Welches Tier bin ich?",
+      "clues": [
+       {
+        "text": "Ich lebe in der Savanne Afrikas.",
+        "image": ""
+       },
+       {
+        "text": "Mein Herz wiegt rund elf Kilogramm.",
+        "image": ""
+       },
+       {
+        "text": "Ich schlafe nur wenige Stunden am Tag.",
+        "image": ""
+       },
+       {
+        "text": "Ich bin das höchste Landtier der Welt.",
+        "image": ""
+       }
+      ],
+      "solution": "Giraffe",
+      "aliases": [],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     },
+     {
+      "id": "n_clue_57",
+      "type": "clue-cascade",
+      "category": "Reisen",
+      "points": 100,
+      "text": "Welche Stadt suchen wir?",
+      "clues": [
+       {
+        "text": "Ich wurde auf über 100 kleinen Inseln gebaut.",
+        "image": ""
+       },
+       {
+        "text": "Jedes Jahr feiere ich einen berühmten Karneval mit Masken.",
+        "image": ""
+       },
+       {
+        "text": "Statt Autos fahren bei mir Boote.",
+        "image": ""
+       },
+       {
+        "text": "Gondeln sind mein Wahrzeichen.",
+        "image": ""
+       }
+      ],
+      "solution": "Venedig",
+      "aliases": [
+       "Venezia",
+       "Venice"
+      ],
+      "percents": [
+       100,
+       80,
+       60,
+       40
+      ],
+      "autoAdvance": 0
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r20",
+    "title": "Runde 20 · Zielsumme",
+    "questions": [
+     {
+      "id": "n_ts_58",
+      "type": "target-sum",
+      "category": "Deutschland",
+      "points": 100,
+      "text": "Nenne Bundesländer, die zusammen möglichst genau so viele Einwohner haben!",
+      "target": 20,
+      "unit": "Mio. Einwohner",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Nordrhein-Westfalen",
+        "value": 18.1,
+        "image": ""
+       },
+       {
+        "name": "Bayern",
+        "value": 13.4,
+        "image": ""
+       },
+       {
+        "name": "Baden-Württemberg",
+        "value": 11.3,
+        "image": ""
+       },
+       {
+        "name": "Niedersachsen",
+        "value": 8.1,
+        "image": ""
+       },
+       {
+        "name": "Hessen",
+        "value": 6.4,
+        "image": ""
+       },
+       {
+        "name": "Rheinland-Pfalz",
+        "value": 4.2,
+        "image": ""
+       },
+       {
+        "name": "Sachsen",
+        "value": 4.1,
+        "image": ""
+       },
+       {
+        "name": "Berlin",
+        "value": 3.9,
+        "image": ""
+       },
+       {
+        "name": "Schleswig-Holstein",
+        "value": 2.9,
+        "image": ""
+       },
+       {
+        "name": "Brandenburg",
+        "value": 2.6,
+        "image": ""
+       },
+       {
+        "name": "Sachsen-Anhalt",
+        "value": 2.2,
+        "image": ""
+       },
+       {
+        "name": "Thüringen",
+        "value": 2.1,
+        "image": ""
+       },
+       {
+        "name": "Hamburg",
+        "value": 1.9,
+        "image": ""
+       },
+       {
+        "name": "Mecklenburg-Vorpommern",
+        "value": 1.6,
+        "image": ""
+       },
+       {
+        "name": "Saarland",
+        "value": 1.0,
+        "image": ""
+       },
+       {
+        "name": "Bremen",
+        "value": 0.7,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "n_ts_59",
+      "type": "target-sum",
+      "category": "Tiere",
+      "points": 100,
+      "text": "Nenne Tiere, deren Beine zusammen möglichst genau diese Zahl ergeben!",
+      "target": 20,
+      "unit": "Beine",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Spinne",
+        "value": 8,
+        "image": ""
+       },
+       {
+        "name": "Ameise",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Käfer",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Hund",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Katze",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Pferd",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Huhn",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Mensch",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Strauß",
+        "value": 2,
+        "image": ""
+       },
+       {
+        "name": "Schlange",
+        "value": 0,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "n_ts_60",
+      "type": "target-sum",
+      "category": "Musik",
+      "points": 100,
+      "text": "Nenne Instrumente, deren Saiten zusammen möglichst genau diese Zahl ergeben!",
+      "target": 15,
+      "unit": "Saiten",
+      "picks": 3,
+      "list": [
+       {
+        "name": "Gitarre",
+        "value": 6,
+        "image": ""
+       },
+       {
+        "name": "Banjo",
+        "value": 5,
+        "image": ""
+       },
+       {
+        "name": "Violine",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Bratsche",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Cello",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Ukulele",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "E-Bass",
+        "value": 4,
+        "image": ""
+       },
+       {
+        "name": "Zwölfsaitige Gitarre",
+        "value": 12,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r21",
+    "title": "Runde 21 · Knapp daneben",
+    "questions": [
+     {
+      "id": "n_nm_61",
+      "type": "near-miss",
+      "category": "Deutschland",
+      "points": 100,
+      "text": "Nenne eine deutsche Stadt, deren Einwohnerzahl möglichst nah am Ziel liegt (Tausend, ca.)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 500.000 Einwohner",
+        "value": 500
+       },
+       {
+        "text": "ca. 1 Million Einwohner",
+        "value": 1000
+       }
+      ],
+      "list": [
+       {
+        "name": "Berlin",
+        "value": 3880,
+        "image": ""
+       },
+       {
+        "name": "Hamburg",
+        "value": 1910,
+        "image": ""
+       },
+       {
+        "name": "München",
+        "value": 1510,
+        "image": ""
+       },
+       {
+        "name": "Köln",
+        "value": 1090,
+        "image": ""
+       },
+       {
+        "name": "Frankfurt",
+        "value": 775,
+        "image": ""
+       },
+       {
+        "name": "Stuttgart",
+        "value": 633,
+        "image": ""
+       },
+       {
+        "name": "Düsseldorf",
+        "value": 631,
+        "image": ""
+       },
+       {
+        "name": "Leipzig",
+        "value": 628,
+        "image": ""
+       },
+       {
+        "name": "Dortmund",
+        "value": 595,
+        "image": ""
+       },
+       {
+        "name": "Essen",
+        "value": 584,
+        "image": ""
+       },
+       {
+        "name": "Bremen",
+        "value": 577,
+        "image": ""
+       },
+       {
+        "name": "Dresden",
+        "value": 566,
+        "image": ""
+       },
+       {
+        "name": "Hannover",
+        "value": 548,
+        "image": ""
+       },
+       {
+        "name": "Nürnberg",
+        "value": 527,
+        "image": ""
+       },
+       {
+        "name": "Duisburg",
+        "value": 503,
+        "image": ""
+       },
+       {
+        "name": "Bochum",
+        "value": 364,
+        "image": ""
+       },
+       {
+        "name": "Wuppertal",
+        "value": 358,
+        "image": ""
+       },
+       {
+        "name": "Bonn",
+        "value": 336,
+        "image": ""
+       },
+       {
+        "name": "Bielefeld",
+        "value": 335,
+        "image": ""
+       },
+       {
+        "name": "Münster",
+        "value": 322,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "n_nm_62",
+      "type": "near-miss",
+      "category": "Tiere",
+      "points": 100,
+      "text": "Nenne ein Tier, dessen Höchstgeschwindigkeit möglichst nah am Ziel liegt (km/h, ca.)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 50 km/h",
+        "value": 50
+       },
+       {
+        "text": "ca. 75 km/h",
+        "value": 75
+       }
+      ],
+      "list": [
+       {
+        "name": "Gepard",
+        "value": 110,
+        "image": ""
+       },
+       {
+        "name": "Gabelbock",
+        "value": 88,
+        "image": ""
+       },
+       {
+        "name": "Löwe",
+        "value": 80,
+        "image": ""
+       },
+       {
+        "name": "Strauß",
+        "value": 70,
+        "image": ""
+       },
+       {
+        "name": "Zebra",
+        "value": 64,
+        "image": ""
+       },
+       {
+        "name": "Giraffe",
+        "value": 60,
+        "image": ""
+       },
+       {
+        "name": "Grizzlybär",
+        "value": 56,
+        "image": ""
+       },
+       {
+        "name": "Hauskatze",
+        "value": 48,
+        "image": ""
+       },
+       {
+        "name": "Mensch",
+        "value": 44,
+        "image": ""
+       },
+       {
+        "name": "Elefant",
+        "value": 40,
+        "image": ""
+       },
+       {
+        "name": "Eichhörnchen",
+        "value": 20,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     },
+     {
+      "id": "n_nm_63",
+      "type": "near-miss",
+      "category": "Bauwerke",
+      "points": 100,
+      "text": "Nenne ein Bauwerk, dessen Höhe möglichst nah am Ziel liegt (Meter, ca.)!",
+      "mode": "turns",
+      "targets": [
+       {
+        "text": "ca. 400 Meter",
+        "value": 400
+       },
+       {
+        "text": "ca. 150 Meter",
+        "value": 150
+       }
+      ],
+      "list": [
+       {
+        "name": "Burj Khalifa",
+        "value": 828,
+        "image": ""
+       },
+       {
+        "name": "Tokyo Skytree",
+        "value": 634,
+        "image": ""
+       },
+       {
+        "name": "Shanghai Tower",
+        "value": 632,
+        "image": ""
+       },
+       {
+        "name": "CN Tower",
+        "value": 553,
+        "image": ""
+       },
+       {
+        "name": "Taipei 101",
+        "value": 508,
+        "image": ""
+       },
+       {
+        "name": "Empire State Building",
+        "value": 381,
+        "image": ""
+       },
+       {
+        "name": "Berliner Fernsehturm",
+        "value": 368,
+        "image": ""
+       },
+       {
+        "name": "Eiffelturm",
+        "value": 330,
+        "image": ""
+       },
+       {
+        "name": "Kölner Dom",
+        "value": 157,
+        "image": ""
+       },
+       {
+        "name": "Cheops-Pyramide",
+        "value": 139,
+        "image": ""
+       },
+       {
+        "name": "Big Ben",
+        "value": 96,
+        "image": ""
+       },
+       {
+        "name": "Freiheitsstatue",
+        "value": 93,
+        "image": ""
+       }
+      ],
+      "placeholder": "Begriff nennen …"
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r22",
+    "title": "Runde 22 · 3×3-Grid",
+    "questions": [
+     {
+      "id": "n_grid_64",
+      "type": "grid",
+      "category": "Essen",
+      "text": "Finde für jedes Feld etwas, das zu Zeile und Spalte passt!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Obst",
+        "image": ""
+       },
+       {
+        "label": "Gemüse",
+        "image": ""
+       },
+       {
+        "label": "Getränk",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Rot",
+        "image": ""
+       },
+       {
+        "label": "Gelb",
+        "image": ""
+       },
+       {
+        "label": "Grün",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Erdbeere",
+         "Kirsche",
+         "Himbeere",
+         "Apfel",
+         "Johannisbeere",
+         "Granatapfel",
+         "Wassermelone",
+         "Cranberry"
+        ]
+       },
+       {
+        "answers": [
+         "Banane",
+         "Zitrone",
+         "Ananas",
+         "Mango",
+         "Quitte",
+         "Sternfrucht",
+         "Birne"
+        ]
+       },
+       {
+        "answers": [
+         "Kiwi",
+         "Limette",
+         "Apfel",
+         "Weintraube",
+         "Stachelbeere",
+         "Avocado",
+         "Birne"
+        ]
+       },
+       {
+        "answers": [
+         "Tomate",
+         "Paprika",
+         "Radieschen",
+         "Rote Bete",
+         "Chili",
+         "Rotkohl"
+        ]
+       },
+       {
+        "answers": [
+         "Mais",
+         "Paprika",
+         "Kürbis",
+         "Zucchini",
+         "Kartoffel"
+        ]
+       },
+       {
+        "answers": [
+         "Gurke",
+         "Brokkoli",
+         "Erbse",
+         "Erbsen",
+         "Spinat",
+         "Zucchini",
+         "Paprika",
+         "Bohne",
+         "Bohnen",
+         "Salat",
+         "Lauch",
+         "Grünkohl"
+        ]
+       },
+       {
+        "answers": [
+         "Rotwein",
+         "Kirschsaft",
+         "Tomatensaft",
+         "Johannisbeersaft",
+         "Hibiskustee",
+         "Erdbeermilch"
+        ]
+       },
+       {
+        "answers": [
+         "Apfelsaft",
+         "Bier",
+         "Weißwein",
+         "Limonade",
+         "Zitronenlimonade",
+         "Ananassaft",
+         "Eierlikör"
+        ]
+       },
+       {
+        "answers": [
+         "Grüner Tee",
+         "Matcha",
+         "Waldmeisterbrause",
+         "Smoothie",
+         "Pfefferminztee",
+         "Absinth"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "n_grid_65",
+      "type": "grid",
+      "category": "Tiere",
+      "text": "Finde für jedes Feld ein Tier, das zu Zeile und Spalte passt!",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "lebt in Afrika",
+        "image": ""
+       },
+       {
+        "label": "lebt in Europa",
+        "image": ""
+       },
+       {
+        "label": "lebt im Meer",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Säugetier",
+        "image": ""
+       },
+       {
+        "label": "Vogel",
+        "image": ""
+       },
+       {
+        "label": "Fisch",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Löwe",
+         "Elefant",
+         "Giraffe",
+         "Zebra",
+         "Nashorn",
+         "Nilpferd",
+         "Flusspferd",
+         "Gepard",
+         "Gorilla",
+         "Hyäne",
+         "Leopard",
+         "Erdmännchen",
+         "Gnu"
+        ]
+       },
+       {
+        "answers": [
+         "Strauß",
+         "Flamingo",
+         "Geier",
+         "Marabu",
+         "Webervogel",
+         "Graupapagei",
+         "Brillenpinguin",
+         "Sekretär"
+        ]
+       },
+       {
+        "answers": [
+         "Buntbarsch",
+         "Nilbarsch",
+         "Tilapia",
+         "Wels",
+         "Lungenfisch"
+        ]
+       },
+       {
+        "answers": [
+         "Fuchs",
+         "Reh",
+         "Hirsch",
+         "Wildschwein",
+         "Igel",
+         "Dachs",
+         "Eichhörnchen",
+         "Wolf",
+         "Braunbär",
+         "Bär",
+         "Luchs",
+         "Hase",
+         "Maus",
+         "Biber"
+        ]
+       },
+       {
+        "answers": [
+         "Amsel",
+         "Spatz",
+         "Meise",
+         "Rotkehlchen",
+         "Storch",
+         "Adler",
+         "Eule",
+         "Taube",
+         "Krähe",
+         "Specht",
+         "Elster",
+         "Schwan"
+        ]
+       },
+       {
+        "answers": [
+         "Forelle",
+         "Hecht",
+         "Karpfen",
+         "Barsch",
+         "Aal",
+         "Zander",
+         "Lachs",
+         "Wels"
+        ]
+       },
+       {
+        "answers": [
+         "Wal",
+         "Delfin",
+         "Robbe",
+         "Seehund",
+         "Seekuh",
+         "Orca",
+         "Walross",
+         "Seelöwe",
+         "Seeotter",
+         "Pottwal",
+         "Blauwal"
+        ]
+       },
+       {
+        "answers": [
+         "Möwe",
+         "Albatros",
+         "Pinguin",
+         "Pelikan",
+         "Kormoran",
+         "Papageitaucher",
+         "Basstölpel",
+         "Seeschwalbe"
+        ]
+       },
+       {
+        "answers": [
+         "Hai",
+         "Thunfisch",
+         "Hering",
+         "Kabeljau",
+         "Makrele",
+         "Rochen",
+         "Sardine",
+         "Dorsch",
+         "Clownfisch",
+         "Schwertfisch",
+         "Lachs"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "n_grid_66",
+      "type": "grid",
+      "category": "Geografie",
+      "text": "Welche Stadt passt in jedes Feld?",
+      "points": 20,
+      "bonus": 0,
+      "timer": 120,
+      "rows": [
+       {
+        "label": "Hauptstadt",
+        "image": ""
+       },
+       {
+        "label": "Liegt am Meer",
+        "image": ""
+       },
+       {
+        "label": "Über 1 Mio. Einwohner",
+        "image": ""
+       }
+      ],
+      "cols": [
+       {
+        "label": "Europa",
+        "image": ""
+       },
+       {
+        "label": "Asien",
+        "image": ""
+       },
+       {
+        "label": "Afrika",
+        "image": ""
+       }
+      ],
+      "cells": [
+       {
+        "answers": [
+         "Berlin",
+         "Paris",
+         "Madrid",
+         "Rom",
+         "Wien",
+         "London",
+         "Lissabon",
+         "Athen",
+         "Warschau",
+         "Prag",
+         "Budapest",
+         "Oslo",
+         "Kopenhagen",
+         "Stockholm",
+         "Helsinki",
+         "Dublin",
+         "Amsterdam",
+         "Brüssel",
+         "Bern"
+        ]
+       },
+       {
+        "answers": [
+         "Tokio",
+         "Peking",
+         "Seoul",
+         "Bangkok",
+         "Neu-Delhi",
+         "Jakarta",
+         "Manila",
+         "Hanoi",
+         "Kuala Lumpur",
+         "Singapur",
+         "Teheran",
+         "Riad",
+         "Islamabad",
+         "Dhaka",
+         "Kathmandu"
+        ]
+       },
+       {
+        "answers": [
+         "Kairo",
+         "Nairobi",
+         "Accra",
+         "Rabat",
+         "Dakar",
+         "Abuja",
+         "Addis Abeba",
+         "Tunis",
+         "Algier",
+         "Pretoria",
+         "Kinshasa",
+         "Luanda",
+         "Kampala"
+        ]
+       },
+       {
+        "answers": [
+         "Lissabon",
+         "Barcelona",
+         "Neapel",
+         "Marseille",
+         "Kopenhagen",
+         "Oslo",
+         "Kiel",
+         "Rostock",
+         "Genua",
+         "Venedig",
+         "Nizza",
+         "Helsinki",
+         "Stockholm",
+         "Valencia",
+         "Palermo",
+         "Porto"
+        ]
+       },
+       {
+        "answers": [
+         "Tokio",
+         "Mumbai",
+         "Shanghai",
+         "Singapur",
+         "Hongkong",
+         "Manila",
+         "Jakarta",
+         "Busan",
+         "Osaka",
+         "Dubai",
+         "Karatschi",
+         "Chennai"
+        ]
+       },
+       {
+        "answers": [
+         "Dakar",
+         "Accra",
+         "Lagos",
+         "Kapstadt",
+         "Durban",
+         "Alexandria",
+         "Tunis",
+         "Algier",
+         "Casablanca",
+         "Mombasa",
+         "Daressalam",
+         "Maputo"
+        ]
+       },
+       {
+        "answers": [
+         "Berlin",
+         "Hamburg",
+         "München",
+         "Köln",
+         "Wien",
+         "Paris",
+         "London",
+         "Madrid",
+         "Barcelona",
+         "Rom",
+         "Mailand",
+         "Warschau",
+         "Budapest",
+         "Bukarest",
+         "Prag",
+         "Moskau"
+        ]
+       },
+       {
+        "answers": [
+         "Shanghai",
+         "Mumbai",
+         "Delhi",
+         "Neu-Delhi",
+         "Tokio",
+         "Peking",
+         "Seoul",
+         "Bangkok",
+         "Jakarta",
+         "Karatschi",
+         "Dhaka",
+         "Manila",
+         "Osaka"
+        ]
+       },
+       {
+        "answers": [
+         "Lagos",
+         "Kinshasa",
+         "Kairo",
+         "Johannesburg",
+         "Nairobi",
+         "Addis Abeba",
+         "Casablanca",
+         "Abidjan",
+         "Luanda",
+         "Daressalam",
+         "Khartum",
+         "Alexandria"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r23",
+    "title": "Runde 23 · Lückentext",
+    "questions": [
+     {
+      "id": "n_gap_67",
+      "type": "gap-text",
+      "category": "Geografie",
+      "text": "Die Hauptstadt von Kanada heißt ___.",
+      "correctAnswers": [
+       "Ottawa"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "n_gap_68",
+      "type": "gap-text",
+      "category": "Körper",
+      "text": "Das größte Organ des Menschen ist die ___.",
+      "correctAnswers": [
+       "Haut"
+      ],
+      "points": 100,
+      "timer": 30
+     },
+     {
+      "id": "n_gap_69",
+      "type": "gap-text",
+      "category": "Zeit",
+      "text": "Ein Jahr hat ___ Wochen.",
+      "correctAnswers": [
+       "52",
+       "zweiundfünfzig"
+      ],
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_r24",
+    "title": "Runde 24 · ScrabbleLight",
+    "questions": [
+     {
+      "id": "n_lq_70",
+      "type": "letter-quiz",
+      "category": "Tiere",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Tiere",
+      "word": "KATZE",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "K",
+        "solution": "Känguru",
+        "aliases": [
+         "Kamel",
+         "Krokodil",
+         "Koala",
+         "Katze",
+         "Kuh",
+         "Kranich",
+         "Kakadu",
+         "Kolibri"
+        ]
+       },
+       {
+        "letter": "A",
+        "solution": "Affe",
+        "aliases": [
+         "Adler",
+         "Ameise",
+         "Alpaka",
+         "Aal",
+         "Antilope",
+         "Ameisenbär"
+        ]
+       },
+       {
+        "letter": "T",
+        "solution": "Tiger",
+        "aliases": [
+         "Taube",
+         "Tintenfisch",
+         "Tukan",
+         "Truthahn"
+        ]
+       },
+       {
+        "letter": "Z",
+        "solution": "Zebra",
+        "aliases": [
+         "Ziege",
+         "Zebu",
+         "Zander",
+         "Zitronenfalter"
+        ]
+       },
+       {
+        "letter": "E",
+        "solution": "Elefant",
+        "aliases": [
+         "Esel",
+         "Eule",
+         "Elch",
+         "Ente",
+         "Eichhörnchen",
+         "Emu",
+         "Erdmännchen"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "n_lq_71",
+      "type": "letter-quiz",
+      "category": "Geografie",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Hauptstädte",
+      "word": "PARIS",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "P",
+        "solution": "Paris",
+        "aliases": [
+         "Prag",
+         "Peking",
+         "Pretoria",
+         "Panama-Stadt",
+         "Podgorica"
+        ]
+       },
+       {
+        "letter": "A",
+        "solution": "Athen",
+        "aliases": [
+         "Amsterdam",
+         "Ankara",
+         "Abuja",
+         "Accra",
+         "Algier",
+         "Astana",
+         "Asunción"
+        ]
+       },
+       {
+        "letter": "R",
+        "solution": "Rom",
+        "aliases": [
+         "Riga",
+         "Reykjavík",
+         "Rabat",
+         "Riad"
+        ]
+       },
+       {
+        "letter": "I",
+        "solution": "Islamabad",
+        "aliases": []
+       },
+       {
+        "letter": "S",
+        "solution": "Stockholm",
+        "aliases": [
+         "Sofia",
+         "Seoul",
+         "Santiago",
+         "Sarajevo",
+         "Skopje",
+         "Singapur"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "n_lq_72",
+      "type": "letter-quiz",
+      "category": "Essen",
+      "points": 50,
+      "text": "Wofür steht jeder Buchstabe?",
+      "theme": "Obst & Gemüse",
+      "word": "APFEL",
+      "maxRounds": 0,
+      "letters": [
+       {
+        "letter": "A",
+        "solution": "Apfel",
+        "aliases": [
+         "Ananas",
+         "Aprikose",
+         "Avocado",
+         "Artischocke",
+         "Aubergine"
+        ]
+       },
+       {
+        "letter": "P",
+        "solution": "Paprika",
+        "aliases": [
+         "Pflaume",
+         "Pfirsich",
+         "Papaya",
+         "Pastinake",
+         "Pilz"
+        ]
+       },
+       {
+        "letter": "F",
+        "solution": "Feige",
+        "aliases": [
+         "Fenchel"
+        ]
+       },
+       {
+        "letter": "E",
+        "solution": "Erdbeere",
+        "aliases": [
+         "Erbse",
+         "Endivie"
+        ]
+       },
+       {
+        "letter": "L",
+        "solution": "Litschi",
+        "aliases": [
+         "Lauch",
+         "Limette",
+         "Linse"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_brett",
+    "title": "Themen-Brett",
+    "format": "board",
+    "board": {
+     "topics": [
+      "Erdkunde",
+      "Tiere",
+      "Essen & Trinken",
+      "Sport",
+      "Zahlen & Daten"
+     ],
+     "values": [
+      100,
+      300,
+      500
+     ],
+     "doubles": 1
+    },
+    "questions": [
+     {
+      "id": "n_mc_73",
+      "type": "multiple-choice",
+      "category": "Erdkunde",
+      "text": "Welcher Fluss fließt durch Wien?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Rhein"
+       },
+       {
+        "id": "b",
+        "text": "Donau"
+       },
+       {
+        "id": "c",
+        "text": "Elbe"
+       },
+       {
+        "id": "d",
+        "text": "Main"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 0,
+       "v": 0
+      }
+     },
+     {
+      "id": "n_mc_74",
+      "type": "multiple-choice",
+      "category": "Erdkunde",
+      "text": "Welches Land hat die meisten Einwohner in der EU?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Frankreich"
+       },
+       {
+        "id": "b",
+        "text": "Italien"
+       },
+       {
+        "id": "c",
+        "text": "Deutschland"
+       },
+       {
+        "id": "d",
+        "text": "Spanien"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 0,
+       "v": 1
+      }
+     },
+     {
+      "id": "n_gap_75",
+      "type": "gap-text",
+      "category": "Erdkunde",
+      "text": "Der längste Fluss Afrikas heißt ___.",
+      "correctAnswers": [
+       "Nil"
+      ],
+      "points": 500,
+      "timer": 30,
+      "cell": {
+       "t": 0,
+       "v": 2
+      }
+     },
+     {
+      "id": "n_mc_76",
+      "type": "multiple-choice",
+      "category": "Tiere",
+      "text": "Welches Tier ist ein Säugetier?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Hai"
+       },
+       {
+        "id": "b",
+        "text": "Delfin"
+       },
+       {
+        "id": "c",
+        "text": "Pinguin"
+       },
+       {
+        "id": "d",
+        "text": "Krokodil"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 0
+      }
+     },
+     {
+      "id": "n_mc_77",
+      "type": "multiple-choice",
+      "category": "Tiere",
+      "text": "Wie viele Beine hat ein Insekt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "4"
+       },
+       {
+        "id": "b",
+        "text": "6"
+       },
+       {
+        "id": "c",
+        "text": "8"
+       },
+       {
+        "id": "d",
+        "text": "10"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 1,
+       "v": 1
+      }
+     },
+     {
+      "id": "n_est_78",
+      "type": "estimate",
+      "category": "Körper",
+      "text": "Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?",
+      "min": 20,
+      "max": 40,
+      "step": 1,
+      "correctAnswer": 32,
+      "tolerance": 0,
+      "unit": "Zähne",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 1,
+       "v": 2
+      }
+     },
+     {
+      "id": "n_mc_79",
+      "type": "multiple-choice",
+      "category": "Essen & Trinken",
+      "text": "Aus welchem Land kommt Paella?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Italien"
+       },
+       {
+        "id": "b",
+        "text": "Mexiko"
+       },
+       {
+        "id": "c",
+        "text": "Spanien"
+       },
+       {
+        "id": "d",
+        "text": "Portugal"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 0
+      }
+     },
+     {
+      "id": "n_gap_80",
+      "type": "gap-text",
+      "category": "Essen & Trinken",
+      "text": "Guacamole wird hauptsächlich aus ___ gemacht.",
+      "correctAnswers": [
+       "Avocado",
+       "Avocados"
+      ],
+      "points": 300,
+      "timer": 30,
+      "cell": {
+       "t": 2,
+       "v": 1
+      }
+     },
+     {
+      "id": "n_mc_81",
+      "type": "multiple-choice",
+      "category": "Essen & Trinken",
+      "text": "Welches Gewürz ist das teuerste der Welt?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Vanille"
+       },
+       {
+        "id": "b",
+        "text": "Safran"
+       },
+       {
+        "id": "c",
+        "text": "Zimt"
+       },
+       {
+        "id": "d",
+        "text": "Kardamom"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 500,
+      "timer": 20,
+      "cell": {
+       "t": 2,
+       "v": 2
+      }
+     },
+     {
+      "id": "n_mc_82",
+      "type": "multiple-choice",
+      "category": "Sport",
+      "text": "Wie viele Spieler hat eine Fußballmannschaft auf dem Feld?",
+      "options": [
+       {
+        "id": "a",
+        "text": "9"
+       },
+       {
+        "id": "b",
+        "text": "10"
+       },
+       {
+        "id": "c",
+        "text": "11"
+       },
+       {
+        "id": "d",
+        "text": "12"
+       }
+      ],
+      "correctAnswer": "c",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 3,
+       "v": 0
+      }
+     },
+     {
+      "id": "n_mc_83",
+      "type": "multiple-choice",
+      "category": "Sport",
+      "text": "In welcher Sportart gibt es einen „Slam Dunk“?",
+      "options": [
+       {
+        "id": "a",
+        "text": "Volleyball"
+       },
+       {
+        "id": "b",
+        "text": "Basketball"
+       },
+       {
+        "id": "c",
+        "text": "Handball"
+       },
+       {
+        "id": "d",
+        "text": "Tennis"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 300,
+      "timer": 20,
+      "cell": {
+       "t": 3,
+       "v": 1
+      }
+     },
+     {
+      "id": "n_est_84",
+      "type": "estimate",
+      "category": "Sport",
+      "text": "Wie lang ist ein Marathon (km)?",
+      "min": 30,
+      "max": 50,
+      "step": 0.1,
+      "correctAnswer": 42.195,
+      "tolerance": 0.5,
+      "unit": "km",
+      "points": 500,
+      "timer": 25,
+      "cell": {
+       "t": 3,
+       "v": 2
+      }
+     },
+     {
+      "id": "n_mc_85",
+      "type": "multiple-choice",
+      "category": "Zahlen & Daten",
+      "text": "Wie viele Minuten hat ein Tag?",
+      "options": [
+       {
+        "id": "a",
+        "text": "1.140"
+       },
+       {
+        "id": "b",
+        "text": "1.440"
+       },
+       {
+        "id": "c",
+        "text": "1.240"
+       },
+       {
+        "id": "d",
+        "text": "1.400"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 100,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 0
+      }
+     },
+     {
+      "id": "n_est_86",
+      "type": "estimate",
+      "category": "Zahlen & Daten",
+      "text": "Wie viele Knochen hat ein erwachsener Mensch?",
+      "min": 150,
+      "max": 250,
+      "step": 1,
+      "correctAnswer": 206,
+      "tolerance": 3,
+      "unit": "Knochen",
+      "points": 300,
+      "timer": 25,
+      "cell": {
+       "t": 4,
+       "v": 1
+      }
+     },
+     {
+      "id": "n_mc_87",
+      "type": "multiple-choice",
+      "category": "Zahlen & Daten",
+      "text": "Was ist die Quadratwurzel aus 144?",
+      "options": [
+       {
+        "id": "a",
+        "text": "11"
+       },
+       {
+        "id": "b",
+        "text": "12"
+       },
+       {
+        "id": "c",
+        "text": "13"
+       },
+       {
+        "id": "d",
+        "text": "14"
+       }
+      ],
+      "correctAnswer": "b",
+      "points": 500,
+      "timer": 20,
+      "cell": {
+       "t": 4,
+       "v": 2
+      }
+     }
+    ]
+   },
+   {
+    "id": "beispiel_normal_finale",
+    "title": "Einsatz-Finale",
+    "questions": [
+     {
+      "id": "n_est_88",
+      "type": "estimate",
+      "category": "Finale",
+      "text": "Wie viele Länder gehören zur Europäischen Union (Stand 2026)?",
+      "min": 15,
+      "max": 40,
+      "step": 1,
+      "correctAnswer": 27,
+      "tolerance": 1,
+      "unit": "Länder",
+      "points": 100,
+      "timer": 30
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -270,11 +270,20 @@
       const list = await response.json();
       const entries = Array.isArray(list) ? list : list.quizzes || [];
       els['editor-quiz-select'].replaceChildren();
-      entries.forEach(item => {
-        const option = document.createElement('option');
-        option.value = item.file || item.filename || '';
-        option.textContent = item.title || option.value;
-        els['editor-quiz-select'].append(option);
+      // v61: wie die Bibliothek gruppiert (Normal, je Design, Weitere Demos)
+      const groupLabel = g => g === 'normal' ? 'Normal' : g === 'demos' ? 'Weitere Demos' : (window.SylasphereThemes?.get?.(g)?.name || g);
+      const groups = [];
+      entries.forEach(item => { const g = String(item.group || 'demos'); if (!groups.includes(g)) groups.push(g); });
+      groups.sort((a, b) => (a === 'normal' ? -1 : b === 'normal' ? 1 : a === 'demos' ? 1 : b === 'demos' ? -1 : 0));
+      groups.forEach(g => {
+        const box = document.createElement('optgroup'); box.label = groupLabel(g);
+        entries.filter(item => String(item.group || 'demos') === g).forEach(item => {
+          const option = document.createElement('option');
+          option.value = item.file || item.filename || '';
+          option.textContent = item.title || option.value;
+          box.append(option);
+        });
+        els['editor-quiz-select'].append(box);
       });
       if (!entries.length) throw new Error('Keine Quiz-Dateien gefunden.');
       els['editor-start-message'].textContent = `${entries.length} Quiz-Datei${entries.length === 1 ? '' : 'en'} aus data/ gefunden.`;

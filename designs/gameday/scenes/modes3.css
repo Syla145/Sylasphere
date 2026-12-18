@@ -397,3 +397,8 @@ html[data-theme="gameday"] body.is-staged .gdx-dress--image-reveal .reveal-figur
 /* Hail Mary: der Bildschirm wird bei jedem gesetzten Einsatz neu gezeichnet und die Neu-Karte neu eingehängt –
    ohne Einblend-Verzögerung, sonst startet die Animation immer wieder und die Karte bleibt unsichtbar */
 html[data-theme="gameday"] body.is-staged #spectator-live[data-phase] .gdx-final>.beamer-mode-card{animation:none}
+/* v61: SVG-Bilder ohne width/height (nur viewBox, z. B. Beispielquizze) wären sonst 300×150 px klein – feste Höhe, Breite aus dem Seitenverhältnis */
+html[data-theme="gameday"] body.is-staged .gdx-dress .hotspot-stage img[src$=".svg"],html[data-theme="gameday"] body.is-staged .gdx-dress .reveal-figure img[src$=".svg"]{height:400px;width:auto;max-width:100%}
+/* v61: gespielte Felder – Name unter der Punktzahl statt darüber (lange Namen brechen um und lägen sonst auf der Zahl) */
+.gdx-board-cell.is-used{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8px 10px}
+.gdx-board-cell.is-used .gdx-board-by{position:static;inset:auto;flex-wrap:wrap;text-align:center;line-height:1.15}

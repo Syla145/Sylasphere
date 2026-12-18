@@ -13,6 +13,9 @@ Begriffe in der Oberfläche: **Design** (nie „Theme“). Im Code heißen Desig
 3. **Paket:** Ordner `designs/<id>/` mit `manifest.json` (+ `scenes/`), in `designs/index.json` eintragen.
 4. **Szenen:** `SylasphereDesigns.registerScene(id, typ, { beamer, phone, live, reveal })` und `registerScreen(id, name, fn)` (Bildschirme `lobby`, `round-intro`, `player-bar`, `standings`, `ceremony`, `phone-result`, `show-board`, `final-wager`, `final-reveal`). Modelle ohne DOM, damit Node-Tests sie prüfen können.
 
+5. **Beispielquiz (ab v61, Pflicht):** `data/beispiel-<id>.json` (Inhalt liefert der Projekt-Chat – nur technisch einbinden, Fragen nicht umschreiben; Medien unter `assets/beispiele/<id>/`) und in `data/quiz-list.json` oben bei den anderen Beispielquizzen eintragen mit `"group": "<id>", "theme": "<id>"`. Die Bibliothek zeigt dann automatisch einen eigenen Abschnitt mit Design-Name und Vorschaubild (Farben `swatch` + `badge` aus `THEMES`). `tests/v8-data-validation.js` prüft: fehlerfrei, jeder auswählbare Spielmodus mit ≥ 3 Fragen, Themen-Brett mit 15 Feldern, Einsatz-Finale, alle `assets/`-Dateien vorhanden.
+   **Neuer Spielmodus?** Dann in **allen** `data/beispiel-*.json` 3 passende Fragen ergänzen, sonst schlägt der Test fehl.
+
 ## Feste Show-Designs (ab v54) – Pflicht für Designs mit eigenen Szenen
 Jedes Design mit eigenen Szenen (Casino, NFL, Weihnachten, Silvester, TV-Show, Krimi …) ist **fest**:
 - `designs/<id>/manifest.json`: `"fest": true`

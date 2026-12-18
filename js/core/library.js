@@ -73,15 +73,59 @@
     };
   }
   /** Eintrag für ein Beispiel-Quiz (Datei in data/) */
-  function exampleItem(listEntry, quizData, played = {}) {
+  function exampleItem(listEntry, quizData, played = {}, order = 0) {
     const file = String(listEntry.file || listEntry.filename || '');
     const key = file;
     const e = quizData ? estimate(quizData) : { questions: 0, minutes: 0, modes: [] };
     return {
       key, file, source: 'example', title: String(listEntry.title || quizData?.quiz?.title || file), description: String(listEntry.description || quizData?.quiz?.description || ''),
-      questions: e.questions, minutes: e.minutes, modes: e.modes, cover: String(quizData?.quiz?.settings?.cover || ''), theme: String(quizData?.quiz?.settings?.theme || ''),
+      questions: e.questions, minutes: e.minutes, modes: e.modes, cover: String(quizData?.quiz?.settings?.cover || ''), theme: String(listEntry.theme || quizData?.quiz?.settings?.theme || ''),
+      // v61: Abschnitt unter „📁 Beispiele“: 'normal' | '<design-id>' | 'demos' (ohne Angabe = Weitere Demos)
+      group: String(listEntry.group || 'demos').trim() || 'demos', order: num(order),
       updatedAt: 0, playedAt: num(played[key])
     };
+  }
+
+  /**
+   * v61: Beispiele in Abschnitte gliedern (ohne DOM):
+   * Normal → je Show-Design ein Abschnitt (Reihenfolge wie im Design-Katalog, sonst wie in quiz-list.json)
+   * → Veröffentlicht (publicExamples) → Weitere Demos (eingeklappt). Leere Abschnitte entfallen.
+   * → [{ id, title, theme, kind: 'normal'|'design'|'public'|'demos', collapsed, items }]
+   */
+  function exampleSections(items, { catalog } = {}) {
+    const list = (items || []).filter(isExample);
+    const byOrder = (a, b) => num(a.order) - num(b.order);
+    const repo = list.filter(it => it.source === 'example').sort(byOrder);
+    const themes = catalog || window.SylasphereThemes?.list?.() || window.SylasphereThemes?.THEMES || [];
+    const themeOf = id => (Array.isArray(themes) ? themes.find(t => t.id === id) : themes[id]) || null;
+    const themeRank = id => { const i = Array.isArray(themes) ? themes.findIndex(t => t.id === id) : -1; return i < 0 ? 999 : i; };
+    const sections = [{ id: 'normal', title: 'Normal', theme: '', kind: 'normal', collapsed: false, items: repo.filter(it => it.group === 'normal') }];
+    const designIds = [];
+    repo.forEach(it => { if (it.group !== 'normal' && it.group !== 'demos' && !designIds.includes(it.group)) designIds.push(it.group); });
+    designIds.sort((a, b) => themeRank(a) - themeRank(b));
+    designIds.forEach(id => { const t = themeOf(id); sections.push({ id, title: String(t?.name || id), theme: id, kind: 'design', collapsed: false, items: repo.filter(it => it.group === id) }); });
+    sections.push({ id: 'public', title: 'Veröffentlicht', theme: '', kind: 'public', collapsed: false, items: list.filter(it => it.source === 'public').sort((a, b) => num(b.publishedAt) - num(a.publishedAt)) });
+    sections.push({ id: 'demos', title: 'Weitere Demos', theme: '', kind: 'demos', collapsed: true, items: repo.filter(it => it.group === 'demos') });
+    return sections.filter(sec => sec.items.length);
+  }
+
+  /** v61: kleines Design-Vorschaubild (Farben + Zeichen des Designs) */
+  function designThumbHTML(themeId) {
+    const t = window.SylasphereThemes?.get?.(themeId) || null;
+    const sw = t?.swatch || ['#0c1327', '#7c5cff', '#28d7d0', '#ffffff'];
+    return `<span class="lib-sec-thumb" aria-hidden="true" style="background:linear-gradient(135deg, ${esc(sw[0])} 0 55%, ${esc(sw[1])} 55% 75%, ${esc(sw[2] || sw[1])} 75%)"><b style="color:${esc(sw[3] || '#fff')}">${esc(t?.badge || '🎨')}</b></span>`;
+  }
+
+  /** v61: Abschnitte als HTML; open = Set der aufgeklappten eingeklappten Abschnitte */
+  function sectionsHTML(sections, cardOptions = {}, open = new Set()) {
+    const icon = { normal: '📚', public: '📢', demos: '🧪' };
+    return sections.map(sec => {
+      const head = `${sec.kind === 'design' ? designThumbHTML(sec.theme) : `<span class="lib-sec-icon" aria-hidden="true">${icon[sec.kind] || '📁'}</span>`}<span class="lib-sec-title">${esc(sec.title)}</span><span class="lib-sec-count">${sec.items.length}</span>`;
+      const cards = `<div class="lib-sec-grid">${sec.items.map(it => cardHTML(it, cardOptions)).join('')}</div>`;
+      return sec.collapsed
+        ? `<details class="lib-sec lib-sec--${esc(sec.kind)}" data-sec="${esc(sec.id)}"${open.has(sec.id) ? ' open' : ''}><summary class="lib-sec-head">${head}</summary>${cards}</details>`
+        : `<section class="lib-sec lib-sec--${esc(sec.kind)}" data-sec="${esc(sec.id)}"><h3 class="lib-sec-head">${head}</h3>${cards}</section>`;
+    }).join('');
   }
 
   /** v51: Eintrag für ein veröffentlichtes Beispiel (Firestore publicExamples/<id>) */
@@ -164,7 +208,7 @@
    */
   function mount(container, options = {}) {
     if (!container) return null;
-    const ui = { items: [], query: '', filter: 'all', loading: true, error: '', reports: null };
+    const ui = { items: [], query: '', filter: 'all', loading: true, error: '', reports: null, open: new Set() };
     container.classList.add('lib');
     container.innerHTML = `<div class="lib-bar"><h2 class="lib-title">📚 ${esc(options.title || 'Quiz-Bibliothek')}</h2><input class="input lib-search" type="search" placeholder="🔍 Quiz suchen …" aria-label="Quiz suchen"><div class="lib-filter" role="tablist" aria-label="Filter">${[['all', 'Alle'], ['mine', '☁️ Meine Quizze'], ['examples', '📁 Beispiele'], ['games', '📄 Meine Spiele']].map(([id, label]) => `<button type="button" role="tab" data-filter="${id}" aria-selected="${id === 'all'}">${label}</button>`).join('')}</div></div><div class="lib-grid" aria-live="polite"></div><div class="lib-foot"></div>`;
     const grid = container.querySelector('.lib-grid');
@@ -182,7 +226,13 @@
       const list = filterItems(ui.items, ui);
       const newCard = options.newCard ? `<button type="button" class="lib-new" data-lib-new><span>＋</span><b>Neues Quiz</b><small>Leer starten – die erste Runde ist schon angelegt</small></button>` : '';
       const empty = ui.loading ? '<p class="microcopy lib-empty">Lade Quizze …</p>' : !list.length ? `<p class="microcopy lib-empty">${ui.query ? 'Kein Quiz passt zur Suche.' : ui.filter === 'mine' ? (window.SylasphereCloud?.available() ? 'Noch keine eigenen Quizze – lege im Editor eins an.' : 'Melde dich mit einem Moderator-Konto an, um eigene Quizze zu sehen.') : 'Keine Quizze gefunden.'}</p>` : '';
-      grid.innerHTML = newCard + list.map(it => cardHTML(it, Object.assign({}, options, { canPublish: Boolean(window.SylasphereExamples?.canPublish()) }))).join('') + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
+      const cardOptions = Object.assign({}, options, { canPublish: Boolean(window.SylasphereExamples?.canPublish()) });
+      // v61: „📁 Beispiele“ in Abschnitten (Normal, je Design, Veröffentlicht, Weitere Demos eingeklappt – bei Suche aufgeklappt)
+      const body = ui.filter === 'examples'
+        ? sectionsHTML(exampleSections(list), cardOptions, ui.query.trim() ? new Set(['demos']) : ui.open)
+        : list.map(it => cardHTML(it, cardOptions)).join('');
+      grid.classList.toggle('lib-grid--sections', ui.filter === 'examples');
+      grid.innerHTML = (ui.filter === 'examples' ? '' : newCard) + body + empty + (ui.error ? `<div class="notice notice--warning lib-empty">${esc(ui.error)}</div>` : '');
     };
     const renderReports = async () => {
       const R = window.SylasphereReports;
@@ -203,7 +253,7 @@
       const Cloud = window.SylasphereCloud;
       const cloudPromise = Cloud?.available() ? Cloud.list().catch(error => { errors.push(`Meine Quizze: ${window.SylasphereAccount?.errorText?.(error) || error.message}`); return []; }) : Promise.resolve([]);
       const examplesPromise = fetch(`./data/quiz-list.json?cb=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
-        .then(list => Promise.all((Array.isArray(list) ? list : list.quizzes || []).map(entry => fetch(`./data/${String(entry.file || '').replace(/^\.\//, '')}`).then(r => r.ok ? r.json() : null).catch(() => null).then(data => exampleItem(entry, data, played)))))
+        .then(list => Promise.all((Array.isArray(list) ? list : list.quizzes || []).map((entry, i) => fetch(`./data/${String(entry.file || '').replace(/^\.\//, '')}`).then(r => r.ok ? r.json() : null).catch(() => null).then(data => exampleItem(entry, data, played, i)))))
         .catch(error => { errors.push(`Beispiele: ${error.message}`); return []; });
       const Ex = window.SylasphereExamples;
       const publicPromise = Ex?.available() ? Ex.list({ fresh: true }).catch(error => { errors.push(`Veröffentlichte Beispiele: ${Ex.errorText(error)}`); return []; }) : Promise.resolve([]);
@@ -215,6 +265,8 @@
       render();
     };
     search.addEventListener('input', () => { ui.query = search.value; render(); });
+    // v61: aufgeklappte Abschnitte (Weitere Demos) über das Neuzeichnen hinweg merken
+    grid.addEventListener('toggle', event => { const sec = event.target.closest?.('details[data-sec]'); if (!sec || ui.query.trim()) return; if (sec.open) ui.open.add(sec.dataset.sec); else ui.open.delete(sec.dataset.sec); }, true);
     container.querySelector('.lib-filter').addEventListener('click', event => { const b = event.target.closest('[data-filter]'); if (!b) return; ui.filter = b.dataset.filter; render(); });
     grid.addEventListener('click', async event => {
       if (event.target.closest('[data-lib-new]')) { options.onNew?.(); return; }
@@ -298,5 +350,5 @@
     if (target) window.open('./probelauf.html', target); else location.href = './probelauf.html';
   }
 
-  window.SylasphereLibrary = { openTrial, estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
+  window.SylasphereLibrary = { openTrial, estimate, indexFields, cloudItem, exampleItem, publicItem, isExample, filterItems, exampleSections, sectionsHTML, designThumbHTML, cardHTML, coverStyle, mount, markPlayed, lastPlayedMap, when, MAX_MODES };
 })();
